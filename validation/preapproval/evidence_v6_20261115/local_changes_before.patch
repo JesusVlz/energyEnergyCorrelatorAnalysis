@@ -1,0 +1,432 @@
+diff --git a/cardEECpp5v36TeV.input b/cardEECpp5v36TeV.input
+index 824ce26e..8f48ebe8 100644
+--- a/cardEECpp5v36TeV.input
++++ b/cardEECpp5v36TeV.input
+@@ -39,7 +39,7 @@ Run3JetID 1 # Additional to the independent trackMax/rawPt requirement
+ Run3JetIDTable MiniPOG20261108 # Owner-supplied HIN miniPOG table, not a dated website release
+ Run3JetQA 1 # Save pre-veto selection and fixed-sample calibration-stage spectra
+ Run3JEC 1 # Run-3 jet-pT JEC
+-Run3UsePpL1FastJet 0 # Current forests do not save the rho input needed by L1FastJet; keep off for production
++Run3UsePpL1FastJet 1 # Current forests do not save the rho input needed by L1FastJet; keep off for production
+ 
+ ApplyJetVeto 1
+ JetVetoMapFile jetVetoMaps/pp2024/Summer24Prompt24_RunBCDEFGHI.root
+diff --git a/cardEECpp5v36TeVMC.input b/cardEECpp5v36TeVMC.input
+index e7d5baa2..d967b57c 100644
+--- a/cardEECpp5v36TeVMC.input
++++ b/cardEECpp5v36TeVMC.input
+@@ -39,7 +39,7 @@ Run3JetID 1 # Additional to the independent trackMax/rawPt requirement
+ Run3JetIDTable MiniPOG20261108 # Owner-supplied HIN miniPOG table, not a dated website release
+ Run3JetQA 1 # Save pre-veto selection and fixed-sample calibration-stage spectra
+ Run3JEC 1 # Run-3 jet-pT JEC
+-Run3UsePpL1FastJet 0 # Current forests do not save the rho input needed by L1FastJet; keep off for production
++Run3UsePpL1FastJet 1 # Current forests do not save the rho input needed by L1FastJet; keep off for production
+ 
+ ApplyJetVeto 1
+ JetVetoMapFile jetVetoMaps/pp2024/Summer24Prompt24_RunBCDEFGHI.root
+diff --git a/condor/README.md b/condor/README.md
+index 38ae2c43..3283cebe 100644
+--- a/condor/README.md
++++ b/condor/README.md
+@@ -1,3 +1,9 @@
++# Current R4 MC production
++
++Use [RUN3_MC.md](RUN3_MC.md) and `prepareRun3MC.py` for the complete 33-card
++OO/ppRef campaign matching the CRAB R4 plan. The older five-mode and strict-closure
++workflows below remain available for explicitly selected studies.
++
+ # O–O and pp MC on CERN HTCondor
+ 
+ Prepare and submit from AFS. The analysis source and input forests remain on EOS;
+diff --git a/condor/merge_root.py b/condor/merge_root.py
+index 4cff5ca1..dab779b3 100644
+--- a/condor/merge_root.py
++++ b/condor/merge_root.py
+@@ -8,6 +8,7 @@ import json
+ import math
+ from pathlib import Path
+ import subprocess
++import sys
+ import tempfile
+ 
+ RUNTIME_CARD_KEYS = frozenset(('InputFiles', 'MixingFileList', 'MixingFileListPath',
+@@ -238,7 +239,11 @@ def _restore_card(first_input, output, provenance):
+                 continue
+             parent, _, name = path.rpartition('/')
+             target = destination.GetDirectory(parent) if parent else destination
+-            require(bool(target), 'Missing metadata directory '+parent)
++            if not target:
++                target = destination
++                for component in parent.split('/'):
++                    target = target.GetDirectory(component) or target.mkdir(component)
++            require(bool(target), 'Could not create metadata directory '+parent)
+             target.Delete(name+';*')
+             target.cd()
+             require(object.Write(name,ROOT.TObject.kOverwrite)>0, 'Could not restore metadata '+path)
+@@ -254,7 +259,7 @@ def _restore_card(first_input, output, provenance):
+ 
+ 
+ def merge_root(inputs, output, expected_totals=None):
+-    """hadd without skipping, restore the first card, validate every merged bin.
++    """Merge every histogram, restore verified metadata, validate every bin.
+ 
+     Inputs must be unique, output must not exist. Optional expected_totals keys:
+     all_events, inclusive_jet_entries, eec_entries, n_events_bins, from verified
+@@ -287,7 +292,12 @@ def merge_root(inputs, output, expected_totals=None):
+                    'runtime_metadata':record['runtime_metadata']} for record in records]}
+     with tempfile.NamedTemporaryFile(mode='w',prefix='merge-root-',suffix='.inputs.txt',dir=output.parent) as source_list:
+         source_list.write('\n'.join(paths)+'\n'); source_list.flush()
+-        command = ['hadd','-n','20',str(output),'@'+source_list.name]
++        # Exclude non-additive metadata during reduction: repeated hadd batches
++        # otherwise multiply key cycles. Restore the verified canonical copy below.
++        excluded = ['JCard', 'MergeProvenance', *records[0]['metadata'],
++                    *records[0]['runtime_metadata']]
++        command = [sys.executable, str(Path(__file__).resolve()), str(output),
++                   source_list.name, json.dumps(excluded)]
+         subprocess.run(command, check=True)
+     _restore_card(paths[0],output,provenance)
+     merged = inspect_root(output)
+@@ -308,3 +318,21 @@ def merge_root(inputs, output, expected_totals=None):
+             'provenance':provenance,
+             'validation_scope':'All histogram entries and dense/allocated sparse bin contents; stored squared errors; axes, labels, classes, invariant card and metadata; exact nEvents bins and exposures.',
+             'float_bin_relative_tolerance':5e-5}
++
++
++def _merge_histograms(output, input_list, excluded):
++    ROOT = _root()
++    merger = ROOT.TFileMerger(False, False)
++    merger.SetMaxOpenedFiles(20)
++    require(merger.OutputFile(output, 'CREATE'), 'Cannot create merge output')
++    for name in excluded:
++        merger.AddObjectNames(name)
++    for path in Path(input_list).read_text().splitlines():
++        require(merger.AddFile(path), 'Cannot add merge input: '+path)
++    require(merger.PartialMerge(ROOT.TFileMerger.kAll | ROOT.TFileMerger.kSkipListed),
++            'ROOT histogram merge failed')
++
++
++if __name__ == '__main__':
++    require(len(sys.argv) == 4, 'Expected output, input-list, excluded-metadata JSON')
++    _merge_histograms(sys.argv[1], sys.argv[2], json.loads(sys.argv[3]))
+diff --git a/condor/test_merge_root.py b/condor/test_merge_root.py
+index 36ff2757..ccec455d 100644
+--- a/condor/test_merge_root.py
++++ b/condor/test_merge_root.py
+@@ -47,6 +47,9 @@ class RootMergeTest(unittest.TestCase):
+         histogram.Fill(.5,1.5,weight)
+         histogram.Write()
+         ROOT.TNamed('WeightState','Same immutable metadata').Write()
++        metadata = file.mkdir('metadataOnly')
++        metadata.cd()
++        ROOT.TNamed('State', 'constant').Write()
+         file.cd()
+         ROOT.TObjString('input-'+name).Write('InputFiles')
+         card = file.mkdir('JCard')
+@@ -65,7 +68,15 @@ class RootMergeTest(unittest.TestCase):
+         second = self.write_input('b.root',-1)
+         original = inspect_root(first)
+         output = self.directory/'merged.root'
+-        result = merge_root([first,second],output,{'all_events':2,'inclusive_jet_entries':4,'eec_entries':4})
++        real_restore = __import__('merge_root')._restore_card
++        def verify_metadata_excluded(*args):
++            file = ROOT.TFile.Open(str(output))
++            self.assertFalse(bool(file.Get('JCard')))
++            self.assertFalse(bool(file.Get('InputFiles')))
++            file.Close()
++            real_restore(*args)
++        with mock.patch('merge_root._restore_card', side_effect=verify_metadata_excluded):
++            result = merge_root([first,second],output,{'all_events':2,'inclusive_jet_entries':4,'eec_entries':4})
+         self.assertEqual(result['status'],'PASS_ALL_HISTOGRAM_BINS_AND_CANONICAL_CARD')
+         self.assertEqual(result['root_validation']['card'],original['card'])
+         self.assertEqual(result['root_validation']['n_events_bins'],[0]+[2]*9+[0])
+diff --git a/github_mcp_write_test.txt b/github_mcp_write_test.txt
+deleted file mode 100644
+index 9b0178b9..00000000
+--- a/github_mcp_write_test.txt
++++ /dev/null
+@@ -1,7 +0,0 @@
+-GitHub connector write test
+-Repository: JesusVlz/energyEnergyCorrelatorAnalysis
+-Branch: main
+-Authenticated account: JesusVlz
+-Date: 2026-11-06
+-Purpose: verify repository read/review plus direct commit-and-push access from ChatGPT.
+-Review scope: README, main analysis entry point, Run-3 OO/ppRef cards, mixing, pair-correction, jet-selection/veto, and unfolding validation documentation.
+diff --git a/mixingFileList/ppRef2024_pool_pilot.txt b/mixingFileList/ppRef2024_pool_pilot.txt
+index 8550b5c6..d47a5757 100644
+--- a/mixingFileList/ppRef2024_pool_pilot.txt
++++ b/mixingFileList/ppRef2024_pool_pilot.txt
+@@ -1,40 +1,10 @@
+-# ppRef 2024 mixing pilot: 35 reserved files from crab/ppData2024ForestFiles.txt
+-# Source: supplied HardProbes-filtered forests, PPRefHardProbes0 through PPRefHardProbes4.
+-# No independent ZeroBias or minimum-bias provenance is established for these donors.
+-# TriggerSelection 8 selects signal events; the mixing reader disables donor trigger cuts.
+-# Selection: evenly spaced source-list midpoints; see crab/ppRefForestfiles/manifest.json.
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes0/ppRef2024_HardProbes_filtered_PPRefHardProbes0/260925_144732/0000/HiForestMiniAOD_579.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes0/ppRef2024_HardProbes_filtered_PPRefHardProbes0/260925_144732/0003/HiForestMiniAOD_3282.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes1/ppRef2024_HardProbes_filtered_PPRefHardProbes1/260925_144742/0000/HiForestMiniAOD_358.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes1/ppRef2024_HardProbes_filtered_PPRefHardProbes1/260925_144742/0001/HiForestMiniAOD_1178.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes1/ppRef2024_HardProbes_filtered_PPRefHardProbes1/260925_144742/0002/HiForestMiniAOD_2317.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes1/ppRef2024_HardProbes_filtered_PPRefHardProbes1/260925_144742/0003/HiForestMiniAOD_3432.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes1/ppRef2024_HardProbes_filtered_PPRefHardProbes1/260925_144742/0004/HiForestMiniAOD_4559.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes1/ppRef2024_HardProbes_filtered_PPRefHardProbes1/260925_144742/0005/HiForestMiniAOD_5451.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes1/ppRef2024_HardProbes_filtered_PPRefHardProbes1/260925_144742/0006/HiForestMiniAOD_6358.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes1/ppRef2024_HardProbes_filtered_PPRefHardProbes1/260925_144742/0007/HiForestMiniAOD_7251.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes2/ppRef2024_HardProbes_filtered_PPRefHardProbes2/260925_144753/0000/HiForestMiniAOD_66.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes2/ppRef2024_HardProbes_filtered_PPRefHardProbes2/260925_144753/0001/HiForestMiniAOD_1525.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes2/ppRef2024_HardProbes_filtered_PPRefHardProbes2/260925_144753/0002/HiForestMiniAOD_2420.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes2/ppRef2024_HardProbes_filtered_PPRefHardProbes2/260925_144753/0003/HiForestMiniAOD_3311.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes2/ppRef2024_HardProbes_filtered_PPRefHardProbes2/260925_144753/0004/HiForestMiniAOD_4202.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes2/ppRef2024_HardProbes_filtered_PPRefHardProbes2/260925_144753/0005/HiForestMiniAOD_5092.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes2/ppRef2024_HardProbes_filtered_PPRefHardProbes2/260925_144753/0005/HiForestMiniAOD_5983.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes2/ppRef2024_HardProbes_filtered_PPRefHardProbes2/260925_144753/0006/HiForestMiniAOD_6875.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes3/ppRef2024_HardProbes_filtered_PPRefHardProbes3/260925_144803/0000/HiForestMiniAOD_344.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes3/ppRef2024_HardProbes_filtered_PPRefHardProbes3/260925_144803/0001/HiForestMiniAOD_1183.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes3/ppRef2024_HardProbes_filtered_PPRefHardProbes3/260925_144803/0002/HiForestMiniAOD_2082.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes3/ppRef2024_HardProbes_filtered_PPRefHardProbes3/260925_144803/0002/HiForestMiniAOD_2973.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes3/ppRef2024_HardProbes_filtered_PPRefHardProbes3/260925_144803/0003/HiForestMiniAOD_3864.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes3/ppRef2024_HardProbes_filtered_PPRefHardProbes3/260925_144803/0004/HiForestMiniAOD_4757.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes3/ppRef2024_HardProbes_filtered_PPRefHardProbes3/260925_144803/0005/HiForestMiniAOD_5648.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes3/ppRef2024_HardProbes_filtered_PPRefHardProbes3/260925_144803/0006/HiForestMiniAOD_6539.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes3/ppRef2024_HardProbes_filtered_PPRefHardProbes3/260925_144803/0007/HiForestMiniAOD_7430.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes4/ppRef2024_HardProbes_filtered_PPRefHardProbes4/260925_144813/0000/HiForestMiniAOD_86.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes4/ppRef2024_HardProbes_filtered_PPRefHardProbes4/260925_144813/0001/HiForestMiniAOD_1737.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes4/ppRef2024_HardProbes_filtered_PPRefHardProbes4/260925_144813/0002/HiForestMiniAOD_2630.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes4/ppRef2024_HardProbes_filtered_PPRefHardProbes4/260925_144813/0003/HiForestMiniAOD_3521.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes4/ppRef2024_HardProbes_filtered_PPRefHardProbes4/260925_144813/0004/HiForestMiniAOD_4412.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes4/ppRef2024_HardProbes_filtered_PPRefHardProbes4/260925_144813/0005/HiForestMiniAOD_5302.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes4/ppRef2024_HardProbes_filtered_PPRefHardProbes4/260925_144813/0006/HiForestMiniAOD_6194.root
+-root://xrootd-vanderbilt.sites.opensciencegrid.org//store/user/jvelazqu/HiForestpp2024/PPRefHardProbes4/ppRef2024_HardProbes_filtered_PPRefHardProbes4/260925_144813/0007/HiForestMiniAOD_7085.root
++root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward1/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward1_Nebraska_v2/261110_170936/0001/HiForestMiniAOD_1999.root
++root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward1/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward1_Nebraska_v2/261110_170936/0001/HiForestMiniAOD_1666.root
++root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward1/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward1_Nebraska_v2/261110_170936/0002/HiForestMiniAOD_2999.root
++root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward1/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward1_Nebraska_v2/261110_170936/0002/HiForestMiniAOD_2496.root
++root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward1/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward1_Nebraska_v2/261110_170936/0005/HiForestMiniAOD_5999.root
++
++
++
++
++
+diff --git a/plotting/plotRun3JetQA.C b/plotting/plotRun3JetQA.C
+index c1ab1be6..98656093 100644
+--- a/plotting/plotRun3JetQA.C
++++ b/plotting/plotRun3JetQA.C
+@@ -6,11 +6,17 @@
+ #include <TH3D.h>
+ #include <TLegend.h>
+ #include <TLine.h>
++#include <TLatex.h>
+ #include <TNamed.h>
+ #include <TPad.h>
++#include <TROOT.h>
+ #include <TStyle.h>
++#include <TSystem.h>
++#include <TVectorT.h>
++#include <algorithm>
+ #include <cmath>
+ #include <iostream>
++#include <limits>
+ #include <memory>
+ #include <stdexcept>
+ #include <string>
+@@ -22,59 +28,132 @@ std::unique_ptr<TH1D> Project(TH3D* source,int stage,int low,int high,const std:
+   h->SetDirectory(nullptr); h->Rebin(5); h->Scale(1.,"width");
+   return h;
+ }
+-void Draw(TH3D* source,const std::vector<int>& stages,int low,int high,const std::string& output,bool ratios) {
+-  TCanvas canvas("run3_qa_canvas","Run-3 jet QA",900,900);
+-  TPad upper("top","",0,ratios?.29:0,1,1),lower("bottom","",0,0,1,.29);
+-  upper.Draw(); upper.cd(); upper.SetLogy();
+-  TLegend legend(.34,.65,.88,.89); legend.SetBorderSize(0); legend.SetTextSize(.025);
++std::string SelectionLabel(int stage) {
++  const char* labels[]={"No Selection","TrackMax","JetID","TrackMax+JetID",
++                        "JetID+VetoMap","TrackMax+JetID+VetoMap"};
++  return labels[stage];
++}
++std::string CalibrationLabel(int stage) {
++  const char* labels[]={"Raw","L1FastJet","L2Relative","L2Residual"};
++  return labels[stage];
++}
++void Axes(TH1D& h,bool lower,bool split) {
++  h.SetStats(false); h.SetTitle("");
++  for(auto* axis:{h.GetXaxis(),h.GetYaxis()}) {
++    axis->SetTitleFont(42); axis->SetLabelFont(42); axis->CenterTitle(true);
++    axis->SetLabelSize(lower?.095:(split?.044:.035));
++    axis->SetTitleSize(lower?.115:(split?.055:.045));
++  }
++  h.GetXaxis()->SetTitleOffset(lower?1.05:1.1);
++  h.GetYaxis()->SetTitleOffset(lower?.68:(split?1.35:1.6));
++  h.GetYaxis()->SetNdivisions(lower?505:510);
++  h.GetXaxis()->SetNdivisions(506);
++  if(split && !lower) { h.GetXaxis()->SetLabelSize(0); h.GetXaxis()->SetTitleSize(0); }
++}
++void Draw(TH3D* source,const std::vector<int>& stages,int low,int high,const std::string& output,
++          bool ratios,const std::string& heading,const std::string& selection,const std::string& description,
++          TDirectory* numerical) {
++  const std::string base=output.substr(0,output.size()-4);
++  const std::string name=base.substr(base.find_last_of('/')+1);
++  TCanvas canvas(name.c_str(),"Run-3 jet QA",850,850); canvas.SetCanvasSize(850,850);
++  TPad upper("top","",0,ratios?.30:0,1,1),lower("bottom","",0,0,1,.30);
++  upper.SetLeftMargin(.17); upper.SetRightMargin(.04); upper.SetTopMargin(.055);
++  upper.SetBottomMargin(ratios?.014:.13); upper.SetTicks(1,1); upper.SetLogy();
++  upper.Draw(); upper.cd();
+   std::vector<std::unique_ptr<TH1D>> histograms;
+   std::vector<std::unique_ptr<TGraph>> ratioGraphs;
+-  std::unique_ptr<TH1D> ratioFrame;
+-  int colors[]={1,2,4,8,6,7};
++  const int colors[]={kBlue,kRed,kBlack,kGreen+2};
++  double maximum=0,smallest=std::numeric_limits<double>::max();
+   for(size_t j=0;j<stages.size();++j) {
+-    auto h=Project(source,stages[j],low,high,"qa_stage_"+std::to_string(j));
+-    h->SetTitle(""); h->SetLineColor(colors[j]); h->SetLineWidth(2); h->SetMinimum(1e-3);
+-    h->GetXaxis()->SetRangeUser(0,600);
+-    h->GetYaxis()->SetTitle("Weighted jet count / GeV (common exposure)");
+-    legend.AddEntry(h.get(),source->GetYaxis()->GetBinLabel(stages[j]+1),"l");
++    auto h=Project(source,stages[j],low,high,"stage_"+std::to_string(stages[j]));
++    h->SetLineColor(colors[j]); h->SetMarkerColor(colors[j]);
++    h->SetLineWidth(2); h->SetLineStyle(1); h->SetMarkerStyle(kOpenCircle); h->SetMarkerSize(.95);
++    for(int b=1;b<=h->GetNbinsX();++b) {
++      if(h->GetBinCenter(b)>600) continue;
++      const double y=h->GetBinContent(b);
++      maximum=std::max(maximum,y+h->GetBinError(b));
++      if(y>0) smallest=std::min(smallest,y);
++    }
+     histograms.push_back(std::move(h));
+   }
+-  double maximum=0;
+-  for(const auto& h:histograms) maximum=std::max(maximum,h->GetMaximum());
+-  if(maximum<=0) { std::cerr<<"No positive entries for "<<output<<"; no plot produced\n"; return; }
+-  histograms[0]->SetMaximum(maximum*10);
+-  for(size_t j=0;j<histograms.size();++j) histograms[j]->Draw(j?"HIST SAME":"HIST");
+-  legend.Draw();
++  if(maximum<=0) throw std::runtime_error("No positive entries for "+output);
++  auto frame=std::unique_ptr<TH1D>(static_cast<TH1D*>(histograms[0]->Clone("spectrum_frame")));
++  frame->Reset("ICES"); frame->GetXaxis()->SetRangeUser(0,600);
++  frame->SetMinimum(smallest/12.); frame->SetMaximum(maximum*3.);
++  frame->GetXaxis()->SetTitle(ratios?"Jet p_{T} (GeV)":"Jet p_{T} at calibration level (GeV)");
++  frame->GetYaxis()->SetTitle("dN^{jet}/dp_{T} (GeV^{-1})"); Axes(*frame,false,ratios);
++  frame->DrawCopy("AXIS");
++  for(const auto& h:histograms) h->DrawCopy("E1 SAME");
++
++  // The upper-right region is clear of the steeply falling spectrum and its sparse tails.
++  TLegend legend(.46,ratios?.53:.60,.95,ratios?.92:.93);
++  legend.SetBorderSize(0); legend.SetFillStyle(0); legend.SetTextFont(42);
++  legend.SetTextSize(ratios?.037:.029); legend.SetMargin(.085);
++  legend.AddEntry((TObject*)nullptr,heading.c_str(),"");
++  legend.AddEntry((TObject*)nullptr,selection.c_str(),"");
++  legend.AddEntry((TObject*)nullptr,description.c_str(),"");
++  for(size_t j=0;j<stages.size();++j) {
++    const auto label=ratios?SelectionLabel(stages[j]):CalibrationLabel(stages[j]);
++    legend.AddEntry(histograms[j].get(),label.c_str(),"lp");
++  }
++  legend.DrawClone();
++  TLatex exposure; exposure.SetNDC(); exposure.SetTextFont(42); exposure.SetTextSize(ratios?.027:.022);
++  exposure.DrawLatex(.20,.965,"Weighted jets, common exposure");
++
+   if(ratios) {
+-    canvas.cd(); lower.Draw(); lower.cd(); lower.SetBottomMargin(.28); lower.SetGridy();
+-    ratioFrame.reset(dynamic_cast<TH1D*>(histograms[0]->Clone("ratio_frame")));
+-    ratioFrame->SetDirectory(nullptr); ratioFrame->Reset();
+-    ratioFrame->SetMinimum(0); ratioFrame->SetMaximum(1.1);
+-    ratioFrame->GetYaxis()->SetTitle("Stage / no jet-quality cuts");
+-    ratioFrame->GetXaxis()->SetTitle("Final calibrated jet p_{T} (GeV)");
+-    ratioFrame->GetXaxis()->SetTitleSize(.10);ratioFrame->GetXaxis()->SetLabelSize(.08);
+-    ratioFrame->GetYaxis()->SetTitleSize(.075);ratioFrame->GetYaxis()->SetLabelSize(.075);ratioFrame->GetYaxis()->SetTitleOffset(.6);
+-    ratioFrame->Draw("AXIS");
++    double ratioLow=.80,ratioHigh=1.12;
+     for(size_t j=1;j<histograms.size();++j) {
+-      auto ratio=std::make_unique<TGraph>();
+-      ratio->SetMarkerColor(colors[j]); ratio->SetMarkerStyle(20+j); ratio->SetMarkerSize(.7);
++      auto ratio=std::make_unique<TGraph>(); ratio->SetName(("ratio_stage_"+std::to_string(stages[j])).c_str());
++      ratio->SetMarkerColor(colors[j]); ratio->SetLineColor(colors[j]);
++      ratio->SetMarkerStyle(kOpenCircle); ratio->SetMarkerSize(.95); ratio->SetLineStyle(1); ratio->SetLineWidth(2);
+       for(int b=1;b<=histograms[0]->GetNbinsX();++b) {
+         const double denominator=histograms[0]->GetBinContent(b);
+-        if(denominator<=0) continue; // Empty/unsupported bins are omitted, never drawn as zero efficiency.
++        if(denominator<=0) continue; // Unsupported bins are omitted, never drawn as zero efficiency.
+         const double value=histograms[j]->GetBinContent(b)/denominator;
+-        if(std::isfinite(value)) ratio->SetPoint(ratio->GetN(),histograms[0]->GetBinCenter(b),value);
++        const double x=histograms[0]->GetBinCenter(b);
++        if(std::isfinite(value)) {
++          ratio->SetPoint(ratio->GetN(),x,value);
++          if(x<=600) { ratioLow=std::min(ratioLow,value-.025); ratioHigh=std::max(ratioHigh,value+.025); }
++        }
+       }
+-      ratio->Draw("P SAME");ratioGraphs.push_back(std::move(ratio));
++      ratioGraphs.push_back(std::move(ratio));
+     }
++    canvas.cd(); lower.SetLeftMargin(.17); lower.SetRightMargin(.04);
++    lower.SetTopMargin(.015); lower.SetBottomMargin(.30); lower.SetTicks(1,1);
++    lower.Draw(); lower.cd();
++    auto ratioFrame=std::unique_ptr<TH1D>(static_cast<TH1D*>(frame->Clone("ratio_frame")));
++    ratioFrame->Reset("ICES"); ratioFrame->SetMinimum(ratioLow); ratioFrame->SetMaximum(ratioHigh);
++    ratioFrame->GetYaxis()->SetTitle("#frac{X}{No Selection}");
++    ratioFrame->GetXaxis()->SetTitle("Jet p_{T} (GeV)"); Axes(*ratioFrame,true,true);
++    ratioFrame->DrawCopy("AXIS");
++    for(double y=std::ceil(ratioLow*10)/10.;y<ratioHigh;y+=.1) {
++      TLine line(0,y,600,y); line.SetLineColor(kGray+1); line.SetLineStyle(3); line.DrawClone();
++    }
++    TLine unity(0,1,600,1); unity.SetLineColor(kGray+1); unity.DrawClone();
++    for(const auto& ratio:ratioGraphs) ratio->DrawClone("P SAME");
++    lower.RedrawAxis();
++  }
++  upper.RedrawAxis(); canvas.Modified(); canvas.Update();
++  canvas.SaveAs(output.c_str()); canvas.SaveAs((base+".pdf").c_str());
++  auto* saved=numerical->mkdir(name.c_str()); saved->cd();
++  TNamed("source_histogram",source->GetName()).Write();
++  TNamed("selection",selection.c_str()).Write(); TNamed("plot_definition",description.c_str()).Write();
++  for(size_t j=0;j<histograms.size();++j) {
++    histograms[j]->Write();
++    const auto label=ratios?SelectionLabel(stages[j]):CalibrationLabel(stages[j]);
++    TNamed(("label_stage_"+std::to_string(stages[j])).c_str(),label.c_str()).Write();
+   }
+-  canvas.SaveAs(output.c_str());
++  for(const auto& ratio:ratioGraphs) ratio->Write();
++  canvas.Write("canvas");
+ }
+ }
+ 
+-// centrality range is half-open; use -1,0 for pp and e.g. 50,80 for OO.
+-// Histograms and calibration/selection metadata must come from the updated analyzer.
++// Centrality range is half-open; use -1,0 for pp. A range of -1,100 is integrated.
++// Read raw merged analyzer outputs; no separately projected ROOT input is needed.
+ void plotRun3JetQA(const char* input,const char* prefix="run3",double centralityLow=-1,double centralityHigh=100) {
+   if(!(centralityLow<centralityHigh)) throw std::invalid_argument("Empty centrality range");
++  gROOT->SetBatch(true); TH1::AddDirectory(false);
++  gStyle->SetOptStat(0); gStyle->SetPaperSize(20,20); gStyle->SetEndErrorSize(2);
+   std::unique_ptr<TFile> file(TFile::Open(input,"READ"));
+   auto* selection=file && !file->IsZombie()?dynamic_cast<TH3D*>(file->Get("run3JetQA/selectionPtWeighted")):nullptr;
+   auto* calibration=file?dynamic_cast<TH3D*>(file->Get("run3JetQA/calibrationPtWeighted")):nullptr;
+@@ -85,14 +164,28 @@ void plotRun3JetQA(const char* input,const char* prefix="run3",double centrality
+     auto* meta=dynamic_cast<TNamed*>(file->Get((std::string("run3JetQA/")+key).c_str()));
+     if(meta) std::cout<<key<<": "<<meta->GetTitle()<<'\n';
+   }
+-  gStyle->SetOptStat(0);
+-  Run3Plot::Draw(selection,{0,1,3,5},low,high,std::string(prefix)+"_selection_cumulative.png",true);
+-  Run3Plot::Draw(selection,{0,1,2,4},low,high,std::string(prefix)+"_selection_independent.png",true);
++  auto* type=dynamic_cast<TVectorT<float>*>(file->Get("JCard/DataType"));
++  const int dataType=type?std::lround((*type)[type->GetLwb()]):-1;
++  const bool oo=dataType==9 || dataType==10;
++  std::string heading=dataType==10?"Pythia+Hijing OO 5.36 TeV":
++    (dataType==12?"Pythia pp 5.36 TeV":(oo?"OO 5.36 TeV":"pp 5.36 TeV"));
++  std::string centrality="Reco";
++  if(oo) centrality+=centralityLow<0?", centrality integrated":Form(", Cent: %.0f#minus%.0f%%",centralityLow,centralityHigh);
++  const std::string numericalPath=std::string(prefix)+"_numerical.root";
++  std::unique_ptr<TFile> numerical(TFile::Open(numericalPath.c_str(),"RECREATE"));
++  if(!numerical || numerical->IsZombie()) throw std::runtime_error("Cannot create "+numericalPath);
++  TNamed("input_file",input).Write();
++  TNamed("normalization","Rebin by five and divide by bin width. Weighted yields at common exposure; no separate unit-area normalization.").Write();
++  TNamed("legend_definitions","No Selection retains common event/kinematic cuts. TrackMax uses trackMax/rawPt. VetoMap is the configured whole-event veto. Cumulative labels list all applied quality cuts.").Write();
++  TNamed("ratio_uncertainties","Central values only, unchanged from original jet QA plots. No independent/binomial or EEC rho=1 error assumption.").Write();
++  Run3Plot::Draw(selection,{0,1,3,5},low,high,std::string(prefix)+"_selection_cumulative.png",true,heading,centrality,"Cumulative selections",numerical.get());
++  Run3Plot::Draw(selection,{0,1,2,4},low,high,std::string(prefix)+"_selection_independent.png",true,heading,centrality,"Independent selections",numerical.get());
+   std::vector<int> active;
+   for(int level=0;level<4;++level) {
+     auto p=Run3Plot::Project(calibration,level,low,high,"level_check_"+std::to_string(level));
+     if(p->Integral(0,p->GetNbinsX()+1)!=0) active.push_back(level);
+   }
+-  if(!active.empty()) Run3Plot::Draw(calibration,active,low,high,std::string(prefix)+"_calibration_fixed_jets.png",false);
++  if(!active.empty()) Run3Plot::Draw(calibration,active,low,high,std::string(prefix)+"_calibration_fixed_jets.png",false,heading,centrality,"Fixed selected jets",numerical.get());
++  numerical->Write(); numerical->Close();
+   std::cout<<"Ratios are central values only; no independent/binomial error assumption. Do not normalize each selection separately.\n";
+ }

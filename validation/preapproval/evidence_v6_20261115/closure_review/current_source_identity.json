@@ -1,0 +1,12 @@
+{
+  "plotting/plotRun3JetKinematicsAllBins.C": "ed6316ed6285278f8445b1beaf4895e3b01e1e28fca8101033f8c1a833135124",
+  "plotting/studyRun3JetPtClosure.C": "3cb109d9221f05beafa7908564270fc6beb025e445b21044a23d34a106354af4",
+  "plotting/plotRun3IterationClosure.C": "a1ffa0db33bd6227295030c3d524610f238a6529548cb731387df761b47c4ac3",
+  "plotting/plotRun3EECIterationSpectra.C": "1060f497f492eecac7899eb1a8a156819a6456276a871f0666eac8be6b092716",
+  "plotting/auditRun3UnfoldingSupport.C": "93e480c561c948c125690f53bd1be10f1257e118fb334d195d1ff5c7e61df675",
+  "validation/preapproval/prepareClosurePlots.py": "b53b04e249f8f79fba0b07e2d33609c61974aa66a1f0f7f0f54791df0bd71b50",
+  "validation/preapproval/prepareResponseReview.py": "6769bcdee57e3c9a0e11d6866d3d6be54d5bc6bb56494f58eae3897636656c91",
+  "validation/preapproval/validateReviewGallery.py": "b4d6f8fb94a216dbe5b4461100518ae51f98a05a69dcee5e523d3ebd36f69ade",
+  "validation/run3Unfolding/run3_study.py": "f3c10918cf44ac5f1f8502e5e7047c5f314097d1843ee0e2df2776ca93cc002f",
+  "validation/run3Unfolding/study_math.py": "09f639a6e98e87f5d8ba07eccd65632ec90cceac24ef8029ca3306d2a2a27518"
+}

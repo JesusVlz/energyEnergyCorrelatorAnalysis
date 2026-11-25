@@ -1,0 +1,64 @@
+{
+  "status": "EXECUTED_DIAGNOSTIC",
+  "exit_codes": [
+    2,
+    0,
+    0
+  ],
+  "artifact_sha256": "bf76d138b00618b82d76a5c769b7cd1108d3c980fc36dc82ef3ad10acf006720",
+  "artifact_bytes": 9977731,
+  "utc": "2026-11-15T20:07:25.348323+00:00",
+  "channels": [
+    {
+      "channel": "OO_integrated_n1",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_integrated_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_0_30_n1",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_30_50_n1",
+      "status": "BLOCKED",
+      "reason": "Materially indefinite covariance"
+    },
+    {
+      "channel": "OO_50_90_n1",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_0_30_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_30_50_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_50_90_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "pp_inclusive_n1",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "pp_inclusive_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    }
+  ],
+  "qualification": "NOT_PHYSICS_QUALIFIED"
+}

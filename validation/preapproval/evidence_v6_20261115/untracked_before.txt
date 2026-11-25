@@ -1,0 +1,16 @@
+condor/RUN3_MC.md
+condor/manageRun3MC.py
+condor/mergeRun3MC.py
+condor/prepareRun3MC.py
+condor/prepareRun3MCMerges.py
+condor/run3_mc_worker.py
+condor/runRun3MCJob.sh
+condor/runRun3MCMerge.sh
+condor/test_run3_mc.py
+crab/crabEECppref5v36_RucioPilot.py
+plotting/plotOOppJussiComparison.C
+plotting/runOOppJussiComparison.py
+validation/preapproval/evidence_v6_20261115/git_head.txt
+validation/preapproval/evidence_v6_20261115/git_status_before.txt
+validation/preapproval/evidence_v6_20261115/local_changes_before.patch
+validation/preapproval/evidence_v6_20261115/untracked_before.txt

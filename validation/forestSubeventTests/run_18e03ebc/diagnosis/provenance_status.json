@@ -1,0 +1,32 @@
+[
+  {
+    "label": "01_v7_QCD",
+    "returncode": 0,
+    "seconds": 7.86,
+    "provenance": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/diagnosis/01_v7_QCD/provenance.txt"
+  },
+  {
+    "label": "02_NoPU_00d79",
+    "returncode": 0,
+    "seconds": 13.32,
+    "provenance": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/diagnosis/02_NoPU_00d79/provenance.txt"
+  },
+  {
+    "label": "03_CustomTrack_021d",
+    "returncode": 0,
+    "seconds": 9.31,
+    "provenance": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/diagnosis/03_CustomTrack_021d/provenance.txt"
+  },
+  {
+    "label": "04_NoPU_01c9",
+    "returncode": 0,
+    "seconds": 18.43,
+    "provenance": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/diagnosis/04_NoPU_01c9/provenance.txt"
+  },
+  {
+    "label": "05_CustomTrack_0452",
+    "returncode": 0,
+    "seconds": 12.21,
+    "provenance": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/diagnosis/05_CustomTrack_0452/provenance.txt"
+  }
+]

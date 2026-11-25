@@ -1,0 +1,42 @@
+Plot update and pp Jet-ID-off campaign handoff
+
+Open review_index.html. The gallery validates 610 explicit cells: 330 Gen/Reco pT/eta/phi cells over all 11 stored bins, 60 historical pair-diagnostic cells, and 220 response slices. QA shows 340 current unique panels (PNG plus PDF): 272 OO and 68 new pp Jet-ID-off. The previous 68 pp Jet-ID-on QA panels are retained in qa_all_bins. Both current QA input sets have receipt hashes and source snapshots. Jet minimum is10 GeV; truth unfolding guard is5 GeV; six reporting intervals are10–20,20–30,30–40,40–80,80–120,120–160.
+
+Locations relative to this evidence directory:
+ qa_all_bins/ : OO Gen/Reco QA; original pp selection retained historically.
+ qa_all_bins_pp_noID/ : new pp Gen/Reco QA; 68 PNG+68 PDF, two numerical ROOT files.
+ OO_response_projections_shard0/ : 8 projected OO ROOT files, folds A/B × powers1/2 × integrated/split; one full-entry60000-event shard per configuration.
+ response_full_shard0_v2/ : OO response matrices/slices and input receipt index.
+ response_pp_noID_pilot/ : new pp response figures and links to4 A/B,power1/2 projected ROOTs.
+ closure_review/results/jet_pt/ : actual jet-pT unfolding/refolding spectra and all20-iteration numerical scans.
+ closure_review/results/scan_results/channel_status.csv : actual EEC Figure74/79 blockers.
+ closure_review/REPORT.txt : definitions, covariance investigation and exact limitations.
+
+Requested response-matrix source:
+ plotting/unfoldJetPtWithRooUnfold.C:896 draws Reco/Gen(DeltaR tensor jet pT); drawResponseMatrix switch at282.
+ src/EECAnalyzer.cxx:3152 FillUnfoldingResponse; pair fill around3424–3436 uses the same generator-particle DeltaR on both axes; TransformToUnfoldingAxis at4625.
+ src/EECHistograms.cxx:1109 books jetPtUnfoldingResponse (flattened EEC). oneDimensionalJetPtUnfoldingResponse is the separate native jet response.
+ plotting/determineNumberOfUnfoldingIterations.C and plotting/drawUnfoldingChi2Test.C are the legacy iteration-scan/chi-square entry points.
+New ROOT code: plotRun3JetKinematicsAllBins.C, studyRun3JetPtClosure.C, plotRun3EECIterationSpectra.C, plotRun3IterationClosure.C, auditRun3UnfoldingSupport.C. Shared Run3ResponsePlotTools.h supplies matrices/all-bin slices. Existing run3_study.py serializes its existing normalized shapes and ratio/chi-square diagnostics for ROOT; no parallel unfolding algorithm was introduced.
+
+pp override: Run3JetID=0 for pp MC only, including veto eligibility's ID predicate. TrackMax, L2Relative JEC, pT/EM veto predicates and event veto map remain active. ppL1FastJet OFF; no MC residuals, pp mixing or new matched JES/JER production. OO ID remains active. The absent constituent multiplicities are not fabricated.
+Changes: src/EECAnalyzer.cxx, Run3JetSelection.h/.cxx, Run3JetQA.h; cards/preapproval_v6.py; condor/prepareRun3MC.py; plotting/plotRun3JetQA.C. New no-ID fixture checkPpJetIDOff.cxx verifies veto and QA behavior. Historical cards/defaults are preserved. The immutable current pp manifest's generic retained-selection wording is overridden by its explicit pp_jet_id_off flag and card Run3JetID=0; future preparer manifests additionally spell out this exception.
+
+AFS pp campaign:
+ /afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_ppNoID_20261115_v2
+EOS outputs:
+ /eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2
+Native archive SHA256:2d737050e92e4b8989981501e1e23f357dd0c1ca9323409866cb5193e89bb9d5.
+Coverage:999 frozen pp input files,2 per shard,500 production jobs per Q0/G0/U0 configuration. Pilot1000 events/file; production0 means all entries. Requested1CPU,8000MB RAM,24000MB scratch,workday. Four active native jobs maximum in this pp campaign; shared global budget12 includes auxiliaries. Initial observed QA worker allocation was3CPUs/9000MB. No automatic submission controller was left running.
+Pilots9719975(Q0),9719976(G0),9719977(U0): output validated.
+QA production9719990–9719993: output-validated by the native controller,4×60000 events. Final controller:7 OUTPUT_VALIDATED (3 pilots+4 production),4 ACTIVE,1492 READY; saved in pp_noID_controller_status.json.
+Response production9720003,9720004; GenGen9720007,9720008: submitted; see latest execution_snapshot.json rather than inferring completion.
+OO split response9720015,9720016: additional full-entry shards1/2 submitted in preserved PreapprovalV6_20261115_v4, inside global worker budget.
+
+Closure job9720010 completed with verified archive bf76d138b00618b82d76a5c769b7cd1108d3c980fc36dc82ef3ad10acf006720. Frozen source/input payload25766c98c2288185907ff0f2e899b5697dbd6a61e0d0f329a1229a30164ce53c.
+1D jet-pT:7/10 split directions ran20iterations. Both directions exist for pp and integratedOO. One direction exists per OO split centrality; the reverse directions have explicit support blockers. There are24PNG,24PDF and40ROOT files including incomplete EEC gate artifacts; only completed scan roots are accepted.
+EEC Figure74/79: all10 channels blocked,9 by training support,1 by covariance PSD plus independent support gaps. No EEC unfolded spectra, chi-square curves, candidate iteration or physics-closure verdict is claimed. Embedding reuse independence, ordinary GenGen versus response-marginal definition, response statistics, full event/joint covariance and low-pT source/guard qualification remain explicit limitations.
+
+Checks: pp native clean snapshot compiled; historical+extended contract/software checks and new no-ID fixture passed (campaign software_evidence).40 existing unfolding-math tests pass. New ROOT macros compile with LCG107 ROOT6.34.02/RooUnfold3.0.5; missing exact-version template header supplied from CERN source after4 installed headers matched byte-for-byte. Native QA sumw/Sumw2 projection conservation checks pass; original physical ledgers/hash linkage checked in batch. Gallery link/bin-grid audit passes with no missing files. Existing dirty changes preserved; no commit or push.
+
+The older task_report.txt/campaign_status.json retain their explicitly dated historical snapshot. This update and execution_snapshot.json describe the new pp selection and current plots. Pair/background/full-chain qualification gates from that report remain; those historical outputs do not qualify the new pp selection.

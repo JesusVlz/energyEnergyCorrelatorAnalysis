@@ -1,0 +1,25 @@
+Diagnosis of missing subevent background labels
+
+Verified in the first 500 events of each of the five original MiniAOD files:
+All NoPU and CustomTrack packed generator particles are referenced by packedGenParticlesSignal, before forest cuts.
+Signal references have valid identity with the original packed collection; no duplicate references or wrong targets were found.
+Their retained prunedGenParticles collisionId values are all zero.
+The v7 sample retains generator collisionIds 0 and 1, and the direct selected-particle counts reproduce the forest exactly.
+
+Production provenance:
+NoPU: no secondary input in mix; SIM and HLT genParticles read generatorSmeared. Signal-only labels are expected.
+CustomTrack: SIM and HLT mix have EmbeddedRootSource with fixed averageNumber=1. SIM genParticles has mix="mix". A later HLT genParticles producer has src=generatorSmeared and no mix parameter.
+MiniAOD pruning and packing use process-unspecified genParticles. The later HLT product is selected by normal process resolution.
+This strongly indicates that the later HLT signal-only generator collection replaces the earlier mixed truth before MiniAOD production.
+The stored module ParameterSet dump omits untracked settings, and per-event dependency records were dropped; exact SIM-versus-HLT particle comparison requires reading an AOD parent.
+The GenParticleProducer source is byte-identical in CMSSW_15_0_8, _11, _17 and _18. Its crossing-frame mode requires the tracked mix parameter, absent from HLT genParticles here.
+
+Counts of all packed particles / signal references / non-signal packed particles:
+01_v7_QCD: 684474 / 133338 / 551136
+02_NoPU_00d79: 152479 / 152479 / 0
+03_CustomTrack_021d: 152726 / 152726 / 0
+04_NoPU_01c9: 154496 / 154496 / 0
+05_CustomTrack_0452: 150051 / 150051 / 0
+
+Full per-file evidence: selected_provenance.txt, provenance.txt, input_event_scan.json, dependencies.txt.
+No production configuration or input data was modified.

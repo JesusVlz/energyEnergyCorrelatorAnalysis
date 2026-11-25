@@ -1,0 +1,2498 @@
+{
+  "input": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp_candidate.json.gz",
+  "input_sha256": "9df78f9839fc75c7adc51107bffd18b281d18414c55a03e8a93125851aee1a6c",
+  "adapter_sha256": "888f7abef2c4f038144777e6a3d043338b487ef61d5337db93f42cd709cd7409",
+  "core_plotter_sha256": "cd72e1e1c39828dbd2e25226107270fd2fb29f5d914ca2ac02d991717c7175cc",
+  "ROOT_version": "6.34.02",
+  "event_counts": {
+    "raw": 2000,
+    "selected": 1695,
+    "train": 852,
+    "holdout": 843
+  },
+  "statistics_source": "Reduced sums of physical-event products and normalized-shape influences; no pair-Poisson errors",
+  "uncertainties": "Physical-event statistical errors conditional on fixed training map and common jet normalization; finite-training-map uncertainty remains pending",
+  "shape_uncertainties": "BLOCKED: literal normalization boundaries absent; no normalized-shape result",
+  "open_marker_policy": "Open squares show supported pair contributions only; incomplete pair shapes are omitted, never partially renormalized",
+  "AN_reference": "/eos/user/j/jvelazqu/HIN/Plan/AN2023_081_v13.pdf, Sec.7.5.1, methods1/2; existing TrackPairEfficiencyCorrector canonical trigger=high-pT member",
+  "correction_version": "run3-an751-v6-32dr-lowpt",
+  "shape_convention": "NOT_EVALUATED; requested interval [0.008,0.4) retained",
+  "tables": [
+    {
+      "path": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/trackPairEfficiencyCorrection_pp_run3-an751-v6-32dr-lowpt.root",
+      "system": "pp",
+      "jet_independent_unsupported": 767,
+      "jet_independent_supported": 673,
+      "jet_dependent_unsupported": 14959,
+      "jet_dependent_supported": 881
+    }
+  ],
+  "closure": [
+    {
+      "channel": [
+        "pp",
+        "R04",
+        1,
+        1,
+        "ppRef"
+      ],
+      "normalization": "common selected weighted jets",
+      "weighted_jets": 52.52768752317438,
+      "unsupported_angular_bins": [
+        {
+          "dr": [
+            0.0,
+            0.0014720269043987707
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 1,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.8564705709299478,
+          "fallback_pairs": 2
+        },
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 2,
+          "supported_single_weight_fraction": 0.7139376204348913,
+          "fallback_pairs": 1
+        }
+      ],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "ratio": 2.1762392633383083,
+          "conditional_event_error": 0.3674040364664943
+        },
+        {
+          "dr": [
+            0.06845169885845619,
+            0.07999999999999999
+          ],
+          "ratio": 1.9420354242034494,
+          "conditional_event_error": 1.0400190915017553
+        },
+        {
+          "dr": [
+            0.10844666116572427,
+            0.12588232836293942
+          ],
+          "ratio": 1.7307724255861923,
+          "conditional_event_error": 0.3455496357905398
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.10844666116572427,
+            0.12588232836293942
+          ],
+          "ratio": 2.021661258791456,
+          "conditional_event_error": 0.5078303767656691
+        },
+        {
+          "dr": [
+            0.06845169885845619,
+            0.07999999999999999
+          ],
+          "ratio": 1.6645667053236026,
+          "conditional_event_error": 0.8536402919765895
+        },
+        {
+          "dr": [
+            0.09324824213958893,
+            0.10844666116572427
+          ],
+          "ratio": 0.481952992289686,
+          "conditional_event_error": 0.39784409781722463
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_1_1_ppRef.pdf"
+    },
+    {
+      "channel": [
+        "pp",
+        "R04",
+        1,
+        2,
+        "ppRef"
+      ],
+      "normalization": "common selected weighted jets",
+      "weighted_jets": 52.52768752317438,
+      "unsupported_angular_bins": [
+        {
+          "dr": [
+            0.0,
+            0.0014720269043987707
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 1,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.944801247296741,
+          "fallback_pairs": 2
+        },
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 2,
+          "supported_single_weight_fraction": 0.855662998917354,
+          "fallback_pairs": 1
+        }
+      ],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "ratio": 2.44717947828452,
+          "conditional_event_error": 0.209264741664819
+        },
+        {
+          "dr": [
+            0.10844666116572427,
+            0.12588232836293942
+          ],
+          "ratio": 2.0363574276083205,
+          "conditional_event_error": 0.3328738542158891
+        },
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "ratio": 0.22898015690154613,
+          "conditional_event_error": 0.2515534296254385
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.10844666116572427,
+            0.12588232836293942
+          ],
+          "ratio": 2.467848435367861,
+          "conditional_event_error": 0.48877116285242145
+        },
+        {
+          "dr": [
+            0.09324824213958893,
+            0.10844666116572427
+          ],
+          "ratio": 0.3565874831721893,
+          "conditional_event_error": 0.34856444415660676
+        },
+        {
+          "dr": [
+            0.19515563512592993,
+            0.22535509657536848
+          ],
+          "ratio": 1.633356518174639,
+          "conditional_event_error": 0.2918734822571811
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_1_2_ppRef.pdf"
+    },
+    {
+      "channel": [
+        "pp",
+        "R04",
+        2,
+        1,
+        "ppRef"
+      ],
+      "normalization": "common selected weighted jets",
+      "weighted_jets": 252.65282328974837,
+      "unsupported_angular_bins": [
+        {
+          "dr": [
+            0.0,
+            0.0014720269043987707
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.0014720269043987707,
+            0.003160740129524924
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 2,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.00509803648477105,
+            0.007320508075688773
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 2,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 2,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.016150566286152072,
+            0.019999999999999997
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 7,
+          "supported_single_weight_fraction": 0.9503880032710121,
+          "fallback_pairs": 5
+        },
+        {
+          "dr": [
+            0.03529410945431314,
+            0.04196152422706631
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 8,
+          "supported_single_weight_fraction": 0.8041480536900545,
+          "fallback_pairs": 5
+        },
+        {
+          "dr": [
+            0.3453399834971728,
+            0.39764698508881824
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 65,
+          "supported_single_weight_fraction": 0.933532650801202,
+          "fallback_pairs": 30
+        }
+      ],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "ratio": 0.0,
+          "conditional_event_error": 0.0
+        },
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "ratio": 0.5114468484592136,
+          "conditional_event_error": 0.18725727135977377
+        },
+        {
+          "dr": [
+            0.06845169885845619,
+            0.07999999999999999
+          ],
+          "ratio": 1.4637021913557415,
+          "conditional_event_error": 0.06316088364382132
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "ratio": 0.0,
+          "conditional_event_error": 0.0
+        },
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "ratio": 0.46693262323837326,
+          "conditional_event_error": 0.17271386085904283
+        },
+        {
+          "dr": [
+            0.06845169885845619,
+            0.07999999999999999
+          ],
+          "ratio": 1.4185300476678584,
+          "conditional_event_error": 0.06402932689523413
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_2_1_ppRef.pdf"
+    },
+    {
+      "channel": [
+        "pp",
+        "R04",
+        2,
+        2,
+        "ppRef"
+      ],
+      "normalization": "common selected weighted jets",
+      "weighted_jets": 252.65282328974837,
+      "unsupported_angular_bins": [
+        {
+          "dr": [
+            0.0,
+            0.0014720269043987707
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.0014720269043987707,
+            0.003160740129524924
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 2,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.00509803648477105,
+            0.007320508075688773
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 2,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 2,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.016150566286152072,
+            0.019999999999999997
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 7,
+          "supported_single_weight_fraction": 0.9968260431310867,
+          "fallback_pairs": 5
+        },
+        {
+          "dr": [
+            0.03529410945431314,
+            0.04196152422706631
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 8,
+          "supported_single_weight_fraction": 0.9069486405009418,
+          "fallback_pairs": 5
+        },
+        {
+          "dr": [
+            0.3453399834971728,
+            0.39764698508881824
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 65,
+          "supported_single_weight_fraction": 0.9568257023361326,
+          "fallback_pairs": 30
+        }
+      ],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "ratio": 0.0,
+          "conditional_event_error": 0.0
+        },
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "ratio": 0.3616401973327072,
+          "conditional_event_error": 0.18697552209642224
+        },
+        {
+          "dr": [
+            0.06845169885845619,
+            0.07999999999999999
+          ],
+          "ratio": 1.3835028474687465,
+          "conditional_event_error": 0.03718829795532641
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "ratio": 0.0,
+          "conditional_event_error": 0.0
+        },
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "ratio": 0.32987800639438897,
+          "conditional_event_error": 0.17036519829919816
+        },
+        {
+          "dr": [
+            0.012795070569547774,
+            0.016150566286152072
+          ],
+          "ratio": 1.5204212728821718,
+          "conditional_event_error": 0.0039666409628239365
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_2_2_ppRef.pdf"
+    },
+    {
+      "channel": [
+        "pp",
+        "R04",
+        3,
+        1,
+        "ppRef"
+      ],
+      "normalization": "common selected weighted jets",
+      "weighted_jets": 175.03038794423097,
+      "unsupported_angular_bins": [
+        {
+          "dr": [
+            0.0,
+            0.0014720269043987707
+          ],
+          "masked_pairs": 7,
+          "reco_pairs": 7,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.0014720269043987707,
+            0.003160740129524924
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.00509803648477105,
+            0.007320508075688773
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 1,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 1,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.012795070569547774,
+            0.016150566286152072
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.9841819967317066,
+          "fallback_pairs": 1
+        },
+        {
+          "dr": [
+            0.016150566286152072,
+            0.019999999999999997
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 4,
+          "supported_single_weight_fraction": 0.7811856522735923,
+          "fallback_pairs": 2
+        },
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "masked_pairs": 6,
+          "reco_pairs": 7,
+          "supported_single_weight_fraction": 0.4750446340839528,
+          "fallback_pairs": 1
+        },
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 7,
+          "supported_single_weight_fraction": 0.9933185278240095,
+          "fallback_pairs": 6
+        },
+        {
+          "dr": [
+            0.03529410945431314,
+            0.04196152422706631
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 8,
+          "supported_single_weight_fraction": 0.9165316599354141,
+          "fallback_pairs": 6
+        },
+        {
+          "dr": [
+            0.2997447264187667,
+            0.3453399834971728
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 79,
+          "supported_single_weight_fraction": 0.7712981830707284,
+          "fallback_pairs": 63
+        },
+        {
+          "dr": [
+            0.3453399834971728,
+            0.39764698508881824
+          ],
+          "masked_pairs": 6,
+          "reco_pairs": 71,
+          "supported_single_weight_fraction": 0.48280681498941524,
+          "fallback_pairs": 57
+        }
+      ],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.03529410945431314,
+            0.04196152422706631
+          ],
+          "ratio": 1.5996846226121542,
+          "conditional_event_error": 0.2797182866514481
+        },
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "ratio": 1.2216847150522412,
+          "conditional_event_error": 0.004847051195525014
+        },
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "ratio": 0.7885314223993541,
+          "conditional_event_error": 0.31977080647635764
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.19515563512592993,
+            0.22535509657536848
+          ],
+          "ratio": 1.1963794098084186,
+          "conditional_event_error": 0.06258308985300108
+        },
+        {
+          "dr": [
+            0.09324824213958893,
+            0.10844666116572427
+          ],
+          "ratio": 1.1678535528165883,
+          "conditional_event_error": 0.13928943988594694
+        },
+        {
+          "dr": [
+            0.06845169885845619,
+            0.07999999999999999
+          ],
+          "ratio": 1.1657415130575937,
+          "conditional_event_error": 0.08007825541893276
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_3_1_ppRef.pdf"
+    },
+    {
+      "channel": [
+        "pp",
+        "R04",
+        3,
+        2,
+        "ppRef"
+      ],
+      "normalization": "common selected weighted jets",
+      "weighted_jets": 175.03038794423097,
+      "unsupported_angular_bins": [
+        {
+          "dr": [
+            0.0,
+            0.0014720269043987707
+          ],
+          "masked_pairs": 7,
+          "reco_pairs": 7,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.0014720269043987707,
+            0.003160740129524924
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.00509803648477105,
+            0.007320508075688773
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 1,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 1,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.012795070569547774,
+            0.016150566286152072
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.99986621205729,
+          "fallback_pairs": 1
+        },
+        {
+          "dr": [
+            0.016150566286152072,
+            0.019999999999999997
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 4,
+          "supported_single_weight_fraction": 0.935840686740944,
+          "fallback_pairs": 2
+        },
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "masked_pairs": 6,
+          "reco_pairs": 7,
+          "supported_single_weight_fraction": 0.816879053653962,
+          "fallback_pairs": 1
+        },
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 7,
+          "supported_single_weight_fraction": 0.9999299458632207,
+          "fallback_pairs": 6
+        },
+        {
+          "dr": [
+            0.03529410945431314,
+            0.04196152422706631
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 8,
+          "supported_single_weight_fraction": 0.9814287301390091,
+          "fallback_pairs": 6
+        },
+        {
+          "dr": [
+            0.2997447264187667,
+            0.3453399834971728
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 79,
+          "supported_single_weight_fraction": 0.3187294242532439,
+          "fallback_pairs": 63
+        },
+        {
+          "dr": [
+            0.3453399834971728,
+            0.39764698508881824
+          ],
+          "masked_pairs": 6,
+          "reco_pairs": 71,
+          "supported_single_weight_fraction": 0.22301649508006505,
+          "fallback_pairs": 57
+        }
+      ],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.09324824213958893,
+            0.10844666116572427
+          ],
+          "ratio": 1.5111672473662912,
+          "conditional_event_error": 0.38932117623055634
+        },
+        {
+          "dr": [
+            0.03529410945431314,
+            0.04196152422706631
+          ],
+          "ratio": 1.4203435864678928,
+          "conditional_event_error": 0.13978833213587535
+        },
+        {
+          "dr": [
+            0.10844666116572427,
+            0.12588232836293942
+          ],
+          "ratio": 0.6716399900406964,
+          "conditional_event_error": 0.18378859961304297
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.09324824213958893,
+            0.10844666116572427
+          ],
+          "ratio": 1.460509178528582,
+          "conditional_event_error": 0.36217976049889394
+        },
+        {
+          "dr": [
+            0.10844666116572427,
+            0.12588232836293942
+          ],
+          "ratio": 0.6777325426898076,
+          "conditional_event_error": 0.1904886944143788
+        },
+        {
+          "dr": [
+            0.16883120117794193,
+            0.19515563512592993
+          ],
+          "ratio": 0.7871392267330554,
+          "conditional_event_error": 0.1616512239085806
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_3_2_ppRef.pdf"
+    },
+    {
+      "channel": [
+        "pp",
+        "R04",
+        4,
+        1,
+        "ppRef"
+      ],
+      "normalization": "common selected weighted jets",
+      "weighted_jets": 390.24837677550255,
+      "unsupported_angular_bins": [
+        {
+          "dr": [
+            0.0,
+            0.0014720269043987707
+          ],
+          "masked_pairs": 36,
+          "reco_pairs": 36,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.0014720269043987707,
+            0.003160740129524924
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 1,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.003160740129524924,
+            0.00509803648477105
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.00509803648477105,
+            0.007320508075688773
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.007320508075688773,
+            0.009870133464215775
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 2,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "masked_pairs": 13,
+          "reco_pairs": 13,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.012795070569547774,
+            0.016150566286152072
+          ],
+          "masked_pairs": 9,
+          "reco_pairs": 14,
+          "supported_single_weight_fraction": 0.5473497362062146,
+          "fallback_pairs": 5
+        },
+        {
+          "dr": [
+            0.016150566286152072,
+            0.019999999999999997
+          ],
+          "masked_pairs": 9,
+          "reco_pairs": 16,
+          "supported_single_weight_fraction": 0.7031644980780545,
+          "fallback_pairs": 7
+        },
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "masked_pairs": 13,
+          "reco_pairs": 33,
+          "supported_single_weight_fraction": 0.9254456611641649,
+          "fallback_pairs": 20
+        },
+        {
+          "dr": [
+            0.024416080713196307,
+            0.02948222038857476
+          ],
+          "masked_pairs": 9,
+          "reco_pairs": 48,
+          "supported_single_weight_fraction": 0.9511096543289227,
+          "fallback_pairs": 39
+        },
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 49,
+          "supported_single_weight_fraction": 0.9976591938200133,
+          "fallback_pairs": 48
+        },
+        {
+          "dr": [
+            0.03529410945431314,
+            0.04196152422706631
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 78,
+          "supported_single_weight_fraction": 0.9851816328102947,
+          "fallback_pairs": 74
+        },
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 98,
+          "supported_single_weight_fraction": 0.9966548907837831,
+          "fallback_pairs": 95
+        },
+        {
+          "dr": [
+            0.049610400392647316,
+            0.058385211708643324
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 120,
+          "supported_single_weight_fraction": 0.9979862954700419,
+          "fallback_pairs": 107
+        },
+        {
+          "dr": [
+            0.2997447264187667,
+            0.3453399834971728
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 227,
+          "supported_single_weight_fraction": 0.9708264003606497,
+          "fallback_pairs": 97
+        },
+        {
+          "dr": [
+            0.3453399834971728,
+            0.39764698508881824
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 207,
+          "supported_single_weight_fraction": 0.934132740672212,
+          "fallback_pairs": 101
+        }
+      ],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "ratio": 1.5126225450051674,
+          "conditional_event_error": 0.19653586534686604
+        },
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "ratio": 1.4248958627649597,
+          "conditional_event_error": 0.310396847418779
+        },
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "ratio": 0.5895294218694594,
+          "conditional_event_error": 0.25056957992705325
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.2599999999999999,
+            0.2997447264187667
+          ],
+          "ratio": 1.1779832462221085,
+          "conditional_event_error": 0.054207073239992805
+        },
+        {
+          "dr": [
+            0.07999999999999999,
+            0.09324824213958893
+          ],
+          "ratio": 1.1563883876881351,
+          "conditional_event_error": 0.0737091815779039
+        },
+        {
+          "dr": [
+            0.14588457268119887,
+            0.16883120117794193
+          ],
+          "ratio": 1.1529325398424422,
+          "conditional_event_error": 0.04745095308308936
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_4_1_ppRef.pdf"
+    },
+    {
+      "channel": [
+        "pp",
+        "R04",
+        4,
+        2,
+        "ppRef"
+      ],
+      "normalization": "common selected weighted jets",
+      "weighted_jets": 390.24837677550255,
+      "unsupported_angular_bins": [
+        {
+          "dr": [
+            0.0,
+            0.0014720269043987707
+          ],
+          "masked_pairs": 36,
+          "reco_pairs": 36,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.0014720269043987707,
+            0.003160740129524924
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 1,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.003160740129524924,
+            0.00509803648477105
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.00509803648477105,
+            0.007320508075688773
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.007320508075688773,
+            0.009870133464215775
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 2,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "masked_pairs": 13,
+          "reco_pairs": 13,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.012795070569547774,
+            0.016150566286152072
+          ],
+          "masked_pairs": 9,
+          "reco_pairs": 14,
+          "supported_single_weight_fraction": 0.6780721167502636,
+          "fallback_pairs": 5
+        },
+        {
+          "dr": [
+            0.016150566286152072,
+            0.019999999999999997
+          ],
+          "masked_pairs": 9,
+          "reco_pairs": 16,
+          "supported_single_weight_fraction": 0.8705996236134314,
+          "fallback_pairs": 7
+        },
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "masked_pairs": 13,
+          "reco_pairs": 33,
+          "supported_single_weight_fraction": 0.9922008606942971,
+          "fallback_pairs": 20
+        },
+        {
+          "dr": [
+            0.024416080713196307,
+            0.02948222038857476
+          ],
+          "masked_pairs": 9,
+          "reco_pairs": 48,
+          "supported_single_weight_fraction": 0.9918285101380047,
+          "fallback_pairs": 39
+        },
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 49,
+          "supported_single_weight_fraction": 0.9998896839542103,
+          "fallback_pairs": 48
+        },
+        {
+          "dr": [
+            0.03529410945431314,
+            0.04196152422706631
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 78,
+          "supported_single_weight_fraction": 0.9965467123549375,
+          "fallback_pairs": 74
+        },
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 98,
+          "supported_single_weight_fraction": 0.9998800289056696,
+          "fallback_pairs": 95
+        },
+        {
+          "dr": [
+            0.049610400392647316,
+            0.058385211708643324
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 120,
+          "supported_single_weight_fraction": 0.9997825235818669,
+          "fallback_pairs": 107
+        },
+        {
+          "dr": [
+            0.2997447264187667,
+            0.3453399834971728
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 227,
+          "supported_single_weight_fraction": 0.9122218493623343,
+          "fallback_pairs": 97
+        },
+        {
+          "dr": [
+            0.3453399834971728,
+            0.39764698508881824
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 207,
+          "supported_single_weight_fraction": 0.8611350511163749,
+          "fallback_pairs": 101
+        }
+      ],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "ratio": 2.109322440127091,
+          "conditional_event_error": 0.6196641272428456
+        },
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "ratio": 1.7223916859910557,
+          "conditional_event_error": 0.30249001451697016
+        },
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "ratio": 0.36200204201892006,
+          "conditional_event_error": 0.2801445482892106
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.058385211708643324,
+            0.06845169885845619
+          ],
+          "ratio": 0.5204107063275707,
+          "conditional_event_error": 0.22055381700905732
+        },
+        {
+          "dr": [
+            0.07999999999999999,
+            0.09324824213958893
+          ],
+          "ratio": 1.338162447852926,
+          "conditional_event_error": 0.1492382841002128
+        },
+        {
+          "dr": [
+            0.12588232836293942,
+            0.14588457268119887
+          ],
+          "ratio": 1.238144780873418,
+          "conditional_event_error": 0.18569321209886103
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_4_2_ppRef.pdf"
+    },
+    {
+      "channel": [
+        "pp",
+        "R04",
+        5,
+        1,
+        "ppRef"
+      ],
+      "normalization": "common selected weighted jets",
+      "weighted_jets": 228.9478083952039,
+      "unsupported_angular_bins": [
+        {
+          "dr": [
+            0.0,
+            0.0014720269043987707
+          ],
+          "masked_pairs": 18,
+          "reco_pairs": 18,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.0014720269043987707,
+            0.003160740129524924
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 1,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.003160740129524924,
+            0.00509803648477105
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 4,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.00509803648477105,
+            0.007320508075688773
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.8201919094700296,
+          "fallback_pairs": 1
+        },
+        {
+          "dr": [
+            0.007320508075688773,
+            0.009870133464215775
+          ],
+          "masked_pairs": 8,
+          "reco_pairs": 12,
+          "supported_single_weight_fraction": 0.7672954704193856,
+          "fallback_pairs": 4
+        },
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "masked_pairs": 14,
+          "reco_pairs": 24,
+          "supported_single_weight_fraction": 0.8143649387710555,
+          "fallback_pairs": 10
+        },
+        {
+          "dr": [
+            0.012795070569547774,
+            0.016150566286152072
+          ],
+          "masked_pairs": 13,
+          "reco_pairs": 26,
+          "supported_single_weight_fraction": 0.8966016470517587,
+          "fallback_pairs": 13
+        },
+        {
+          "dr": [
+            0.016150566286152072,
+            0.019999999999999997
+          ],
+          "masked_pairs": 25,
+          "reco_pairs": 47,
+          "supported_single_weight_fraction": 0.7647690845512654,
+          "fallback_pairs": 22
+        },
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "masked_pairs": 11,
+          "reco_pairs": 48,
+          "supported_single_weight_fraction": 0.9637703625272469,
+          "fallback_pairs": 37
+        },
+        {
+          "dr": [
+            0.024416080713196307,
+            0.02948222038857476
+          ],
+          "masked_pairs": 15,
+          "reco_pairs": 80,
+          "supported_single_weight_fraction": 0.9123655206178247,
+          "fallback_pairs": 65
+        },
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 88,
+          "supported_single_weight_fraction": 0.9887417911328499,
+          "fallback_pairs": 85
+        },
+        {
+          "dr": [
+            0.03529410945431314,
+            0.04196152422706631
+          ],
+          "masked_pairs": 6,
+          "reco_pairs": 113,
+          "supported_single_weight_fraction": 0.9933572565608699,
+          "fallback_pairs": 107
+        },
+        {
+          "dr": [
+            0.049610400392647316,
+            0.058385211708643324
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 180,
+          "supported_single_weight_fraction": 0.9623845602886137,
+          "fallback_pairs": 142
+        },
+        {
+          "dr": [
+            0.06845169885845619,
+            0.07999999999999999
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 190,
+          "supported_single_weight_fraction": 0.970679158772642,
+          "fallback_pairs": 124
+        },
+        {
+          "dr": [
+            0.07999999999999999,
+            0.09324824213958893
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 209,
+          "supported_single_weight_fraction": 0.9521455569795738,
+          "fallback_pairs": 102
+        },
+        {
+          "dr": [
+            0.22535509657536848,
+            0.2599999999999999
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 286,
+          "supported_single_weight_fraction": 0.9549901782410495,
+          "fallback_pairs": 58
+        },
+        {
+          "dr": [
+            0.2599999999999999,
+            0.2997447264187667
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 314,
+          "supported_single_weight_fraction": 0.9806672260918334,
+          "fallback_pairs": 37
+        },
+        {
+          "dr": [
+            0.2997447264187667,
+            0.3453399834971728
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 257,
+          "supported_single_weight_fraction": 0.9747707416530822,
+          "fallback_pairs": 54
+        },
+        {
+          "dr": [
+            0.3453399834971728,
+            0.39764698508881824
+          ],
+          "masked_pairs": 5,
+          "reco_pairs": 231,
+          "supported_single_weight_fraction": 0.8873547359329,
+          "fallback_pairs": 68
+        },
+        {
+          "dr": [
+            0.39764698508881824,
+            0.4576537180435967
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 114,
+          "supported_single_weight_fraction": 0.9161188461211226,
+          "fallback_pairs": 69
+        }
+      ],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "ratio": 1.8460257058633214,
+          "conditional_event_error": 0.3208758950237219
+        },
+        {
+          "dr": [
+            0.016150566286152072,
+            0.019999999999999997
+          ],
+          "ratio": 1.4111412187560555,
+          "conditional_event_error": 0.2536884435536119
+        },
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "ratio": 1.3567128015132461,
+          "conditional_event_error": 0.20338013962233176
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.09324824213958893,
+            0.10844666116572427
+          ],
+          "ratio": 1.1717760834784299,
+          "conditional_event_error": 0.07107086246784157
+        },
+        {
+          "dr": [
+            0.16883120117794193,
+            0.19515563512592993
+          ],
+          "ratio": 1.136005482130977,
+          "conditional_event_error": 0.05129460326958773
+        },
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "ratio": 1.1241760370091327,
+          "conditional_event_error": 0.06543784445583381
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_5_1_ppRef.pdf"
+    },
+    {
+      "channel": [
+        "pp",
+        "R04",
+        5,
+        2,
+        "ppRef"
+      ],
+      "normalization": "common selected weighted jets",
+      "weighted_jets": 228.9478083952039,
+      "unsupported_angular_bins": [
+        {
+          "dr": [
+            0.0,
+            0.0014720269043987707
+          ],
+          "masked_pairs": 18,
+          "reco_pairs": 18,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.0014720269043987707,
+            0.003160740129524924
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 1,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.003160740129524924,
+            0.00509803648477105
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 4,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.00509803648477105,
+            0.007320508075688773
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.9652672043724638,
+          "fallback_pairs": 1
+        },
+        {
+          "dr": [
+            0.007320508075688773,
+            0.009870133464215775
+          ],
+          "masked_pairs": 8,
+          "reco_pairs": 12,
+          "supported_single_weight_fraction": 0.9383271511616028,
+          "fallback_pairs": 4
+        },
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "masked_pairs": 14,
+          "reco_pairs": 24,
+          "supported_single_weight_fraction": 0.964513909966272,
+          "fallback_pairs": 10
+        },
+        {
+          "dr": [
+            0.012795070569547774,
+            0.016150566286152072
+          ],
+          "masked_pairs": 13,
+          "reco_pairs": 26,
+          "supported_single_weight_fraction": 0.9782988395462429,
+          "fallback_pairs": 13
+        },
+        {
+          "dr": [
+            0.016150566286152072,
+            0.019999999999999997
+          ],
+          "masked_pairs": 25,
+          "reco_pairs": 47,
+          "supported_single_weight_fraction": 0.8812080809228025,
+          "fallback_pairs": 22
+        },
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "masked_pairs": 11,
+          "reco_pairs": 48,
+          "supported_single_weight_fraction": 0.9964324457386954,
+          "fallback_pairs": 37
+        },
+        {
+          "dr": [
+            0.024416080713196307,
+            0.02948222038857476
+          ],
+          "masked_pairs": 15,
+          "reco_pairs": 80,
+          "supported_single_weight_fraction": 0.9573871863228735,
+          "fallback_pairs": 65
+        },
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 88,
+          "supported_single_weight_fraction": 0.9974223622209482,
+          "fallback_pairs": 85
+        },
+        {
+          "dr": [
+            0.03529410945431314,
+            0.04196152422706631
+          ],
+          "masked_pairs": 6,
+          "reco_pairs": 113,
+          "supported_single_weight_fraction": 0.999408783949177,
+          "fallback_pairs": 107
+        },
+        {
+          "dr": [
+            0.049610400392647316,
+            0.058385211708643324
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 180,
+          "supported_single_weight_fraction": 0.9287784964011555,
+          "fallback_pairs": 142
+        },
+        {
+          "dr": [
+            0.06845169885845619,
+            0.07999999999999999
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 190,
+          "supported_single_weight_fraction": 0.9328885157642608,
+          "fallback_pairs": 124
+        },
+        {
+          "dr": [
+            0.07999999999999999,
+            0.09324824213958893
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 209,
+          "supported_single_weight_fraction": 0.7901796007620682,
+          "fallback_pairs": 102
+        },
+        {
+          "dr": [
+            0.22535509657536848,
+            0.2599999999999999
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 286,
+          "supported_single_weight_fraction": 0.8881599848865902,
+          "fallback_pairs": 58
+        },
+        {
+          "dr": [
+            0.2599999999999999,
+            0.2997447264187667
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 314,
+          "supported_single_weight_fraction": 0.938845093388927,
+          "fallback_pairs": 37
+        },
+        {
+          "dr": [
+            0.2997447264187667,
+            0.3453399834971728
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 257,
+          "supported_single_weight_fraction": 0.9660953752310941,
+          "fallback_pairs": 54
+        },
+        {
+          "dr": [
+            0.3453399834971728,
+            0.39764698508881824
+          ],
+          "masked_pairs": 5,
+          "reco_pairs": 231,
+          "supported_single_weight_fraction": 0.6968157516085114,
+          "fallback_pairs": 68
+        },
+        {
+          "dr": [
+            0.39764698508881824,
+            0.4576537180435967
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 114,
+          "supported_single_weight_fraction": 0.7756397733088454,
+          "fallback_pairs": 69
+        }
+      ],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "ratio": 2.2340075569883355,
+          "conditional_event_error": 0.3463095242804956
+        },
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "ratio": 1.9107653614274398,
+          "conditional_event_error": 1.0229308295804171
+        },
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "ratio": 1.6008597308099843,
+          "conditional_event_error": 0.4774861808390409
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.09324824213958893,
+            0.10844666116572427
+          ],
+          "ratio": 1.2862448347278141,
+          "conditional_event_error": 0.1570257986233948
+        },
+        {
+          "dr": [
+            0.16883120117794193,
+            0.19515563512592993
+          ],
+          "ratio": 1.2838220328568561,
+          "conditional_event_error": 0.08756101037011078
+        },
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "ratio": 1.2353178713415023,
+          "conditional_event_error": 0.08772842094860674
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_5_2_ppRef.pdf"
+    },
+    {
+      "channel": [
+        "pp",
+        "R04",
+        6,
+        1,
+        "ppRef"
+      ],
+      "normalization": "common selected weighted jets",
+      "weighted_jets": 137.3921213504269,
+      "unsupported_angular_bins": [
+        {
+          "dr": [
+            0.0,
+            0.0014720269043987707
+          ],
+          "masked_pairs": 7,
+          "reco_pairs": 7,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.0014720269043987707,
+            0.003160740129524924
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 4,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.003160740129524924,
+            0.00509803648477105
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.00509803648477105,
+            0.007320508075688773
+          ],
+          "masked_pairs": 8,
+          "reco_pairs": 11,
+          "supported_single_weight_fraction": 0.7316192716022109,
+          "fallback_pairs": 3
+        },
+        {
+          "dr": [
+            0.007320508075688773,
+            0.009870133464215775
+          ],
+          "masked_pairs": 6,
+          "reco_pairs": 9,
+          "supported_single_weight_fraction": 0.7837260125904879,
+          "fallback_pairs": 3
+        },
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "masked_pairs": 10,
+          "reco_pairs": 20,
+          "supported_single_weight_fraction": 0.6435344324375067,
+          "fallback_pairs": 10
+        },
+        {
+          "dr": [
+            0.012795070569547774,
+            0.016150566286152072
+          ],
+          "masked_pairs": 10,
+          "reco_pairs": 25,
+          "supported_single_weight_fraction": 0.852451864126782,
+          "fallback_pairs": 15
+        },
+        {
+          "dr": [
+            0.016150566286152072,
+            0.019999999999999997
+          ],
+          "masked_pairs": 19,
+          "reco_pairs": 52,
+          "supported_single_weight_fraction": 0.791193159905346,
+          "fallback_pairs": 33
+        },
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "masked_pairs": 13,
+          "reco_pairs": 44,
+          "supported_single_weight_fraction": 0.9425066657156983,
+          "fallback_pairs": 31
+        },
+        {
+          "dr": [
+            0.024416080713196307,
+            0.02948222038857476
+          ],
+          "masked_pairs": 6,
+          "reco_pairs": 54,
+          "supported_single_weight_fraction": 0.9836977467644684,
+          "fallback_pairs": 48
+        },
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "masked_pairs": 6,
+          "reco_pairs": 90,
+          "supported_single_weight_fraction": 0.9824766305968714,
+          "fallback_pairs": 84
+        },
+        {
+          "dr": [
+            0.03529410945431314,
+            0.04196152422706631
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 92,
+          "supported_single_weight_fraction": 0.9820768764985703,
+          "fallback_pairs": 89
+        },
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 112,
+          "supported_single_weight_fraction": 0.9992018604853131,
+          "fallback_pairs": 80
+        },
+        {
+          "dr": [
+            0.049610400392647316,
+            0.058385211708643324
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 98,
+          "supported_single_weight_fraction": 0.9825923355786056,
+          "fallback_pairs": 95
+        },
+        {
+          "dr": [
+            0.058385211708643324,
+            0.06845169885845619
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 137,
+          "supported_single_weight_fraction": 0.922194647115339,
+          "fallback_pairs": 118
+        },
+        {
+          "dr": [
+            0.06845169885845619,
+            0.07999999999999999
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 169,
+          "supported_single_weight_fraction": 0.9177096809420363,
+          "fallback_pairs": 115
+        },
+        {
+          "dr": [
+            0.07999999999999999,
+            0.09324824213958893
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 179,
+          "supported_single_weight_fraction": 0.8956847077325792,
+          "fallback_pairs": 139
+        },
+        {
+          "dr": [
+            0.09324824213958893,
+            0.10844666116572427
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 165,
+          "supported_single_weight_fraction": 0.9836255521102795,
+          "fallback_pairs": 108
+        },
+        {
+          "dr": [
+            0.10844666116572427,
+            0.12588232836293942
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 189,
+          "supported_single_weight_fraction": 0.9711192284520073,
+          "fallback_pairs": 121
+        },
+        {
+          "dr": [
+            0.12588232836293942,
+            0.14588457268119887
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 191,
+          "supported_single_weight_fraction": 0.9628217092119968,
+          "fallback_pairs": 95
+        },
+        {
+          "dr": [
+            0.14588457268119887,
+            0.16883120117794193
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 188,
+          "supported_single_weight_fraction": 0.9738896185080576,
+          "fallback_pairs": 77
+        },
+        {
+          "dr": [
+            0.16883120117794193,
+            0.19515563512592993
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 177,
+          "supported_single_weight_fraction": 0.7759327682383447,
+          "fallback_pairs": 54
+        },
+        {
+          "dr": [
+            0.22535509657536848,
+            0.2599999999999999
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 181,
+          "supported_single_weight_fraction": 0.9719719342295836,
+          "fallback_pairs": 98
+        },
+        {
+          "dr": [
+            0.2599999999999999,
+            0.2997447264187667
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 179,
+          "supported_single_weight_fraction": 0.8727276587992698,
+          "fallback_pairs": 127
+        },
+        {
+          "dr": [
+            0.2997447264187667,
+            0.3453399834971728
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 180,
+          "supported_single_weight_fraction": 0.9590373312973077,
+          "fallback_pairs": 131
+        },
+        {
+          "dr": [
+            0.3453399834971728,
+            0.39764698508881824
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 163,
+          "supported_single_weight_fraction": 0.7850994240095797,
+          "fallback_pairs": 159
+        },
+        {
+          "dr": [
+            0.39764698508881824,
+            0.4576537180435967
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 71,
+          "supported_single_weight_fraction": 0.8289306194451512,
+          "fallback_pairs": 68
+        }
+      ],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.016150566286152072,
+            0.019999999999999997
+          ],
+          "ratio": 1.240419244881691,
+          "conditional_event_error": 0.08140974473243585
+        },
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "ratio": 0.779633720182956,
+          "conditional_event_error": 0.2556344341110987
+        },
+        {
+          "dr": [
+            0.16883120117794193,
+            0.19515563512592993
+          ],
+          "ratio": 0.8687053017004357,
+          "conditional_event_error": 0.1036548360574375
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.19515563512592993,
+            0.22535509657536848
+          ],
+          "ratio": 0.9333455524464678,
+          "conditional_event_error": 0.07536715175496256
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_6_1_ppRef.pdf"
+    },
+    {
+      "channel": [
+        "pp",
+        "R04",
+        6,
+        2,
+        "ppRef"
+      ],
+      "normalization": "common selected weighted jets",
+      "weighted_jets": 137.3921213504269,
+      "unsupported_angular_bins": [
+        {
+          "dr": [
+            0.0,
+            0.0014720269043987707
+          ],
+          "masked_pairs": 7,
+          "reco_pairs": 7,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.0014720269043987707,
+            0.003160740129524924
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 4,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.003160740129524924,
+            0.00509803648477105
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 3,
+          "supported_single_weight_fraction": 0.0,
+          "fallback_pairs": 0
+        },
+        {
+          "dr": [
+            0.00509803648477105,
+            0.007320508075688773
+          ],
+          "masked_pairs": 8,
+          "reco_pairs": 11,
+          "supported_single_weight_fraction": 0.9586367826567104,
+          "fallback_pairs": 3
+        },
+        {
+          "dr": [
+            0.007320508075688773,
+            0.009870133464215775
+          ],
+          "masked_pairs": 6,
+          "reco_pairs": 9,
+          "supported_single_weight_fraction": 0.9678155363645666,
+          "fallback_pairs": 3
+        },
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "masked_pairs": 10,
+          "reco_pairs": 20,
+          "supported_single_weight_fraction": 0.613507057636055,
+          "fallback_pairs": 10
+        },
+        {
+          "dr": [
+            0.012795070569547774,
+            0.016150566286152072
+          ],
+          "masked_pairs": 10,
+          "reco_pairs": 25,
+          "supported_single_weight_fraction": 0.9562530071026537,
+          "fallback_pairs": 15
+        },
+        {
+          "dr": [
+            0.016150566286152072,
+            0.019999999999999997
+          ],
+          "masked_pairs": 19,
+          "reco_pairs": 52,
+          "supported_single_weight_fraction": 0.8429251653591172,
+          "fallback_pairs": 33
+        },
+        {
+          "dr": [
+            0.019999999999999997,
+            0.024416080713196307
+          ],
+          "masked_pairs": 13,
+          "reco_pairs": 44,
+          "supported_single_weight_fraction": 0.9951509266639276,
+          "fallback_pairs": 31
+        },
+        {
+          "dr": [
+            0.024416080713196307,
+            0.02948222038857476
+          ],
+          "masked_pairs": 6,
+          "reco_pairs": 54,
+          "supported_single_weight_fraction": 0.9987287731089883,
+          "fallback_pairs": 48
+        },
+        {
+          "dr": [
+            0.02948222038857476,
+            0.03529410945431314
+          ],
+          "masked_pairs": 6,
+          "reco_pairs": 90,
+          "supported_single_weight_fraction": 0.9945320940244351,
+          "fallback_pairs": 84
+        },
+        {
+          "dr": [
+            0.03529410945431314,
+            0.04196152422706631
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 92,
+          "supported_single_weight_fraction": 0.9857562519034183,
+          "fallback_pairs": 89
+        },
+        {
+          "dr": [
+            0.04196152422706631,
+            0.049610400392647316
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 112,
+          "supported_single_weight_fraction": 0.9999747906669888,
+          "fallback_pairs": 80
+        },
+        {
+          "dr": [
+            0.049610400392647316,
+            0.058385211708643324
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 98,
+          "supported_single_weight_fraction": 0.9869042925228626,
+          "fallback_pairs": 95
+        },
+        {
+          "dr": [
+            0.058385211708643324,
+            0.06845169885845619
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 137,
+          "supported_single_weight_fraction": 0.6672488768582434,
+          "fallback_pairs": 118
+        },
+        {
+          "dr": [
+            0.06845169885845619,
+            0.07999999999999999
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 169,
+          "supported_single_weight_fraction": 0.8320409336390246,
+          "fallback_pairs": 115
+        },
+        {
+          "dr": [
+            0.07999999999999999,
+            0.09324824213958893
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 179,
+          "supported_single_weight_fraction": 0.7724481894619979,
+          "fallback_pairs": 139
+        },
+        {
+          "dr": [
+            0.09324824213958893,
+            0.10844666116572427
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 165,
+          "supported_single_weight_fraction": 0.987914308726982,
+          "fallback_pairs": 108
+        },
+        {
+          "dr": [
+            0.10844666116572427,
+            0.12588232836293942
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 189,
+          "supported_single_weight_fraction": 0.9286292635420437,
+          "fallback_pairs": 121
+        },
+        {
+          "dr": [
+            0.12588232836293942,
+            0.14588457268119887
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 191,
+          "supported_single_weight_fraction": 0.8799170411250132,
+          "fallback_pairs": 95
+        },
+        {
+          "dr": [
+            0.14588457268119887,
+            0.16883120117794193
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 188,
+          "supported_single_weight_fraction": 0.944092025620202,
+          "fallback_pairs": 77
+        },
+        {
+          "dr": [
+            0.16883120117794193,
+            0.19515563512592993
+          ],
+          "masked_pairs": 2,
+          "reco_pairs": 177,
+          "supported_single_weight_fraction": 0.2619302160340927,
+          "fallback_pairs": 54
+        },
+        {
+          "dr": [
+            0.22535509657536848,
+            0.2599999999999999
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 181,
+          "supported_single_weight_fraction": 0.9457308944316934,
+          "fallback_pairs": 98
+        },
+        {
+          "dr": [
+            0.2599999999999999,
+            0.2997447264187667
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 179,
+          "supported_single_weight_fraction": 0.6023594030361996,
+          "fallback_pairs": 127
+        },
+        {
+          "dr": [
+            0.2997447264187667,
+            0.3453399834971728
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 180,
+          "supported_single_weight_fraction": 0.9496606244209398,
+          "fallback_pairs": 131
+        },
+        {
+          "dr": [
+            0.3453399834971728,
+            0.39764698508881824
+          ],
+          "masked_pairs": 4,
+          "reco_pairs": 163,
+          "supported_single_weight_fraction": 0.29943830507098845,
+          "fallback_pairs": 159
+        },
+        {
+          "dr": [
+            0.39764698508881824,
+            0.4576537180435967
+          ],
+          "masked_pairs": 3,
+          "reco_pairs": 71,
+          "supported_single_weight_fraction": 0.603161517542272,
+          "fallback_pairs": 68
+        }
+      ],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.009870133464215775,
+            0.012795070569547774
+          ],
+          "ratio": 0.3863897018472868,
+          "conditional_event_error": 0.26915631741667
+        },
+        {
+          "dr": [
+            0.016150566286152072,
+            0.019999999999999997
+          ],
+          "ratio": 1.3354965424836733,
+          "conditional_event_error": 0.06366569373775896
+        },
+        {
+          "dr": [
+            0.09324824213958893,
+            0.10844666116572427
+          ],
+          "ratio": 0.7468881092591179,
+          "conditional_event_error": 0.15763557868683042
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.19515563512592993,
+            0.22535509657536848
+          ],
+          "ratio": 0.9430306019966909,
+          "conditional_event_error": 0.10283907781285112
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_6_2_ppRef.pdf"
+    }
+  ],
+  "shape_closure": [],
+  "shape_support": [
+    {
+      "status": "BLOCKED_LITERAL_NORMALIZATION_BOUNDARIES_ABSENT"
+    }
+  ]
+}

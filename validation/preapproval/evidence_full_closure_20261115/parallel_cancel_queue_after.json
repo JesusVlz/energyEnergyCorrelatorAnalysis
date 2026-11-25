@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-15T23:58:33.056361+00:00",
+  "constraint": "Owner == \"jvelazqu\" && EECRun3Campaign == \"45e8a294e5b5d0ef\" || (Owner == \"jvelazqu\" && (ClusterId == 9720109 || DAGManJobId == 9720109)) || (Owner == \"jvelazqu\" && (ClusterId == 9723708 || DAGManJobId == 9723708))",
+  "stdout": "\n\n-- Schedd: bigbird28.cern.ch : <188.185.125.71:9618?... @ 11/16/26 00:58:33\nTotal for query: 0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 0 suspended \nTotal for jvelazqu@cern.ch: 0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 0 suspended \nTotal for all users: 101281 jobs; 47361 completed, 0 removed, 43735 idle, 10023 running, 162 held, 0 suspended\n\n",
+  "stderr": ""
+}

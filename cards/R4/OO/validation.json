@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-11-20T04:27:50.464526+00:00",
+  "status": "CONFIGURATION_VALIDATION_PASSED",
+  "configured_cards": 26,
+  "pair_payload_templates": 6,
+  "unfolding_templates": 2,
+  "checks": [
+    "source hashes and explicit overrides",
+    "existing R4 parser/validator",
+    "R4 OO MC type, trigger, correction and power settings",
+    "integrated/split/pair centrality bins",
+    "histogram masks and covariance contracts",
+    "no unresolved tokens in configured cards",
+    "pair payload tokens retained only in templates",
+    "HIJING list hashes and donor accessibility",
+    "unique fresh strict-benchmark ledger prefixes",
+    "OO-only unfolding activity/power coverage",
+    "saved-card hashes after publication",
+    "canonical generated catalog --check",
+    "ordinary MC card-selection interface"
+  ],
+  "event_loops_run": false,
+  "jobs_submitted": false,
+  "physics_closure": "NOT_RUN",
+  "ordinary_card_selection_checks": 24,
+  "strict_benchmark_interface": "Use the dedicated closure workflow; ordinary CRAB pool-A restriction does not apply to the full-pool NH benchmark."
+}

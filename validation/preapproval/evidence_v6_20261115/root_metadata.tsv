@@ -1,0 +1,105 @@
+path	key	value
+projected/OO_allCones_projection_test/OO_MC_split_allCones_HIJING_A/OO_MC_split_allCones_HIJING_A_n1_processed.root	DataType	10 
+projected/OO_allCones_projection_test/OO_MC_split_allCones_HIJING_A/OO_MC_split_allCones_HIJING_A_n1_processed.root	McCorrelationType	0 
+projected/OO_allCones_projection_test/OO_MC_split_allCones_HIJING_A/OO_MC_split_allCones_HIJING_A_n1_processed.root	MatchJets	0 
+projected/OO_allCones_projection_test/OO_MC_split_allCones_HIJING_A/OO_MC_split_allCones_HIJING_A_n1_processed.root	CentralityBinEdges	-1 0 30 50 90 100 
+projected/OO_allCones_projection_test/OO_MC_split_allCones_HIJING_A/OO_MC_split_allCones_HIJING_A_n1_processed.root	JetPtBinEdgesEEC	5 10 20 40 80 120 160 200 300 500 5020 
+projected/OO_allCones_projection_test/OO_MC_split_allCones_HIJING_A/OO_MC_split_allCones_HIJING_A_n1_processed.root	MinJetPtCut	40 
+projected/OO_allCones_projection_test/OO_MC_split_allCones_HIJING_A/OO_MC_split_allCones_HIJING_A_n1_processed.root	MinJetPtUnfoldingReco	40 
+projected/OO_allCones_projection_test/OO_MC_split_allCones_HIJING_A/OO_MC_split_allCones_HIJING_A_n1_processed.root	MinJetPtUnfoldingTruth	5 
+projected/OO_allCones_projection_test/OO_MC_split_allCones_HIJING_A/OO_MC_split_allCones_HIJING_A_n1_processed.root	WeightExponent	1 
+projected/OO_allCones_projection_test/OO_MC_split_allCones_HIJING_A/OO_MC_split_allCones_HIJING_A_n1_processed.root	BackgroundMethods	7 
+projected/OO_allCones_projection_test/OO_MC_split_allCones_HIJING_A/OO_MC_split_allCones_HIJING_A_n1_processed.root	Run3UsePpL1FastJet	MISSING
+projected/OO_allCones_projection_test/OO_MC_split_allCones_HIJING_A/OO_MC_split_allCones_HIJING_A_n1_processed.root	MaxEventsPerFile	MISSING
+projected/OO_allCones_projection_test/OO_MC_split_allCones_HIJING_A/OO_MC_split_allCones_HIJING_A_n1_processed.root	status	METADATA_READ_ONLY
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_truthGuard5/OO_MC_integrated_truthGuard5_n1_processed.root	DataType	10 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_truthGuard5/OO_MC_integrated_truthGuard5_n1_processed.root	McCorrelationType	1 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_truthGuard5/OO_MC_integrated_truthGuard5_n1_processed.root	MatchJets	0 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_truthGuard5/OO_MC_integrated_truthGuard5_n1_processed.root	CentralityBinEdges	-1 100 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_truthGuard5/OO_MC_integrated_truthGuard5_n1_processed.root	JetPtBinEdgesEEC	5 10 20 40 80 120 160 200 300 500 5020 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_truthGuard5/OO_MC_integrated_truthGuard5_n1_processed.root	MinJetPtCut	40 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_truthGuard5/OO_MC_integrated_truthGuard5_n1_processed.root	MinJetPtUnfoldingReco	40 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_truthGuard5/OO_MC_integrated_truthGuard5_n1_processed.root	MinJetPtUnfoldingTruth	5 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_truthGuard5/OO_MC_integrated_truthGuard5_n1_processed.root	WeightExponent	1 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_truthGuard5/OO_MC_integrated_truthGuard5_n1_processed.root	BackgroundMethods	0 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_truthGuard5/OO_MC_integrated_truthGuard5_n1_processed.root	Run3UsePpL1FastJet	MISSING
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_truthGuard5/OO_MC_integrated_truthGuard5_n1_processed.root	MaxEventsPerFile	MISSING
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_truthGuard5/OO_MC_integrated_truthGuard5_n1_processed.root	status	METADATA_READ_ONLY
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_GenGen/OO_MC_integrated_GenGen_n1_processed.root	DataType	10 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_GenGen/OO_MC_integrated_GenGen_n1_processed.root	McCorrelationType	3 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_GenGen/OO_MC_integrated_GenGen_n1_processed.root	MatchJets	0 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_GenGen/OO_MC_integrated_GenGen_n1_processed.root	CentralityBinEdges	-1 100 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_GenGen/OO_MC_integrated_GenGen_n1_processed.root	JetPtBinEdgesEEC	5 10 20 40 80 120 160 200 300 500 5020 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_GenGen/OO_MC_integrated_GenGen_n1_processed.root	MinJetPtCut	40 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_GenGen/OO_MC_integrated_GenGen_n1_processed.root	MinJetPtUnfoldingReco	40 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_GenGen/OO_MC_integrated_GenGen_n1_processed.root	MinJetPtUnfoldingTruth	5 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_GenGen/OO_MC_integrated_GenGen_n1_processed.root	WeightExponent	1 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_GenGen/OO_MC_integrated_GenGen_n1_processed.root	BackgroundMethods	0 
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_GenGen/OO_MC_integrated_GenGen_n1_processed.root	Run3UsePpL1FastJet	MISSING
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_GenGen/OO_MC_integrated_GenGen_n1_processed.root	MaxEventsPerFile	MISSING
+projected/Run3MC_R4_20261112_v1_complete/OOMC/OO_MC_integrated_GenGen/OO_MC_integrated_GenGen_n1_processed.root	status	METADATA_READ_ONLY
+projected/merged_eecAnalysis_ppMC_100_n1_processed.root	DataType	12 
+projected/merged_eecAnalysis_ppMC_100_n1_processed.root	McCorrelationType	3 
+projected/merged_eecAnalysis_ppMC_100_n1_processed.root	MatchJets	0 
+projected/merged_eecAnalysis_ppMC_100_n1_processed.root	CentralityBinEdges	-0.75 -0.25 9.75 29.75 49.75 100.25 
+projected/merged_eecAnalysis_ppMC_100_n1_processed.root	JetPtBinEdgesEEC	40 80 120 160 200 300 500 5020 
+projected/merged_eecAnalysis_ppMC_100_n1_processed.root	MinJetPtCut	10 
+projected/merged_eecAnalysis_ppMC_100_n1_processed.root	MinJetPtUnfoldingReco	80 
+projected/merged_eecAnalysis_ppMC_100_n1_processed.root	MinJetPtUnfoldingTruth	60 
+projected/merged_eecAnalysis_ppMC_100_n1_processed.root	WeightExponent	1 
+projected/merged_eecAnalysis_ppMC_100_n1_processed.root	BackgroundMethods	6 
+projected/merged_eecAnalysis_ppMC_100_n1_processed.root	Run3UsePpL1FastJet	MISSING
+projected/merged_eecAnalysis_ppMC_100_n1_processed.root	MaxEventsPerFile	MISSING
+projected/merged_eecAnalysis_ppMC_100_n1_processed.root	status	METADATA_READ_ONLY
+trackCorrectionTables/trackPairEfficiencyCorrection_pp2017_32DeltaRBins_2023-07-11.root	DataType	2 
+trackCorrectionTables/trackPairEfficiencyCorrection_pp2017_32DeltaRBins_2023-07-11.root	McCorrelationType	MISSING
+trackCorrectionTables/trackPairEfficiencyCorrection_pp2017_32DeltaRBins_2023-07-11.root	MatchJets	MISSING
+trackCorrectionTables/trackPairEfficiencyCorrection_pp2017_32DeltaRBins_2023-07-11.root	CentralityBinEdges	-0.5 14 34 54 94 
+trackCorrectionTables/trackPairEfficiencyCorrection_pp2017_32DeltaRBins_2023-07-11.root	JetPtBinEdgesEEC	120 140 160 180 200 300 500 5020 
+trackCorrectionTables/trackPairEfficiencyCorrection_pp2017_32DeltaRBins_2023-07-11.root	MinJetPtCut	120 
+trackCorrectionTables/trackPairEfficiencyCorrection_pp2017_32DeltaRBins_2023-07-11.root	MinJetPtUnfoldingReco	MISSING
+trackCorrectionTables/trackPairEfficiencyCorrection_pp2017_32DeltaRBins_2023-07-11.root	MinJetPtUnfoldingTruth	MISSING
+trackCorrectionTables/trackPairEfficiencyCorrection_pp2017_32DeltaRBins_2023-07-11.root	WeightExponent	MISSING
+trackCorrectionTables/trackPairEfficiencyCorrection_pp2017_32DeltaRBins_2023-07-11.root	BackgroundMethods	MISSING
+trackCorrectionTables/trackPairEfficiencyCorrection_pp2017_32DeltaRBins_2023-07-11.root	Run3UsePpL1FastJet	MISSING
+trackCorrectionTables/trackPairEfficiencyCorrection_pp2017_32DeltaRBins_2023-07-11.root	MaxEventsPerFile	MISSING
+trackCorrectionTables/trackPairEfficiencyCorrection_pp2017_32DeltaRBins_2023-07-11.root	PAIR_REFERENCE_ANGULAR_EDGES	0 0.00147203 0.00316074 0.00509804 0.00732051 0.00987013 0.0127951 0.0161506 0.02 0.0244161 0.0294822 0.0352941 0.0419615 0.0496104 0.0583852 0.0684517 0.08 0.0932482 0.108447 0.125882 0.145885 0.168831 0.195156 0.225355 0.26 0.299745 0.34534 0.397647 0.457654 0.526494 0.605467 0.696065 0.8 
+trackCorrectionTables/trackPairEfficiencyCorrection_pp2017_32DeltaRBins_2023-07-11.root	status	METADATA_READ_ONLY
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	DataType	MISSING
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	McCorrelationType	MISSING
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	MatchJets	MISSING
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	CentralityBinEdges	MISSING
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	JetPtBinEdgesEEC	MISSING
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	MinJetPtCut	MISSING
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	MinJetPtUnfoldingReco	MISSING
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	MinJetPtUnfoldingTruth	MISSING
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	WeightExponent	MISSING
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	BackgroundMethods	MISSING
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	Run3UsePpL1FastJet	MISSING
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	MaxEventsPerFile	MISSING
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	hiEvtAnalyzer/HiTree entries	30000
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	hiEvtAnalyzer/HiTree branches	run evt lumi vx vy vz Npart Ncoll Nhard phi0 b Ncharged NchargedMR MeanPt MeanPtMR EtMR NchargedPtCut NchargedPtCutMR ProcessID pthat weight alphaQCD alphaQED qScale nMEPartons nMEPartonsFiltered pdfID pdfX pdfXpdf ttbar_w npus tnpus hiBin hiBin_up hiBin_down hiHF_pf hiHFPlus_pf hiHFMinus_pf 
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	akCs4PFJetAnalyzer/t entries	30000
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	akCs4PFJetAnalyzer/t branches	run evt lumi nref ncalo rawpt jtpt jteta jty jtphi jtpu jtm jtarea ncalo calopt caloeta calophi WTAeta WTAphi jtPfCHF jtPfNHF jtPfCEF jtPfNEF jtPfMUF jtPfCHM jtPfNHM jtPfCEM jtPfNEM jtPfMUM jttau1 jttau2 jttau3 trackMax trackSum trackN trackHardSum trackHardN chargedMax chargedSum chargedN chargedHardSum chargedHardN photonMax photonSum photonN photonHardSum photonHardN neutralMax neutralSum neutralN eMax eSum eN muMax muSum muN matchedPt matchedRawPt matchedPu matchedR matchedHadronFlavor matchedPartonFlavor discr_pfJP discr_unifiedParticleTransformer discr_unifiedParticleTransformer_probtau discr_unifiedParticleTransformer_probb discr_unifiedParticleTransformer_probbb discr_unifiedParticleTransformer_probc discr_unifiedParticleTransformer_probd discr_unifiedParticleTransformer_probele discr_unifiedParticleTransformer_probg discr_unifiedParticleTransformer_problepb discr_unifiedParticleTransformer_probmu discr_unifiedParticleTransformer_probs discr_unifiedParticleTransformer_probu discr_unifiedParticleTransformer_ptcorr discr_unifiedParticleTransformer_ptnu pthat refpt refeta refy refphi refm refarea refdphijt refdrjt refparton_pt refparton_flavor refparton_flavorForB genChargedSum genHardSum signalChargedSum signalHardSum ngen genmatchindex genpt geneta geny genphi genm gendphijt gendrjt WTAgeneta WTAgenphi 
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	HiGenParticleAna/hi entries	30000
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	HiGenParticleAna/hi branches	event b npart ncoll nhard phi0 scale n ptav mult pt eta phi pdg chg matchingID nMothers motherIdx nDaughters daughterIdx sube vx vy vz vr 
+/eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root	status	METADATA_READ_ONLY
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	DataType	MISSING
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	McCorrelationType	MISSING
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	MatchJets	MISSING
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	CentralityBinEdges	MISSING
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	JetPtBinEdgesEEC	MISSING
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	MinJetPtCut	MISSING
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	MinJetPtUnfoldingReco	MISSING
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	MinJetPtUnfoldingTruth	MISSING
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	WeightExponent	MISSING
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	BackgroundMethods	MISSING
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	Run3UsePpL1FastJet	MISSING
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	MaxEventsPerFile	MISSING
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	hiEvtAnalyzer/HiTree entries	30000
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	hiEvtAnalyzer/HiTree branches	run evt lumi vx vy vz ProcessID pthat weight alphaQCD alphaQED qScale nMEPartons nMEPartonsFiltered pdfID pdfX pdfXpdf ttbar_w npus tnpus hiBin hiBin_up hiBin_down hiHF_pf hiHFPlus_pf hiHFMinus_pf 
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	ak4PFJetAnalyzer/t entries	30000
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	ak4PFJetAnalyzer/t branches	run evt lumi nref ncalo rawpt jtpt jteta jty jtphi jtpu jtm jtarea ncalo calopt caloeta calophi WTAeta WTAphi jtPfCHF jtPfNHF jtPfCEF jtPfNEF jtPfMUF jtPfCHM jtPfNHM jtPfCEM jtPfNEM jtPfMUM jttau1 jttau2 jttau3 trackMax trackSum trackN trackHardSum trackHardN chargedMax chargedSum chargedN chargedHardSum chargedHardN photonMax photonSum photonN photonHardSum photonHardN neutralMax neutralSum neutralN eMax eSum eN muMax muSum muN matchedPt matchedRawPt matchedPu matchedR matchedHadronFlavor matchedPartonFlavor pthat refpt refeta refy refphi refm refarea refdphijt refdrjt refparton_pt refparton_flavor refparton_flavorForB genChargedSum genHardSum signalChargedSum signalHardSum ngen genmatchindex genpt geneta geny genphi genm gendphijt gendrjt WTAgeneta WTAgenphi 
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	HiGenParticleAna/hi entries	30000
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	HiGenParticleAna/hi branches	event b npart ncoll nhard phi0 scale n ptav mult pt eta phi pdg chg matchingID nMothers motherIdx nDaughters daughterIdx sube vx vy vz vr 
+/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root	status	METADATA_READ_ONLY

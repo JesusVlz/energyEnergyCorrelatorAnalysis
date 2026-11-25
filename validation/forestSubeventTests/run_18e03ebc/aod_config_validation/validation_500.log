@@ -1,0 +1,58 @@
+{
+  "input": "root://cmsxrootd-site.fnal.gov//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root",
+  "forest": "forest_500.root",
+  "gen_process": "SIM",
+  "events_checked": 500,
+  "tree_entries": {
+    "HiGenParticleAna/hi": 500,
+    "hiEvtAnalyzer/HiTree": 500,
+    "PbPbTracks/trackTree": 500,
+    "akCs4PFJetAnalyzer/t": 500,
+    "akCs8PFJetAnalyzer/t": 500,
+    "skimanalysis/HltTree": 500,
+    "ggHiNtuplizer/EventTree": 500
+  },
+  "input_selected_particle_counts": {
+    "0": 15280,
+    "1": 42659
+  },
+  "packed_input_selected_particle_counts": {
+    "0": 15280,
+    "1": 42659
+  },
+  "selection_boundary_migrations": [
+    {
+      "entry": 87,
+      "sube": 0,
+      "raw_pt": 0.5114644169807434,
+      "packed_pt": 0.51123046875,
+      "raw_eta": -2.499964714050293,
+      "packed_eta": -2.5000264644622803,
+      "selected_before_packing": true,
+      "selected_after_packing": false
+    },
+    {
+      "entry": 123,
+      "sube": 0,
+      "raw_pt": 0.8609384298324585,
+      "packed_pt": 0.86083984375,
+      "raw_eta": 2.5000178813934326,
+      "packed_eta": 2.499988079071045,
+      "selected_before_packing": false,
+      "selected_after_packing": true
+    }
+  ],
+  "packer_preselection": "status == 1 and abs(y) < 6 (also rejects NaN rapidity)",
+  "particle_comparison": "Exact float32 pt/eta/phi, charge, and binary collisionId after CMSSW PackedGenParticle construction",
+  "forest_particle_counts": {
+    "0": 15280,
+    "1": 42659
+  },
+  "events_with_background": 490,
+  "stored_tracks": 65016,
+  "stored_jets_by_radius": {
+    "4": 297,
+    "8": 504
+  },
+  "event_or_truth_mismatches": []
+}

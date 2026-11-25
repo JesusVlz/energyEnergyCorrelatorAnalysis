@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "ROOT_version": "6.34.02",
+  "compared_histograms_and_graphs": 104,
+  "analytical_shape_ratio_error": 0.7071067811865476,
+  "unsupported_pair_shape_suppressed": true,
+  "missing_and_negative_moments_rejected": true,
+  "core_plotter_sha256": "e1e51194c81d68b4417a964ed7dad8f68656a184a50043ef95bc3df112eb8039",
+  "adapter_sha256": "888f7abef2c4f038144777e6a3d043338b487ef61d5337db93f42cd709cd7409"
+}

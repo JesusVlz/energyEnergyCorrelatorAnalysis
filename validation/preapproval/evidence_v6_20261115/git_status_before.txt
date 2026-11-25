@@ -1,0 +1,21 @@
+ M cardEECpp5v36TeV.input
+ M cardEECpp5v36TeVMC.input
+ M condor/README.md
+ M condor/merge_root.py
+ M condor/test_merge_root.py
+ D github_mcp_write_test.txt
+ M mixingFileList/ppRef2024_pool_pilot.txt
+ M plotting/plotRun3JetQA.C
+?? condor/RUN3_MC.md
+?? condor/manageRun3MC.py
+?? condor/mergeRun3MC.py
+?? condor/prepareRun3MC.py
+?? condor/prepareRun3MCMerges.py
+?? condor/run3_mc_worker.py
+?? condor/runRun3MCJob.sh
+?? condor/runRun3MCMerge.sh
+?? condor/test_run3_mc.py
+?? crab/crabEECppref5v36_RucioPilot.py
+?? plotting/plotOOppJussiComparison.C
+?? plotting/runOOppJussiComparison.py
+?? validation/preapproval/

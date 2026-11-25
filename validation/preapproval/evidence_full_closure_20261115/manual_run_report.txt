@@ -1,0 +1,34 @@
+FullClosure_20261115_v1 manual continuation
+
+User authorization: manually hadd complete outputs, project, and make discussed plots.
+Runtime: /tmp/jvelazqu/FullClosure_manual_20261116_v1/analysis on lxplus992.cern.ch
+Frozen archive hashes and merge overlay: manual_run.json
+ROOT: 6.34.02, LCG_107 x86_64-el9-gcc13-opt
+Actual merge: EEC_MERGE_BACKEND=hadd -> hadd -n 20 OUTPUT @EXPLICIT_INPUT_LIST
+No -k, no wildcard input selection, no source ROOT modification.
+
+Per configuration command (in local extracted analysis):
+source /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/setup.sh
+export ROOT_INCLUDE_PATH="$PWD/runtime/RooUnfold305_templates:${ROOT_INCLUDE_PATH:-}"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 EEC_MERGE_BACKEND=hadd
+nice -n 10 python3 -u condor/fullClosureWorker.py --config CONFIG_ID
+
+Verification: five merge integration tests PASS with hadd backend; native THnSparseD covariance contents/flows/errors exactly agree with original merger. Both OO full physical-event identity audits PASS: 9,970,000 events each, A=4,985,002, B=4,984,998. The two OO configurations share the same event sample.
+
+Execution status: /tmp/jvelazqu/FullClosure_manual_20261116_v1/manual_status.json
+pp continuation: /tmp/jvelazqu/FullClosure_manual_20261116_v1/pp_manual_status.json
+Plot publication: /tmp/jvelazqu/FullClosure_manual_20261116_v1/review_status.json
+Merged ROOT destination: /eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/merged_full/
+Projected ROOT destination: /eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/CONFIG_ID/projected/
+Review destination: figures/FullClosure_20261115_v1/
+These destinations are planned until their corresponding receipts confirm publication.
+
+Verified manual progress: all four OO fold merges PASS and eight projected ROOT
+files published with checksum readback (manual_projected_publication.json).
+Available plots: figures/FullClosure_20261115_v1/manual_preview.html.
+All 500 pp production receipts are present; its full audit/hadd/projection/scan
+started on lxplus992. Final scans and gallery publication continue locally.
+Durable progress, readable from other lxplus nodes: manual_live_status.json.
+Scientific support failures remain explicit; merging does not establish closure.
+
+Read current state: bash validation/preapproval/evidence_full_closure_20261115/check_status.sh

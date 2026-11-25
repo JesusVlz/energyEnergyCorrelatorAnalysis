@@ -1,0 +1,13 @@
+{
+  "status": "ALREADY_COMPLETE",
+  "receipt_url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/production/job00000.run.json",
+  "receipt_sha256": "fc22ef2ebeed672bd880d1267bd4caa9e09722736fa939ae3ea0fbd19363915a",
+  "job_sha256": "86a9642223e475d819c5073e8f4040b996ff9c9d45804841784fe2d5d715f874",
+  "requested_attempt": "dddddddddddddddddddddddddddddddd",
+  "source_attempt": "attempt_50f8cf5ed52d456c937a902e1855e246",
+  "control_sha256": "018f3bee644faf1cd21a381d05a8efd160227371190960b7bf5c0b6b437726d6",
+  "canonical_unchanged": true,
+  "artifacts_verified": 3,
+  "processed_events": 60000,
+  "frozen_worker_sha256": "a40f038568bb4e1da05fc6b5d763202514a0b14a73d7e171090c606df563352c"
+}

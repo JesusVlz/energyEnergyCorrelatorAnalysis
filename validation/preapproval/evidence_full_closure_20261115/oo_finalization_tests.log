@@ -1,0 +1,11 @@
+test_duplicate_audited_shards_cannot_satisfy_dependencies (test_full_closure_finalization.Finalization) ... ok
+test_lost_ack_persists_uncertainty_and_cannot_resubmit (test_full_closure_finalization.Finalization) ... ok
+test_missing_dependency_prevents_submission (test_full_closure_finalization.Finalization) ... ok
+test_ready_oo_submits_without_waiting_for_pp_and_intent_precedes_call (test_full_closure_finalization.Finalization) ... {"status": "SUBMITTED", "intent": "a7f290395eb0454faad55c23d82306c5", "config": "OO", "logical": "OO:full_closure:0", "parallel_id": "owner", "created_utc": "2026-11-16T02:49:24.460767+00:00", "archive_sha256": "a", "workflow_sha256": "hash", "submit_sha256": "hash", "inventory_path": "/tmp/jvelazqu/tmplasrgqok/parallel/finalization/OO.inputs.json", "inventory_sha256": "hash", "expected_shards": 2, "command": ["condor_submit", "-name", "bigbird28.cern.ch", "-terse", "-append", "+EECClosureIntent = \"a7f290395eb0454faad55c23d82306c5\"", "-append", "+EECRun3Card = \"OO\"", "-append", "+EECRun3Attempt = \"a7f290395eb0454faad55c23d82306c5\"", "-append", "+EECClosureInputInventorySHA256 = \"hash\"", "-append", "+JobBatchName = \"test_closure_OO\"", "/tmp/jvelazqu/tmplasrgqok/parallel/OO_closure.sub"], "returncode": 0, "stdout": "123.0", "stderr": "", "cluster": 123, "proc": 0, "submitted_utc": "2026-11-16T02:49:24.461373+00:00"}
+ok
+test_rejects_more_than_one_acknowledged_process (test_full_closure_finalization.Finalization) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.015s
+
+OK

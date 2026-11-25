@@ -1,0 +1,23 @@
+test_complete_two_folds_original_identities (test_full_closure_workflow.FullClosureAdmission) ... RECEIPT U0 1 / 2
+RECEIPT U0 2 / 2
+ok
+test_float_or_capped_campaign_is_rejected (test_full_closure_workflow.FullClosureAdmission) ... ok
+test_missing_shard_never_produces_merge_plan (test_full_closure_workflow.FullClosureAdmission) ... RECEIPT U0 1 / 2
+ok
+test_reused_physical_events_across_files_block_merge (test_full_closure_workflow.FullClosureAdmission) ... RECEIPT U0 1 / 2
+RECEIPT U0 2 / 2
+ok
+test_card_has_real_pair_export_contract (test_v6_contract.Contract) ... ok
+test_family_semantics_and_caps (test_v6_contract.Contract) ... ok
+test_full_family_population (test_v6_contract.Contract) ... ok
+test_pp_jet_id_off_is_explicit_and_does_not_change_oo (test_v6_contract.Contract) ... ok
+test_reject_wrong_modes_edges_and_pp_background (test_v6_contract.Contract) ... ok
+test_stale_or_partial_projection_cannot_admit_production (test_v6_controller.Admission) ... ok
+test_wrapper_accepts_five_frozen_submit_arguments (test_v6_controller.Admission) ... ok
+test_exact_fold_counts_and_production_identity (test_v6_merge.MergeAdmission) ... ok
+test_mixed_attempt_missing_fold_and_partial_coverage_rejected (test_v6_merge.MergeAdmission) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.278s
+
+OK

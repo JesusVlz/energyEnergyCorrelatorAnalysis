@@ -1,0 +1,32 @@
+{
+  "status": "MANUAL_OWNER_ESTABLISHED",
+  "utc": "2026-11-16T03:00:44.558716+00:00",
+  "host": "lxplus992.cern.ch",
+  "runtime": "/tmp/jvelazqu/FullClosure_manual_20261116_v1/analysis",
+  "archive_sha256": {
+    "analysis_payload.tar.gz": "45e8a294e5b5d0ef2f5578b5ecd73de14dfa9f2b0a05540d15e108bf6cf4bec9",
+    "workflow.tar.gz": "ef8d7a4e872ccecafa2af45374b4aae1014e60fa659667e29bcbd52ab52d9856"
+  },
+  "merge_backend": "hadd -n 20; no skipped inputs",
+  "operational_overlay": {
+    "path": "condor/merge_root.py",
+    "original_sha256": "72951e8febf9ce7fcba4c2da1ee7c63948fae136f4c91d31bba8db8fc39e3018",
+    "manual_sha256": "a6b9746338179779e4d27bf9c966a12e840d9a18552bd45b250ac4f0b66e3fa3",
+    "preparation": "Single-input metadata filter then actual CLI hadd"
+  },
+  "configs": [
+    "OO_MC_integrated_Response_RecoGen_truthGuard5",
+    "OO_MC_split_Response_RecoGen_truthGuard5"
+  ],
+  "cancelled_jobs": [
+    "9724961.0",
+    "9724964.0"
+  ],
+  "previous_operational_overlays": [
+    {
+      "path": "condor/merge_root.py",
+      "original_sha256": "72951e8febf9ce7fcba4c2da1ee7c63948fae136f4c91d31bba8db8fc39e3018",
+      "manual_sha256": "5c494d0aef47bd5b2f56cf1a64eaecd0729e737ef119ef9e22e95e27e74088ae"
+    }
+  ]
+}

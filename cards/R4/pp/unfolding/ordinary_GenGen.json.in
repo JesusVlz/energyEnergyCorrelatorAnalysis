@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "delta_r_region": [
+    0.008,
+    0.39
+  ],
+  "channels": [
+    {
+      "id": "pp_inclusive_n1",
+      "system": "pp",
+      "activity": [
+        -1,
+        100
+      ],
+      "power": 1,
+      "particle_pt": 2,
+      "truth_definition": "ordinary_GenGen",
+      "train": "@PP_INCLUSIVE_N1_TRAIN@",
+      "validation": "@PP_INCLUSIVE_N1_VALIDATION@",
+      "split_evidence": "@PP_INCLUSIVE_N1_SPLIT_EVIDENCE@",
+      "train_reco": "@PP_INCLUSIVE_N1_TRAIN_RECO@",
+      "train_gen": "@PP_INCLUSIVE_N1_TRAIN_GEN@",
+      "validation_reco": "@PP_INCLUSIVE_N1_VALIDATION_RECO@",
+      "validation_gen": "@PP_INCLUSIVE_N1_VALIDATION_GEN@",
+      "profile": "preapproval-v6"
+    },
+    {
+      "id": "pp_inclusive_n2",
+      "system": "pp",
+      "activity": [
+        -1,
+        100
+      ],
+      "power": 2,
+      "particle_pt": 2,
+      "truth_definition": "ordinary_GenGen",
+      "train": "@PP_INCLUSIVE_N2_TRAIN@",
+      "validation": "@PP_INCLUSIVE_N2_VALIDATION@",
+      "split_evidence": "@PP_INCLUSIVE_N2_SPLIT_EVIDENCE@",
+      "train_reco": "@PP_INCLUSIVE_N2_TRAIN_RECO@",
+      "train_gen": "@PP_INCLUSIVE_N2_TRAIN_GEN@",
+      "validation_reco": "@PP_INCLUSIVE_N2_VALIDATION_RECO@",
+      "validation_gen": "@PP_INCLUSIVE_N2_VALIDATION_GEN@",
+      "profile": "preapproval-v6"
+    }
+  ]
+}

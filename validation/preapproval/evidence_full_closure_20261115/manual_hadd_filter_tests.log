@@ -1,0 +1,41 @@
+test_bin_damage_with_conserved_entries_and_integral_is_detected (test_merge_root.RootMergeTest.test_bin_damage_with_conserved_entries_and_integral_is_detected) ... MANUAL_HADD {"command": ["hadd", "-n", "20", "/tmp/jvelazqu/eec-merge-test-d675n89j/merged.root", "@/tmp/jvelazqu/eec-merge-test-d675n89j/hadd-inputs-0ttb80vb/inputs.txt"], "input_count": 2, "original_input_list_sha256": "ef648730158179690b3153dd58b4717d9436e874005a16f17072a994657171f9", "exclusions": ["JCard", "MergeProvenance", "eventQA/WeightState", "metadataOnly/State", "InputFiles"], "root_version": "6.34.02"}
+hadd Target file: /tmp/jvelazqu/eec-merge-test-d675n89j/merged.root
+hadd compression setting for all output: 101
+hadd Source file 1: /tmp/jvelazqu/eec-merge-test-d675n89j/hadd-inputs-0ttb80vb/input00000.root
+hadd Source file 2: /tmp/jvelazqu/eec-merge-test-d675n89j/hadd-inputs-0ttb80vb/input00001.root
+hadd Sources and Target have different compression settings
+hadd merging will be slower
+hadd Target path: /tmp/jvelazqu/eec-merge-test-d675n89j/merged.root:/
+hadd Target path: /tmp/jvelazqu/eec-merge-test-d675n89j/merged.root:/eventQA
+hadd Target path: /tmp/jvelazqu/eec-merge-test-d675n89j/merged.root:/metadataOnly
+ok
+test_configured_veto_map_is_copied_once_and_mismatch_rejected (test_merge_root.RootMergeTest.test_configured_veto_map_is_copied_once_and_mismatch_rejected) ... MANUAL_HADD {"command": ["hadd", "-n", "20", "/tmp/jvelazqu/eec-merge-test-hlbcpv2v/map_merged.root", "@/tmp/jvelazqu/eec-merge-test-hlbcpv2v/hadd-inputs-z4ryo47e/inputs.txt"], "input_count": 2, "original_input_list_sha256": "0d713abb39ad95dd042d7b04eeb0ed0aa96e61234b8bece5eb502be44d08f571", "exclusions": ["JCard", "MergeProvenance", "eventQA/WeightState", "metadataOnly/State", "run3JetQA/configuredJetVetoMap", "InputFiles"], "root_version": "6.34.02"}
+hadd Target file: /tmp/jvelazqu/eec-merge-test-hlbcpv2v/map_merged.root
+hadd compression setting for all output: 101
+hadd Source file 1: /tmp/jvelazqu/eec-merge-test-hlbcpv2v/hadd-inputs-z4ryo47e/input00000.root
+hadd Source file 2: /tmp/jvelazqu/eec-merge-test-hlbcpv2v/hadd-inputs-z4ryo47e/input00001.root
+hadd Sources and Target have different compression settings
+hadd merging will be slower
+hadd Target path: /tmp/jvelazqu/eec-merge-test-hlbcpv2v/map_merged.root:/
+hadd Target path: /tmp/jvelazqu/eec-merge-test-hlbcpv2v/map_merged.root:/eventQA
+hadd Target path: /tmp/jvelazqu/eec-merge-test-hlbcpv2v/map_merged.root:/metadataOnly
+hadd Target path: /tmp/jvelazqu/eec-merge-test-hlbcpv2v/map_merged.root:/run3JetQA
+ok
+test_nonfinite_bins_duplicate_inputs_and_wrong_ledger_totals_rejected (test_merge_root.RootMergeTest.test_nonfinite_bins_duplicate_inputs_and_wrong_ledger_totals_rejected) ... ok
+test_physics_card_and_axis_mismatches_rejected_before_hadd (test_merge_root.RootMergeTest.test_physics_card_and_axis_mismatches_rejected_before_hadd) ... ok
+test_weighted_dense_sparse_and_configuration_survive_real_hadd (test_merge_root.RootMergeTest.test_weighted_dense_sparse_and_configuration_survive_real_hadd) ... MANUAL_HADD {"command": ["hadd", "-n", "20", "/tmp/jvelazqu/eec-merge-test-ldzfozw0/merged.root", "@/tmp/jvelazqu/eec-merge-test-ldzfozw0/hadd-inputs-wifive2l/inputs.txt"], "input_count": 2, "original_input_list_sha256": "7b8ad6fd4d144226efc2a7d9cc2851a2eb77754b8f2ca5d1af738c7c729ba592", "exclusions": ["JCard", "MergeProvenance", "eventQA/WeightState", "metadataOnly/State", "InputFiles"], "root_version": "6.34.02"}
+hadd Target file: /tmp/jvelazqu/eec-merge-test-ldzfozw0/merged.root
+hadd compression setting for all output: 101
+hadd Source file 1: /tmp/jvelazqu/eec-merge-test-ldzfozw0/hadd-inputs-wifive2l/input00000.root
+hadd Source file 2: /tmp/jvelazqu/eec-merge-test-ldzfozw0/hadd-inputs-wifive2l/input00001.root
+hadd Sources and Target have different compression settings
+hadd merging will be slower
+hadd Target path: /tmp/jvelazqu/eec-merge-test-ldzfozw0/merged.root:/
+hadd Target path: /tmp/jvelazqu/eec-merge-test-ldzfozw0/merged.root:/eventQA
+hadd Target path: /tmp/jvelazqu/eec-merge-test-ldzfozw0/merged.root:/metadataOnly
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 23.426s
+
+OK

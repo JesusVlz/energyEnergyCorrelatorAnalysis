@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/eos/user/j/jvelazqu/Foresting/CMSSW_15_0_11/src/HeavyIonsAnalysis/EventAnalysis/plugins/HiGenAnalyzer.cc",
+    "sha256": "fa160269fbacaacce821207edaaff75d4b2bc9cf2602a89cdbaa92e9b9710f59",
+    "bytes": 17064
+  },
+  {
+    "path": "/eos/user/j/jvelazqu/Foresting/CMSSW_15_0_11/src/HeavyIonsAnalysis/EventAnalysis/python/HiGenAnalyzer_cfi.py",
+    "sha256": "544504c24cbc996befce8b65e37c03c6a4d8615aca2848f186b297f9c3a575da",
+    "bytes": 710
+  },
+  {
+    "path": "/eos/user/j/jvelazqu/Foresting/CMSSW_15_0_11/src/HeavyIonsAnalysis/Configuration/python/eecSlimContent_cff.py",
+    "sha256": "f1861c2bead5868c4798c48acd3a842714d488218342a984a1baed4e95923140",
+    "bytes": 4957
+  },
+  {
+    "path": "/eos/user/j/jvelazqu/Foresting/CMSSW_15_0_11/lib/el9_amd64_gcc12/pluginHeavyIonsAnalysisEventAnalysisAuto.so",
+    "sha256": "0598f28072632502032b343f96c4b9f351780956f5deb889e018ea37b1aef834",
+    "bytes": 550584
+  },
+  {
+    "path": "/cvmfs/cms.cern.ch/el9_amd64_gcc12/cms/cmssw/CMSSW_15_0_11/src/PhysicsTools/PatAlgos/plugins/PackedGenParticleSignalProducer.cc",
+    "sha256": "d258c0f00d80f1558aa1ea5d63d136a440941739821239f518497530b3f6ed21",
+    "bytes": 2892
+  }
+]

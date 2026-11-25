@@ -215,6 +215,7 @@ HighForestReader::HighForestReader(const HighForestReader& in) :
   fParticleSubeventVector(in.fParticleSubeventVector)
 {
   // Copy constructor
+  fReadGeneratorParticles = in.fReadGeneratorParticles;
   fRun3PFJetInputs = in.fRun3PFJetInputs;
   fRun3TrackCharge = in.fRun3TrackCharge;
   fRun3JetInputsBound = in.fRun3JetInputsBound;
@@ -260,6 +261,7 @@ HighForestReader& HighForestReader::operator=(const HighForestReader& in){
   if (&in==this) return *this;
   
   ForestReader::operator=(in);
+  fReadGeneratorParticles = in.fReadGeneratorParticles;
   fRun3PFJetInputs = in.fRun3PFJetInputs;
   fRun3TrackCharge = in.fRun3TrackCharge;
   fRun3JetInputsBound = in.fRun3JetInputsBound;
@@ -1299,7 +1301,7 @@ void HighForestReader::GetEvent(Int_t nEvent){
       fnTracks = fTrackPtVector->size();
     }
   }
-  if(fIsMC && fParticleTree){
+  if(fIsMC && fReadGeneratorParticles && fParticleTree){
     fParticleTree->GetEntry(nEvent);
   }
   if(fRun3L1Inputs) fRun3L1Inputs->Read(nEvent,fnJets);
@@ -1485,31 +1487,37 @@ Float_t HighForestReader::GetTrackMVA(Int_t iTrack) const{
 
 // Getter for the number of generator level particles
 Int_t HighForestReader::GetNParticles() const{
+  RequireGeneratorParticleReading();
   return fParticlePtVector->size();
 }
 
 // Getter for generator level particle pT
 Float_t HighForestReader::GetParticlePt(Int_t iParticle) const{
+  RequireGeneratorParticleReading();
   return fParticlePtVector->at(iParticle);
 } 
 
 // Getter for generator level particle phi
 Float_t HighForestReader::GetParticlePhi(Int_t iParticle) const{
+  RequireGeneratorParticleReading();
   return fParticlePhiVector->at(iParticle);
 } 
 
 // Getter for generator level particle eta
 Float_t HighForestReader::GetParticleEta(Int_t iParticle) const{
+  RequireGeneratorParticleReading();
   return fParticleEtaVector->at(iParticle);
 } 
 
 // Getter for generator level particle charge       
 Int_t HighForestReader::GetParticleCharge(Int_t iParticle) const{
+  RequireGeneratorParticleReading();
   return fParticleChargeVector->at(iParticle);
 }
 
 // Getter for generator level particle subevent index
 Int_t HighForestReader::GetParticleSubevent(Int_t iParticle) const{
+  RequireGeneratorParticleReading();
   return fParticleSubeventVector->at(iParticle);
 }
 
@@ -1606,6 +1614,14 @@ Float_t HighForestReader::GetMatchedPhi(Int_t iJet) const{
   if(fJetAxis == 0) return fMatchedJetPhiArray[matchedIndex];
   return fMatchedJetWTAPhiArray[matchedIndex];
   
+}
+
+void HighForestReader::EnableGeneratorParticleReading(Bool_t enabled){
+  if(fHeavyIonTree)
+    throw std::logic_error("HighForestReader: configure generator particle reading before opening the forest");
+  if(!enabled && fReadTrackTree)
+    throw std::invalid_argument("HighForestReader: only jet-only companions may disable generator particles");
+  fReadGeneratorParticles = enabled;
 }
 
 void HighForestReader::EnableRun3JetSelection(Bool_t enabled){

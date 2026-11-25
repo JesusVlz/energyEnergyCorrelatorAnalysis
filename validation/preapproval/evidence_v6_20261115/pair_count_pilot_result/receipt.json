@@ -1,0 +1,13 @@
+{
+  "shape_status": {
+    "OO_candidate.json.gz": "BLOCKED_LITERAL_NORMALIZATION_BOUNDARIES_ABSENT",
+    "pp_candidate.json.gz": "BLOCKED_LITERAL_NORMALIZATION_BOUNDARIES_ABSENT"
+  },
+  "status": "CANDIDATE_DIAGNOSTIC",
+  "exit_code": 0,
+  "artifact_sha256": "a39e8286cd7fe10348118a0c067697066e89a02b2dd6d0a1b3b328625c7f5251",
+  "artifact_bytes": 4465466,
+  "scope": "Nominal OO and pp pilot only; 2x1000 events/system",
+  "qualification": "NOT_QUALIFIED; no map application authorized by this receipt",
+  "utc": "2026-11-15T04:22:12.080584+00:00"
+}

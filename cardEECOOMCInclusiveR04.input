@@ -66,7 +66,7 @@ TrackEfficiencyVariation 0.024 # For tracking uncertainties, vary the efficiency
 JetPtWeight 0 # In MC: 0 = Do not weight jet pT. 1 = Weight jet pT. 2 = Weight only true jet pT for response matrices.
 
 # Flags for residual correction method
-DisableTrackPairEfficiencyCorrection 1 # No validated Run-3 pair payload installed
+DisableTrackPairEfficiencyCorrection 0
 
 # Cuts for event selection
 ZVertexCut 15       # Maximum vz value for accepted tracks
@@ -88,7 +88,7 @@ MinJetPtUnfoldingReco 20 # Candidate migration guard; validate before response p
 MinJetPtUnfoldingTruth 10 # Candidate migration guard; validate before response production
 
 # Binning for THnSparses
-CentralityBinEdges -1 100 # Broad ordinary OO output interval; real event activity retained
+CentralityBinEdges 0 30 50 90
 TrackPtBinEdges     0.7 1 2 3 4 8 12 300         # Track pT binning
 PtHatBinEdges       0 30 50 80 120 170 220 280 370 460  # pT hat binning
 
@@ -117,3 +117,4 @@ MinPairTrackPt 2 # Strict EEC pair threshold; track reader/QA input remains 0.5 
 MixingFileList mixingFileList/OO2025_MC_pool_REQUIRED.txt # Supply/validate independent compatible pool before execution
 FirstUnfoldedJetPtBin 0 # Standard output starts at 40 GeV
 LastUnfoldedJetPtBin 2 # Standard output ends at 160 GeV; response guards retained
+Run3TrackPairCorrectionFile trackCorrectionTables/OO2025/pair/20261120/Nominal/trackPairEfficiencyCorrection_OO_run3-an751-v6-32dr-lowpt.root

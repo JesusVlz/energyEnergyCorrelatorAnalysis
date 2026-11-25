@@ -1,0 +1,368 @@
+
+Processing plotting/plotRun3TrackingTables.C("/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/trackCorrectionTables/OO2025/Eff_OO_2025_Hijing_MB_Centrality_fromHihfpf_NoPU_3D_Nominal_Official_18Nov2025.root","/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/figures/OO_pp_MC_fullReview_20261116/trackingTables/OO/Nominal","OO","Nominal")...
+Info in <TCanvas::Print>: png file /eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/figures/OO_pp_MC_fullReview_20261116/trackingTables/OO/Nominal/OO_Nominal_Eff_hiBin0_20.png has been created
+Info in <TCanvas::Print>: pdf file /eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/figures/OO_pp_MC_fullReview_20261116/trackingTables/OO/Nominal/OO_Nominal_Eff_hiBin0_20.pdf has been created
+
+ *** Break *** segmentation violation
+
+
+
+===========================================================
+There was a crash.
+This is the entire stack trace of all threads:
+===========================================================
+
+Thread 15 (Thread 0x7fb237487640 (LWP 2158154) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x67cd110, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x6832b80) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 14 (Thread 0x7fb236c86640 (LWP 2158155) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x6790c40, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x6791af0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 13 (Thread 0x7fb236485640 (LWP 2158156) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x679a6b0, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x67bed50) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 12 (Thread 0x7fb235c84640 (LWP 2158157) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x67c1610, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x67bedb0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 11 (Thread 0x7fb235483640 (LWP 2158159) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x6754480, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x67bede0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 10 (Thread 0x7fb234c82640 (LWP 2158160) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x67de9d0, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x681e380) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 9 (Thread 0x7fb234481640 (LWP 2158161) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x67deb60, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x6795f80) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 8 (Thread 0x7fb233c80640 (LWP 2158162) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x6795fb0, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x68300d0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 7 (Thread 0x7fb23347f640 (LWP 2158163) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x6830100, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x678ab70) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 6 (Thread 0x7fb232c7e640 (LWP 2158164) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x678aba0, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x678c4c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 5 (Thread 0x7fb23247d640 (LWP 2158165) "root.exe"):
+#0  0x00007fb253cd5ae5 in clock_nanosleep
+GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007fb253cda597 in nanosleep () from /lib64/libc.so.6
+#2  0x00007fb237b33dc8 in XrdSysTimer::Wait (mills=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysTimer.cc:239
+#3  0x00007fb237906da6 in XrdCl::TaskManager::RunTasks (this=0x6799500) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClTaskManager.cc:246
+#4  0x00007fb237906ea9 in RunRunnerThread (arg=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClTaskManager.cc:38
+#5  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#6  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 4 (Thread 0x7fb231c7c640 (LWP 2158166) "root.exe"):
+#0  0x00007fb253c8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fb253c93668 in __new_sem_wait_slow64.constprop.0 () from /lib64/libc.so.6
+#2  0x00007fb2379883c6 in XrdSysSemaphore::Wait (this=0x66d1a10) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.hh:509
+#3  XrdCl::SyncQueue<XrdCl::JobManager::JobHelper>::Get (this=0x6801528) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClSyncQueue.hh:66
+#4  XrdCl::JobManager::RunJobs (this=0x6801510) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClJobManager.cc:151
+#5  0x00007fb237988479 in RunRunnerThread (arg=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClJobManager.cc:34
+#6  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#7  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 3 (Thread 0x7fb23147b640 (LWP 2158167) "root.exe"):
+#0  0x00007fb253c8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fb253c93668 in __new_sem_wait_slow64.constprop.0 () from /lib64/libc.so.6
+#2  0x00007fb2379883c6 in XrdSysSemaphore::Wait (this=0x66d1a10) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.hh:509
+#3  XrdCl::SyncQueue<XrdCl::JobManager::JobHelper>::Get (this=0x6801528) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClSyncQueue.hh:66
+#4  XrdCl::JobManager::RunJobs (this=0x6801510) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClJobManager.cc:151
+#5  0x00007fb237988479 in RunRunnerThread (arg=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClJobManager.cc:34
+#6  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#7  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 2 (Thread 0x7fb230c7a640 (LWP 2158168) "root.exe"):
+#0  0x00007fb253c8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fb253c93668 in __new_sem_wait_slow64.constprop.0 () from /lib64/libc.so.6
+#2  0x00007fb2379883c6 in XrdSysSemaphore::Wait (this=0x66d1a10) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.hh:509
+#3  XrdCl::SyncQueue<XrdCl::JobManager::JobHelper>::Get (this=0x6801528) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClSyncQueue.hh:66
+#4  XrdCl::JobManager::RunJobs (this=0x6801510) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClJobManager.cc:151
+#5  0x00007fb237988479 in RunRunnerThread (arg=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClJobManager.cc:34
+#6  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#7  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 1 (Thread 0x7fb2549e0a80 (LWP 2157646) "root.exe"):
+#0  0x00007fb253cda34f in wait4 () from /lib64/libc.so.6
+#1  0x00007fb253c4f383 in do_system () from /lib64/libc.so.6
+#2  0x00007fb25471611b in TUnixSystem::StackTrace() () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#3  0x00007fb254715ad4 in TUnixSystem::DispatchSignals(ESignals) () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#4  <signal handler called>
+#5  0x00007fb253dfbd00 in main_arena () from /lib64/libc.so.6
+#6  0x00007fb2549a3ed6 in ?? ()
+#7  0x0000000000000002 in ?? ()
+#8  0x00000000037aba90 in ?? ()
+#9  0x000000000550f610 in ?? ()
+#10 0x00007fb254b2f000 in ?? ()
+#11 0x00007ffd90bffa70 in ?? ()
+#12 0x00007fb253c9b745 in free () from /lib64/libc.so.6
+#13 0x00007fb2549a2a24 in ?? ()
+#14 0x00000000068fadb0 in ?? ()
+#15 0x00007fb2531da5d8 in vtable for TFile () from /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/lib/libRIO.so
+#16 0x0200802100000001 in ?? ()
+#17 0x00007fb254943048 in vtable for TString () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#18 0x0000009d000000a1 in ?? ()
+#19 0x000000000630afd0 in ?? ()
+#20 0x00007fb254943048 in vtable for TString () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#21 0x0000000000000000 in ?? ()
+===========================================================
+
+
+The lines below might hint at the cause of the crash. If you see question
+marks as part of the stack trace, try to recompile with debugging information
+enabled and export CLING_DEBUG=1 environment variable before running.
+You may get help by asking at the ROOT forum https://root.cern/forum
+preferably using the command (.forum bug) in the ROOT prompt.
+Only if you are really convinced it is a bug in ROOT then please submit a
+report at https://root.cern/bugs or (preferably) using the command (.gh bug) in
+the ROOT prompt. Please post the ENTIRE stack trace
+from above as an attachment in addition to anything else
+that might help us fixing this issue.
+===========================================================
+#5  0x00007fb253dfbd00 in main_arena () from /lib64/libc.so.6
+#6  0x00007fb2549a3ed6 in ?? ()
+#7  0x0000000000000002 in ?? ()
+#8  0x00000000037aba90 in ?? ()
+#9  0x000000000550f610 in ?? ()
+#10 0x00007fb254b2f000 in ?? ()
+#11 0x00007ffd90bffa70 in ?? ()
+#12 0x00007fb253c9b745 in free () from /lib64/libc.so.6
+#13 0x00007fb2549a2a24 in ?? ()
+#14 0x00000000068fadb0 in ?? ()
+#15 0x00007fb2531da5d8 in vtable for TFile () from /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/lib/libRIO.so
+#16 0x0200802100000001 in ?? ()
+#17 0x00007fb254943048 in vtable for TString () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#18 0x0000009d000000a1 in ?? ()
+#19 0x000000000630afd0 in ?? ()
+#20 0x00007fb254943048 in vtable for TString () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#21 0x0000000000000000 in ?? ()
+===========================================================
+
+
+
+ *** Break *** segmentation violation
+
+
+
+===========================================================
+There was a crash.
+This is the entire stack trace of all threads:
+===========================================================
+
+Thread 15 (Thread 0x7fb237487640 (LWP 2158154) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x67cd110, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x6832b80) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 14 (Thread 0x7fb236c86640 (LWP 2158155) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x6790c40, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x6791af0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 13 (Thread 0x7fb236485640 (LWP 2158156) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x679a6b0, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x67bed50) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 12 (Thread 0x7fb235c84640 (LWP 2158157) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x67c1610, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x67bedb0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 11 (Thread 0x7fb235483640 (LWP 2158159) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x6754480, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x67bede0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 10 (Thread 0x7fb234c82640 (LWP 2158160) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x67de9d0, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x681e380) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 9 (Thread 0x7fb234481640 (LWP 2158161) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x67deb60, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x6795f80) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 8 (Thread 0x7fb233c80640 (LWP 2158162) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x6795fb0, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x68300d0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 7 (Thread 0x7fb23347f640 (LWP 2158163) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x6830100, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x678ab70) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 6 (Thread 0x7fb232c7e640 (LWP 2158164) "root.exe"):
+#0  0x00007fb253d0fd4e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007fb237b2e3aa in XrdSys::IOEvents::PollE::Begin (this=0x678aba0, syncsem=<optimized out>, retcode=<optimized out>, eTxt=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEventsPollE.icc:211
+#2  0x00007fb237b2a53d in XrdSys::IOEvents::BootStrap::Start (parg=0x7ffd90bfd2c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysIOEvents.cc:149
+#3  0x00007fb237b334d7 in XrdSysThread_Xeq (myargs=0x678c4c0) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.cc:86
+#4  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 5 (Thread 0x7fb23247d640 (LWP 2158165) "root.exe"):
+#0  0x00007fb253cd5ae5 in clock_nanosleep
+GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007fb253cda597 in nanosleep () from /lib64/libc.so.6
+#2  0x00007fb237b33dc8 in XrdSysTimer::Wait (mills=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysTimer.cc:239
+#3  0x00007fb237906da6 in XrdCl::TaskManager::RunTasks (this=0x6799500) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClTaskManager.cc:246
+#4  0x00007fb237906ea9 in RunRunnerThread (arg=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClTaskManager.cc:38
+#5  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#6  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 4 (Thread 0x7fb231c7c640 (LWP 2158166) "root.exe"):
+#0  0x00007fb253c8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fb253c93668 in __new_sem_wait_slow64.constprop.0 () from /lib64/libc.so.6
+#2  0x00007fb2379883c6 in XrdSysSemaphore::Wait (this=0x66d1a10) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.hh:509
+#3  XrdCl::SyncQueue<XrdCl::JobManager::JobHelper>::Get (this=0x6801528) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClSyncQueue.hh:66
+#4  XrdCl::JobManager::RunJobs (this=0x6801510) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClJobManager.cc:151
+#5  0x00007fb237988479 in RunRunnerThread (arg=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClJobManager.cc:34
+#6  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#7  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 3 (Thread 0x7fb23147b640 (LWP 2158167) "root.exe"):
+#0  0x00007fb253c8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fb253c93668 in __new_sem_wait_slow64.constprop.0 () from /lib64/libc.so.6
+#2  0x00007fb2379883c6 in XrdSysSemaphore::Wait (this=0x66d1a10) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.hh:509
+#3  XrdCl::SyncQueue<XrdCl::JobManager::JobHelper>::Get (this=0x6801528) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClSyncQueue.hh:66
+#4  XrdCl::JobManager::RunJobs (this=0x6801510) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClJobManager.cc:151
+#5  0x00007fb237988479 in RunRunnerThread (arg=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClJobManager.cc:34
+#6  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#7  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 2 (Thread 0x7fb230c7a640 (LWP 2158168) "root.exe"):
+#0  0x00007fb253c8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fb253c93668 in __new_sem_wait_slow64.constprop.0 () from /lib64/libc.so.6
+#2  0x00007fb2379883c6 in XrdSysSemaphore::Wait (this=0x66d1a10) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdSys/XrdSysPthread.hh:509
+#3  XrdCl::SyncQueue<XrdCl::JobManager::JobHelper>::Get (this=0x6801528) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClSyncQueue.hh:66
+#4  XrdCl::JobManager::RunJobs (this=0x6801510) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClJobManager.cc:151
+#5  0x00007fb237988479 in RunRunnerThread (arg=<optimized out>) at /build/jenkins/workspace/lcg_release_pipeline/build/externals/xrootd-5.7.3/src/xrootd/5.7.3/src/XrdCl/XrdClJobManager.cc:34
+#6  0x00007fb253c8b529 in start_thread () from /lib64/libc.so.6
+#7  0x00007fb253d10710 in clone3 () from /lib64/libc.so.6
+
+Thread 1 (Thread 0x7fb2549e0a80 (LWP 2157646) "root.exe"):
+#0  0x00007fb253cda34f in wait4 () from /lib64/libc.so.6
+#1  0x00007fb253c4f383 in do_system () from /lib64/libc.so.6
+#2  0x00007fb25471611b in TUnixSystem::StackTrace() () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#3  0x00007fb254715ad4 in TUnixSystem::DispatchSignals(ESignals) () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#4  <signal handler called>
+#5  0x00007fb2545c12d3 in TDirectory::RegisterContext(TDirectory::TContext*) () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#6  0x00007fb2545c1365 in TDirectory::TContext::RegisterCurrentDirectory() () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#7  0x00007fb252f258a8 in TDirectoryFile::Save() () from /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/lib/libRIO.so
+#8  0x00007fb252f2579c in TDirectoryFile::Close(char const*) () from /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/lib/libRIO.so
+#9  0x00007fb252f459d6 in TFile::Close(char const*) () from /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/lib/libRIO.so
+#10 0x00007fb24c2fbb79 in TNetXNGFile::Close(char const*) () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/lib/libNetxNG.so
+#11 0x00007fb2545f72e0 in TROOT::CloseFiles() () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#12 0x00007fb2545f7fc0 in TROOT::EndOfProcessCleanups() () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#13 0x00007fb25470d7af in TUnixSystem::Exit(int, bool) () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#14 0x00007fb2545a162f in TApplication::Terminate(int) () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#15 0x00007fb254b623cb in TRint::Run(bool) () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libRint.so
+#16 0x00000000004011bd in main ()
+===========================================================
+
+
+The lines below might hint at the cause of the crash. If you see question
+marks as part of the stack trace, try to recompile with debugging information
+enabled and export CLING_DEBUG=1 environment variable before running.
+You may get help by asking at the ROOT forum https://root.cern/forum
+preferably using the command (.forum bug) in the ROOT prompt.
+Only if you are really convinced it is a bug in ROOT then please submit a
+report at https://root.cern/bugs or (preferably) using the command (.gh bug) in
+the ROOT prompt. Please post the ENTIRE stack trace
+from above as an attachment in addition to anything else
+that might help us fixing this issue.
+===========================================================
+#5  0x00007fb2545c12d3 in TDirectory::RegisterContext(TDirectory::TContext*) () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#6  0x00007fb2545c1365 in TDirectory::TContext::RegisterCurrentDirectory() () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#7  0x00007fb252f258a8 in TDirectoryFile::Save() () from /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/lib/libRIO.so
+#8  0x00007fb252f2579c in TDirectoryFile::Close(char const*) () from /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/lib/libRIO.so
+#9  0x00007fb252f459d6 in TFile::Close(char const*) () from /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/lib/libRIO.so
+#10 0x00007fb24c2fbb79 in TNetXNGFile::Close(char const*) () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/lib/libNetxNG.so
+#11 0x00007fb2545f72e0 in TROOT::CloseFiles() () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#12 0x00007fb2545f7fc0 in TROOT::EndOfProcessCleanups() () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#13 0x00007fb25470d7af in TUnixSystem::Exit(int, bool) () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#14 0x00007fb2545a162f in TApplication::Terminate(int) () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libCore.so
+#15 0x00007fb254b623cb in TRint::Run(bool) () from /cvmfs/sft.cern.ch/lcg/releases/ROOT/6.34.02-18eb6/x86_64-el9-gcc13-opt/bin/../lib/libRint.so
+#16 0x00000000004011bd in main ()
+===========================================================
+
+

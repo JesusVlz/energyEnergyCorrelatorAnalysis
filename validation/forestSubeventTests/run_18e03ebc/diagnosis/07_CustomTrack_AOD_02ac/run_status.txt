@@ -1,0 +1,6 @@
+Pending workflow updated to forest_AOD_run3_MC.py.
+AODPAT and HiForest run in one cmsRun with genProcess=SIM.
+The accepted tape recall and deadline are preserved.
+Live status: pipeline_status.json
+Run worker: run_when_staged_aod.py
+The v7 AOD validation report is ../../aod_config_validation/validation_summary.txt.

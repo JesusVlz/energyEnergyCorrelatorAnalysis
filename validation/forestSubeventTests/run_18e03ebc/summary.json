@@ -1,0 +1,236 @@
+{
+  "source_config": "/eos/user/j/jvelazqu/Foresting/CMSSW_15_0_11/src/HeavyIonsAnalysis/Configuration/forest_miniAOD_run3_MC.py",
+  "source_sha256": "e637f95d4a3b8a5bdd131b9167beaca47382ff812fc66407219a6a51fc91db2b",
+  "source_unchanged": true,
+  "requested_events_per_input": 500,
+  "selection": {
+    "stable_only": true,
+    "charged_only": true,
+    "pt_min_GeV": 0.5,
+    "abs_eta_max": 2.5
+  },
+  "sube_semantics": {
+    "-999": "packedGenParticlesSignal view unavailable",
+    "0": "member of packedGenParticlesSignal",
+    "1": "not a member of valid packedGenParticlesSignal"
+  },
+  "results": [
+    {
+      "label": "01_v7_QCD",
+      "input": "/store/mc/HINOOSpring25MiniAOD/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/MINIAODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/d1f329d4-2107-47e4-a6ee-c7e5fd7e8c9c.root",
+      "config": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/01_v7_QCD/test_cfg.py",
+      "directory": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/01_v7_QCD",
+      "output": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/01_v7_QCD/forest.root",
+      "status": "COMPLETE",
+      "started_utc": "2026-11-16T01:07:19.201592+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 108.91,
+      "framework_errors": [],
+      "events_read": 500,
+      "root_bytes": 2623726,
+      "readable_root": true,
+      "has_gen_tree": true,
+      "branches": [
+        "pt",
+        "eta",
+        "phi",
+        "chg",
+        "sube"
+      ],
+      "gen_tree_entries": 500,
+      "has_sube": true,
+      "sube_particle_counts": {
+        "0": 14989,
+        "1": 42277
+      },
+      "events_containing_sube": {
+        "0": 500,
+        "1": 486
+      },
+      "events_with_signal_and_background": 486,
+      "events_without_stored_particles": 0,
+      "vector_length_errors": [],
+      "stored_particles": 57266,
+      "conclusion": "SIGNAL_AND_NON_SIGNAL_LABELS_OBSERVED",
+      "tree_entries": {
+        "hiEvtAnalyzer/HiTree": 500,
+        "PbPbTracks/trackTree": 500,
+        "akCs4PFJetAnalyzer/t": 500,
+        "akCs8PFJetAnalyzer/t": 500,
+        "skimanalysis/HltTree": 500
+      }
+    },
+    {
+      "label": "02_NoPU_00d79",
+      "input": "/store/mc/HINOOSpring25MiniAOD/Dijet_pThat-15to1200_TuneCP5_5p36TeV_pythia8/MINIAODSIM/NoPU_150X_mcRun3_2025_forOO_realistic_v9-v1/2520000/00d79cc8-0102-4a3e-8693-11fd2eabc383.root",
+      "config": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/02_NoPU_00d79/test_cfg.py",
+      "directory": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/02_NoPU_00d79",
+      "output": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/02_NoPU_00d79/forest.root",
+      "status": "COMPLETE",
+      "started_utc": "2026-11-16T01:07:19.201988+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 83.55,
+      "framework_errors": [],
+      "events_read": 500,
+      "root_bytes": 1534135,
+      "readable_root": true,
+      "has_gen_tree": true,
+      "branches": [
+        "pt",
+        "eta",
+        "phi",
+        "chg",
+        "sube"
+      ],
+      "gen_tree_entries": 500,
+      "has_sube": true,
+      "sube_particle_counts": {
+        "0": 23758
+      },
+      "events_containing_sube": {
+        "0": 500
+      },
+      "events_with_signal_and_background": 0,
+      "events_without_stored_particles": 0,
+      "vector_length_errors": [],
+      "stored_particles": 23758,
+      "conclusion": "SIGNAL_ONLY_IN_TESTED_PARTICLES",
+      "tree_entries": {
+        "hiEvtAnalyzer/HiTree": 500,
+        "PbPbTracks/trackTree": 500,
+        "akCs4PFJetAnalyzer/t": 500,
+        "akCs8PFJetAnalyzer/t": 500,
+        "skimanalysis/HltTree": 500
+      }
+    },
+    {
+      "label": "03_CustomTrack_021d",
+      "input": "/store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/021d35a4-19c3-433d-b276-d69f30aef036.root",
+      "config": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/03_CustomTrack_021d/test_cfg.py",
+      "directory": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/03_CustomTrack_021d",
+      "output": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/03_CustomTrack_021d/forest.root",
+      "status": "COMPLETE",
+      "started_utc": "2026-11-16T01:08:42.758849+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 97.13,
+      "framework_errors": [],
+      "events_read": 500,
+      "root_bytes": 2987347,
+      "readable_root": true,
+      "has_gen_tree": true,
+      "branches": [
+        "pt",
+        "eta",
+        "phi",
+        "chg",
+        "sube"
+      ],
+      "gen_tree_entries": 500,
+      "has_sube": true,
+      "sube_particle_counts": {
+        "0": 24241
+      },
+      "events_containing_sube": {
+        "0": 500
+      },
+      "events_with_signal_and_background": 0,
+      "events_without_stored_particles": 0,
+      "vector_length_errors": [],
+      "stored_particles": 24241,
+      "conclusion": "SIGNAL_ONLY_IN_TESTED_PARTICLES",
+      "tree_entries": {
+        "hiEvtAnalyzer/HiTree": 500,
+        "PbPbTracks/trackTree": 500,
+        "akCs4PFJetAnalyzer/t": 500,
+        "akCs8PFJetAnalyzer/t": 500,
+        "skimanalysis/HltTree": 500
+      }
+    },
+    {
+      "label": "04_NoPU_01c9",
+      "input": "/store/mc/HINOOSpring25MiniAOD/Dijet_pThat-15to1200_TuneCP5_5p36TeV_pythia8/MINIAODSIM/NoPU_150X_mcRun3_2025_forOO_realistic_v9-v1/2520000/01c9cd33-f34f-46d4-b621-22bebb3daeb5.root",
+      "config": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/04_NoPU_01c9/test_cfg.py",
+      "directory": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/04_NoPU_01c9",
+      "output": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/04_NoPU_01c9/forest.root",
+      "status": "COMPLETE",
+      "started_utc": "2026-11-16T01:09:08.130043+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 62.52,
+      "framework_errors": [],
+      "events_read": 500,
+      "root_bytes": 1559950,
+      "readable_root": true,
+      "has_gen_tree": true,
+      "branches": [
+        "pt",
+        "eta",
+        "phi",
+        "chg",
+        "sube"
+      ],
+      "gen_tree_entries": 500,
+      "has_sube": true,
+      "sube_particle_counts": {
+        "0": 24451
+      },
+      "events_containing_sube": {
+        "0": 500
+      },
+      "events_with_signal_and_background": 0,
+      "events_without_stored_particles": 0,
+      "vector_length_errors": [],
+      "stored_particles": 24451,
+      "conclusion": "SIGNAL_ONLY_IN_TESTED_PARTICLES",
+      "tree_entries": {
+        "hiEvtAnalyzer/HiTree": 500,
+        "PbPbTracks/trackTree": 500,
+        "akCs4PFJetAnalyzer/t": 500,
+        "akCs8PFJetAnalyzer/t": 500,
+        "skimanalysis/HltTree": 500
+      }
+    },
+    {
+      "label": "05_CustomTrack_0452",
+      "input": "/store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/04520b9c-e3e6-4da1-8046-f3db5f6b324b.root",
+      "config": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/05_CustomTrack_0452/test_cfg.py",
+      "directory": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/05_CustomTrack_0452",
+      "output": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/05_CustomTrack_0452/forest.root",
+      "status": "COMPLETE",
+      "started_utc": "2026-11-16T01:10:10.659608+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 92.36,
+      "framework_errors": [],
+      "events_read": 500,
+      "root_bytes": 2795796,
+      "readable_root": true,
+      "has_gen_tree": true,
+      "branches": [
+        "pt",
+        "eta",
+        "phi",
+        "chg",
+        "sube"
+      ],
+      "gen_tree_entries": 500,
+      "has_sube": true,
+      "sube_particle_counts": {
+        "0": 24109
+      },
+      "events_containing_sube": {
+        "0": 500
+      },
+      "events_with_signal_and_background": 0,
+      "events_without_stored_particles": 0,
+      "vector_length_errors": [],
+      "stored_particles": 24109,
+      "conclusion": "SIGNAL_ONLY_IN_TESTED_PARTICLES",
+      "tree_entries": {
+        "hiEvtAnalyzer/HiTree": 500,
+        "PbPbTracks/trackTree": 500,
+        "akCs4PFJetAnalyzer/t": 500,
+        "akCs8PFJetAnalyzer/t": 500,
+        "skimanalysis/HltTree": 500
+      }
+    }
+  ]
+}

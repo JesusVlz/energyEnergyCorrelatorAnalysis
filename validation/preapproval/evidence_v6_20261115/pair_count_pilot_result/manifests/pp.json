@@ -1,0 +1,52 @@
+{
+  "profile": "preapproval-v6",
+  "tasks": [
+    {
+      "system": "pp",
+      "input": "/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root",
+      "file_index": 1,
+      "sample_namespace": "ppRef2024_Pythia_QCD_2GeV_constit_cut_260926",
+      "entry_limit": 1000,
+      "input_identity": {
+        "index": 1,
+        "path": "/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root",
+        "url": "root://eosuser.cern.ch//eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root",
+        "stem": "HiForestMiniAOD_MC_1",
+        "size_bytes": 338874005,
+        "mtime_ns": 1792731614940370000,
+        "mtime_utc": "2026-10-23T05:00:14.940370+00:00"
+      },
+      "preparation_version": "preapproval-v6",
+      "native_export_sha256": {
+        "jsonl": "0760a7233f8ebdd58223fa930fa556c9cba8141646f9163d06a8ce6bcc84d7a6",
+        "metadata": "cd2209d1df7b38e7744d56ffbebe199c691a6a9b5ae91517e6c59666b372e3e9",
+        "raw_ledger": "e12208842fb0d4148e3cf0c696a3ea16fd21df87675dbda606b6c029f5739f75"
+      },
+      "scope": "BOUNDED_PILOT_ONLY_NOT_PRODUCTION"
+    },
+    {
+      "system": "pp",
+      "input": "/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_2.root",
+      "file_index": 2,
+      "sample_namespace": "ppRef2024_Pythia_QCD_2GeV_constit_cut_260926",
+      "entry_limit": 1000,
+      "input_identity": {
+        "index": 2,
+        "path": "/eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_2.root",
+        "url": "root://eosuser.cern.ch//eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_2.root",
+        "stem": "HiForestMiniAOD_MC_2",
+        "size_bytes": 338493814,
+        "mtime_ns": 1792731307600193000,
+        "mtime_utc": "2026-10-23T04:55:07.600193+00:00"
+      },
+      "preparation_version": "preapproval-v6",
+      "native_export_sha256": {
+        "jsonl": "6c96c60511a2dda89a423dad2251d9a39f69049b810892f93c44c9afb5e21358",
+        "metadata": "f34af9665d2580eb765aaf8a5b16c6fe8eb688d76adea203ad6a690133e61ff9",
+        "raw_ledger": "95d56434927070303264b5268cc2f30cf4632a6daf1b1dc2c78572d7472477da"
+      },
+      "scope": "BOUNDED_PILOT_ONLY_NOT_PRODUCTION"
+    }
+  ],
+  "scope": "First two frozen inputs, first 1000 events each; candidate diagnostic only"
+}

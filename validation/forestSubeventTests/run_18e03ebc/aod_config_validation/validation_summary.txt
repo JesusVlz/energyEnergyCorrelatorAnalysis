@@ -1,0 +1,24 @@
+AOD forest configuration validation: PASS
+Configuration: /eos/user/j/jvelazqu/Foresting/CMSSW_15_0_11/src/HeavyIonsAnalysis/Configuration/forest_AOD_run3_MC.py
+Configuration SHA256: 4c94cd3b98efc499519fb8b1a900a243d7c2aa23ba7ba2b84d91d0095cca1e13
+Runtime: Foresting CMSSW_15_0_11
+Era: Run3_2025_OXY
+Global tag: 150X_mcRun3_2025_forOO_realistic_v9
+Truth source: genParticles::SIM
+Input: root://cmsxrootd-site.fnal.gov//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root
+Output: /eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/aod_config_validation/forest_500.root
+
+cmsRun: exit 0; 500 events read; no FrameworkError entries.
+All seven EEC forest trees have 500 entries, with matching event IDs.
+Selected generator particles: sube=0: 15280; sube=1: 42659.
+Events with background particles: 490 / 500.
+Stored tracks: 65016; R4 jets: 297; R8 jets: 504.
+Independent particle comparison: PASS, zero unmatched particles/events after standard packing.
+Comparison covers exact float32 pt/eta/phi, charge, and binary collisionId.
+Two signal particles cross the |eta|=2.5 boundary due to normal packing precision.
+The reference checker applies the producer's strict abs(y)<6 selection, including rejection of NaN rapidity.
+
+The parent AODPAT process prepares required packed products in memory. No intermediate MiniAOD file is written.
+All active forest analyzer/jet configurations match the original; jet settings are explicitly pinned across the era change.
+The original MiniAOD configuration was not edited.
+The requested CustomTrack AOD input is a separate file and remains subject to tape staging; this test used the accessible v7 AOD input above.

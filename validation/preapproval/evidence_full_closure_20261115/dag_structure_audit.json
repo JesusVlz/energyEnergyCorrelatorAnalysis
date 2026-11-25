@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "production_nodes": 834,
+  "downstream_nodes": 3,
+  "complete_parent_counts": [
+    167,
+    167,
+    500
+  ],
+  "unique_attempts": 834,
+  "max_jobs": 8,
+  "post_limit": 1,
+  "no_automatic_retries": true,
+  "dag_directory": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/full_dag_v4",
+  "balanced_submission_priority": "descending -shard across all three configurations",
+  "complete_parser_validation": "PASS: 837 nodes; installed DAGMan DumpRescue"
+}

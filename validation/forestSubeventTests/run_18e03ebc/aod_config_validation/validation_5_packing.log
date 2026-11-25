@@ -1,0 +1,36 @@
+{
+  "input": "/tmp/jvelazqu/eec_validation_aod_v7_5events.root",
+  "forest": "forest_numEvent5.root",
+  "gen_process": "SIM",
+  "events_checked": 5,
+  "tree_entries": {
+    "HiGenParticleAna/hi": 5,
+    "hiEvtAnalyzer/HiTree": 5,
+    "PbPbTracks/trackTree": 5,
+    "akCs4PFJetAnalyzer/t": 5,
+    "akCs8PFJetAnalyzer/t": 5,
+    "skimanalysis/HltTree": 5,
+    "ggHiNtuplizer/EventTree": 5
+  },
+  "input_selected_particle_counts": {
+    "0": 98,
+    "1": 476
+  },
+  "packed_input_selected_particle_counts": {
+    "0": 98,
+    "1": 476
+  },
+  "selection_boundary_migrations": [],
+  "particle_comparison": "Exact float32 pt/eta/phi, charge, and binary collisionId after CMSSW PackedGenParticle construction",
+  "forest_particle_counts": {
+    "0": 98,
+    "1": 476
+  },
+  "events_with_background": 5,
+  "stored_tracks": 636,
+  "stored_jets_by_radius": {
+    "4": 2,
+    "8": 3
+  },
+  "event_or_truth_mismatches": []
+}

@@ -1,0 +1,7 @@
+
+
+-- Schedd: bigbird28.cern.ch : <188.185.125.71:9618?... @ 11/16/26 03:56:33
+Total for query: 0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 0 suspended 
+Total for jvelazqu@cern.ch: 439 jobs; 0 completed, 0 removed, 4 idle, 435 running, 0 held, 0 suspended 
+Total for all users: 96316 jobs; 47245 completed, 0 removed, 39258 idle, 9656 running, 157 held, 0 suspended
+

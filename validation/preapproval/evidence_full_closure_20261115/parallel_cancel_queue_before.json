@@ -1,0 +1,62 @@
+[
+  {
+    "ClusterId": 9720109,
+    "EECFullClosureDAG": "8f1647757d624062be8c8482b695379b",
+    "JobStatus": 2,
+    "JobUniverse": 7,
+    "Owner": "jvelazqu",
+    "ProcId": 0
+  },
+  {
+    "ClusterId": 9720381,
+    "DAGManJobId": 9720109,
+    "EECFullClosureDAG": "8f1647757d624062be8c8482b695379b",
+    "EECRun3Campaign": "45e8a294e5b5d0ef",
+    "EECRun3Card": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID",
+    "EECRun3Shard": 12,
+    "JobStatus": 2,
+    "JobUniverse": 5,
+    "Owner": "jvelazqu",
+    "ProcId": 0
+  },
+  {
+    "ClusterId": 9722041,
+    "DAGManJobId": 9720109,
+    "EECFullClosureDAG": "8f1647757d624062be8c8482b695379b",
+    "EECRun3Campaign": "45e8a294e5b5d0ef",
+    "EECRun3Card": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID",
+    "EECRun3Shard": 14,
+    "JobStatus": 2,
+    "JobUniverse": 5,
+    "Owner": "jvelazqu",
+    "ProcId": 0
+  },
+  {
+    "ClusterId": 9723442,
+    "DAGManJobId": 9720109,
+    "EECFullClosureDAG": "8f1647757d624062be8c8482b695379b",
+    "EECRun3Campaign": "45e8a294e5b5d0ef",
+    "EECRun3Card": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID",
+    "EECRun3Shard": 15,
+    "JobStatus": 2,
+    "JobUniverse": 5,
+    "Owner": "jvelazqu",
+    "ProcId": 0
+  },
+  {
+    "ClusterId": 9723708,
+    "EECFullClosureDAG": "6bfea41cf9504ad0bebf9725723154dc",
+    "JobStatus": 2,
+    "JobUniverse": 7,
+    "Owner": "jvelazqu",
+    "ProcId": 0
+  },
+  {
+    "ClusterId": 9723718,
+    "HoldReason": "Transfer output files failure at execution point slot1_4@b9g03p4133.cern.ch while sending files to access point bigbird28. Details: 1 total failures: first failure: reading from file /pool/condor/dir_1041975/reuse_result.json: (errno 2) No such file or directory",
+    "JobStatus": 5,
+    "JobUniverse": 5,
+    "Owner": "jvelazqu",
+    "ProcId": 0
+  }
+]

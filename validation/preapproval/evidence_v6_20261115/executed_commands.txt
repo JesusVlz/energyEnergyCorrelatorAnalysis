@@ -1,0 +1,40 @@
+Executed command sources and exact reproductions
+
+Native source/archive build and software fixtures:
+  validation/preapproval/checkSoftware.sh
+  The two immutable producer archives contain the executed script and software_evidence/*.log.
+  The source/configuration SHA256 identifiers are in campaign_status.json.
+
+Exact submitted native-job commands, including earlier failed attempts:
+  /afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_v4/v6_submissions.json
+  /afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_pairs_v5/v6_submissions.json
+  Read each command array and previous_attempts; do not replay an existing attempt.
+
+Auxiliary Condor jobs actually submitted:
+  condor_submit -terse /afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_v4/response_scan_pilot_01/scan.sub
+  condor_submit -terse /afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_pairs_v5/pair_count_pilot_01/count.sub
+  condor_submit -terse /afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_pairs_v5/pair_count_pilot_02/count.sub
+  These were run under the owning campaign lock after the active-slot check. Do not resubmit them.
+  Payload prepare scripts and receipts retain commands, hashes and actual IDs.
+
+QA figure commands:
+  bash validation/preapproval/evidence_v6_20261115/qa_pilots/plot_pilots.sh
+
+Real RooUnfold runtime build and driver preflight:
+  bash validation/preapproval/evidence_v6_20261115/runtime/build.sh
+  validation/preapproval/evidence_v6_20261115/response_preflight_v2/commands.sh
+  Condor scan payload contains the same actual driver command and both fold directions.
+
+Pair plotting verification and rendering (executed in LCG_107 ROOT6.34.02):
+  source /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/setup.sh
+  python3 validation/run3Pairs/test_batch_plot.py validation/preapproval/evidence_v6_20261115/pair_plot_regression
+  python3 validation/run3Pairs/batch_plot.py validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/OO_candidate.json.gz validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/OO --absolute-only
+  python3 validation/run3Pairs/batch_plot.py validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp_candidate.json.gz validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp --absolute-only
+
+Final documentation verification:
+  python3 -m py_compile validation/preapproval/writeReviewIndex.py
+  python3 validation/preapproval/writeReviewIndex.py
+  git diff --check
+  The full-tree whitespace check reports the pre-existing trailing blank line in mixingFileList/ppRef2024_pool_pilot.txt; that user file was preserved.
+
+This list links executed scripts and immutable command records; it is not an instruction to repeat completed forest processing. See next_commands.sh and the per-task JSON for bounded next actions. No unavailable or blocked physics test is claimed as passed.

@@ -1,0 +1,25 @@
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_1_1_ppRef.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_1_1_ppRef.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_1_2_ppRef.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_1_2_ppRef.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_2_1_ppRef.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_2_1_ppRef.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_2_2_ppRef.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_2_2_ppRef.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_3_1_ppRef.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_3_1_ppRef.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_3_2_ppRef.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_3_2_ppRef.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_4_1_ppRef.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_4_1_ppRef.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_4_2_ppRef.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_4_2_ppRef.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_5_1_ppRef.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_5_1_ppRef.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_5_2_ppRef.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_5_2_ppRef.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_6_1_ppRef.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_6_1_ppRef.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_6_2_ppRef.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp/pp_R04_6_2_ppRef.png has been created
+{"status": "ABSOLUTE_ONLY_SHAPE_BLOCKED", "products": [{"output": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_count_pilot_result/pp", "tables": 1, "closure_plots": 12, "shape_plots": 0, "resolution_plots": 0}]}

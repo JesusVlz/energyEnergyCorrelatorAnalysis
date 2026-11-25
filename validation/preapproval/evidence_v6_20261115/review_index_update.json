@@ -1,0 +1,52 @@
+{
+  "updated_utc": "2026-11-15T20:24:25.504698+00:00",
+  "campaign_snapshot_utc": "2026-11-15T04:36:55.831727+00:00",
+  "reporting_bins": [
+    [
+      10,
+      20
+    ],
+    [
+      20,
+      30
+    ],
+    [
+      30,
+      40
+    ],
+    [
+      40,
+      80
+    ],
+    [
+      80,
+      120
+    ],
+    [
+      120,
+      160
+    ]
+  ],
+  "stored_edges": [
+    5,
+    10,
+    20,
+    30,
+    40,
+    80,
+    120,
+    160,
+    200,
+    300,
+    500,
+    5020
+  ],
+  "coverage_cells": 610,
+  "new_forest_processing": false,
+  "new_histogram_projections": true,
+  "sources": {
+    "review_gallery.py": "9cf3381170945dde92b6046a5b6d4c0fb5fba73bf9fbd9e67da5e33121a8d539",
+    "writeReviewIndex.py": "2aeb27e843a24cdb675d22394a300e725448e8cc863965fbd5b3077b0c00422f"
+  },
+  "html_sha256": "337831158c07cc052ef4e875fae4c69a0123dbe4682d05a69287c0f51a955172"
+}

@@ -1,0 +1,333 @@
+{
+  "input": {
+    "schema_version": 1,
+    "profile": "preapproval-v6",
+    "delta_r_region": [
+      0.008,
+      0.39
+    ],
+    "channels": [
+      {
+        "id": "OO_integrated_n1",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          -1.0,
+          100.0
+        ],
+        "power": 1,
+        "particle_pt": 2,
+        "train": "products/49c6e7a39f2c0e5f6d49cbff4c25bf6c40a57fdc8c128cf887fe67efd64c2648.root",
+        "validation": "products/2fa30bfaeca5e3e4151c91f99e382dc2321d258a925b91740a02a09f42a13fb2.root",
+        "split_evidence": "evidence/OO_integrated_n1.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C0T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C0T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C0"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "ENGINEERING_PILOT_ONLY"
+      },
+      {
+        "id": "OO_integrated_n2",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          -1.0,
+          100.0
+        ],
+        "power": 2,
+        "particle_pt": 2,
+        "train": "products/0ee500e0dea7048a31fcacfb15592f7897d69db90893c09658bb0406505a0e8f.root",
+        "validation": "products/0fda791d4645f7429ba349e6d66056ca9244d4427942882501cb6e5c81c68f7e.root",
+        "split_evidence": "evidence/OO_integrated_n2.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C0T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C0T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C0"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "ENGINEERING_PILOT_ONLY"
+      },
+      {
+        "id": "OO_0_30_n1",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          0.0,
+          30.0
+        ],
+        "power": 1,
+        "particle_pt": 2,
+        "train": "products/c115d67a2fa454da003b6f23d18594f85e96d8f5ecc2110764c9b1741cbe6e5d.root",
+        "validation": "products/e9b9f73bdf2a47dbc3dd8497b36463101043872d48cbba841b488fb51f995aa9.root",
+        "split_evidence": "evidence/OO_0_30_n1.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C1T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C1T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C1T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C1"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "ENGINEERING_PILOT_ONLY"
+      },
+      {
+        "id": "OO_30_50_n1",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          30.0,
+          50.0
+        ],
+        "power": 1,
+        "particle_pt": 2,
+        "train": "products/c115d67a2fa454da003b6f23d18594f85e96d8f5ecc2110764c9b1741cbe6e5d.root",
+        "validation": "products/e9b9f73bdf2a47dbc3dd8497b36463101043872d48cbba841b488fb51f995aa9.root",
+        "split_evidence": "evidence/OO_30_50_n1.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C2T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C2T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C2T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C2"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "ENGINEERING_PILOT_ONLY"
+      },
+      {
+        "id": "OO_50_90_n1",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          50.0,
+          90.0
+        ],
+        "power": 1,
+        "particle_pt": 2,
+        "train": "products/c115d67a2fa454da003b6f23d18594f85e96d8f5ecc2110764c9b1741cbe6e5d.root",
+        "validation": "products/e9b9f73bdf2a47dbc3dd8497b36463101043872d48cbba841b488fb51f995aa9.root",
+        "split_evidence": "evidence/OO_50_90_n1.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C3T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C3T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C3T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C3"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "ENGINEERING_PILOT_ONLY"
+      },
+      {
+        "id": "OO_0_30_n2",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          0.0,
+          30.0
+        ],
+        "power": 2,
+        "particle_pt": 2,
+        "train": "products/5362ae64509ea5151b27cb404af95c4244278ca1c792556a995aff612b156eac.root",
+        "validation": "products/d7934b4848e7db0c2de573451bdd4114cd8849cab4b73611bae8f696c57dd06c.root",
+        "split_evidence": "evidence/OO_0_30_n2.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C1T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C1T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C1T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C1"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "ENGINEERING_PILOT_ONLY"
+      },
+      {
+        "id": "OO_30_50_n2",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          30.0,
+          50.0
+        ],
+        "power": 2,
+        "particle_pt": 2,
+        "train": "products/5362ae64509ea5151b27cb404af95c4244278ca1c792556a995aff612b156eac.root",
+        "validation": "products/d7934b4848e7db0c2de573451bdd4114cd8849cab4b73611bae8f696c57dd06c.root",
+        "split_evidence": "evidence/OO_30_50_n2.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C2T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C2T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C2T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C2"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "ENGINEERING_PILOT_ONLY"
+      },
+      {
+        "id": "OO_50_90_n2",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          50.0,
+          90.0
+        ],
+        "power": 2,
+        "particle_pt": 2,
+        "train": "products/5362ae64509ea5151b27cb404af95c4244278ca1c792556a995aff612b156eac.root",
+        "validation": "products/d7934b4848e7db0c2de573451bdd4114cd8849cab4b73611bae8f696c57dd06c.root",
+        "split_evidence": "evidence/OO_50_90_n2.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C3T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C3T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C3T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C3"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "ENGINEERING_PILOT_ONLY"
+      },
+      {
+        "id": "pp_inclusive_n1",
+        "system": "pp",
+        "profile": "preapproval-v6",
+        "activity": [
+          -1.0,
+          100.0
+        ],
+        "power": 1,
+        "particle_pt": 2,
+        "train": "products/c09ba7cbaabed37c28ed736d565c8e9cb1e1590449d22ac4c13c3c9393094835.root",
+        "validation": "products/882b95f324bf5d829c202876073a8924b2a2181d4e97b80e18e29baffd662d24.root",
+        "split_evidence": "evidence/pp_inclusive_n1.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C0T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C0T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C0"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "ENGINEERING_PILOT_ONLY"
+      },
+      {
+        "id": "pp_inclusive_n2",
+        "system": "pp",
+        "profile": "preapproval-v6",
+        "activity": [
+          -1.0,
+          100.0
+        ],
+        "power": 2,
+        "particle_pt": 2,
+        "train": "products/4373e40b657f509dca688968e7ebc8f41e01b1d426b9fdd268451f4d0dbe72d5.root",
+        "validation": "products/993271ad3e15ba46d4ec8fd1f5a828e13a604f39c003766cb89415252045e0d2.root",
+        "split_evidence": "evidence/pp_inclusive_n2.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C0T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C0T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C0"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "ENGINEERING_PILOT_ONLY"
+      }
+    ]
+  },
+  "input_sha256": "c6cc18812736514604d6e569afbcf14f4477293dcbac6c12619417465adcd4ef",
+  "source_sha256": {
+    "validation/run3Unfolding/run3_study.py": "c9804bb62d1cb289fc27f1a2deeb513d37bf735b7eeab4fed65961e459fcb663",
+    "validation/run3Unfolding/study_math.py": "7237531422e605602b440e7829ae186563a7609483fe7f4683c8f4061552a3d3",
+    "validation/run3Unfolding/study_root.py": "2c8b9131874f5eace915f58e56706ead041bc3840d7407798ad2a30af28d5d39"
+  },
+  "git_head": "UNAVAILABLE",
+  "dirty_state": "",
+  "channels": [
+    {
+      "channel": "OO_integrated_n1",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_integrated_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_0_30_n1",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_30_50_n1",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_50_90_n1",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_0_30_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_30_50_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_50_90_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "pp_inclusive_n1",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "pp_inclusive_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    }
+  ],
+  "physics_status": "PILOT_ONLY_NOT_FROZEN"
+}

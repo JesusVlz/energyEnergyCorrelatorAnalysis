@@ -1,0 +1,28 @@
+{
+  "url": "https://lcgpackages.web.cern.ch/tarFiles/sources/RooUnfold-3.0.5.tar.gz",
+  "source_sha256": "e57d846efcaff831dfeaad528fa9ebc60fe3e09165decbbc261592c23851d40a",
+  "checks": [
+    {
+      "header": "RooUnfold.h",
+      "installed_identical": true
+    },
+    {
+      "header": "RooUnfoldBayes.h",
+      "installed_identical": true
+    },
+    {
+      "header": "RooUnfoldHelpers.h",
+      "installed_identical": true
+    },
+    {
+      "header": "RooUnfoldResponse.h",
+      "installed_identical": true
+    }
+  ],
+  "files": [
+    {
+      "name": "RooUnfoldHelpers.tpp",
+      "sha256": "16ea71ed93b90f85f7e5d783dc0dbb89bd0c7ed210d231848818be5e3bceaa0b"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "pid": 1972342,
+  "host": "lxplus992.cern.ch",
+  "command": [
+    "/usr/bin/python3",
+    "-u",
+    "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/parallel_v1/finalization/controller_v1/waitFullClosureFinalization.py",
+    "--production-root",
+    "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1",
+    "--audit",
+    "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/parallel_v1/finalization/oo_completion_audit.json",
+    "--config",
+    "OO_MC_integrated_Response_RecoGen_truthGuard5",
+    "--config",
+    "OO_MC_split_Response_RecoGen_truthGuard5",
+    "--deadline-epoch",
+    "1794800892.092392"
+  ],
+  "deadline_epoch": 1794800892.092392,
+  "deadline_utc": "2026-11-16T03:48:12.092392+00:00",
+  "status": "STARTED_BOUNDED_SCHEDULER_ADMISSION_RETRIES",
+  "log": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/parallel_v1/finalization/waiter.log",
+  "status_path": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/parallel_v1/finalization/wait_status.json",
+  "controller_sha256": {
+    "submitFullClosureFinalization.py": "b11d675f791b3ed5e632d0b8067f2d03da8d64b91e7c3bef2c41d3f0261ca0ed",
+    "waitFullClosureFinalization.py": "429d5731f1230f374477272897104f58d12e3c2f01ce29b37680c4cd1da3b158",
+    "parallelFullClosure.py": "f8c08640bd582004275622ac234c4ec2c0b42865feb751e26433baf62ff7f9ba",
+    "manageRun3MC.py": "9b13a4e6523861bc8d84beec6f7a9fcfcc0ee1a15c14d14eb23dade4587cc1b1",
+    "mergeRun3MC.py": "dc4210056c03e8adfb80205324a4a1519d7dea811ac104614c15c491428c3b90",
+    "fullClosureReuse.py": "018f3bee644faf1cd21a381d05a8efd160227371190960b7bf5c0b6b437726d6"
+  }
+}

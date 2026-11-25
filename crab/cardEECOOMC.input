@@ -60,7 +60,7 @@ TrackEfficiencyVariation 0.024 # For tracking uncertainties, vary the efficiency
 JetPtWeight 0 # In MC: 0 = Do not weight jet pT. 1 = Weight jet pT. 2 = Weight only true jet pT for response matrices.
 
 # Flags for residual correction method
-DisableTrackPairEfficiencyCorrection 1 # 0 = Do not disable the correction. 1 = Disable the correction
+DisableTrackPairEfficiencyCorrection 0
 
 # Cuts for event selection
 ZVertexCut 15       # Maximum vz value for accepted tracks
@@ -82,7 +82,7 @@ MinJetPtUnfoldingReco 80  # Minimum jet pT for reconstructed jets in the respons
 MinJetPtUnfoldingTruth 60 # Minimum jet pT for generator level jets in the response matrix
 
 # Binning for THnSparses
-CentralityBinEdges  0 30 50 90  # Centrality binning
+CentralityBinEdges 0 30 50 90
 TrackPtBinEdges     0.5 1 2 3 4 8 12 300         # Track pT binning
 PtHatBinEdges       0 30 50 80 120 170 220 280 370 460  # pT hat binning
 
@@ -104,3 +104,4 @@ HFEnergyShift 0 # OFF for Run-3; no inherited HF shift
 
 # Debug
 DebugLevel 2   # 0 = No debug messages, 1 = Some debug messages, 2 = All debug messages
+Run3TrackPairCorrectionFile trackCorrectionTables/OO2025/pair/20261120/Nominal/trackPairEfficiencyCorrection_OO_run3-an751-v6-32dr-lowpt.root

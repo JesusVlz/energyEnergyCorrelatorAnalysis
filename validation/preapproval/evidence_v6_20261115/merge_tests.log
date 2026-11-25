@@ -1,0 +1,10 @@
+test_bin_damage_with_conserved_entries_and_integral_is_detected (test_merge_root.RootMergeTest) ... ok
+test_configured_veto_map_is_copied_once_and_mismatch_rejected (test_merge_root.RootMergeTest) ... ok
+test_nonfinite_bins_duplicate_inputs_and_wrong_ledger_totals_rejected (test_merge_root.RootMergeTest) ... ok
+test_physics_card_and_axis_mismatches_rejected_before_hadd (test_merge_root.RootMergeTest) ... ok
+test_weighted_dense_sparse_and_configuration_survive_real_hadd (test_merge_root.RootMergeTest) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.647s
+
+OK

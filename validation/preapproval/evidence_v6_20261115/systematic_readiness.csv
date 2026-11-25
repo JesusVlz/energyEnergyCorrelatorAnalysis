@@ -1,0 +1,9 @@
+source,configured,produced,uncertainty_ready,remaining_gate
+Tracking Nominal/Loose/Tight,YES,Native export/validation pilots,NO,Complete matched-statistics closure and reviewed payload applicability
+Residual pair efficiency,v6 32-angle bins; track edge6; all11 jet bins,Nominal count/holdout diagnostic pilot is separately tracked,NO,Independent correction qualification; finite-map uncertainty; supported low-pT calibration
+Jet ID and acceptance,System-specific ID plus TrackMax; whole-event veto,QA plots and explicit event denominators,NO,pp complete forests require constituent counts; acceptance variation study pending
+JEC / JES / JER,MC L2Relative only; pp L1 OFF,Configured stages audited,NO,Matched JES/JER campaign deferred; native migration is not JES/JER qualification
+OO background estimator,"All-cones G0/B1, physical HIJING donor matching",Native pilots; no extracted-signal closure verdict,NO,"Complete compatible origin/cone statistics, subtraction adjustment and covariance"
+Unfolding regularization/prior/statistics,Actual RooUnfold runtime and both fold directions; 1..20 scan,Scan driver executed; stopped at held-out support gate,NO,"Complete response statistics, six-bin support, iteration criterion, prior/refold/bottom-line/toy tests"
+Lower truth guard / sample filtering,"Truth5, reco10 baseline; upper support retained",Native11/352 and boundaries verified,NO,Source filter/2GeV constituent retention audit; guard sufficiency and low-pT qualification
+Covariance,Native within-jet second moments; six reporting bins,352x352 serialization and inputs checked,NO,Joint event/donor/training cross covariance and complete uncertainty propagation

@@ -1,0 +1,93 @@
+Five-input MiniAOD forest subevent test
+
+Configuration: /eos/user/j/jvelazqu/Foresting/CMSSW_15_0_11/src/HeavyIonsAnalysis/Configuration/forest_miniAOD_run3_MC.py
+Original configuration unchanged: True
+Maximum events per input: 500
+Output branch: HiGenParticleAna/hi.sube
+Stored generator selection: status == 1, nonzero charge, pT >= 0.5 GeV, |eta| <= 2.5.
+Labels: 0 = member of packedGenParticlesSignal; 1 = not a member; -999 = signal product unavailable.
+These are generator-particle labels, not reconstructed-track labels.
+The installed PackedGenParticleSignalProducer selects original gen particles with collisionId == 0.
+The positive forest label does not identify a particular background generator.
+
+01_v7_QCD
+  Input: /store/mc/HINOOSpring25MiniAOD/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/MINIAODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/d1f329d4-2107-47e4-a6ee-c7e5fd7e8c9c.root
+  cmsRun: COMPLETE; exit code 0; wall time 108.91 seconds
+  Events read / generator-tree entries: 500 / 500
+  Particle counts by sube: {'0': 14989, '1': 42277}
+  Events containing each label: {'0': 500, '1': 486}
+  Events containing both signal and background labels: 486
+  Particle-vector length errors: 0
+  Synchronized event-tree entries: {'hiEvtAnalyzer/HiTree': 500, 'PbPbTracks/trackTree': 500, 'akCs4PFJetAnalyzer/t': 500, 'akCs8PFJetAnalyzer/t': 500, 'skimanalysis/HltTree': 500}
+  packedGenParticlesSignal branch in input: True
+  Conclusion: SIGNAL_AND_NON_SIGNAL_LABELS_OBSERVED
+  Output: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/01_v7_QCD/forest.root
+  Log: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/01_v7_QCD/cmsRun.log
+  Framework report: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/01_v7_QCD/FrameworkJobReport.xml
+
+02_NoPU_00d79
+  Input: /store/mc/HINOOSpring25MiniAOD/Dijet_pThat-15to1200_TuneCP5_5p36TeV_pythia8/MINIAODSIM/NoPU_150X_mcRun3_2025_forOO_realistic_v9-v1/2520000/00d79cc8-0102-4a3e-8693-11fd2eabc383.root
+  cmsRun: COMPLETE; exit code 0; wall time 83.55 seconds
+  Events read / generator-tree entries: 500 / 500
+  Particle counts by sube: {'0': 23758}
+  Events containing each label: {'0': 500}
+  Events containing both signal and background labels: 0
+  Particle-vector length errors: 0
+  Synchronized event-tree entries: {'hiEvtAnalyzer/HiTree': 500, 'PbPbTracks/trackTree': 500, 'akCs4PFJetAnalyzer/t': 500, 'akCs8PFJetAnalyzer/t': 500, 'skimanalysis/HltTree': 500}
+  packedGenParticlesSignal branch in input: True
+  Conclusion: SIGNAL_ONLY_IN_TESTED_PARTICLES
+  Output: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/02_NoPU_00d79/forest.root
+  Log: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/02_NoPU_00d79/cmsRun.log
+  Framework report: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/02_NoPU_00d79/FrameworkJobReport.xml
+
+03_CustomTrack_021d
+  Input: /store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/021d35a4-19c3-433d-b276-d69f30aef036.root
+  cmsRun: COMPLETE; exit code 0; wall time 97.13 seconds
+  Events read / generator-tree entries: 500 / 500
+  Particle counts by sube: {'0': 24241}
+  Events containing each label: {'0': 500}
+  Events containing both signal and background labels: 0
+  Particle-vector length errors: 0
+  Synchronized event-tree entries: {'hiEvtAnalyzer/HiTree': 500, 'PbPbTracks/trackTree': 500, 'akCs4PFJetAnalyzer/t': 500, 'akCs8PFJetAnalyzer/t': 500, 'skimanalysis/HltTree': 500}
+  packedGenParticlesSignal branch in input: True
+  Conclusion: SIGNAL_ONLY_IN_TESTED_PARTICLES
+  Output: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/03_CustomTrack_021d/forest.root
+  Log: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/03_CustomTrack_021d/cmsRun.log
+  Framework report: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/03_CustomTrack_021d/FrameworkJobReport.xml
+
+04_NoPU_01c9
+  Input: /store/mc/HINOOSpring25MiniAOD/Dijet_pThat-15to1200_TuneCP5_5p36TeV_pythia8/MINIAODSIM/NoPU_150X_mcRun3_2025_forOO_realistic_v9-v1/2520000/01c9cd33-f34f-46d4-b621-22bebb3daeb5.root
+  cmsRun: COMPLETE; exit code 0; wall time 62.52 seconds
+  Events read / generator-tree entries: 500 / 500
+  Particle counts by sube: {'0': 24451}
+  Events containing each label: {'0': 500}
+  Events containing both signal and background labels: 0
+  Particle-vector length errors: 0
+  Synchronized event-tree entries: {'hiEvtAnalyzer/HiTree': 500, 'PbPbTracks/trackTree': 500, 'akCs4PFJetAnalyzer/t': 500, 'akCs8PFJetAnalyzer/t': 500, 'skimanalysis/HltTree': 500}
+  packedGenParticlesSignal branch in input: True
+  Conclusion: SIGNAL_ONLY_IN_TESTED_PARTICLES
+  Output: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/04_NoPU_01c9/forest.root
+  Log: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/04_NoPU_01c9/cmsRun.log
+  Framework report: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/04_NoPU_01c9/FrameworkJobReport.xml
+
+05_CustomTrack_0452
+  Input: /store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/04520b9c-e3e6-4da1-8046-f3db5f6b324b.root
+  cmsRun: COMPLETE; exit code 0; wall time 92.36 seconds
+  Events read / generator-tree entries: 500 / 500
+  Particle counts by sube: {'0': 24109}
+  Events containing each label: {'0': 500}
+  Events containing both signal and background labels: 0
+  Particle-vector length errors: 0
+  Synchronized event-tree entries: {'hiEvtAnalyzer/HiTree': 500, 'PbPbTracks/trackTree': 500, 'akCs4PFJetAnalyzer/t': 500, 'akCs8PFJetAnalyzer/t': 500, 'skimanalysis/HltTree': 500}
+  packedGenParticlesSignal branch in input: True
+  Conclusion: SIGNAL_ONLY_IN_TESTED_PARTICLES
+  Output: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/05_CustomTrack_0452/forest.root
+  Log: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/05_CustomTrack_0452/cmsRun.log
+  Framework report: /eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/05_CustomTrack_0452/FrameworkJobReport.xml
+
+Scope: results describe the first 500 processed events from each named input, with the original configuration and GlobalTag unchanged.
+A zero-only test does not prove that a rare positive label is absent from every event in the full dataset.
+No full EEC analysis or physics closure test was run.
+Reproduction: source the existing Foresting CMSSW_15_0_11 runtime, then cmsRun -j FrameworkJobReport.xml <test_cfg.py> in a fresh output location.
+Scripts and snapshots: original_forest_miniAOD_run3_MC.py, run_tests.py, check_forests.py, check_input_products.py.
+Machine-readable evidence: manifest.json, run_results.json, summary.json, input_products.json, source_provenance.json.

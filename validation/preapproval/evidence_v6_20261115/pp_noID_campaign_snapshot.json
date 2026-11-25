@@ -1,0 +1,38 @@
+{
+  "utc": "2026-11-15T20:06:55.418765+00:00",
+  "receipts": [
+    {
+      "config": "ppRef_MC_inclusive_JetQA_RecoReco_noJetID",
+      "shard": 0,
+      "status": "PASS",
+      "processed_expected": 60000,
+      "receipt": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_JetQA_RecoReco_noJetID/production/job00000.run.json",
+      "sha256": "ef560395b29eba140eb38a0177a84f94403807395305e81106a0fafc8012a636"
+    },
+    {
+      "config": "ppRef_MC_inclusive_JetQA_RecoReco_noJetID",
+      "shard": 1,
+      "status": "PASS",
+      "processed_expected": 60000,
+      "receipt": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_JetQA_RecoReco_noJetID/production/job00001.run.json",
+      "sha256": "a692713313878be1f2f06cdd00fc67f33be4b2d19e22e066b98825a88aea3430"
+    },
+    {
+      "config": "ppRef_MC_inclusive_JetQA_RecoReco_noJetID",
+      "shard": 2,
+      "status": "PASS",
+      "processed_expected": 60000,
+      "receipt": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_JetQA_RecoReco_noJetID/production/job00002.run.json",
+      "sha256": "f337f49f95a626cf6a50c45fba9458f01cc1c3d62f7df9897ee078afbedc899b"
+    },
+    {
+      "config": "ppRef_MC_inclusive_JetQA_RecoReco_noJetID",
+      "shard": 3,
+      "status": "PASS",
+      "processed_expected": 60000,
+      "receipt": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_JetQA_RecoReco_noJetID/production/job00003.run.json",
+      "sha256": "75dd96402cac7486af16fb99b419ece306d618ba947765bcd032dc041c92c424"
+    }
+  ],
+  "note": "Receipt metadata snapshot; native controller performs full admission checks."
+}

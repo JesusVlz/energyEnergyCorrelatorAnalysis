@@ -1,0 +1,238 @@
+{
+  "updated_utc": "2026-11-16T03:47:01.222309+00:00",
+  "status": "OO_MERGED_PROJECTED_PP_MANUAL_WORKFLOW_RUNNING",
+  "campaign": "FullClosure_20261115_v1",
+  "production_root": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1",
+  "output_root": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1",
+  "previous_controllers": "Cancelled by explicit user request; old campaign queue positively verified empty",
+  "current_controller": {
+    "path": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/parallel_v1",
+    "parallel_id": "6928957e12114eebaf6f3493cdfe5663",
+    "concurrency_limit": null
+  },
+  "authorization": "User explicitly authorized all remaining shards at once and override of previous 12-worker limit.",
+  "expected_shards": 834,
+  "validated_reused_shards": 47,
+  "independent_jobs": 787,
+  "groups": [
+    {
+      "card_id": "OO_MC_integrated_Response_RecoGen_truthGuard5",
+      "cluster": 9723735,
+      "submitted": 150,
+      "queue_status_counts": {
+        "1": 150
+      },
+      "held_reasons": []
+    },
+    {
+      "card_id": "OO_MC_split_Response_RecoGen_truthGuard5",
+      "cluster": 9723736,
+      "submitted": 150,
+      "queue_status_counts": {
+        "1": 150
+      },
+      "held_reasons": []
+    },
+    {
+      "card_id": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID",
+      "cluster": 9723737,
+      "submitted": 487,
+      "queue_status_counts": {
+        "1": 487
+      },
+      "held_reasons": []
+    }
+  ],
+  "queue_observed_utc": "2026-11-16T00:00:17.136766+00:00",
+  "archive_sha256": "45e8a294e5b5d0ef2f5578b5ecd73de14dfa9f2b0a05540d15e108bf6cf4bec9",
+  "workflow_sha256": "ef8d7a4e872ccecafa2af45374b4aae1014e60fa659667e29bcbd52ab52d9856",
+  "tests": {
+    "workflow_tests_passed": 26,
+    "real_reuse_check": "PASS; three artifacts; canonical receipt unchanged; no forest access",
+    "manual_hadd_integration": 5,
+    "native_double_covariance_backend_parity": "PASS",
+    "manual_hadd_filter_integration": 5
+  },
+  "downstream_status": "All four OO fold merges PASS; eight OO projections published/readback-verified. OO scans/final publication running. All 500 pp receipts present; manual full audit/hadd/projection/scan started.",
+  "physics_status": "NO_FULL_SAMPLE_CLOSURE_CLAIM; support and covariance gates remain mandatory",
+  "oo_audit": {
+    "configurations": 2,
+    "shards_each": 167,
+    "files_each": 333,
+    "events_each": 9970000,
+    "fold_events": [
+      4985002,
+      4984998
+    ],
+    "full_cross_file_identity_audit": "PASS for both configurations; no duplicated physical identities; original FNV fold assignments recomputed"
+  },
+  "oo_production_workers": {
+    "new_workers": 300,
+    "successful_terminations": 300,
+    "stderr_errors": 0
+  },
+  "pp_durable_log_status": {
+    "running": 486,
+    "terminated_successfully": 1,
+    "validated_prior_shards": 13
+  },
+  "scheduler_issue": "Recovered; two automatically admitted OO finalizations cancelled and queue absence confirmed before manual ownership",
+  "finalization_wait_status": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/parallel_v1/finalization/wait_status.json",
+  "manual_status": "/tmp/jvelazqu/FullClosure_manual_20261116_v1/manual_status.json",
+  "manual_review_status": "/tmp/jvelazqu/FullClosure_manual_20261116_v1/review_status.json",
+  "pp_manual_status": "/tmp/jvelazqu/FullClosure_manual_20261116_v1/pp_manual_status.json",
+  "manual_execution": {
+    "status": "RUNNING",
+    "utc": "2026-11-16T03:00:44.558716+00:00",
+    "host": "lxplus992.cern.ch",
+    "runtime": "/tmp/jvelazqu/FullClosure_manual_20261116_v1/analysis",
+    "archive_sha256": {
+      "analysis_payload.tar.gz": "45e8a294e5b5d0ef2f5578b5ecd73de14dfa9f2b0a05540d15e108bf6cf4bec9",
+      "workflow.tar.gz": "ef8d7a4e872ccecafa2af45374b4aae1014e60fa659667e29bcbd52ab52d9856"
+    },
+    "merge_backend": "hadd -n 20; no skipped inputs",
+    "operational_overlay": {
+      "path": "condor/merge_root.py",
+      "original_sha256": "72951e8febf9ce7fcba4c2da1ee7c63948fae136f4c91d31bba8db8fc39e3018",
+      "manual_sha256": "a6b9746338179779e4d27bf9c966a12e840d9a18552bd45b250ac4f0b66e3fa3",
+      "preparation": "Single-input metadata filter then actual CLI hadd"
+    },
+    "configs": [
+      "OO_MC_integrated_Response_RecoGen_truthGuard5",
+      "OO_MC_split_Response_RecoGen_truthGuard5"
+    ],
+    "cancelled_jobs": [
+      "9724961.0",
+      "9724964.0"
+    ],
+    "previous_operational_overlays": [
+      {
+        "path": "condor/merge_root.py",
+        "original_sha256": "72951e8febf9ce7fcba4c2da1ee7c63948fae136f4c91d31bba8db8fc39e3018",
+        "manual_sha256": "5c494d0aef47bd5b2f56cf1a64eaecd0729e737ef119ef9e22e95e27e74088ae"
+      }
+    ],
+    "supervisor_pid": 2043175,
+    "workers": {
+      "OO_MC_integrated_Response_RecoGen_truthGuard5": {
+        "pid": 2043176,
+        "log": "/tmp/jvelazqu/FullClosure_manual_20261116_v1/OO_MC_integrated_Response_RecoGen_truthGuard5.resume1.log"
+      },
+      "OO_MC_split_Response_RecoGen_truthGuard5": {
+        "pid": 2043177,
+        "log": "/tmp/jvelazqu/FullClosure_manual_20261116_v1/OO_MC_split_Response_RecoGen_truthGuard5.resume1.log"
+      }
+    }
+  },
+  "pp_continuation": {
+    "config": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID",
+    "status": "RUNNING_COMPLETE_AUDIT_HADD_PROJECTION_SCAN",
+    "pid": 2015698,
+    "host": "lxplus992.cern.ch",
+    "deadline_utc": "2026-11-16T15:07:12.833650+00:00",
+    "receipts": 500,
+    "expected": 500,
+    "updated_utc": "2026-11-16T03:45:18.657544+00:00",
+    "worker_pid": 2110295
+  },
+  "manual_controller_snapshot": "parallel_v1/finalization/manual_controller_v1",
+  "published_merged_folds": [
+    {
+      "id": "OO_MC_integrated_Response_RecoGen_truthGuard5__A",
+      "status": "PASS",
+      "artifact": {
+        "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/merged_full/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5__A/OO_MC_integrated_Response_RecoGen_truthGuard5__A.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/merged_full/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5__A/OO_MC_integrated_Response_RecoGen_truthGuard5__A.root",
+        "size_bytes": 6232090,
+        "sha256": "5826219692367eddf8397fdad70200f0e6859276b2714504937d65df705d8a2e"
+      }
+    },
+    {
+      "id": "OO_MC_integrated_Response_RecoGen_truthGuard5__B",
+      "status": "PASS",
+      "artifact": {
+        "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/merged_full/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5__B/OO_MC_integrated_Response_RecoGen_truthGuard5__B.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/merged_full/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5__B/OO_MC_integrated_Response_RecoGen_truthGuard5__B.root",
+        "size_bytes": 6244520,
+        "sha256": "5b7a007d6462448e5186a248e51bc9c8bd14a0a5946338baa61763a090f50c8a"
+      }
+    },
+    {
+      "id": "OO_MC_split_Response_RecoGen_truthGuard5__A",
+      "status": "PASS",
+      "artifact": {
+        "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/merged_full/OOMC/OO_MC_split_Response_RecoGen_truthGuard5__A/OO_MC_split_Response_RecoGen_truthGuard5__A.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/merged_full/OOMC/OO_MC_split_Response_RecoGen_truthGuard5__A/OO_MC_split_Response_RecoGen_truthGuard5__A.root",
+        "size_bytes": 11823802,
+        "sha256": "dc98a0316053b54d31a5a89167dd273f7fe0e3acaa4eb736b3688db143681ec7"
+      }
+    },
+    {
+      "id": "OO_MC_split_Response_RecoGen_truthGuard5__B",
+      "status": "PASS",
+      "artifact": {
+        "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/merged_full/OOMC/OO_MC_split_Response_RecoGen_truthGuard5__B/OO_MC_split_Response_RecoGen_truthGuard5__B.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/merged_full/OOMC/OO_MC_split_Response_RecoGen_truthGuard5__B/OO_MC_split_Response_RecoGen_truthGuard5__B.root",
+        "size_bytes": 11924949,
+        "sha256": "03e92bfd44820afcb3cb3e768e1f67e86fc3ef1eb5bec54ac3f921ed6e76fc6c"
+      }
+    }
+  ],
+  "preview_gallery": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/figures/FullClosure_20261115_v1/manual_preview.html",
+  "projected_products": {
+    "status": "PROJECTED_PRODUCTS_PUBLISHED_READBACK_VERIFIED",
+    "utc": "2026-11-16T03:43:55.297663+00:00",
+    "products": [
+      {
+        "config": "OO_MC_integrated_Response_RecoGen_truthGuard5",
+        "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_integrated_Response_RecoGen_truthGuard5/projected/A_n1.root",
+        "sha256": "68e6c7b967e8a901ef1791890cc564374e5f9cbdf54b45c0d34ca61c798a05e7",
+        "size_bytes": 1414441
+      },
+      {
+        "config": "OO_MC_integrated_Response_RecoGen_truthGuard5",
+        "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_integrated_Response_RecoGen_truthGuard5/projected/A_n2.root",
+        "sha256": "3db8acd78c5ae3dfd4f7343f961d988d4479efb7743362f3f44367ff6d2713b1",
+        "size_bytes": 1423233
+      },
+      {
+        "config": "OO_MC_integrated_Response_RecoGen_truthGuard5",
+        "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_integrated_Response_RecoGen_truthGuard5/projected/B_n1.root",
+        "sha256": "bbb5ead7b62c54118312af3101e1b0968b73af2aa09a6262630ec883fc27e2bb",
+        "size_bytes": 1401900
+      },
+      {
+        "config": "OO_MC_integrated_Response_RecoGen_truthGuard5",
+        "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_integrated_Response_RecoGen_truthGuard5/projected/B_n2.root",
+        "sha256": "d8d037b02c2a61d55a7308eb2f5f8fe70a220bd845f84ecaef9239d34c59e16e",
+        "size_bytes": 1411418
+      },
+      {
+        "config": "OO_MC_split_Response_RecoGen_truthGuard5",
+        "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_split_Response_RecoGen_truthGuard5/projected/A_n1.root",
+        "sha256": "f021bca3f8ee7f54db6b0ccbdf95d7ec0ad39e1c9fc951945da037770c822a1b",
+        "size_bytes": 4780789
+      },
+      {
+        "config": "OO_MC_split_Response_RecoGen_truthGuard5",
+        "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_split_Response_RecoGen_truthGuard5/projected/A_n2.root",
+        "sha256": "0cf2d97412074d023bd0d5170bcb82a0f6118365c4ac700716cbfc3502c93c3b",
+        "size_bytes": 4808500
+      },
+      {
+        "config": "OO_MC_split_Response_RecoGen_truthGuard5",
+        "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_split_Response_RecoGen_truthGuard5/projected/B_n1.root",
+        "sha256": "08d80aa574f39d532730753a4da267f53293b5580a13959f2b7e7dbbfbca135b",
+        "size_bytes": 4702946
+      },
+      {
+        "config": "OO_MC_split_Response_RecoGen_truthGuard5",
+        "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_split_Response_RecoGen_truthGuard5/projected/B_n2.root",
+        "sha256": "9ccdbeee74dbf0d23ffef48540ae9c2983cf30b67e25194e274b9afd055663ab",
+        "size_bytes": 4732615
+      }
+    ],
+    "note": "EEC support scans are independent and still running; these projections do not establish closure."
+  },
+  "queue_fields_note": "groups, queue_observed_utc and pp_durable_log_status above are historical observations; pp_continuation and published products are current."
+}

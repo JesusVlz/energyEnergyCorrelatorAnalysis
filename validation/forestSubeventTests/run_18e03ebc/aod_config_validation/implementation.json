@@ -1,0 +1,15 @@
+{
+  "configuration": "/eos/user/j/jvelazqu/Foresting/CMSSW_15_0_11/src/HeavyIonsAnalysis/Configuration/forest_AOD_run3_MC.py",
+  "sha256": "4c94cd3b98efc499519fb8b1a900a243d7c2aa23ba7ba2b84d91d0095cca1e13",
+  "original_configuration": "/eos/user/j/jvelazqu/Foresting/CMSSW_15_0_11/src/HeavyIonsAnalysis/Configuration/forest_miniAOD_run3_MC.py",
+  "original_sha256": "c894bd85d41fd89cf06b6a76e325468c5a168e696b66637fb4da3b3a7ba65e5d",
+  "era": "Run3_2025_OXY",
+  "global_tag": "150X_mcRun3_2025_forOO_realistic_v9",
+  "generator_source": "genParticles::SIM",
+  "workflow": "AODPAT -> HiForest subprocess; no intermediate MiniAOD file",
+  "environment_repair": {
+    "file": "/eos/user/j/jvelazqu/Foresting/CMSSW_15_0_11/python/RecoEgamma/EgammaTools/__init__.py",
+    "change": "Append release src/RecoEgamma/EgammaTools/python path because local source tree is absent",
+    "backup": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/aod_config_validation/EgammaTools_init_before.py"
+  }
+}

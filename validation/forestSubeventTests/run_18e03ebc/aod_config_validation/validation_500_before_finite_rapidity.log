@@ -1,0 +1,182 @@
+{
+  "input": "root://cmsxrootd-site.fnal.gov//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root",
+  "forest": "forest_500.root",
+  "gen_process": "SIM",
+  "events_checked": 500,
+  "tree_entries": {
+    "HiGenParticleAna/hi": 500,
+    "hiEvtAnalyzer/HiTree": 500,
+    "PbPbTracks/trackTree": 500,
+    "akCs4PFJetAnalyzer/t": 500,
+    "akCs8PFJetAnalyzer/t": 500,
+    "skimanalysis/HltTree": 500,
+    "ggHiNtuplizer/EventTree": 500
+  },
+  "input_selected_particle_counts": {
+    "0": 15280,
+    "1": 42659
+  },
+  "packed_input_selected_particle_counts": {
+    "0": 15280,
+    "1": 42662
+  },
+  "selection_boundary_migrations": [
+    {
+      "entry": 21,
+      "sube": 1,
+      "raw_pt": 0.620600700378418,
+      "packed_pt": 0.62060546875,
+      "raw_eta": 9.062275886535645,
+      "packed_eta": 0.0,
+      "selected_before_packing": false,
+      "selected_after_packing": true
+    },
+    {
+      "entry": 87,
+      "sube": 0,
+      "raw_pt": 0.5114644169807434,
+      "packed_pt": 0.51123046875,
+      "raw_eta": -2.499964714050293,
+      "packed_eta": -2.5000264644622803,
+      "selected_before_packing": true,
+      "selected_after_packing": false
+    },
+    {
+      "entry": 123,
+      "sube": 0,
+      "raw_pt": 0.8609384298324585,
+      "packed_pt": 0.86083984375,
+      "raw_eta": 2.5000178813934326,
+      "packed_eta": 2.499988079071045,
+      "selected_before_packing": false,
+      "selected_after_packing": true
+    },
+    {
+      "entry": 150,
+      "sube": 1,
+      "raw_pt": 0.5729830265045166,
+      "packed_pt": 0.57275390625,
+      "raw_eta": -9.143959999084473,
+      "packed_eta": 0.0,
+      "selected_before_packing": false,
+      "selected_after_packing": true
+    },
+    {
+      "entry": 152,
+      "sube": 1,
+      "raw_pt": 0.5663827061653137,
+      "packed_pt": 0.56640625,
+      "raw_eta": 9.155510902404785,
+      "packed_eta": 0.0,
+      "selected_before_packing": false,
+      "selected_after_packing": true
+    }
+  ],
+  "particle_comparison": "Exact float32 pt/eta/phi, charge, and binary collisionId after CMSSW PackedGenParticle construction",
+  "forest_particle_counts": {
+    "0": 15280,
+    "1": 42659
+  },
+  "events_with_background": 490,
+  "stored_tracks": 65016,
+  "stored_jets_by_radius": {
+    "4": 297,
+    "8": 504
+  },
+  "event_or_truth_mismatches": [
+    {
+      "entry": 21,
+      "input_event": [
+        1,
+        8247,
+        8246020
+      ],
+      "output_event": [
+        1,
+        8247,
+        8246020
+      ],
+      "input_counts": {
+        "0": 42,
+        "1": 69
+      },
+      "forest_counts": {
+        "0": 42,
+        "1": 68
+      },
+      "vector_sizes": {
+        "pt": 110,
+        "eta": 110,
+        "phi": 110,
+        "chg": 110,
+        "sube": 110
+      },
+      "unmatched_expected_particles": 1,
+      "unmatched_forest_particles": 0
+    },
+    {
+      "entry": 150,
+      "input_event": [
+        1,
+        8247,
+        8246149
+      ],
+      "output_event": [
+        1,
+        8247,
+        8246149
+      ],
+      "input_counts": {
+        "0": 60,
+        "1": 78
+      },
+      "forest_counts": {
+        "0": 60,
+        "1": 77
+      },
+      "vector_sizes": {
+        "pt": 137,
+        "eta": 137,
+        "phi": 137,
+        "chg": 137,
+        "sube": 137
+      },
+      "unmatched_expected_particles": 1,
+      "unmatched_forest_particles": 0
+    },
+    {
+      "entry": 152,
+      "input_event": [
+        1,
+        8247,
+        8246158
+      ],
+      "output_event": [
+        1,
+        8247,
+        8246158
+      ],
+      "input_counts": {
+        "0": 15,
+        "1": 209
+      },
+      "forest_counts": {
+        "0": 15,
+        "1": 208
+      },
+      "vector_sizes": {
+        "pt": 223,
+        "eta": 223,
+        "phi": 223,
+        "chg": 223,
+        "sube": 223
+      },
+      "unmatched_expected_particles": 1,
+      "unmatched_forest_particles": 0
+    }
+  ]
+}
+Traceback (most recent call last):
+  File "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/aod_config_validation/check_aod_forest.py", line 108, in <module>
+    assert len(rows) == args.events and not errors, 'Forest/input comparison failed (see report)'
+AssertionError: Forest/input comparison failed (see report)

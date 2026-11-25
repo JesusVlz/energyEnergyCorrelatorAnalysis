@@ -1,0 +1,122 @@
+{
+  "input": "/tmp/jvelazqu/eec_validation_aod_v7_5events.root",
+  "forest": "forest_numEvent5.root",
+  "gen_process": "SIM",
+  "events_checked": 5,
+  "tree_entries": {
+    "HiGenParticleAna/hi": 5,
+    "hiEvtAnalyzer/HiTree": 5,
+    "PbPbTracks/trackTree": 5,
+    "akCs4PFJetAnalyzer/t": 5,
+    "akCs8PFJetAnalyzer/t": 5,
+    "skimanalysis/HltTree": 5,
+    "ggHiNtuplizer/EventTree": 5
+  },
+  "input_selected_particle_counts": {
+    "0": 98,
+    "1": 476
+  },
+  "forest_particle_counts": {
+    "0": 98,
+    "1": 476
+  },
+  "events_with_background": 5,
+  "stored_tracks": 636,
+  "stored_jets_by_radius": {
+    "4": 2,
+    "8": 3
+  },
+  "event_or_truth_mismatches": [],
+  "events": [
+    {
+      "entry": 0,
+      "event_id": [
+        1,
+        8247,
+        8246006
+      ],
+      "input_counts": {
+        "0": 34,
+        "1": 22
+      },
+      "forest_counts": {
+        "0": 34,
+        "1": 22
+      },
+      "signal_sum_pt_GeV": 39.767578125,
+      "background_sum_pt_GeV": 19.36083984375
+    },
+    {
+      "entry": 1,
+      "event_id": [
+        1,
+        8247,
+        8246005
+      ],
+      "input_counts": {
+        "0": 7,
+        "1": 54
+      },
+      "forest_counts": {
+        "0": 7,
+        "1": 54
+      },
+      "signal_sum_pt_GeV": 6.4697265625,
+      "background_sum_pt_GeV": 45.4208984375
+    },
+    {
+      "entry": 2,
+      "event_id": [
+        1,
+        8247,
+        8246001
+      ],
+      "input_counts": {
+        "0": 24,
+        "1": 15
+      },
+      "forest_counts": {
+        "0": 24,
+        "1": 15
+      },
+      "signal_sum_pt_GeV": 31.64599609375,
+      "background_sum_pt_GeV": 16.7802734375
+    },
+    {
+      "entry": 3,
+      "event_id": [
+        1,
+        8247,
+        8246002
+      ],
+      "input_counts": {
+        "0": 23,
+        "1": 159
+      },
+      "forest_counts": {
+        "0": 23,
+        "1": 159
+      },
+      "signal_sum_pt_GeV": 29.2919921875,
+      "background_sum_pt_GeV": 145.7890625
+    },
+    {
+      "entry": 4,
+      "event_id": [
+        1,
+        8247,
+        8246010
+      ],
+      "input_counts": {
+        "0": 10,
+        "1": 226
+      },
+      "forest_counts": {
+        "0": 10,
+        "1": 226
+      },
+      "signal_sum_pt_GeV": 16.45849609375,
+      "background_sum_pt_GeV": 209.591796875
+    }
+  ]
+}

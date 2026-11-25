@@ -1,0 +1,141 @@
+{
+  "as_of_utc": "2026-11-15T04:36:55.831727+00:00",
+  "jobs": [
+    {
+      "campaign": "PreapprovalV6_20261115_v4",
+      "stage": "response_scan_pilot_01",
+      "control_path": "/afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_v4/response_scan_pilot_01",
+      "payload_sha256": "7b56f26101fdbb006468d30a423c01e0560cc2bb5f30d26111ed9dce74df4711",
+      "submission": {
+        "status": "SUBMITTED",
+        "utc": "2026-11-15T03:57:00.896295+00:00",
+        "returncode": 0,
+        "stdout": "9718498.0 - 9718498.0\n",
+        "stderr": ""
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/review/response_scan_pilot_01/scan_receipt.json",
+      "receipt": {
+        "stage": "RooUnfold pilot scan",
+        "status": "EXECUTED_WITH_BLOCKED_CHANNELS",
+        "exit_code": 2,
+        "artifact_sha256": "07f0f38c237517a35cfb64001d5521df06b30e6a6849cd3d6a4e5a4e543c5f45",
+        "artifact_bytes": 7511,
+        "channels": [
+          {
+            "channel": "OO_integrated_n1",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_integrated_n2",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_0_30_n1",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_30_50_n1",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_50_90_n1",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_0_30_n2",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_30_50_n2",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_50_90_n2",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "pp_inclusive_n1",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "pp_inclusive_n2",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          }
+        ],
+        "qualification": "NOT_PHYSICS_QUALIFIED",
+        "utc": "2026-11-15T03:58:35.837878+00:00"
+      },
+      "artifact_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/review/response_scan_pilot_01/scan_results.tar.gz",
+      "artifact_verified": true,
+      "qualification": "NOT_PHYSICS_QUALIFIED"
+    },
+    {
+      "campaign": "PreapprovalV6_20261115_pairs_v5",
+      "stage": "pair_count_pilot_01",
+      "control_path": "/afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_pairs_v5/pair_count_pilot_01",
+      "payload_sha256": "31ad12d8c762be0bf7e9bef38ec619a2ec8b90fcd39d6716c14f9eee8312a662",
+      "submission": {
+        "status": "SUBMITTED",
+        "utc": "2026-11-15T04:11:39.791122+00:00",
+        "returncode": 0,
+        "stdout": "9718511.0 - 9718511.0\n",
+        "stderr": ""
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_pairs_v5/review/pair_count_pilot_01/count_receipt.json",
+      "receipt": {
+        "status": "FAILED",
+        "exit_code": 1,
+        "artifact_sha256": "dff0cc30c53e0b84c01863ea152187bbc5a44ffb45dc227579deccabdd724ec5",
+        "artifact_bytes": 670658,
+        "scope": "Nominal OO and pp pilot only; 2x1000 events/system",
+        "qualification": "NOT_QUALIFIED; no map application authorized by this receipt",
+        "utc": "2026-11-15T04:12:48.608342+00:00"
+      },
+      "artifact_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_pairs_v5/review/pair_count_pilot_01/count_results.tar.gz",
+      "artifact_verified": true,
+      "qualification": "NOT_PHYSICS_QUALIFIED"
+    },
+    {
+      "campaign": "PreapprovalV6_20261115_pairs_v5",
+      "stage": "pair_count_pilot_02",
+      "control_path": "/afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_pairs_v5/pair_count_pilot_02",
+      "payload_sha256": "51398f609203695ed991aa0baf6cb462d6a4836e3c5860ff39ac9106ec3c5fbc",
+      "submission": {
+        "status": "SUBMITTED",
+        "utc": "2026-11-15T04:21:24.850600+00:00",
+        "active_jobs_before_submission": 0,
+        "max_active_jobs": 6,
+        "returncode": 0,
+        "stdout": "9718520.0 - 9718520.0\n",
+        "stderr": ""
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_pairs_v5/review/pair_count_pilot_02/count_receipt.json",
+      "receipt": {
+        "shape_status": {
+          "OO_candidate.json.gz": "BLOCKED_LITERAL_NORMALIZATION_BOUNDARIES_ABSENT",
+          "pp_candidate.json.gz": "BLOCKED_LITERAL_NORMALIZATION_BOUNDARIES_ABSENT"
+        },
+        "status": "CANDIDATE_DIAGNOSTIC",
+        "exit_code": 0,
+        "artifact_sha256": "a39e8286cd7fe10348118a0c067697066e89a02b2dd6d0a1b3b328625c7f5251",
+        "artifact_bytes": 4465466,
+        "scope": "Nominal OO and pp pilot only; 2x1000 events/system",
+        "qualification": "NOT_QUALIFIED; no map application authorized by this receipt",
+        "utc": "2026-11-15T04:22:12.080584+00:00"
+      },
+      "artifact_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_pairs_v5/review/pair_count_pilot_02/count_results.tar.gz",
+      "artifact_verified": true,
+      "qualification": "NOT_PHYSICS_QUALIFIED"
+    }
+  ]
+}

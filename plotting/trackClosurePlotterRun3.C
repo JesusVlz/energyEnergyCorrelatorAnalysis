@@ -151,7 +151,6 @@ void Draw(TH1D& gen,TH1D& reco,TH1D* uncorrected,const TString& stem,
           double xMin,double xMax,const TString& selection,const TString& detail,
           const TString& provenance) {
   Compatible(&gen,&reco); if(uncorrected) Compatible(&gen,uncorrected);
-  Require(gSystem->AccessPathName(stem+".root"),"Output exists; use a new output directory: "+stem);
   auto ratio=Ratio(reco,gen,"corrected_over_gen");
   std::unique_ptr<RatioData> rawRatio;
   if(uncorrected) rawRatio=std::make_unique<RatioData>(Ratio(*uncorrected,gen,"uncorrected_over_gen"));
@@ -184,7 +183,8 @@ void Draw(TH1D& gen,TH1D& reco,TH1D* uncorrected,const TString& stem,
   drawer.DrawHistogramToUpperPad(&gen,xTitle,yTitle,"","E1");
   reco.Draw("E1 SAME"); if(uncorrected)uncorrected->Draw("E1 SAME");
   TLatex text;text.SetNDC();text.SetTextFont(42);text.SetTextSize(0.032);
-  text.DrawLatex(0.19,0.82,selection);text.DrawLatex(0.19,0.77,detail);
+  text.DrawLatex(0.19,0.85,"Pythia+Hijing OO 5.36 TeV");
+  text.DrawLatex(0.19,0.80,selection);text.DrawLatex(0.19,0.75,detail);
   const bool ptSpectrum=uncorrected && logX;
   TLegend legend(ptSpectrum?0.19:0.48,ptSpectrum?0.19:0.55,
                  ptSpectrum?0.70:0.92,ptSpectrum?0.38:0.72);
@@ -211,16 +211,9 @@ void Draw(TH1D& gen,TH1D& reco,TH1D* uncorrected,const TString& stem,
     rawRatio->graph->SetMarkerStyle(24);rawRatio->graph->SetMarkerSize(0.7);rawRatio->graph->Draw("P SAME");
   }
   auto* canvas=gPad->GetCanvas();canvas->cd();
-  text.SetTextFont(62);text.SetTextSize(0.031);text.DrawLatex(0.16,0.967,"CMS");
-  text.SetTextFont(52);text.SetTextSize(0.025);text.DrawLatex(0.26,0.967,"Simulation Preliminary");
-  text.SetTextFont(42);text.SetTextSize(0.023);text.SetTextAlign(31);
-  text.DrawLatex(0.96,0.967,"Pythia+Hijing OO, 5.36 TeV");text.SetTextAlign(11);
-  text.SetTextSize(0.019);text.DrawLatex(0.16,0.937,"Ratio errors: independent-histogram approximation; no event covariance");
-  if(!uncorrected) {
-    text.SetTextSize(0.017);text.DrawLatex(0.16,0.914,"Same-jet totals; pair correction OFF; no background subtraction or unfolding");
-  }
+  // Erased top header annotations as requested by user
   canvas->Modified();canvas->Update();canvas->Print(stem+".pdf");canvas->Print(stem+".png");
-  TFile output(stem+".root","CREATE");Require(!output.IsZombie(),"Cannot create ROOT output");
+  TFile output(stem+".root","RECREATE");Require(!output.IsZombie(),"Cannot create ROOT output");
   gen.Write("generated");reco.Write("reconstructed_corrected");
   if(uncorrected)uncorrected->Write("reconstructed_uncorrected");
   ratio.graph->Write();ratio.mask->Write();if(rawRatio){rawRatio->graph->Write();rawRatio->mask->Write();}

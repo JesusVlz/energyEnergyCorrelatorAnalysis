@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-16T02:55:40.860034+00:00",
+  "reason": "User requests manual hadd, projection and full closure plots",
+  "ids": [
+    "9724961.0",
+    "9724964.0"
+  ],
+  "returncode": 0,
+  "stdout": "Job 9724961.0 marked for removal\nJob 9724964.0 marked for removal\n",
+  "stderr": ""
+}

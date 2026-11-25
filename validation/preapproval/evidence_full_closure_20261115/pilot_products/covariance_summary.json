@@ -1,0 +1,62 @@
+[
+  {
+    "channel": "OO_integrated_n1",
+    "status": "PASS",
+    "minimum_relative_eigenvalue": -7.606134242578633e-18,
+    "unsupported_bins": 18
+  },
+  {
+    "channel": "OO_integrated_n2",
+    "status": "PASS",
+    "minimum_relative_eigenvalue": -8.733038612637615e-20,
+    "unsupported_bins": 18
+  },
+  {
+    "channel": "OO_0_30_n1",
+    "status": "PASS",
+    "minimum_relative_eigenvalue": -6.840277522593133e-17,
+    "unsupported_bins": 21
+  },
+  {
+    "channel": "OO_30_50_n1",
+    "status": "PASS",
+    "minimum_relative_eigenvalue": -9.420419728564375e-17,
+    "unsupported_bins": 31
+  },
+  {
+    "channel": "OO_50_90_n1",
+    "status": "PASS",
+    "minimum_relative_eigenvalue": -1.5182719291827851e-16,
+    "unsupported_bins": 26
+  },
+  {
+    "channel": "OO_0_30_n2",
+    "status": "PASS",
+    "minimum_relative_eigenvalue": -1.6810706982184407e-16,
+    "unsupported_bins": 21
+  },
+  {
+    "channel": "OO_30_50_n2",
+    "status": "PASS",
+    "minimum_relative_eigenvalue": -9.182035100802915e-17,
+    "unsupported_bins": 31
+  },
+  {
+    "channel": "OO_50_90_n2",
+    "status": "PASS",
+    "minimum_relative_eigenvalue": -1.1956118619768215e-16,
+    "unsupported_bins": 26
+  },
+  {
+    "channel": "pp_inclusive_n1",
+    "status": "PASS",
+    "minimum_relative_eigenvalue": -1.0343395735149298e-16,
+    "unsupported_bins": 16
+  },
+  {
+    "channel": "pp_inclusive_n2",
+    "status": "PASS",
+    "minimum_relative_eigenvalue": -1.3313658346312789e-17,
+    "unsupported_bins": 16
+  }
+]

@@ -1,0 +1,49 @@
+Module: genParticles HLT
+ PSet id:124d01a539f2090d676d74bbe313a1fd
+  @module_type: string tracked  = 'GenParticleProducer'
+  src: InputTag tracked  = generatorSmeared
+
+Module: packedGenParticlesSignal PAT
+ PSet id:80927e00568dbd15fc7f9a624718a90e
+  @module_type: string tracked  = 'PackedGenParticleSignalProducer'
+  genParticles: InputTag tracked  = genParticles
+  packedGenParticles: InputTag tracked  = packedGenParticles
+
+Module: generator SIM
+ PSet id:010970eb6e8e64158cb046b3c365b2b5
+  @module_type: string tracked  = 'Pythia8ConcurrentGeneratorFilter'
+   processParameters: vstring tracked  = {'HardQCD:all = on','PhaseSpace:pTHatMin = 15.','PhaseSpace:pTHatMax = 1200.','PhaseSpace:bias2Selection = on','PhaseSpace:bias2SelectionPow = 4.5','PhaseSpace:bias2SelectionRef = 15.'}
+
+Module: VtxSmeared SIM
+  @module_type: string tracked  = 'BetafuncEvtVtxGenerator'
+  src: InputTag tracked  = generator:unsmeared
+
+Module: genParticles SIM
+  @module_type: string tracked  = 'GenParticleProducer'
+  src: InputTag tracked  = generatorSmeared
+
+Module: genParticlesForJets SIM
+  @module_type: string tracked  = 'InputGenJetsParticleSelector'
+  src: InputTag tracked  = genParticles
+
+Module: generatorSmeared SIM
+  @module_type: string tracked  = 'GeneratorSmearedProducer'
+
+Module: genParticlesForJets HLT
+  @module_type: string tracked  = 'InputGenJetsParticleSelector'
+  src: InputTag tracked  = genParticles
+
+Module: generatorSmeared HLT
+  @module_type: string tracked  = 'GeneratorSmearedProducer'
+
+Module: mix HLT
+  @module_type: string tracked  = 'MixingModule'
+  LabelPlayback: string tracked  = ''
+  bunchspace: int32 tracked  = 450
+  maxBunch: int32 tracked  = 3
+  minBunch: int32 tracked  = -5
+    type: string tracked  = 'PCaloHit'
+    type: string tracked  = 'HepMCProduct'
+    type: string tracked  = 'PSimHit'
+    type: string tracked  = 'SimTrack'
+    type: string tracked  = 'SimVertex'

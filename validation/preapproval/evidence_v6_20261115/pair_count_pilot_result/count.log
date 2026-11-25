@@ -1,0 +1,9 @@
+prior_counts.tar.gz: OK
+{"command": "merge-validation", "event_counts": {"raw": 2000, "selected": 1924, "train": 968, "holdout": 956}, "holdout_events": null, "batch_status": "ALL_EXPECTED_SHARDS_ABSOLUTE_ONLY_SHAPE_BLOCKED", "schema": "run3-an751-batch-v1"}
+pp.tar.gz: OK
+{"status": "PAIR_COUNTS_FROM_VERIFIED_NATIVE_EXPORT", "event_counts": {"raw": 1000, "selected": 843, "train": 428, "holdout": 415}, "prefix": "counts/pp/pp_001"}
+{"status": "PAIR_COUNTS_FROM_VERIFIED_NATIVE_EXPORT", "event_counts": {"raw": 1000, "selected": 852, "train": 424, "holdout": 428}, "prefix": "counts/pp/pp_002"}
+{"command": "merge-training", "event_counts": {"raw": 2000, "selected": 1695, "train": 852, "holdout": 843}, "holdout_events": null, "batch_status": "GLOBAL_COUNTS_NORMALIZED_HOLDOUT_NOT_YET_EVALUATED", "schema": "run3-an751-batch-v1"}
+{"command": "validate", "event_counts": null, "holdout_events": 415, "batch_status": null, "schema": "run3-an751-batch-v1"}
+{"command": "validate", "event_counts": null, "holdout_events": 428, "batch_status": null, "schema": "run3-an751-batch-v1"}
+{"command": "merge-validation", "event_counts": {"raw": 2000, "selected": 1695, "train": 852, "holdout": 843}, "holdout_events": null, "batch_status": "ALL_EXPECTED_SHARDS_ABSOLUTE_ONLY_SHAPE_BLOCKED", "schema": "run3-an751-batch-v1"}

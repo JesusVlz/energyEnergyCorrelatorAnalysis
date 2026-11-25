@@ -1,0 +1,6 @@
+{
+  "status": "VERIFIED_NO_CHILD_SUBMISSION",
+  "old_cluster": 9720102,
+  "retired_intents": 834,
+  "reason": "Invalid NODE_STATUS_FILE option; parser-only validation now passed all 837 nodes"
+}

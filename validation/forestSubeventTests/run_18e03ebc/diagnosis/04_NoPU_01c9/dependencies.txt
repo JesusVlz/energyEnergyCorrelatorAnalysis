@@ -1,0 +1,199 @@
+Event filtering information for 4 processing steps is available.
+The ParameterSets will be printed out, with the oldest printed first.
+ParameterSetID: 48966e93ba2a181315d35d89eecd861b
+{
+  EndPathPositions: vint32 tracked  = {+0}
+  EndPaths: vstring tracked  = {'RAWSIMoutput_step'}
+  InProcessHistory: bool tracked  = true
+  SelectEvents: vstring tracked  = {'generation_step'}
+ }
+     -------------------------
+ParameterSetID: c5516a1f79436004dc965b15cd8d42d5
+{
+  EndPathPositions: vint32 tracked  = {+0}
+  EndPaths: vstring tracked  = {'RAWSIMoutput_step'}
+  InProcessHistory: bool tracked  = true
+  SelectEvents: vstring tracked  = {}
+ }
+     -------------------------
+ParameterSetID: 7d8e0088a8894f025ede3e20c4f8c5e6
+{
+  EndPathPositions: vint32 tracked  = {+0}
+  EndPaths: vstring tracked  = {'AODSIMoutput_step'}
+  InProcessHistory: bool tracked  = true
+  SelectEvents: vstring tracked  = {}
+ }
+     -------------------------
+ParameterSetID: 99fee2ccc9df0b1551bd84017a1c0350
+{
+  EndPathPositions: vint32 tracked  = {+0}
+  EndPaths: vstring tracked  = {'MINIAODSIMoutput_step'}
+  InProcessHistory: bool tracked  = true
+  SelectEvents: vstring tracked  = {}
+ }
+     -------------------------
+Processing History:
+  SIM '"CMSSW_15_0_17"' [1]  (eee12b2665bfbb201574989ac6e91eed)
+    HLT '"CMSSW_15_0_17"' [1]  (ae69abcf732110dee9dfeb5dfc595b1b)
+      RECO '"CMSSW_15_0_17"' [1]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [1]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [2]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [1]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [3]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+    HLT '"CMSSW_15_0_17"' [2]  (ae69abcf732110dee9dfeb5dfc595b1b)
+      RECO '"CMSSW_15_0_17"' [1]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [1]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [2]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [1]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+    HLT '"CMSSW_15_0_17"' [3]  (ae69abcf732110dee9dfeb5dfc595b1b)
+      RECO '"CMSSW_15_0_17"' [1]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [1]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [3]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [2]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [1]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [3]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+    HLT '"CMSSW_15_0_17"' [4]  (ae69abcf732110dee9dfeb5dfc595b1b)
+      RECO '"CMSSW_15_0_17"' [2]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+    HLT '"CMSSW_15_0_17"' [5]  (ae69abcf732110dee9dfeb5dfc595b1b)
+      RECO '"CMSSW_15_0_17"' [1]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+    HLT '"CMSSW_15_0_17"' [6]  (ae69abcf732110dee9dfeb5dfc595b1b)
+      RECO '"CMSSW_15_0_17"' [2]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+  SIM '"CMSSW_15_0_17"' [2]  (eee12b2665bfbb201574989ac6e91eed)
+    HLT '"CMSSW_15_0_17"' [1]  (ae69abcf732110dee9dfeb5dfc595b1b)
+      RECO '"CMSSW_15_0_17"' [1]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [1]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [2]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [3]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [3]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [4]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+    HLT '"CMSSW_15_0_17"' [2]  (ae69abcf732110dee9dfeb5dfc595b1b)
+      RECO '"CMSSW_15_0_17"' [1]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [1]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [2]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+    HLT '"CMSSW_15_0_17"' [3]  (ae69abcf732110dee9dfeb5dfc595b1b)
+      RECO '"CMSSW_15_0_17"' [1]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [2]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [3]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [4]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [3]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [4]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [5]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+    HLT '"CMSSW_15_0_17"' [4]  (ae69abcf732110dee9dfeb5dfc595b1b)
+      RECO '"CMSSW_15_0_17"' [3]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [2]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [2]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [3]  (f7b72168d64bb2bdbbc83a7907287a40)
+      RECO '"CMSSW_15_0_17"' [3]  (817b0c8a5affba2062d11587a4a14607)
+        PAT '"CMSSW_15_0_17"' [3]  (f7b72168d64bb2bdbbc83a7907287a40)
+---------Producers with data in file---------
+Module: lostTracksToGenAssociation PAT
+ PSet id:f809be75df6855e623a8f477643f8c79
+ products: {
+  recoGenParticlesedmAssociation_lostTracksToGenAssociation__PAT. BranchID 3650875720
+  recoGenParticlesedmAssociation_lostTracksToGenAssociation__PAT. BranchID 3650875720
+  recoGenParticlesedmAssociation_lostTracksToGenAssociation__PAT. BranchID 3650875720
+  recoGenParticlesedmAssociation_lostTracksToGenAssociation__PAT. BranchID 3650875720
+ }
+ parameters: {
+  @module_edm_type: string tracked  = 'EDProducer'
+  @module_label: string tracked  = 'lostTracksToGenAssociation'
+  @module_type: string tracked  = 'PackedCandidateGenAssociationProducer'
+  genToPrunedAssoc: InputTag tracked  = prunedGenParticles
+  genToPrunedAssocWithStatusOne: InputTag tracked  = prunedGenParticlesWithStatusOne
+  trackToGenAssoc: InputTag tracked  = prunedTrackMCMatch
+  trackToPackedCandidatesAssoc: InputTag tracked  = lostTracks
+  tracks: InputTag tracked  = generalTracks
+ }
+ dependencies: {
+  no dependencies recorded (event may not contain data from this module)
+ }
+
+Module: packedGenParticles PAT
+ PSet id:71e18da08a3cb396012571ba9b11e8ac
+ products: {
+  patPackedGenParticles_packedGenParticles__PAT. BranchID 1065366993
+  patPackedGenParticles_packedGenParticles__PAT. BranchID 1065366993
+  patPackedGenParticles_packedGenParticles__PAT. BranchID 1065366993
+  patPackedGenParticles_packedGenParticles__PAT. BranchID 1065366993
+ }
+ parameters: {
+  @module_edm_type: string tracked  = 'EDProducer'
+  @module_label: string tracked  = 'packedGenParticles'
+  @module_type: string tracked  = 'PATPackedGenParticleProducer'
+  inputCollection: InputTag tracked  = prunedGenParticlesWithStatusOne
+  inputOriginal: InputTag tracked  = genParticles
+  map: InputTag tracked  = prunedGenParticles
+  maxRapidity: double tracked  = 6
+ }
+ dependencies: {
+  no dependencies recorded (event may not contain data from this module)
+ }
+
+Module: packedPFCandidateToGenAssociation PAT
+ PSet id:a33163f59f016b3a751debc6a90d54b4
+ products: {
+  recoGenParticlesedmAssociation_packedPFCandidateToGenAssociation__PAT. BranchID 2737762076
+  recoGenParticlesedmAssociation_packedPFCandidateToGenAssociation__PAT. BranchID 2737762076
+  recoGenParticlesedmAssociation_packedPFCandidateToGenAssociation__PAT. BranchID 2737762076
+  recoGenParticlesedmAssociation_packedPFCandidateToGenAssociation__PAT. BranchID 2737762076
+ }
+ parameters: {
+  @module_edm_type: string tracked  = 'EDProducer'
+  @module_label: string tracked  = 'packedPFCandidateToGenAssociation'
+  @module_type: string tracked  = 'PackedCandidateGenAssociationProducer'
+  genToPrunedAssoc: InputTag tracked  = prunedGenParticles
+  genToPrunedAssocWithStatusOne: InputTag tracked  = prunedGenParticlesWithStatusOne
+  trackToGenAssoc: InputTag tracked  = prunedTrackMCMatch
+  trackToPackedCandidatesAssoc: InputTag tracked  = packedPFCandidates
+  tracks: InputTag tracked  = generalTracks
+ }
+ dependencies: {
+  no dependencies recorded (event may not contain data from this module)
+ }
+
+Module: prunedGenParticles PAT
+ PSet id:9feb1a59ee1085edb1babbe14e509aed
+ products: {
+  recoGenParticles_prunedGenParticles__PAT. BranchID 328118710
+  recoGenParticles_prunedGenParticles__PAT. BranchID 328118710
+  recoGenParticles_prunedGenParticles__PAT. BranchID 328118710
+  recoGenParticles_prunedGenParticles__PAT. BranchID 328118710
+ }
+ parameters: {
+  @module_edm_type: string tracked  = 'EDProducer'
+  @module_label: string tracked  = 'prunedGenParticles'
+  @module_type: string tracked  = 'GenParticlePruner'
+  select: vstring tracked  = {'drop  *','++keep abs(pdgId) == 11 || abs(pdgId) == 13 || abs(pdgId) == 15','drop   status == 2','keep++ (400 < abs(pdgId) < 600) || (4000 < abs(pdgId) < 6000)','drop status == 1','keep+ (400 < abs(pdgId) < 600) || (4000 < abs(pdgId) < 6000)','keep abs(pdgId) == 11 || abs(pdgId) == 13 || abs(pdgId) == 15','keep abs(pdgId) == 12 || abs(pdgId) == 14 || abs(pdgId) == 16','+keep pdgId == 22 && status == 1 && (pt > 10 || isPromptFinalState())','+keep abs(pdgId) == 11 && status == 1 && (pt > 3 || isPromptFinalState())','keep++ abs(pdgId) == 15','drop  status > 30 && status < 70 ','drop  pdgId == 21 && pt < 5','drop   status == 2 && abs(pdgId) == 21','keep abs(pdgId) == 23 || abs(pdgId) == 24 || abs(pdgId) == 25 || abs(pdgId) == 6 || abs(pdgId) == 37 ','keep++ abs(pdgId) == 310 || abs(pdgId) == 3122','keep+ abs(pdgId) == 310 || abs(pdgId) == 3122','+keep abs(pdgId) == 13 && status == 1','keep (4 <= abs(pdgId) <= 5)','keep (1 <= abs(pdgId) <= 3 || pdgId = 21) & (status = 2 || status = 11 || status = 71 || status = 72) && pt>5','keep  abs(pdgId) == 323  && abs(eta) < 2.5 && pt > 1','keep+ abs(pdgId) == 333','keep+ abs(pdgId) == 9920443 || abs(pdgId) == 9042413 || abs(pdgId) == 9000443 || abs(pdgId) == 100541 || abs(pdgId) == 100543','keep+ abs(pdgId) == 443 || abs(pdgId) == 100443 || abs(pdgId) == 10441 || abs(pdgId) == 20443 || abs(pdgId) == 445 || abs(pdgId) == 30443','keep+ abs(pdgId) == 553 || abs(pdgId) == 100553 || abs(pdgId) == 200553 || abs(pdgId) == 10551 || abs(pdgId) == 20553 || abs(pdgId) == 555','keep abs(pdgId) = 10411 || abs(pdgId) = 10421 || abs(pdgId) = 10413 || abs(pdgId) = 10423 || abs(pdgId) = 20413 || abs(pdgId) = 20423 || abs(pdgId) = 10431 || abs(pdgId) = 10433 || abs(pdgId) = 20433','keep abs(pdgId) = 10511 || abs(pdgId) = 10521 || abs(pdgId) = 10513 || abs(pdgId) = 10523 || abs(pdgId) = 20513 || abs(pdgId) = 20523 || abs(pdgId) = 10531 || abs(pdgId) = 10533 || abs(pdgId) = 20533 || abs(pdgId) = 10541 || abs(pdgId) = 10543 || abs(pdgId) = 20543','keep (1000001 <= abs(pdgId) <= 1000039 ) || ( 2000001 <= abs(pdgId) <= 2000015)','keep (4900001 <= abs(pdgId) <= 4900991)','keep (51 <= abs(pdgId) <= 53)','keep pdgId = 2212','keep status == 3 || ( 21 <= status <= 29) || ( 11 <= status <= 19)','keep isHardProcess() || fromHardProcessFinalState() || fromHardProcessDecayed() || fromHardProcessBeforeFSR() || (statusFlags().fromHardProcess() && statusFlags().isLastCopy())'}
+  src: InputTag tracked  = prunedGenParticlesWithStatusOne
+ }
+ dependencies: {
+  no dependencies recorded (event may not contain data from this module)
+ }
+
+---------EventSetup---------

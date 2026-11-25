@@ -10,6 +10,7 @@
 #include <cmath>
 #include <iomanip>
 #include <limits>
+#include <cstdint>
 
 // Own includes
 #include "EECAnalyzer.h"
@@ -1106,6 +1107,23 @@ void EECAnalyzer::ReadConfigurationFromCard(){
     }
   }
   
+  // Explicit provenance for an unembedded generator mixing pool. The stored
+  // subevent value in pure HIJING forests can be zero and is not a Pythia label.
+  if(fCard->HasKey("MixingDonorIsPureBackground")){
+    const double value=fCard->Get("MixingDonorIsPureBackground");
+    if((value!=0 && value!=1) || (value==1 &&
+       (fDataType!=ForestReader::kOOMC ||
+        (fMcCorrelationType!=kGenGen && fMcCorrelationType!=kRecoGen) ||
+        !fDoMixedCone || fSubeventCut!=kSubeventAny)))
+      throw std::invalid_argument("MixingDonorIsPureBackground requires OO generator particles, mixed cones and all subevents");
+  }
+  if(fCard->HasKey("MixingSeed")){
+    const double value=fCard->Get("MixingSeed");
+    if(!std::isfinite(value) || value<1 || value!=std::floor(value) || value>2147483647. ||
+       fDataType!=ForestReader::kOOMC || !fDoMixedCone)
+      throw std::invalid_argument("MixingSeed requires OO mixed cones and a positive bounded integer");
+  }
+
   //************************************************
   //              Debug messages
   //************************************************
@@ -1142,6 +1160,9 @@ void EECAnalyzer::ReadConfigurationFromCard(){
  * Main analysis loop
  */
 void EECAnalyzer::RunAnalysis(){
+  const bool mixingDonorsAreBackground=fCard->HasKey("MixingDonorIsPureBackground") &&
+    fCard->Get("MixingDonorIsPureBackground")==1;
+
   if(fOOClosure->enabled){
     const std::string prefix=fCard->GetStr("OOClosureOutputPrefix").Data();
     const auto open=[&](std::ofstream& stream,const char* suffix){
@@ -1488,6 +1509,18 @@ void EECAnalyzer::RunAnalysis(){
     }
     
 
+    // Derive a reproducible stream from the immutable input UUID, independent
+    // of its local staging path and Condor scheduling/retry order.
+    if(fCard->HasKey("MixingSeed")){
+      std::uint32_t seed=2166136261u ^ static_cast<std::uint32_t>(fCard->Get("MixingSeed"));
+      const std::string inputUUID=inputFile->GetUUID().AsString();
+      for(unsigned char byte : inputUUID){ seed^=byte; seed*=16777619u; }
+      if(seed==0) seed=1;
+      fRng->SetSeed(seed);
+      fMixingStartIndex=fRng->Integer(fnEventsInMixingFile);
+      cout << "OO mixing input UUID = " << inputUUID << ", seed = " << seed << endl;
+    }
+
     // Print the used files
     if(fDebugLevel > 0) cout << "Reading from file: " << currentFile.Data() << endl;
     
@@ -1629,6 +1662,13 @@ void EECAnalyzer::RunAnalysis(){
       // We need to apply pT hat cuts before getting pT hat weight. There might be rare events above the upper
       // limit from which the weights are calculated, which could cause the code to crash.
       if(ptHat < fMinimumPtHat || ptHat >= fMaximumPtHat) continue;
+
+      // Restrict heavy ion events to the configured centrality range
+      const bool isHeavyIon = fIsOOData || (!fIsPpData && !fIsPp2024Data && !fIsPPbData);
+      if(isHeavyIon && fCard->HasKey("CentralityBinEdges")){
+        const int nCentBins = fCard->GetNBin("CentralityBinEdges");
+        if(centrality < fCard->Get("CentralityBinEdges", 0) || centrality >= fCard->Get("CentralityBinEdges", nCentBins)) continue;
+      }
       fHistograms->FillEventCoverage(fJetReader->GetStoredHiBin(), 1, fIsOOData);
 
       // Run-3 generator/cross-section normalization is not established by the
@@ -2597,6 +2637,31 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelator(const vector<double> selectedT
   // Variables for the number of tracks
   Int_t nTracks1;
   Int_t nTracks2;
+
+  // Apply the EEC-only threshold before the quadratic pair loops. Keep the
+  // original vectors for low-pT QA and preserve accepted-pair iteration order.
+  const bool hasMinPairTrackPt = fCard->HasKey("MinPairTrackPt");
+  const double minPairTrackPt = hasMinPairTrackPt ? fCard->Get("MinPairTrackPt") : 0.0;
+  bool filterPairTracks = hasMinPairTrackPt;
+  if(filterPairTracks){
+    // The legacy minimum comparison is asymmetric for NaN. Retain the
+    // original traversal in that case, including its final pair-level cut.
+    for(int iCone = 0; iCone < EECHistograms::knJetConeTypes; iCone++){
+      for(double pt : selectedTrackPt[iCone]){
+        if(std::isnan(pt)) filterPairTracks = false;
+      }
+    }
+  }
+  vector<int> pairTrackIndices[EECHistograms::knJetConeTypes];
+  if(filterPairTracks){
+    for(int iCone = 0; iCone < EECHistograms::knJetConeTypes; iCone++){
+      pairTrackIndices[iCone].reserve(selectedTrackPt[iCone].size());
+      for(size_t iTrack = 0; iTrack < selectedTrackPt[iCone].size(); iTrack++){
+        if(!(selectedTrackPt[iCone][iTrack] <= minPairTrackPt))
+          pairTrackIndices[iCone].push_back(iTrack);
+      }
+    }
+  }
   
   // For MC: weight according to jet pT
   Double_t jetPtWeight = GetJetPtWeight(jetPt);
@@ -2627,11 +2692,15 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelator(const vector<double> selectedT
     }
     
     // Find the numbers of tracks for the track loops
-    nTracks1 = selectedTrackPt[firstParticleType[iPairingType]].size();
-    nTracks2 = selectedTrackPt[secondParticleType[iPairingType]].size();
+    nTracks1 = filterPairTracks ? pairTrackIndices[firstParticleType[iPairingType]].size()
+                               : selectedTrackPt[firstParticleType[iPairingType]].size();
+    nTracks2 = filterPairTracks ? pairTrackIndices[secondParticleType[iPairingType]].size()
+                               : selectedTrackPt[secondParticleType[iPairingType]].size();
     
     // Loop over all the tracks in the jet cone
-    for(Int_t iFirstTrack = 0; iFirstTrack < nTracks1; iFirstTrack++){
+    for(Int_t iFirstPairTrack = 0; iFirstPairTrack < nTracks1; iFirstPairTrack++){
+      const Int_t iFirstTrack = filterPairTracks
+        ? pairTrackIndices[firstParticleType[iPairingType]][iFirstPairTrack] : iFirstPairTrack;
       
       // Get the kinematics for the first track
       trackPt1 = selectedTrackPt[firstParticleType[iPairingType]].at(iFirstTrack);
@@ -2649,13 +2718,15 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelator(const vector<double> selectedT
       // Find the starting index for the second track. Avoid double counting of pairs if we pair tracks within the same jet cone.
       // To optimize statistics, loop over all tracks when the second track is taken from reflected jet cone.
       if(firstParticleType[iPairingType] == secondParticleType[iPairingType]){
-        startIndex = iFirstTrack+1;
+        startIndex = iFirstPairTrack+1;
       } else {
         startIndex = 0;
       }
       
       // Loop over the tracks in either the same jet cone or reflected jet cone to create all possible pairs of tracks.
-      for(Int_t iSecondTrack = startIndex; iSecondTrack < nTracks2; iSecondTrack++){
+      for(Int_t iSecondPairTrack = startIndex; iSecondPairTrack < nTracks2; iSecondPairTrack++){
+        const Int_t iSecondTrack = filterPairTracks
+          ? pairTrackIndices[secondParticleType[iPairingType]][iSecondPairTrack] : iSecondPairTrack;
         
         // Get the kinematics for the second track
         trackPt2 = selectedTrackPt[secondParticleType[iPairingType]].at(iSecondTrack);
@@ -2681,7 +2752,7 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelator(const vector<double> selectedT
         lowerTrackPt = trackPt1;
         if(trackPt2 < trackPt1) lowerTrackPt = trackPt2;
         // Optional generic EEC pair threshold; reader/track QA cuts remain independent.
-        if(fCard->HasKey("MinPairTrackPt") && lowerTrackPt <= fCard->Get("MinPairTrackPt")) continue;
+        if(hasMinPairTrackPt && lowerTrackPt <= minPairTrackPt) continue;
         if((fIsOOData || fIsPp2024Data) &&
            (!std::isfinite(trackEfficiencyCorrection1) || trackEfficiencyCorrection1<=0 ||
             !std::isfinite(trackEfficiencyCorrection2) || trackEfficiencyCorrection2<=0))
@@ -6270,6 +6341,9 @@ void EECAnalyzer::PrepareMixingPoolFromLookup(const std::vector<TString>& mixing
 void EECAnalyzer::FlushPendingMixedJets(const std::vector<TString>& mixingFiles){
   if(fPendingMixedJets.empty()) return;
 
+  const bool mixingDonorsAreBackground = fCard->HasKey("MixingDonorIsPureBackground") &&
+    fCard->Get("MixingDonorIsPureBackground") == 1;
+
   // Group all uncached donor events by donor file index so each required donor ROOT file
   // is opened AT MOST ONCE, binding only trackTree and reading entries in ascending order.
   std::map<Int_t, std::vector<std::pair<Int_t, Int_t>>> neededByFile;
@@ -6317,7 +6391,7 @@ void EECAnalyzer::FlushPendingMixedJets(const std::vector<TString>& mixingFiles)
         trk.eta = fMixedEventReader->GetTrackEta(iTrack);
         trk.phi = fMixedEventReader->GetTrackPhi(iTrack);
         trk.efficiencyCorrection = GetTrackEfficiencyCorrection(trk.pt, trk.eta, donorHiBin);
-        trk.subevent = fOOClosure->enabled ? 1 : fMixedEventReader->GetTrackSubevent(iTrack);
+        trk.subevent = (fOOClosure->enabled || mixingDonorsAreBackground) ? 1 : fMixedEventReader->GetTrackSubevent(iTrack);
         selectedTracks.push_back(trk);
       }
       fPrefetchedDonorTracks.emplace(globalIdx, std::move(selectedTracks));

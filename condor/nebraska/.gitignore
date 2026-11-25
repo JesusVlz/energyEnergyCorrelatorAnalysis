@@ -1,0 +1,7 @@
+/config.env
+/service-submit.conf
+/campaigns/
+/single_file_*/
+/logs/
+/results/
+/lists/

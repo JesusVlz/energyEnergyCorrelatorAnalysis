@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-15T20:27:40.471569+00:00",
+  "input_sha256": {
+    "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_A_n1.root": "4f1ef7cba6c3b6dfa409533954f78261f0a0c00bebd8e1599f1f8ba136667890",
+    "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_B_n1.root": "7748164b86e624711e65881793687118e706ae26dd3d09e58c6b3c2ecfca5785",
+    "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_A_n2.root": "5ab70d0a78ca5fca59a2cf25e348d7fe55a7c2348b9862c7834374245f9dac93",
+    "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_B_n2.root": "ed8e55a2c46a9b9b25b88b42de440f517602dcb8dd5056a30b913b51f95df46d",
+    "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_A_n1.root": "87f267ba82418a4eb94c68c99a48dd670737bc6c0b45d7d462709b82649d5e4e",
+    "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_B_n1.root": "d32d8e0296ab7aea76f6824fed8cfd253da8360af2acd2563bec8b4b17da8a7f",
+    "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_A_n2.root": "c65557189b9cf0c0c6bea55efed2b3daf9d37a0cfa5c7580bfbb00676df22fbf",
+    "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_B_n2.root": "22e571f4ccb16a26c1c52e74481884e22b85fcfb22de1e6487c7e0ffe3a3ba12",
+    "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/pilot/job00000/attempt_91f4f49c09eb4217bdf27584cfc54ac9/product0_n1.root": "574c8630d7f50db98949ecb89f1660173f2903b5b88c7fee07a513ade6b8b920",
+    "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/pilot/job00000/attempt_91f4f49c09eb4217bdf27584cfc54ac9/product1_n1.root": "90a9cc2416655dae24f72a9b34f264832ef1fc59822639c8eb3bd6a83fe1ffd5",
+    "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/pilot/job00000/attempt_91f4f49c09eb4217bdf27584cfc54ac9/product0_n2.root": "d4b5ade58f80f12e705f8cd3ad46cfa6547a98d0c2ad17ee05cc6a2c623a1d9a",
+    "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/pilot/job00000/attempt_91f4f49c09eb4217bdf27584cfc54ac9/product1_n2.root": "14edeaaa63d4f41d62afc1f924ec7c83ad86de6c5db4d383713239c6df97ac04"
+  },
+  "source_sha256": "c73c6ba46f489cf618ba0bb6ec9a78f29c981f7d12c8a5cb916ae62fa74741cf",
+  "condition": "heldout_measured > 0 and training_measured <= 0",
+  "denominator": "Sum of held-out measured EEC weights across all 352 stored bins; not event or pair fraction",
+  "plot_region_flag": "Native angular interval overlaps .008 to .39; not a redefinition of the scan normalization mask",
+  "events_processed": false,
+  "selection_or_gate_changed": false
+}

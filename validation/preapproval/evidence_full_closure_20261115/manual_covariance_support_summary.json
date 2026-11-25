@@ -1,0 +1,32 @@
+[
+  {
+    "channel": "OO_0_30_n2",
+    "training_holes": 10,
+    "worst_relative_eigenvalue": -5.454568398547307e-16
+  },
+  {
+    "channel": "OO_50_90_n1",
+    "training_holes": 16,
+    "worst_relative_eigenvalue": -2.4424801244392687e-16
+  },
+  {
+    "channel": "OO_30_50_n1",
+    "training_holes": 28,
+    "worst_relative_eigenvalue": -9.405372421095411e-17
+  },
+  {
+    "channel": "OO_0_30_n1",
+    "training_holes": 10,
+    "worst_relative_eigenvalue": -3.338396604821412e-16
+  },
+  {
+    "channel": "OO_integrated_n1",
+    "training_holes": 5,
+    "worst_relative_eigenvalue": -3.6930896090332035e-16
+  },
+  {
+    "channel": "OO_integrated_n2",
+    "training_holes": 5,
+    "worst_relative_eigenvalue": -1.0684240083048985e-16
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "utc": "2026-11-16T00:00:17.136766+00:00",
+  "status": "ALL_INDIVIDUAL_JOB_IDENTITIES_RECONCILED",
+  "expected": 787,
+  "observed": 787,
+  "validated_skips": 47,
+  "parallel_id": "6928957e12114eebaf6f3493cdfe5663",
+  "groups": [
+    {
+      "card_id": "OO_MC_integrated_Response_RecoGen_truthGuard5",
+      "cluster": 9723735,
+      "submitted": 150,
+      "queue_status_counts": {
+        "1": 150
+      },
+      "held_reasons": []
+    },
+    {
+      "card_id": "OO_MC_split_Response_RecoGen_truthGuard5",
+      "cluster": 9723736,
+      "submitted": 150,
+      "queue_status_counts": {
+        "1": 150
+      },
+      "held_reasons": []
+    },
+    {
+      "card_id": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID",
+      "cluster": 9723737,
+      "submitted": 487,
+      "queue_status_counts": {
+        "1": 487
+      },
+      "held_reasons": []
+    }
+  ]
+}

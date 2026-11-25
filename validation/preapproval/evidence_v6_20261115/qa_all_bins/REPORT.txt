@@ -1,0 +1,12 @@
+Gen/Reco all-bin QA update
+340 PNG + 340 PDF, 10 numerical ROOT files.
+All five scopes, both jet levels, all 11 stored intervals, pT/eta/phi; six reporting intervals identified.
+Inputs: verified 2000-event pilots, inclusiveJet mode0 Reco and mode3 Gen.
+Weighted counts/Sumw2 conservation passed for each interval and scope.
+The 5-10 bin is selection-excluded. Final bin is native overflow, 500<=pT<=5020, not internally resolved.
+Gen has no jet JEC/TrackMax/JetID; detector event veto retained.
+These pp figures use the historical JetID-on pilot and are superseded for the newly requested pp JetID-off study.
+No new event loops or Condor submissions were needed for this gallery.
+Command from repository root: bash validation/preapproval/evidence_v6_20261115/qa_all_bins/run.sh
+Current plotting source is frozen in source_snapshot; input identities and plotting hashes are in provenance.json.
+Generator histogram trace: EECAnalyzer reader initialization uses GeneratorLevelForestReader for mode3; final jet cuts and inclusiveJet fill use the same gen pT, eta and phi.

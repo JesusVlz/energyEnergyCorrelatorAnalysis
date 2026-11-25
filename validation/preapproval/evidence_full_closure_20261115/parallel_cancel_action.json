@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-15T23:54:34.327351+00:00",
+  "authorization": "User explicitly requests cancellation and flat submission of all remaining shards, overriding the previous 12-worker limit.",
+  "constraint": "Owner == \"jvelazqu\" && (EECFullClosureDAG == \"8f1647757d624062be8c8482b695379b\" || EECFullClosureDAG == \"6bfea41cf9504ad0bebf9725723154dc\" || EECRun3Campaign == \"45e8a294e5b5d0ef\" || ClusterId == 9720109 || ClusterId == 9723708 || ClusterId == 9723718 || DAGManJobId == 9720109 || DAGManJobId == 9723708)",
+  "returncode": 0,
+  "stdout": "All jobs matching constraint (Owner == \"jvelazqu\" && (EECFullClosureDAG == \"8f1647757d624062be8c8482b695379b\" || EECFullClosureDAG == \"6bfea41cf9504ad0bebf9725723154dc\" || EECRun3Campaign == \"45e8a294e5b5d0ef\" || ClusterId == 9720109 || ClusterId == 9723708 || ClusterId == 9723718 || DAGManJobId == 9720109 || DAGManJobId == 9723708)) have been marked for removal\n",
+  "stderr": ""
+}

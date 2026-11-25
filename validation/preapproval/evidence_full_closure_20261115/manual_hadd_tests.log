@@ -1,0 +1,35 @@
+test_bin_damage_with_conserved_entries_and_integral_is_detected (test_merge_root.RootMergeTest.test_bin_damage_with_conserved_entries_and_integral_is_detected) ... MANUAL_HADD {"command": ["hadd", "-n", "20", "/tmp/jvelazqu/eec-merge-test-lwrjd5qm/merged.root", "@/tmp/jvelazqu/eec-merge-test-lwrjd5qm/hadd-inputs-4172l0aq/inputs.txt"], "input_count": 2, "original_input_list_sha256": "e34fe50969c25402b9e8fd3aa208fed4f92a267c972c6fabb94034889963ff0f", "exclusions": ["JCard", "MergeProvenance", "eventQA/WeightState", "metadataOnly/State", "InputFiles"], "root_version": "6.34.02"}
+hadd Target file: /tmp/jvelazqu/eec-merge-test-lwrjd5qm/merged.root
+hadd compression setting for all output: 101
+hadd Source file 1: /tmp/jvelazqu/eec-merge-test-lwrjd5qm/hadd-inputs-4172l0aq/input00000.root
+hadd Source file 2: /tmp/jvelazqu/eec-merge-test-lwrjd5qm/hadd-inputs-4172l0aq/input00001.root
+hadd Target path: /tmp/jvelazqu/eec-merge-test-lwrjd5qm/merged.root:/
+hadd Target path: /tmp/jvelazqu/eec-merge-test-lwrjd5qm/merged.root:/eventQA
+hadd Target path: /tmp/jvelazqu/eec-merge-test-lwrjd5qm/merged.root:/metadataOnly
+ok
+test_configured_veto_map_is_copied_once_and_mismatch_rejected (test_merge_root.RootMergeTest.test_configured_veto_map_is_copied_once_and_mismatch_rejected) ... MANUAL_HADD {"command": ["hadd", "-n", "20", "/tmp/jvelazqu/eec-merge-test-505ye66s/map_merged.root", "@/tmp/jvelazqu/eec-merge-test-505ye66s/hadd-inputs-q8y6srqe/inputs.txt"], "input_count": 2, "original_input_list_sha256": "16661c2c297540a80370b23bfade6aac0657ef1ef365eb9aaae6349100a64b97", "exclusions": ["JCard", "MergeProvenance", "eventQA/WeightState", "metadataOnly/State", "run3JetQA/configuredJetVetoMap", "InputFiles"], "root_version": "6.34.02"}
+hadd Target file: /tmp/jvelazqu/eec-merge-test-505ye66s/map_merged.root
+hadd compression setting for all output: 101
+hadd Source file 1: /tmp/jvelazqu/eec-merge-test-505ye66s/hadd-inputs-q8y6srqe/input00000.root
+hadd Source file 2: /tmp/jvelazqu/eec-merge-test-505ye66s/hadd-inputs-q8y6srqe/input00001.root
+hadd Target path: /tmp/jvelazqu/eec-merge-test-505ye66s/map_merged.root:/
+hadd Target path: /tmp/jvelazqu/eec-merge-test-505ye66s/map_merged.root:/eventQA
+hadd Target path: /tmp/jvelazqu/eec-merge-test-505ye66s/map_merged.root:/metadataOnly
+hadd Target path: /tmp/jvelazqu/eec-merge-test-505ye66s/map_merged.root:/run3JetQA
+ok
+test_nonfinite_bins_duplicate_inputs_and_wrong_ledger_totals_rejected (test_merge_root.RootMergeTest.test_nonfinite_bins_duplicate_inputs_and_wrong_ledger_totals_rejected) ... ok
+test_physics_card_and_axis_mismatches_rejected_before_hadd (test_merge_root.RootMergeTest.test_physics_card_and_axis_mismatches_rejected_before_hadd) ... ok
+test_weighted_dense_sparse_and_configuration_survive_real_hadd (test_merge_root.RootMergeTest.test_weighted_dense_sparse_and_configuration_survive_real_hadd) ... MANUAL_HADD {"command": ["hadd", "-n", "20", "/tmp/jvelazqu/eec-merge-test-zlvs0n3i/merged.root", "@/tmp/jvelazqu/eec-merge-test-zlvs0n3i/hadd-inputs-lho4giea/inputs.txt"], "input_count": 2, "original_input_list_sha256": "df6747e38eb1a7d49637f8472e5ccee7ce6ea287322dd94bead87aafce614a64", "exclusions": ["JCard", "MergeProvenance", "eventQA/WeightState", "metadataOnly/State", "InputFiles"], "root_version": "6.34.02"}
+hadd Target file: /tmp/jvelazqu/eec-merge-test-zlvs0n3i/merged.root
+hadd compression setting for all output: 101
+hadd Source file 1: /tmp/jvelazqu/eec-merge-test-zlvs0n3i/hadd-inputs-lho4giea/input00000.root
+hadd Source file 2: /tmp/jvelazqu/eec-merge-test-zlvs0n3i/hadd-inputs-lho4giea/input00001.root
+hadd Target path: /tmp/jvelazqu/eec-merge-test-zlvs0n3i/merged.root:/
+hadd Target path: /tmp/jvelazqu/eec-merge-test-zlvs0n3i/merged.root:/eventQA
+hadd Target path: /tmp/jvelazqu/eec-merge-test-zlvs0n3i/merged.root:/metadataOnly
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 9.987s
+
+OK

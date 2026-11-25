@@ -1,0 +1,61 @@
+{
+  "utc": "2026-11-15T23:41:35.707242+00:00",
+  "campaign": "FullClosure_20261115_v1",
+  "status": "RECOVERY_QUEUED_WAITING_FOR_DRAIN",
+  "dag_cluster": 9723708,
+  "analysis_sha256": "45e8a294e5b5d0ef2f5578b5ecd73de14dfa9f2b0a05540d15e108bf6cf4bec9",
+  "workflow_sha256": "ef8d7a4e872ccecafa2af45374b4aae1014e60fa659667e29bcbd52ab52d9856",
+  "files": {
+    "OOMC": 333,
+    "ppMC": 999
+  },
+  "production_jobs": 834,
+  "downstream_jobs": 3,
+  "max_workers": 8,
+  "pilot_status": "3_OUTPUT_VALIDATED",
+  "controls": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1",
+  "dag_controls": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/full_dag_v5",
+  "output_root": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1",
+  "merged_roots": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/merged_full",
+  "projected_roots": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/<config>/projected/{A,B}_n{1,2}.root",
+  "results": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/<config>/closure_results.tar.gz",
+  "closure_receipts": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/<config>/closure_receipt.json",
+  "full_sample_results_available": false,
+  "qualification": "Full production incomplete; no full-sample closure result yet",
+  "failed_startup_superseded": 9720102,
+  "covariance_pilot_audit": "10/10 PASS at unchanged relative PSD tolerance 1e-8",
+  "pilot_covariance_summary": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_full_closure_20261115/pilot_products/covariance_summary.json",
+  "historical_float_reader_projection": "PASS with rebuilt standard manager",
+  "previous_dag_cluster": 9720109,
+  "previous_dag_status": "DRAINING_WITH_RUNNING_WORKERS",
+  "recovery_gate": "Waits for exact terminal evidence and absence of prior DAG/workers before ownership handoff",
+  "reused_validated_shards": 43,
+  "published_receipts": {
+    "OO_MC_integrated_Response_RecoGen_truthGuard5": 16,
+    "OO_MC_split_Response_RecoGen_truthGuard5": 16,
+    "ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID": 11
+  },
+  "remaining_planned_production_nodes": 791,
+  "recovery_gate_nodes": 1,
+  "verification_tests": "16 PASS",
+  "recovery_reason": "Confirmed missing /eos/cms mount on schedd; unusable POST removed; worker and downstream validation preserved",
+  "recovery_controller": {
+    "dag_id": "6bfea41cf9504ad0bebf9725723154dc",
+    "path": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/full_dag_v5",
+    "status": "WAITING_FOR_DRAIN",
+    "dag_cluster": 9723708
+  },
+  "gate_deadline_utc": "2026-11-16T23:29:26.254064+00:00",
+  "recovery_control_revision": 2,
+  "scheduler_identity_guard": "Requires unique recovery DAG ad in queried schedd",
+  "read_only_reuse_check": {
+    "cluster": 9723718,
+    "status": "SUBMITTED",
+    "forest_staging": "FORBIDDEN",
+    "canonical_output_writes": "NONE"
+  },
+  "last_queue_query_status": "Timed out after 35 seconds; last successful snapshot had recovery 9723708 and reuse check 9723718 idle, seven original workers running",
+  "recovery_release_utc": "2026-11-15T23:35:01+00:00",
+  "recovery_dispatch": "Released; awaiting normal scheduler dispatch",
+  "original_workers_last_confirmed": 7
+}

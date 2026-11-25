@@ -1,0 +1,34 @@
+level,jet_low,jet_high,role,observable,status,sumw,sumw2,occupied_native_bins,underflow,overflow,upper_endpoint
+Gen,5,10,Additional stored interval,Pt,OUTSIDE_SELECTION,0,0,0,0,0,exclusive
+Gen,5,10,Additional stored interval,Eta,OUTSIDE_SELECTION,0,0,0,0,0,exclusive
+Gen,5,10,Additional stored interval,Phi,OUTSIDE_SELECTION,0,0,0,0,0,exclusive
+Gen,10,20,Reporting bin,Pt,POPULATED,1305.1236419528723,1918.7371839022062,1100,0,0,exclusive
+Gen,10,20,Reporting bin,Eta,POPULATED,1305.1236419528723,1918.7371839022062,1100,0,0,exclusive
+Gen,10,20,Reporting bin,Phi,POPULATED,1305.1236419528723,1918.7371839022062,1100,0,0,exclusive
+Gen,20,30,Reporting bin,Pt,POPULATED,365.48975101113319,537.24438747756108,340,0,0,exclusive
+Gen,20,30,Reporting bin,Eta,POPULATED,365.48975101113319,537.24438747756108,340,0,0,exclusive
+Gen,20,30,Reporting bin,Phi,POPULATED,365.48975101113319,537.24438747756108,340,0,0,exclusive
+Gen,30,40,Reporting bin,Pt,POPULATED,107.67877927422523,229.67840030362314,94,0,0,exclusive
+Gen,30,40,Reporting bin,Eta,POPULATED,107.67877927422523,229.67840030362314,94,0,0,exclusive
+Gen,30,40,Reporting bin,Phi,POPULATED,107.67877927422523,229.67840030362314,94,0,0,exclusive
+Gen,40,80,Reporting bin,Pt,POPULATED,30.374810695648193,29.951387591768793,34,0,0,exclusive
+Gen,40,80,Reporting bin,Eta,POPULATED,30.374810695648193,29.951387591768793,34,0,0,exclusive
+Gen,40,80,Reporting bin,Phi,POPULATED,30.374810695648193,29.951387591768793,34,0,0,exclusive
+Gen,80,120,Reporting bin,Pt,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,80,120,Reporting bin,Eta,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,80,120,Reporting bin,Phi,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,120,160,Reporting bin,Pt,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,120,160,Reporting bin,Eta,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,120,160,Reporting bin,Phi,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,160,200,Additional stored interval,Pt,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,160,200,Additional stored interval,Eta,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,160,200,Additional stored interval,Phi,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,200,300,Additional stored interval,Pt,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,200,300,Additional stored interval,Eta,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,200,300,Additional stored interval,Phi,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,300,500,Additional stored interval,Pt,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,300,500,Additional stored interval,Eta,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,300,500,Additional stored interval,Phi,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Gen,500,5020,Additional stored interval,Pt,EMPTY_PILOT_BIN,0,0,0,0,0,inclusive_native_cut
+Gen,500,5020,Additional stored interval,Eta,EMPTY_PILOT_BIN,0,0,0,0,0,inclusive_native_cut
+Gen,500,5020,Additional stored interval,Phi,EMPTY_PILOT_BIN,0,0,0,0,0,inclusive_native_cut

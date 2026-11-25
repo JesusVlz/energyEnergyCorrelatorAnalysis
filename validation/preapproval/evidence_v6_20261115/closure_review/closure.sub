@@ -1,0 +1,21 @@
+universe = vanilla
+initialdir = /afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_ppNoID_20261115_v2/screenshot_closure_01
+executable = /afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_ppNoID_20261115_v2/screenshot_closure_01/run_closure.sh
+log = /afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_ppNoID_20261115_v2/screenshot_closure_01/logs/closure.$(ClusterId).log
+output = /afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_ppNoID_20261115_v2/screenshot_closure_01/logs/closure.$(ClusterId).$(ProcId).out
+error = /afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_ppNoID_20261115_v2/screenshot_closure_01/logs/closure.$(ClusterId).$(ProcId).err
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files = /afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_ppNoID_20261115_v2/screenshot_closure_01/closure_payload.tar.gz,/afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_ppNoID_20261115_v2/screenshot_closure_01/closure_payload.tar.gz.sha256
+transfer_output_files = review_receipt.json
+request_cpus = 1
+request_memory = 8000MB
+request_disk = 12000MB
+requirements = (OpSysAndVer =?= "AlmaLinux9") && (Arch =?= "X86_64")
++JobFlavour = "workday"
++JobBatchName = "EEC_screenshot_closure_01"
++EECRun3Campaign = "25766c98c2288185"
++EECV6LogicalJob = "screenshot_closure_01:diagnostic:0"
++EECV6Phase = "diagnostic"
+max_retries = 0
+queue 1

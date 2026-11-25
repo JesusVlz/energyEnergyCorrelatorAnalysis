@@ -571,7 +571,7 @@ void compareDifferentEECpairingsRun3(
     legendX1 = 0.53;
     legendY1 = 0.03;
     legendX2 = 0.80;
-    legendY2 = 0.46;
+    legendY2 = 0.49;
   }
 
   // Automatic zoom helper veriables
@@ -596,8 +596,45 @@ void compareDifferentEECpairingsRun3(
         compactTrackPtString = Form("_T>%.1f",trackPtBin);
         compactTrackPtString.ReplaceAll(".","v");
           
-        // Optional range extension is explicit: the unmodified legacy zoom remains default.
-        if(extendRatioRange) {
+        // Focus ratio range to completely show the mixed cone without distortion from diverging curves
+        int mixedCurveIdx = -1;
+        for (size_t curve = 0; curve < comparedEnergyEnergyCorrelatorPairings.size(); ++curve) {
+          auto pairing = comparedEnergyEnergyCorrelatorPairings[curve];
+          if (pairing.first == kMixedBackgroundSubtracted || pairing.first == kCompiledBackgroundMixed) {
+            mixedCurveIdx = (int)curve;
+            break;
+          }
+        }
+        if (mixedCurveIdx >= 0) {
+          auto mixedPairing = comparedEnergyEnergyCorrelatorPairings[mixedCurveIdx];
+          auto* hMixed = hEnergyEnergyCorrelatorRatio[iCentrality][iJetPt][iTrackPt][mixedPairing.first][mixedPairing.second];
+          if (hMixed) {
+            double mixedLow = 1.0, mixedHigh = 1.0;
+            bool foundMixed = false;
+            for (int b = 1; b <= hMixed->GetNbinsX(); ++b) {
+              if (hMixed->GetXaxis()->GetBinUpEdge(b) <= drawingRange.first || hMixed->GetXaxis()->GetBinLowEdge(b) >= drawingRange.second) continue;
+              double c = hMixed->GetBinContent(b);
+              double e = hMixed->GetBinError(b);
+              if (!std::isfinite(c) || !std::isfinite(e) || c <= 0) continue;
+              if (!foundMixed) {
+                mixedLow = c - e;
+                mixedHigh = c + e;
+                foundMixed = true;
+              } else {
+                mixedLow = std::min(mixedLow, c - e);
+                mixedHigh = std::max(mixedHigh, c + e);
+              }
+            }
+            if (foundMixed) {
+              double targetLow = std::min(ratioMinimum, mixedLow);
+              double targetHigh = std::max(ratioMaximum, mixedHigh);
+              const double pad = std::max(0.04, 0.10 * (targetHigh - targetLow));
+              if (extendRatioRange || mixedLow < ratioMinimum || mixedHigh > ratioMaximum) {
+                ratioZoom = {std::max(0.0, targetLow - pad), targetHigh + pad};
+              }
+            }
+          }
+        } else if (extendRatioRange) {
           double low=ratioMinimum,high=ratioMaximum;
           for(size_t curve=1;curve<comparedEnergyEnergyCorrelatorPairings.size();++curve) {
             auto pairing=comparedEnergyEnergyCorrelatorPairings[curve];
@@ -620,8 +657,8 @@ void compareDifferentEECpairingsRun3(
         legend = new TLegend(legendX1, legendY1, legendX2, legendY2);
         legend->SetFillStyle(0);legend->SetBorderSize(0);legend->SetTextSize(0.048);legend->SetTextFont(62);
 
+        legend->AddEntry((TObject*)0,systemString.Data(),"");
         if(hasCentrality){
-          legend->AddEntry((TObject*)0,systemString,"");
           legend->AddEntry((TObject*)0,Form("Cent: %.0f-%.0f%%, %s",centralityBin.first,centralityBin.second,Run3Closure::Mode(*card).Data()),"");
         }
         legend->AddEntry((TObject*) 0, Form("%.0f < jet p_{T} < %.0f GeV", jetPtBin.first, jetPtBin.second), "");

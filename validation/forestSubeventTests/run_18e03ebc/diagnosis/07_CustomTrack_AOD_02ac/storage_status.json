@@ -1,0 +1,6 @@
+{
+  "check": "status",
+  "returncode": 22,
+  "stdout": "",
+  "stderr": "gfal-xattr error: 22 (Invalid argument) - [Tape REST API] Failed to query /.well-known/wlcg-tape-rest-api: HTTP 429 : Unexpected server error: 429 : Server is busy. Please try again later.\n"
+}

@@ -25,6 +25,11 @@ private:
            fDataType == kPpRef5p36TeV || fDataType == kPpRef5p36TeVMC;
   }
   std::shared_ptr<Run3JetL1Inputs> fRun3L1Inputs;
+  Bool_t fReadGeneratorParticles = true;
+  void RequireGeneratorParticleReading() const {
+    if(!fReadGeneratorParticles)
+      throw std::logic_error("HighForestReader: generator particles are disabled for this jet-only companion");
+  }
   static const Int_t fnMaxJet = 250;        // Maximum number of jets in an event
   static const Int_t fnMaxTrack = 60000;    // Maximum number of tracks in an event
   
@@ -54,6 +59,8 @@ public:
   Float_t GetJetMaxTrackPt(Int_t iJet) const; // Getter for maximum track pT inside a jet
   
   void EnableRun3JetSelection(Bool_t enabled = true) override;
+  // Opt out only for a jet-only companion, before opening its first forest.
+  void EnableGeneratorParticleReading(Bool_t enabled = true);
   EECJetSelection::JetInputs GetJetSelectionInputs(Int_t iJet) const override;
   void EnableRun3PpL1Inputs() override {
     fRun3L1Inputs = std::make_shared<Run3JetL1Inputs>("ggHiNtuplizer/EventTree","rho","jtarea");

@@ -1,0 +1,1 @@
+Recovery controller 9723708 was released at 2026-11-15 23:35:01 UTC. Last successful live query showed it idle and eligible for normal dispatch; no further submission is required. Read-only reuse check 9723718 was also idle. A later queue query timed out; no empty queue was inferred. The original seven workers were last confirmed running.

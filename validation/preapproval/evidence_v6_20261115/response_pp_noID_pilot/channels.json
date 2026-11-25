@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "profile": "preapproval-v6",
+  "delta_r_region": [
+    0.008,
+    0.39
+  ],
+  "channels": [
+    {
+      "id": "pp_inclusive_n1",
+      "system": "pp",
+      "profile": "preapproval-v6",
+      "activity": [
+        -1.0,
+        100.0
+      ],
+      "power": 1,
+      "particle_pt": 2,
+      "train": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/pilot/job00000/attempt_91f4f49c09eb4217bdf27584cfc54ac9/product0_n1.root",
+      "validation": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/pilot/job00000/attempt_91f4f49c09eb4217bdf27584cfc54ac9/product1_n1.root",
+      "split_evidence": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_pp_noID_pilot/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/split_n1.json",
+      "truth_definition": "response_marginal",
+      "root_keys": {
+        "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C0T3",
+        "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C0T3",
+        "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3",
+        "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C0"
+      },
+      "fold_directions": [
+        "A_to_B",
+        "B_to_A"
+      ],
+      "qualification": "DIAGNOSTIC_ONLY",
+      "input_phase": "pilot",
+      "input_shard": 0,
+      "processed_expected": 2000
+    },
+    {
+      "id": "pp_inclusive_n2",
+      "system": "pp",
+      "profile": "preapproval-v6",
+      "activity": [
+        -1.0,
+        100.0
+      ],
+      "power": 2,
+      "particle_pt": 2,
+      "train": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/pilot/job00000/attempt_91f4f49c09eb4217bdf27584cfc54ac9/product0_n2.root",
+      "validation": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/pilot/job00000/attempt_91f4f49c09eb4217bdf27584cfc54ac9/product1_n2.root",
+      "split_evidence": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_pp_noID_pilot/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/split_n2.json",
+      "truth_definition": "response_marginal",
+      "root_keys": {
+        "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C0T3",
+        "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C0T3",
+        "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3",
+        "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C0"
+      },
+      "fold_directions": [
+        "A_to_B",
+        "B_to_A"
+      ],
+      "qualification": "DIAGNOSTIC_ONLY",
+      "input_phase": "pilot",
+      "input_shard": 0,
+      "processed_expected": 2000
+    }
+  ]
+}

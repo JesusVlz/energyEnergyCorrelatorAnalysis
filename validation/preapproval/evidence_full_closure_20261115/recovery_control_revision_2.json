@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-15T23:34:59.825448+00:00",
+  "reason": "Require unique recovery DAG identity in queue response; strengthen interrupted-handoff recovery",
+  "held_scheduler_ad": {
+    "ClusterId": 9723708,
+    "EECFullClosureDAG": "6bfea41cf9504ad0bebf9725723154dc",
+    "JobStatus": 5
+  },
+  "prior_gate_sha256": "e6b20ebbe91bc281355b6fa0978686714ecf0fe5a0dcf49165b64f87e3d71122",
+  "new_gate_sha256": "dbf13ec054c4beb99c62d137bbfbe595b7130ad42486b4980b3b4ba6fc4d78ee",
+  "prior_index_sha256": "3217eb5a389b51eb5e9881f135eb5c923c83449afe312344e37f7ab025b7ebe4",
+  "physics_archives_changed": false
+}

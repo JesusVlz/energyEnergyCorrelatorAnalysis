@@ -1,0 +1,11 @@
+{
+  "label": "03_CustomTrack_021d",
+  "input": "/store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/021d35a4-19c3-433d-b276-d69f30aef036.root",
+  "config": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/03_CustomTrack_021d/test_cfg.py",
+  "directory": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/03_CustomTrack_021d",
+  "output": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/03_CustomTrack_021d/forest.root",
+  "status": "COMPLETE",
+  "started_utc": "2026-11-16T01:08:42.758849+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 97.13
+}

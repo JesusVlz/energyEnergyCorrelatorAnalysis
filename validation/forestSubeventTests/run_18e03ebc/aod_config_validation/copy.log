@@ -1,0 +1,11 @@
+16-Nov-2026 02:42:03 CET  Initiating request to open file root://cmsxrootd-site.fnal.gov//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root
+%MSG-f XrdAdaptor:  file_open 16-Nov-2026 02:42:06 CET pre-events
+Opened a file at URL root://cmsstor716.fnal.gov:24378//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root?org.dcache.uuid=77362500-c2ec-4bfa-a8fe-02bef3d1e5ba&org.dcache.xrootd.client=jvelazqu.1865926@lxplus992.cern.ch&xrd.logintoken=org.dcache.door=2620:6a:0:8420:f0:0:205:69:1095&xrdcl.requuid=a8826bd2-90be-4bd4-977e-22bd767472da
+%MSG
+16-Nov-2026 02:42:09 CET  Successfully opened file root://cmsxrootd-site.fnal.gov//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root
+Begin processing the 1st record. Run 1, Event 8246006, LumiSection 8247 on stream 0 at 16-Nov-2026 02:42:22.010 CET
+Begin processing the 2nd record. Run 1, Event 8246005, LumiSection 8247 on stream 0 at 16-Nov-2026 02:42:22.957 CET
+Begin processing the 3rd record. Run 1, Event 8246001, LumiSection 8247 on stream 0 at 16-Nov-2026 02:42:23.048 CET
+Begin processing the 4th record. Run 1, Event 8246002, LumiSection 8247 on stream 0 at 16-Nov-2026 02:42:23.124 CET
+Begin processing the 5th record. Run 1, Event 8246010, LumiSection 8247 on stream 0 at 16-Nov-2026 02:42:23.294 CET
+16-Nov-2026 02:42:23 CET  Closed file root://cmsxrootd-site.fnal.gov//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "coverage_cells": 240,
+  "counts_by_stage": {
+    "Jet QA": 60,
+    "Pair diagnostics": 60,
+    "Jet response slice": 120
+  },
+  "counts_by_status": {
+    "PILOT_FIGURE": 176,
+    "EMPTY_PILOT_BIN": 64
+  },
+  "unique_links_checked": 869,
+  "all_requested_combinations_present_once": true,
+  "missing_artifacts": 0,
+  "physics_processing": false
+}

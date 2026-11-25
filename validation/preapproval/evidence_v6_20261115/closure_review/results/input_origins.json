@@ -1,0 +1,372 @@
+[
+  {
+    "channel": {
+      "id": "OO_integrated_n1",
+      "system": "OO",
+      "profile": "preapproval-v6",
+      "activity": [
+        -1.0,
+        100.0
+      ],
+      "power": 1,
+      "particle_pt": 2,
+      "train": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_A_n1.root",
+      "validation": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_B_n1.root",
+      "split_evidence": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/OO_MC_integrated_Response_RecoGen_truthGuard5/split_n1.json",
+      "truth_definition": "response_marginal",
+      "root_keys": {
+        "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C0T3",
+        "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C0T3",
+        "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3",
+        "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C0"
+      },
+      "fold_directions": [
+        "A_to_B",
+        "B_to_A"
+      ],
+      "qualification": "DIAGNOSTIC_ONLY",
+      "input_phase": "production",
+      "input_shard": 0,
+      "processed_expected": 60000
+    },
+    "original_manifest": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/channels.json",
+    "manifest_sha256": "6644e26e3ab5c8aa56ff7702abc97474a94bc2b3562cb43a59030fe3b3452921",
+    "fold_events": [
+      30001,
+      29999
+    ]
+  },
+  {
+    "channel": {
+      "id": "OO_integrated_n2",
+      "system": "OO",
+      "profile": "preapproval-v6",
+      "activity": [
+        -1.0,
+        100.0
+      ],
+      "power": 2,
+      "particle_pt": 2,
+      "train": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_A_n2.root",
+      "validation": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_B_n2.root",
+      "split_evidence": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/OO_MC_integrated_Response_RecoGen_truthGuard5/split_n2.json",
+      "truth_definition": "response_marginal",
+      "root_keys": {
+        "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C0T3",
+        "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C0T3",
+        "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3",
+        "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C0"
+      },
+      "fold_directions": [
+        "A_to_B",
+        "B_to_A"
+      ],
+      "qualification": "DIAGNOSTIC_ONLY",
+      "input_phase": "production",
+      "input_shard": 0,
+      "processed_expected": 60000
+    },
+    "original_manifest": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/channels.json",
+    "manifest_sha256": "6644e26e3ab5c8aa56ff7702abc97474a94bc2b3562cb43a59030fe3b3452921",
+    "fold_events": [
+      30001,
+      29999
+    ]
+  },
+  {
+    "channel": {
+      "id": "OO_0_30_n1",
+      "system": "OO",
+      "profile": "preapproval-v6",
+      "activity": [
+        0.0,
+        30.0
+      ],
+      "power": 1,
+      "particle_pt": 2,
+      "train": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_A_n1.root",
+      "validation": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_B_n1.root",
+      "split_evidence": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/OO_MC_split_Response_RecoGen_truthGuard5/split_n1.json",
+      "truth_definition": "response_marginal",
+      "root_keys": {
+        "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C1T3",
+        "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C1T3",
+        "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C1T3",
+        "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C1"
+      },
+      "fold_directions": [
+        "A_to_B",
+        "B_to_A"
+      ],
+      "qualification": "DIAGNOSTIC_ONLY",
+      "input_phase": "production",
+      "input_shard": 0,
+      "processed_expected": 60000
+    },
+    "original_manifest": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/channels.json",
+    "manifest_sha256": "6644e26e3ab5c8aa56ff7702abc97474a94bc2b3562cb43a59030fe3b3452921",
+    "fold_events": [
+      30001,
+      29999
+    ]
+  },
+  {
+    "channel": {
+      "id": "OO_30_50_n1",
+      "system": "OO",
+      "profile": "preapproval-v6",
+      "activity": [
+        30.0,
+        50.0
+      ],
+      "power": 1,
+      "particle_pt": 2,
+      "train": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_A_n1.root",
+      "validation": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_B_n1.root",
+      "split_evidence": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/OO_MC_split_Response_RecoGen_truthGuard5/split_n1.json",
+      "truth_definition": "response_marginal",
+      "root_keys": {
+        "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C2T3",
+        "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C2T3",
+        "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C2T3",
+        "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C2"
+      },
+      "fold_directions": [
+        "A_to_B",
+        "B_to_A"
+      ],
+      "qualification": "DIAGNOSTIC_ONLY",
+      "input_phase": "production",
+      "input_shard": 0,
+      "processed_expected": 60000
+    },
+    "original_manifest": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/channels.json",
+    "manifest_sha256": "6644e26e3ab5c8aa56ff7702abc97474a94bc2b3562cb43a59030fe3b3452921",
+    "fold_events": [
+      30001,
+      29999
+    ]
+  },
+  {
+    "channel": {
+      "id": "OO_50_90_n1",
+      "system": "OO",
+      "profile": "preapproval-v6",
+      "activity": [
+        50.0,
+        90.0
+      ],
+      "power": 1,
+      "particle_pt": 2,
+      "train": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_A_n1.root",
+      "validation": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_B_n1.root",
+      "split_evidence": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/OO_MC_split_Response_RecoGen_truthGuard5/split_n1.json",
+      "truth_definition": "response_marginal",
+      "root_keys": {
+        "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C3T3",
+        "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C3T3",
+        "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C3T3",
+        "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C3"
+      },
+      "fold_directions": [
+        "A_to_B",
+        "B_to_A"
+      ],
+      "qualification": "DIAGNOSTIC_ONLY",
+      "input_phase": "production",
+      "input_shard": 0,
+      "processed_expected": 60000
+    },
+    "original_manifest": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/channels.json",
+    "manifest_sha256": "6644e26e3ab5c8aa56ff7702abc97474a94bc2b3562cb43a59030fe3b3452921",
+    "fold_events": [
+      30001,
+      29999
+    ]
+  },
+  {
+    "channel": {
+      "id": "OO_0_30_n2",
+      "system": "OO",
+      "profile": "preapproval-v6",
+      "activity": [
+        0.0,
+        30.0
+      ],
+      "power": 2,
+      "particle_pt": 2,
+      "train": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_A_n2.root",
+      "validation": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_B_n2.root",
+      "split_evidence": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/OO_MC_split_Response_RecoGen_truthGuard5/split_n2.json",
+      "truth_definition": "response_marginal",
+      "root_keys": {
+        "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C1T3",
+        "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C1T3",
+        "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C1T3",
+        "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C1"
+      },
+      "fold_directions": [
+        "A_to_B",
+        "B_to_A"
+      ],
+      "qualification": "DIAGNOSTIC_ONLY",
+      "input_phase": "production",
+      "input_shard": 0,
+      "processed_expected": 60000
+    },
+    "original_manifest": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/channels.json",
+    "manifest_sha256": "6644e26e3ab5c8aa56ff7702abc97474a94bc2b3562cb43a59030fe3b3452921",
+    "fold_events": [
+      30001,
+      29999
+    ]
+  },
+  {
+    "channel": {
+      "id": "OO_30_50_n2",
+      "system": "OO",
+      "profile": "preapproval-v6",
+      "activity": [
+        30.0,
+        50.0
+      ],
+      "power": 2,
+      "particle_pt": 2,
+      "train": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_A_n2.root",
+      "validation": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_B_n2.root",
+      "split_evidence": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/OO_MC_split_Response_RecoGen_truthGuard5/split_n2.json",
+      "truth_definition": "response_marginal",
+      "root_keys": {
+        "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C2T3",
+        "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C2T3",
+        "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C2T3",
+        "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C2"
+      },
+      "fold_directions": [
+        "A_to_B",
+        "B_to_A"
+      ],
+      "qualification": "DIAGNOSTIC_ONLY",
+      "input_phase": "production",
+      "input_shard": 0,
+      "processed_expected": 60000
+    },
+    "original_manifest": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/channels.json",
+    "manifest_sha256": "6644e26e3ab5c8aa56ff7702abc97474a94bc2b3562cb43a59030fe3b3452921",
+    "fold_events": [
+      30001,
+      29999
+    ]
+  },
+  {
+    "channel": {
+      "id": "OO_50_90_n2",
+      "system": "OO",
+      "profile": "preapproval-v6",
+      "activity": [
+        50.0,
+        90.0
+      ],
+      "power": 2,
+      "particle_pt": 2,
+      "train": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_A_n2.root",
+      "validation": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_B_n2.root",
+      "split_evidence": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/OO_MC_split_Response_RecoGen_truthGuard5/split_n2.json",
+      "truth_definition": "response_marginal",
+      "root_keys": {
+        "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C3T3",
+        "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C3T3",
+        "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C3T3",
+        "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C3"
+      },
+      "fold_directions": [
+        "A_to_B",
+        "B_to_A"
+      ],
+      "qualification": "DIAGNOSTIC_ONLY",
+      "input_phase": "production",
+      "input_shard": 0,
+      "processed_expected": 60000
+    },
+    "original_manifest": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/channels.json",
+    "manifest_sha256": "6644e26e3ab5c8aa56ff7702abc97474a94bc2b3562cb43a59030fe3b3452921",
+    "fold_events": [
+      30001,
+      29999
+    ]
+  },
+  {
+    "channel": {
+      "id": "pp_inclusive_n1",
+      "system": "pp",
+      "profile": "preapproval-v6",
+      "activity": [
+        -1.0,
+        100.0
+      ],
+      "power": 1,
+      "particle_pt": 2,
+      "train": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/pilot/job00000/attempt_91f4f49c09eb4217bdf27584cfc54ac9/product0_n1.root",
+      "validation": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/pilot/job00000/attempt_91f4f49c09eb4217bdf27584cfc54ac9/product1_n1.root",
+      "split_evidence": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_pp_noID_pilot/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/split_n1.json",
+      "truth_definition": "response_marginal",
+      "root_keys": {
+        "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C0T3",
+        "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C0T3",
+        "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3",
+        "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C0"
+      },
+      "fold_directions": [
+        "A_to_B",
+        "B_to_A"
+      ],
+      "qualification": "DIAGNOSTIC_ONLY",
+      "input_phase": "pilot",
+      "input_shard": 0,
+      "processed_expected": 2000
+    },
+    "original_manifest": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_pp_noID_pilot/channels.json",
+    "manifest_sha256": "257f64ae4b6f4a1d5d19fc36749f3b4d6cccb2edf364159c8ce40b56f840130b",
+    "fold_events": [
+      1001,
+      999
+    ]
+  },
+  {
+    "channel": {
+      "id": "pp_inclusive_n2",
+      "system": "pp",
+      "profile": "preapproval-v6",
+      "activity": [
+        -1.0,
+        100.0
+      ],
+      "power": 2,
+      "particle_pt": 2,
+      "train": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/pilot/job00000/attempt_91f4f49c09eb4217bdf27584cfc54ac9/product0_n2.root",
+      "validation": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/pilot/job00000/attempt_91f4f49c09eb4217bdf27584cfc54ac9/product1_n2.root",
+      "split_evidence": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_pp_noID_pilot/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/split_n2.json",
+      "truth_definition": "response_marginal",
+      "root_keys": {
+        "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C0T3",
+        "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C0T3",
+        "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3",
+        "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C0"
+      },
+      "fold_directions": [
+        "A_to_B",
+        "B_to_A"
+      ],
+      "qualification": "DIAGNOSTIC_ONLY",
+      "input_phase": "pilot",
+      "input_shard": 0,
+      "processed_expected": 2000
+    },
+    "original_manifest": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_pp_noID_pilot/channels.json",
+    "manifest_sha256": "257f64ae4b6f4a1d5d19fc36749f3b4d6cccb2edf364159c8ce40b56f840130b",
+    "fold_events": [
+      1001,
+      999
+    ]
+  }
+]

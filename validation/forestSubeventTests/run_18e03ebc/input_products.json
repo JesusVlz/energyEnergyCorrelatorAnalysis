@@ -1,0 +1,72 @@
+[
+  {
+    "label": "01_v7_QCD",
+    "input": "/store/mc/HINOOSpring25MiniAOD/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/MINIAODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/d1f329d4-2107-47e4-a6ee-c7e5fd7e8c9c.root",
+    "readable": true,
+    "total_input_events": 26000,
+    "packed_gen_branches": [
+      "patPackedGenParticlesRefs_packedGenParticlesSignal__PAT.",
+      "patPackedGenParticles_packedGenParticles__PAT."
+    ],
+    "pruned_gen_branches": [
+      "recoGenParticles_prunedGenParticles__PAT."
+    ],
+    "has_packedGenParticlesSignal_branch": true
+  },
+  {
+    "label": "02_NoPU_00d79",
+    "input": "/store/mc/HINOOSpring25MiniAOD/Dijet_pThat-15to1200_TuneCP5_5p36TeV_pythia8/MINIAODSIM/NoPU_150X_mcRun3_2025_forOO_realistic_v9-v1/2520000/00d79cc8-0102-4a3e-8693-11fd2eabc383.root",
+    "readable": true,
+    "total_input_events": 113684,
+    "packed_gen_branches": [
+      "patPackedGenParticlesRefs_packedGenParticlesSignal__PAT.",
+      "patPackedGenParticles_packedGenParticles__PAT."
+    ],
+    "pruned_gen_branches": [
+      "recoGenParticles_prunedGenParticles__PAT."
+    ],
+    "has_packedGenParticlesSignal_branch": true
+  },
+  {
+    "label": "03_CustomTrack_021d",
+    "input": "/store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/021d35a4-19c3-433d-b276-d69f30aef036.root",
+    "readable": true,
+    "total_input_events": 62000,
+    "packed_gen_branches": [
+      "patPackedGenParticlesRefs_packedGenParticlesSignal__PAT.",
+      "patPackedGenParticles_packedGenParticles__PAT."
+    ],
+    "pruned_gen_branches": [
+      "recoGenParticles_prunedGenParticles__PAT."
+    ],
+    "has_packedGenParticlesSignal_branch": true
+  },
+  {
+    "label": "04_NoPU_01c9",
+    "input": "/store/mc/HINOOSpring25MiniAOD/Dijet_pThat-15to1200_TuneCP5_5p36TeV_pythia8/MINIAODSIM/NoPU_150X_mcRun3_2025_forOO_realistic_v9-v1/2520000/01c9cd33-f34f-46d4-b621-22bebb3daeb5.root",
+    "readable": true,
+    "total_input_events": 99342,
+    "packed_gen_branches": [
+      "patPackedGenParticlesRefs_packedGenParticlesSignal__PAT.",
+      "patPackedGenParticles_packedGenParticles__PAT."
+    ],
+    "pruned_gen_branches": [
+      "recoGenParticles_prunedGenParticles__PAT."
+    ],
+    "has_packedGenParticlesSignal_branch": true
+  },
+  {
+    "label": "05_CustomTrack_0452",
+    "input": "/store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/04520b9c-e3e6-4da1-8046-f3db5f6b324b.root",
+    "readable": true,
+    "total_input_events": 55000,
+    "packed_gen_branches": [
+      "patPackedGenParticlesRefs_packedGenParticlesSignal__PAT.",
+      "patPackedGenParticles_packedGenParticles__PAT."
+    ],
+    "pruned_gen_branches": [
+      "recoGenParticles_prunedGenParticles__PAT."
+    ],
+    "has_packedGenParticlesSignal_branch": true
+  }
+]

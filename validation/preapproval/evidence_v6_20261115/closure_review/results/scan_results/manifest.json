@@ -1,0 +1,453 @@
+{
+  "input": {
+    "schema_version": 1,
+    "profile": "preapproval-v6",
+    "delta_r_region": [
+      0.008,
+      0.39
+    ],
+    "channels": [
+      {
+        "id": "OO_integrated_n1",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          -1.0,
+          100.0
+        ],
+        "power": 1,
+        "particle_pt": 2,
+        "train": "products/4f1ef7cba6c3b6dfa409533954f78261f0a0c00bebd8e1599f1f8ba136667890.root",
+        "validation": "products/7748164b86e624711e65881793687118e706ae26dd3d09e58c6b3c2ecfca5785.root",
+        "split_evidence": "evidence/OO_integrated_n1/split.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C0T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C0T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C0"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "DIAGNOSTIC_ONLY",
+        "input_phase": "production",
+        "input_shard": 0,
+        "processed_expected": 60000,
+        "fake_scales": {
+          "A_to_B": 0.9999333355554815,
+          "B_to_A": 1.000066668888963
+        },
+        "fake_exposure_definition": "Raw physical-event ledger counts, global for activity slices; fixed across iterations; not a fitted yield scaling.",
+        "raw_fold_events": [
+          30001,
+          29999
+        ]
+      },
+      {
+        "id": "OO_integrated_n2",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          -1.0,
+          100.0
+        ],
+        "power": 2,
+        "particle_pt": 2,
+        "train": "products/5ab70d0a78ca5fca59a2cf25e348d7fe55a7c2348b9862c7834374245f9dac93.root",
+        "validation": "products/ed8e55a2c46a9b9b25b88b42de440f517602dcb8dd5056a30b913b51f95df46d.root",
+        "split_evidence": "evidence/OO_integrated_n2/split.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C0T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C0T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C0"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "DIAGNOSTIC_ONLY",
+        "input_phase": "production",
+        "input_shard": 0,
+        "processed_expected": 60000,
+        "fake_scales": {
+          "A_to_B": 0.9999333355554815,
+          "B_to_A": 1.000066668888963
+        },
+        "fake_exposure_definition": "Raw physical-event ledger counts, global for activity slices; fixed across iterations; not a fitted yield scaling.",
+        "raw_fold_events": [
+          30001,
+          29999
+        ]
+      },
+      {
+        "id": "OO_0_30_n1",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          0.0,
+          30.0
+        ],
+        "power": 1,
+        "particle_pt": 2,
+        "train": "products/87f267ba82418a4eb94c68c99a48dd670737bc6c0b45d7d462709b82649d5e4e.root",
+        "validation": "products/d32d8e0296ab7aea76f6824fed8cfd253da8360af2acd2563bec8b4b17da8a7f.root",
+        "split_evidence": "evidence/OO_0_30_n1/split.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C1T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C1T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C1T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C1"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "DIAGNOSTIC_ONLY",
+        "input_phase": "production",
+        "input_shard": 0,
+        "processed_expected": 60000,
+        "fake_scales": {
+          "A_to_B": 0.9999333355554815,
+          "B_to_A": 1.000066668888963
+        },
+        "fake_exposure_definition": "Raw physical-event ledger counts, global for activity slices; fixed across iterations; not a fitted yield scaling.",
+        "raw_fold_events": [
+          30001,
+          29999
+        ]
+      },
+      {
+        "id": "OO_30_50_n1",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          30.0,
+          50.0
+        ],
+        "power": 1,
+        "particle_pt": 2,
+        "train": "products/87f267ba82418a4eb94c68c99a48dd670737bc6c0b45d7d462709b82649d5e4e.root",
+        "validation": "products/d32d8e0296ab7aea76f6824fed8cfd253da8360af2acd2563bec8b4b17da8a7f.root",
+        "split_evidence": "evidence/OO_30_50_n1/split.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C2T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C2T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C2T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C2"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "DIAGNOSTIC_ONLY",
+        "input_phase": "production",
+        "input_shard": 0,
+        "processed_expected": 60000,
+        "fake_scales": {
+          "A_to_B": 0.9999333355554815,
+          "B_to_A": 1.000066668888963
+        },
+        "fake_exposure_definition": "Raw physical-event ledger counts, global for activity slices; fixed across iterations; not a fitted yield scaling.",
+        "raw_fold_events": [
+          30001,
+          29999
+        ]
+      },
+      {
+        "id": "OO_50_90_n1",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          50.0,
+          90.0
+        ],
+        "power": 1,
+        "particle_pt": 2,
+        "train": "products/87f267ba82418a4eb94c68c99a48dd670737bc6c0b45d7d462709b82649d5e4e.root",
+        "validation": "products/d32d8e0296ab7aea76f6824fed8cfd253da8360af2acd2563bec8b4b17da8a7f.root",
+        "split_evidence": "evidence/OO_50_90_n1/split.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C3T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C3T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C3T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C3"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "DIAGNOSTIC_ONLY",
+        "input_phase": "production",
+        "input_shard": 0,
+        "processed_expected": 60000,
+        "fake_scales": {
+          "A_to_B": 0.9999333355554815,
+          "B_to_A": 1.000066668888963
+        },
+        "fake_exposure_definition": "Raw physical-event ledger counts, global for activity slices; fixed across iterations; not a fitted yield scaling.",
+        "raw_fold_events": [
+          30001,
+          29999
+        ]
+      },
+      {
+        "id": "OO_0_30_n2",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          0.0,
+          30.0
+        ],
+        "power": 2,
+        "particle_pt": 2,
+        "train": "products/c65557189b9cf0c0c6bea55efed2b3daf9d37a0cfa5c7580bfbb00676df22fbf.root",
+        "validation": "products/22e571f4ccb16a26c1c52e74481884e22b85fcfb22de1e6487c7e0ffe3a3ba12.root",
+        "split_evidence": "evidence/OO_0_30_n2/split.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C1T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C1T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C1T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C1"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "DIAGNOSTIC_ONLY",
+        "input_phase": "production",
+        "input_shard": 0,
+        "processed_expected": 60000,
+        "fake_scales": {
+          "A_to_B": 0.9999333355554815,
+          "B_to_A": 1.000066668888963
+        },
+        "fake_exposure_definition": "Raw physical-event ledger counts, global for activity slices; fixed across iterations; not a fitted yield scaling.",
+        "raw_fold_events": [
+          30001,
+          29999
+        ]
+      },
+      {
+        "id": "OO_30_50_n2",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          30.0,
+          50.0
+        ],
+        "power": 2,
+        "particle_pt": 2,
+        "train": "products/c65557189b9cf0c0c6bea55efed2b3daf9d37a0cfa5c7580bfbb00676df22fbf.root",
+        "validation": "products/22e571f4ccb16a26c1c52e74481884e22b85fcfb22de1e6487c7e0ffe3a3ba12.root",
+        "split_evidence": "evidence/OO_30_50_n2/split.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C2T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C2T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C2T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C2"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "DIAGNOSTIC_ONLY",
+        "input_phase": "production",
+        "input_shard": 0,
+        "processed_expected": 60000,
+        "fake_scales": {
+          "A_to_B": 0.9999333355554815,
+          "B_to_A": 1.000066668888963
+        },
+        "fake_exposure_definition": "Raw physical-event ledger counts, global for activity slices; fixed across iterations; not a fitted yield scaling.",
+        "raw_fold_events": [
+          30001,
+          29999
+        ]
+      },
+      {
+        "id": "OO_50_90_n2",
+        "system": "OO",
+        "profile": "preapproval-v6",
+        "activity": [
+          50.0,
+          90.0
+        ],
+        "power": 2,
+        "particle_pt": 2,
+        "train": "products/c65557189b9cf0c0c6bea55efed2b3daf9d37a0cfa5c7580bfbb00676df22fbf.root",
+        "validation": "products/22e571f4ccb16a26c1c52e74481884e22b85fcfb22de1e6487c7e0ffe3a3ba12.root",
+        "split_evidence": "evidence/OO_50_90_n2/split.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C3T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C3T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C3T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C3"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "DIAGNOSTIC_ONLY",
+        "input_phase": "production",
+        "input_shard": 0,
+        "processed_expected": 60000,
+        "fake_scales": {
+          "A_to_B": 0.9999333355554815,
+          "B_to_A": 1.000066668888963
+        },
+        "fake_exposure_definition": "Raw physical-event ledger counts, global for activity slices; fixed across iterations; not a fitted yield scaling.",
+        "raw_fold_events": [
+          30001,
+          29999
+        ]
+      },
+      {
+        "id": "pp_inclusive_n1",
+        "system": "pp",
+        "profile": "preapproval-v6",
+        "activity": [
+          -1.0,
+          100.0
+        ],
+        "power": 1,
+        "particle_pt": 2,
+        "train": "products/574c8630d7f50db98949ecb89f1660173f2903b5b88c7fee07a513ade6b8b920.root",
+        "validation": "products/90a9cc2416655dae24f72a9b34f264832ef1fc59822639c8eb3bd6a83fe1ffd5.root",
+        "split_evidence": "evidence/pp_inclusive_n1/split.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C0T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C0T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C0"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "DIAGNOSTIC_ONLY",
+        "input_phase": "pilot",
+        "input_shard": 0,
+        "processed_expected": 2000,
+        "fake_scales": {
+          "A_to_B": 0.998001998001998,
+          "B_to_A": 1.002002002002002
+        },
+        "fake_exposure_definition": "Raw physical-event ledger counts, global for activity slices; fixed across iterations; not a fitted yield scaling.",
+        "raw_fold_events": [
+          1001,
+          999
+        ]
+      },
+      {
+        "id": "pp_inclusive_n2",
+        "system": "pp",
+        "profile": "preapproval-v6",
+        "activity": [
+          -1.0,
+          100.0
+        ],
+        "power": 2,
+        "particle_pt": 2,
+        "train": "products/d4b5ade58f80f12e705f8cd3ad46cfa6547a98d0c2ad17ee05cc6a2c623a1d9a.root",
+        "validation": "products/14edeaaa63d4f41d62afc1f924ec7c83ad86de6c5db4d383713239c6df97ac04.root",
+        "split_evidence": "evidence/pp_inclusive_n2/split.json",
+        "truth_definition": "response_marginal",
+        "root_keys": {
+          "jetPtUnfoldingMeasured": "jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_C0T3",
+          "jetPtUnfoldingTruth": "jetPtUnfoldingTruth/jetPtUnfoldingTruth_C0T3",
+          "jetPtUnfoldingResponse": "jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3",
+          "one_dimensional_response": "oneDimensionalJetPtUnfoldingResponse/oneDimensionalJetPtUnfoldingResponse_C0"
+        },
+        "fold_directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "qualification": "DIAGNOSTIC_ONLY",
+        "input_phase": "pilot",
+        "input_shard": 0,
+        "processed_expected": 2000,
+        "fake_scales": {
+          "A_to_B": 0.998001998001998,
+          "B_to_A": 1.002002002002002
+        },
+        "fake_exposure_definition": "Raw physical-event ledger counts, global for activity slices; fixed across iterations; not a fitted yield scaling.",
+        "raw_fold_events": [
+          1001,
+          999
+        ]
+      }
+    ]
+  },
+  "input_sha256": "c7bf05a89e05ef8840e82ab8de7d02d16b4bf49c72ae67049cdd0ee881581b83",
+  "source_sha256": {
+    "validation/run3Unfolding/run3_study.py": "f3c10918cf44ac5f1f8502e5e7047c5f314097d1843ee0e2df2776ca93cc002f",
+    "validation/run3Unfolding/study_math.py": "09f639a6e98e87f5d8ba07eccd65632ec90cceac24ef8029ca3306d2a2a27518",
+    "validation/run3Unfolding/study_root.py": "2c8b9131874f5eace915f58e56706ead041bc3840d7407798ad2a30af28d5d39"
+  },
+  "git_head": "UNAVAILABLE",
+  "dirty_state": "",
+  "channels": [
+    {
+      "channel": "OO_integrated_n1",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_integrated_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_0_30_n1",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_30_50_n1",
+      "status": "BLOCKED",
+      "reason": "Materially indefinite covariance"
+    },
+    {
+      "channel": "OO_50_90_n1",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_0_30_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_30_50_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "OO_50_90_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "pp_inclusive_n1",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    },
+    {
+      "channel": "pp_inclusive_n2",
+      "status": "BLOCKED",
+      "reason": "Held-out measured bins lack training support"
+    }
+  ],
+  "physics_status": "PILOT_ONLY_NOT_FROZEN"
+}

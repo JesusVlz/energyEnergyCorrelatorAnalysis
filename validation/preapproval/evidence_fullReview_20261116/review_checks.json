@@ -1,0 +1,14 @@
+{
+  "status": "PASS_CURRENT_PUBLISHED_ARTIFACTS",
+  "tracking_pngs": 132,
+  "tracking_pdfs": 132,
+  "tracking_root_tables": 6,
+  "pair_preview_scope": "2/333 OO forests; 60000 raw events; not full closure",
+  "index_broken_links": [],
+  "pair_reducer_tests": "5 PASS",
+  "manual_hadd_tests": "5 PASS",
+  "full_production": "RUNNING; no full closure claim",
+  "full_OO_integrated_Reco_QA": 52,
+  "full_QA_shards": 167,
+  "published_pngs": 185
+}

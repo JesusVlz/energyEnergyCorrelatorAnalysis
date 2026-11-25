@@ -1,0 +1,30 @@
+Full-sample closure: independent production submission
+
+Updated 2026-11-16 00:00 UTC (01:00 CERN).
+The user explicitly requested cancellation of the prior FullClosure jobs and submission of all remaining shards as independent jobs, overriding the former 12-worker limit. Old DAG 9720109, recovery 9723708, their remaining workers, and read-only diagnostic 9723718 were removed. An explicit successful bigbird28 query confirmed zero old campaign jobs before the replacement.
+
+All 834 expected shards were partitioned into 47 validated completed outputs and 787 missing shards. Completed outputs were retained with original attempt provenance: 17 OO integrated, 17 OO split, 13 pp.
+
+Independent jobs submitted:
+  9723735.0-149: OO integrated, 150 jobs
+  9723736.0-149: OO centrality split, 150 jobs
+  9723737.0-486: pp Jet-ID-off, 487 jobs
+
+All 787 exact process/shard/attempt/intent identities were reconciled against the live queue. At 00:00:17 UTC all were IDLE and none HELD. They have no DAG dependency and no application concurrency cap; CERN scheduler capacity determines simultaneous running workers.
+
+Controls and logs:
+/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/parallel_v1
+
+The frozen analysis and downstream archives, all 333 OO and 999 pp inputs, cards, uncapped event coverage, physical fold definition, and double-precision covariance remain unchanged. The separate checksum-bound reuse control fixes an xrdcp local-destination collision. It verifies exact identity, all required artifact hashes/sizes, source coverage, and unchanged canonical receipt. Only definite absence invokes the original frozen worker; invalid or unreadable results fail closed. A real multi-artifact reuse check passed without forest access. All 26 workflow tests passed, as did 787-process Condor dry-run checks.
+
+The three unchanged complete-only closure descriptions are prepared but not submitted. All required canonical production receipts, original event ledgers, hashes, coverage and ROOT validation must pass before merging/projection/closure. No full-sample physics closure is claimed.
+
+Read-only status:
+bash validation/preapproval/evidence_full_closure_20261115/check_status.sh
+
+Output root:
+/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1
+Later complete-only outputs: merged_full/ and closure_full/<config>/projected/{A,B}_n{1,2}.root, closure_results.tar.gz, closure_receipt.json.
+
+OO review and continuation, 2026-11-16 02:48 UTC:
+Both OO configurations are complete: 167/167 validated shards, 333 files, 9,970,000 events each. A/B = 4,985,002 / 4,984,998. All 300 new OO jobs exited zero. A scheduler security-negotiation outage prevents current admission. A bounded local retry process will submit the two independent complete-only OO closure jobs once authenticated admission succeeds, until 03:48:12 UTC; it never retries uncertain submissions. Five new finalization tests passed. Latest pp event-log states: 486 running, one successful termination, no failure recorded. See finalization/wait_status.json for live continuation state. No full-sample physics closure is claimed.

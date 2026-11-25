@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-16T03:18:39.550300+00:00",
+  "path": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/parallel_v1/finalization/manual_controller_v1",
+  "sha256": {
+    "merge_root.py": "a6b9746338179779e4d27bf9c966a12e840d9a18552bd45b250ac4f0b66e3fa3",
+    "resume_oo.py": "a4ae0e5befdca1d0d90b2e6251765230de56ca01bbcdbc002db044ff449dfb15",
+    "run_manual_resume.py": "c590c4f3b433eff736228e025dc885c17ba903d668ae43f459b435a9b133b89f",
+    "wait_pp_manual.py": "66bd5b39dfabed65a6bef567a13740f40d114600ef1812d1e78223e526492ea4",
+    "finish_reviews.py": "6f4d87d8415973b53c56f22f59b683a3946d31331902e00ed0d5cdb6e40e9d8d",
+    "plotFullClosureAllBins.py": "75e0f0472cdf9f97758545fda4daf1966c842c1e3dcfd8b906f7c5497a7382ee",
+    "publishFullClosureReview.py": "745b8505ac8706570d664853fb99f71b2897cef464f1eb1cdac55d739198b01f"
+  }
+}

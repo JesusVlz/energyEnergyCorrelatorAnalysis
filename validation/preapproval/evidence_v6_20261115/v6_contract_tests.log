@@ -1,0 +1,9 @@
+test_card_has_real_pair_export_contract (test_v6_contract.Contract) ... ok
+test_family_semantics_and_caps (test_v6_contract.Contract) ... ok
+test_full_family_population (test_v6_contract.Contract) ... ok
+test_reject_wrong_modes_edges_and_pp_background (test_v6_contract.Contract) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.056s
+
+OK

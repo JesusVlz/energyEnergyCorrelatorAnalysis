@@ -1,0 +1,9 @@
+{
+  "status": "SUBMITTED",
+  "utc": "2026-11-15T23:37:21.574584+00:00",
+  "workers_before": 7,
+  "budget_evidence": "Successful immediately preceding condor_q snapshot: seven vanilla workers, no reuse diagnostic",
+  "returncode": 0,
+  "stdout": "9723718.0 - 9723718.0\n",
+  "stderr": ""
+}

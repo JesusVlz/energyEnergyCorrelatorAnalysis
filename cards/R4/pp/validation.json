@@ -1,0 +1,403 @@
+{
+  "status": "PASS_CONFIGURATION_AND_BOUNDED_NATIVE_CHECKS",
+  "checked_at_utc": "2026-11-20T05:45:10.082626+00:00",
+  "scope": "Requested pp MC R4 10-160 GeV card preparation, no mixed cones; not full-sample physics closure",
+  "catalog_sha256": "1c5bd02d1b9150611a57346a0fa92c9cd383c17a6dfa111eb427f8dbab1a8689",
+  "generator_sha256": "9cad3c8f0a5e32bd3c0841a8c14cf7ccc698abed5a2a73d3ac31b63e634384e7",
+  "validator_sha256": "2abbd159b51ef14ec2c38e548083bbf70f2cfd7c82bcaabf42b85cb1df9c915d",
+  "analyzer_sha256": "738de50ac15740d6daf42eed957b9f12c9dc2bd867cf84cbedd45f8f6b74c10c",
+  "source_input": "/eos/cms/store/group/phys_top/gkrintir/HiForest/ppref2024/MC/QCD_pThat-15to1200_TuneCP5_5p36TeV_pythia8/PPrefProd_prod_v1_b001/261119_233708/0000/HiForest_1.root",
+  "configuration_checks": {
+    "configured_cards": 35,
+    "qualified_pair_templates": 9,
+    "unfolding_templates": 2,
+    "unfolding_channels_validated": 4,
+    "report_intervals": [
+      [
+        10,
+        20
+      ],
+      [
+        20,
+        30
+      ],
+      [
+        30,
+        40
+      ],
+      [
+        40,
+        80
+      ],
+      [
+        80,
+        120
+      ],
+      [
+        120,
+        160
+      ]
+    ],
+    "no_mixing": true,
+    "all_production_cards_uncapped": true,
+    "installed_preliminary_payload_check": "PASS all three original ROOT files and matching single-track identities",
+    "new_profile_checks": "5 positive / 17 negative cases plus historical and preapproval-v6 regressions and materialization; passed",
+    "independent_review": "PASS"
+  },
+  "native_smokes": [
+    {
+      "card": "jet-qa/ppRef_MC_inclusive_jetQA.input",
+      "card_sha256": "32f602eda2e6953876853faebded9c72d7f78673b40029e82a5ee4b9946cec98",
+      "exit_code": 0,
+      "events_limit": 100,
+      "seconds": 2.526,
+      "output": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_inclusive_jetQA.root",
+      "log": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_inclusive_jetQA.log",
+      "filled_histogram_entries": {
+        "nEvents": 961,
+        "inclusiveJet": 156,
+        "scanned_events": 100
+      },
+      "output_sha256": "4fa56096790606ce3b624bc653f2ec23ce3156bde540557f2224f658c8e5efd8",
+      "log_sha256": "bf2b30cbd55aa7f248938c35c14e4fe82b0aad9686c84920cc979eb3e0f1641a"
+    },
+    {
+      "card": "jet-qa/ppRef_MC_inclusive_jetResponse_matchedJets.input",
+      "card_sha256": "bf89e4dd643183e3fcdbd7d60cf12a9962c018a1d8fae9151e3c8f2f9fa1b924",
+      "exit_code": 0,
+      "events_limit": 100,
+      "seconds": 2.34,
+      "output": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_inclusive_jetResponse_matchedJets.root",
+      "log": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_inclusive_jetResponse_matchedJets.log",
+      "filled_histogram_entries": {
+        "nEvents": 961,
+        "inclusiveJet": 156,
+        "jetPtClosure": 156,
+        "scanned_events": 100
+      },
+      "output_sha256": "91684e5374bd87ff61049845122ca66a70a66662dc2c1e246584f3cb49448fd4",
+      "log_sha256": "c9b350132933db59d320ff25fddf7dfb142c04ff2d7115f9ca406caf8d9c882b"
+    },
+    {
+      "card": "response/ppRef_MC_inclusive_truthGuard5.input",
+      "card_sha256": "2f3194c890c7822cde9613169017aceea2dedccfd50fe51956311e45aef4a300",
+      "exit_code": 0,
+      "events_limit": 100,
+      "seconds": 5.389,
+      "output": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_inclusive_truthGuard5.root",
+      "log": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_inclusive_truthGuard5.log",
+      "filled_histogram_entries": {
+        "nEvents": 961,
+        "inclusiveJet": 156,
+        "energyEnergyCorrelator": 6008,
+        "jetPtUnfoldingResponse": 6008,
+        "oneDimensionalJetPtUnfoldingResponse": 156,
+        "jetPtUnfoldingCovariance": 2555904,
+        "scanned_events": 100
+      },
+      "output_sha256": "827cd8ce5bb93b18fdcf7ff41fe9c86bfaaa402b245e8193b7a66e438bc817cb",
+      "log_sha256": "6ad1818a8379d341f1b57e5ec671e3a75dd94aa2c7500f96ede354d50d49eb3f"
+    },
+    {
+      "card": "particle-response/ppRef_MC_Nominal_trackPairResolution.input",
+      "card_sha256": "00537f7c19c3d4939617485b13ccfac1ceb65edf18fd3dcf447fdf14f8ec5793",
+      "exit_code": 0,
+      "events_limit": 100,
+      "seconds": 5.564,
+      "output": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_Nominal_trackPairResolution.root",
+      "log": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_Nominal_trackPairResolution.log",
+      "filled_histogram_entries": {
+        "nEvents": 961,
+        "inclusiveJet": 156,
+        "energyEnergyCorrelator": 5456,
+        "particleDeltaRResponseMatrix": 5083,
+        "particlePtResponseMatrix": 10166,
+        "scanned_events": 100
+      },
+      "output_sha256": "d9c4ec1b7be17e225415fdbb9448bf6241c0b7fb495400665d839e2a92d38d4f",
+      "log_sha256": "fbbc7288415f6192d3049a1a771296d8e9a79cfc7c8ca78a6160c8366060a9ed"
+    },
+    {
+      "card": "background-closure/ppRef_MC_inclusive_GenGen_sameEventCones.input",
+      "card_sha256": "96dd241ad4c3f07f0086dcbc6ff71f07749b52983d96ad20a93bbf9db69df3fc",
+      "exit_code": 0,
+      "events_limit": 100,
+      "seconds": 5.871,
+      "output": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_inclusive_GenGen_sameEventCones.root",
+      "log": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_inclusive_GenGen_sameEventCones.log",
+      "filled_histogram_entries": {
+        "nEvents": 959,
+        "inclusiveJet": 183,
+        "energyEnergyCorrelator": 6888,
+        "scanned_events": 100
+      },
+      "output_sha256": "9c65f1be8dd4c3752bc220f6472e1ed565cd613731ce5ed4ce047770f87e7ddf",
+      "log_sha256": "5fb89688c839341d35ab7534a772233c0ade8326a89aee54c943711a9069c18f"
+    },
+    {
+      "card": "background-closure/ppRef_MC_inclusive_RecoReco_sameEventCones.input",
+      "card_sha256": "9784c0220cd2596f4c91347dbac0d3903b0e02624e209e97b63331b55d6ddf22",
+      "exit_code": 0,
+      "events_limit": 100,
+      "seconds": 5.549,
+      "output": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_inclusive_RecoReco_sameEventCones.root",
+      "log": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_inclusive_RecoReco_sameEventCones.log",
+      "filled_histogram_entries": {
+        "nEvents": 961,
+        "inclusiveJet": 156,
+        "energyEnergyCorrelator": 6094,
+        "scanned_events": 100
+      },
+      "output_sha256": "9f5c79da649126b17577bbdb4e284a4e24dc58c2f579a3452a6003a438cbb7df",
+      "log_sha256": "60f2bcb42495a75107784a125b19bda41cacc022e7623acff7b9406731978c18"
+    },
+    {
+      "card": "unfolding-reference/ppRef_MC_inclusive_RecoGen_trackPt2.input",
+      "card_sha256": "2a3865591fb0fcebde5a03e1fefc6c4572fe63833467a7ac3193fceb278297d7",
+      "exit_code": 0,
+      "events_limit": 100,
+      "seconds": 5.45,
+      "output": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_inclusive_RecoGen_trackPt2.root",
+      "log": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_inclusive_RecoGen_trackPt2.log",
+      "filled_histogram_entries": {
+        "nEvents": 961,
+        "inclusiveJet": 156,
+        "energyEnergyCorrelator": 6008,
+        "scanned_events": 100
+      },
+      "output_sha256": "774a9779bf51040861858506f7917f7e9c4b3bc866901330db9a939db233c223",
+      "log_sha256": "c5021571a21d310033014a758f82a21a2396f35699991ab485696a718b122a82"
+    },
+    {
+      "card": "unfolding-reference/ppRef_MC_inclusive_GenGen_trackPt2.input",
+      "card_sha256": "92477c9155ddb66afedbaca55442fdb7d0d04406f869e32fc73a246ca868dc20",
+      "exit_code": 0,
+      "events_limit": 100,
+      "seconds": 7.04,
+      "output": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_inclusive_GenGen_trackPt2.root",
+      "log": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_inclusive_GenGen_trackPt2.log",
+      "filled_histogram_entries": {
+        "nEvents": 959,
+        "inclusiveJet": 183,
+        "energyEnergyCorrelator": 6040,
+        "scanned_events": 100
+      },
+      "output_sha256": "8cb7bc4e16864acf97a2f18b0544b036e3627fda75db5de306ac204c1b8d3759",
+      "log_sha256": "34d9fff25b2f503ad4ff87f6869470deed429103267963f6c333e23113c5840e"
+    },
+    {
+      "selection": "Nominal",
+      "kind": "preliminary_pair_application",
+      "card": "tracking-closure/ppRef_MC_Nominal_RecoReco_preliminaryPairOn.input",
+      "card_sha256": "7bf4c16870fd669b99c82ebeb24cde550276a0ca10a344caa52752244bb17505",
+      "exit_code": 0,
+      "events_limit": 100,
+      "seconds": 4.741,
+      "output": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_Nominal_RecoReco_preliminaryPairOn.root",
+      "log": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_Nominal_RecoReco_preliminaryPairOn.log",
+      "filled_histogram_entries": {
+        "nEvents": 934,
+        "inclusiveJet": 126,
+        "energyEnergyCorrelator": 2500,
+        "scanned_events": 100
+      },
+      "output_sha256": "3de3c997026ceefbe4fa95acbca95b86b97603cc027d2c07a604a8fe2a86a1a4",
+      "log_sha256": "232ab4ec8437fc2125fba8982e1b92cfd7d72073137d841d341036491898c5ed"
+    },
+    {
+      "selection": "Loose",
+      "kind": "preliminary_pair_application",
+      "card": "tracking-closure/ppRef_MC_Loose_RecoReco_preliminaryPairOn.input",
+      "card_sha256": "1c6939155a6f9c2be1c14ef821dd4566b0e1d6c297a4cf4fee232d94f2a25d26",
+      "exit_code": 0,
+      "events_limit": 100,
+      "seconds": 4.482,
+      "output": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_Loose_RecoReco_preliminaryPairOn.root",
+      "log": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_Loose_RecoReco_preliminaryPairOn.log",
+      "filled_histogram_entries": {
+        "nEvents": 934,
+        "inclusiveJet": 126,
+        "energyEnergyCorrelator": 2658,
+        "scanned_events": 100
+      },
+      "output_sha256": "bff34b1b765f3cc8c00b62ff3b2140f6c942b4e222e7212a6a436ba6a8a94d74",
+      "log_sha256": "75ad221ce3aa80c826128108e702429b51fd88150fd3e5c33ed7a216e89e3d11"
+    },
+    {
+      "selection": "Tight",
+      "kind": "preliminary_pair_application",
+      "card": "tracking-closure/ppRef_MC_Tight_RecoReco_preliminaryPairOn.input",
+      "card_sha256": "d33a138ce00b0f0ac470421cf3a5ac0cdde0c98e876f9ecaa84a5b346adbc235",
+      "exit_code": 0,
+      "events_limit": 100,
+      "seconds": 4.54,
+      "output": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_Tight_RecoReco_preliminaryPairOn.root",
+      "log": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/ppRef_MC_Tight_RecoReco_preliminaryPairOn.log",
+      "filled_histogram_entries": {
+        "nEvents": 934,
+        "inclusiveJet": 126,
+        "energyEnergyCorrelator": 2190,
+        "scanned_events": 100
+      },
+      "output_sha256": "de8295b15f7f2718b39dc0f1012b0adc9a274707f8319d4322a93ffa4071670a",
+      "log_sha256": "234799c616fdf9ce4b1eed0a9fce47289945cbb489aa614f45b1640b22933cf6"
+    }
+  ],
+  "pair_export_checks": [
+    {
+      "selection": "Nominal",
+      "metadata_path": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/export_Nominal.jsonl.metadata.json",
+      "metadata_sha256": "a1bbfb61a2eb197c8f9e2ed8401bf14d2f2b0ba386235505fd97720c69f12468",
+      "counts": {
+        "exported_events": 83,
+        "selected_jets_R04": 156,
+        "reco_tracks": 1137,
+        "gen_tracks": 1234,
+        "factor_changed_from_relative_eta": 675,
+        "jet_pt_changed_from_stored": 156,
+        "unsupported_auxiliary_reco_tracks": 0
+      },
+      "native_eec_parity": {
+        "reco": [
+          {
+            "n": 1,
+            "native": 406949.23621702194,
+            "exported": 406949.23713366926,
+            "relative_difference": 2.252485651060572e-09,
+            "pass": true
+          },
+          {
+            "n": 2,
+            "native": 318787892.81245804,
+            "exported": 318787895.11615044,
+            "relative_difference": 7.226411152205525e-09,
+            "pass": true
+          }
+        ],
+        "gen": [
+          {
+            "n": 1,
+            "native": 392568.4618844986,
+            "exported": 392568.4595411714,
+            "relative_difference": 5.969219272517639e-09,
+            "pass": true
+          },
+          {
+            "n": 2,
+            "native": 319777445.5695343,
+            "exported": 319777443.8366201,
+            "relative_difference": 5.4191258413186295e-09,
+            "pass": true
+          }
+        ]
+      },
+      "identity_check": "PASS: exact selected events, common reconstructed jets and event/jet weights in RecoReco and RecoGen"
+    },
+    {
+      "selection": "Loose",
+      "metadata_path": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/export_Loose.jsonl.metadata.json",
+      "metadata_sha256": "788ccedd588c3864a282ab60ec2a826294871e63a9f56669386fd24afcc43713",
+      "counts": {
+        "exported_events": 83,
+        "selected_jets_R04": 156,
+        "reco_tracks": 1180,
+        "gen_tracks": 1234,
+        "factor_changed_from_relative_eta": 702,
+        "jet_pt_changed_from_stored": 156,
+        "unsupported_auxiliary_reco_tracks": 0
+      },
+      "native_eec_parity": {
+        "reco": [
+          {
+            "n": 1,
+            "native": 417606.7972416878,
+            "exported": 417606.79370720015,
+            "relative_difference": 8.463673667468787e-09,
+            "pass": true
+          },
+          {
+            "n": 2,
+            "native": 318864731.70944595,
+            "exported": 318864723.61719507,
+            "relative_difference": 2.537831965788163e-08,
+            "pass": true
+          }
+        ],
+        "gen": [
+          {
+            "n": 1,
+            "native": 392568.4618844986,
+            "exported": 392568.4595411714,
+            "relative_difference": 5.969219272517639e-09,
+            "pass": true
+          },
+          {
+            "n": 2,
+            "native": 319777445.5695343,
+            "exported": 319777443.8366201,
+            "relative_difference": 5.4191258413186295e-09,
+            "pass": true
+          }
+        ]
+      },
+      "identity_check": "PASS: exact selected events, common reconstructed jets and event/jet weights in RecoReco and RecoGen"
+    },
+    {
+      "selection": "Tight",
+      "metadata_path": "/tmp/jvelazqu/pp_mc_cards_validation_20261120/export_Tight.jsonl.metadata.json",
+      "metadata_sha256": "beed31439e677950afd717f236cd3864e7b6ddde1f493f73230aa480d32b45b5",
+      "counts": {
+        "exported_events": 83,
+        "selected_jets_R04": 156,
+        "reco_tracks": 1055,
+        "gen_tracks": 1234,
+        "factor_changed_from_relative_eta": 631,
+        "jet_pt_changed_from_stored": 156,
+        "unsupported_auxiliary_reco_tracks": 0
+      },
+      "native_eec_parity": {
+        "reco": [
+          {
+            "n": 1,
+            "native": 382682.5832204819,
+            "exported": 382682.58902468486,
+            "relative_difference": 1.516714674637077e-08,
+            "pass": true
+          },
+          {
+            "n": 2,
+            "native": 315031439.49536324,
+            "exported": 315031433.3347826,
+            "relative_difference": 1.955544743538013e-08,
+            "pass": true
+          }
+        ],
+        "gen": [
+          {
+            "n": 1,
+            "native": 392568.4618844986,
+            "exported": 392568.4595411714,
+            "relative_difference": 5.969219272517639e-09,
+            "pass": true
+          },
+          {
+            "n": 2,
+            "native": 319777445.5695343,
+            "exported": 319777443.8366201,
+            "relative_difference": 5.4191258413186295e-09,
+            "pass": true
+          }
+        ]
+      },
+      "identity_check": "PASS: exact selected events, common reconstructed jets and event/jet weights in RecoReco and RecoGen"
+    }
+  ],
+  "production_submitted": false,
+  "physics_closure": "NOT_RUN",
+  "unresolved": [
+    "Qualified new residual pair payloads and independent holdout closure are required for templates.",
+    "Single-track component-table regeneration is a separate derivation, not an analyzer-card feature.",
+    "Unfolding needs projected A/B products and split evidence; low-pT plot helper update remains separate.",
+    "Current native Run-3 generator-factor unity policy retained; physics normalization applicability not established by smoke checks."
+  ]
+}

@@ -98,7 +98,7 @@ def validate(card, profile='historical'):
         raise ValueError('Track selection/table mismatch')
     jet_edges = list(map(float, card['JetPtBinEdgesEEC'].split()))
     first, last = int(number('FirstUnfoldedJetPtBin')), int(number('LastUnfoldedJetPtBin'))
-    report_low = 10 if profile == 'preapproval-v6' else 40
+    report_low = 10 if profile in ('preapproval-v6', 'pp-mc-lowpt') else 40
     if not 0 <= first <= last < len(jet_edges)-1 or jet_edges[first] != report_low or jet_edges[last + 1] != 160:
         raise ValueError('Wrong report-bin indices')
     if any(b <= a for a, b in zip(jet_edges, jet_edges[1:])):
@@ -119,6 +119,22 @@ def validate(card, profile='historical'):
             raise ValueError('Matched-only/JES-JER production is outside nominal v6')
         if int(number('DataType')) == 12 and (card.get('Run3UsePpL1FastJet') != '0' or number('BackgroundMethods') != 0 or 'MixingFileList' in card):
             raise ValueError('ppRef v6 requires explicit L1 off and no background')
+    if profile == 'pp-mc-lowpt':
+        if number('DataType') != 12 or list(map(float, card['CentralityBinEdges'].split())) != [-1, 100]:
+            raise ValueError('pp low-pT MC requires inclusive ppRef MC')
+        if (jet_edges != [5,10,20,30,40,80,120,160,200,300,500,5020]
+                or (number('FirstUnfoldedJetPtBin'), number('LastUnfoldedJetPtBin')) != (1, 6)):
+            raise ValueError('Wrong pp low-pT jet support/report bins')
+        if (number('MinJetPtCut') != 10 or number('MinJetPtUnfoldingReco') != 10
+                or number('MinJetPtUnfoldingTruth') not in (5, 10)
+                or number('MaxJetPtCut') not in (160, 5020)):
+            raise ValueError('Wrong pp low-pT selection/response guards')
+        if number('Run3JetID') != 1 or card.get('Run3UsePpL1FastJet') != '0':
+            raise ValueError('pp low-pT MC requires Jet ID on and explicit L1 off')
+        if number('MatchJets') not in (0, 1):
+            raise ValueError('pp low-pT MC supports inclusive or matched jets')
+        if number('BackgroundMethods') not in (0, 3) or 'MixingFileList' in card:
+            raise ValueError('pp low-pT MC permits no background or same-event cones only')
     if int(number('BackgroundMethods')) & 4 and 'MixingFileList' not in card:
         raise ValueError('Mixing requires an explicit pool')
     if number('DisableTrackPairEfficiencyCorrection') == 0 and 'Run3TrackPairCorrectionFile' not in card:
@@ -501,7 +517,7 @@ def materialize(args):
     if source.name.endswith('.json.in'):
         json.loads(text)
     else:
-        validate(parse(text))
+        validate(parse(text), profile=getattr(args, 'profile', 'historical'))
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open('x') as stream:
@@ -518,6 +534,7 @@ def main():
     sub = parser.add_subparsers(dest='command')
     m = sub.add_parser('materialize')
     m.add_argument('template'); m.add_argument('--values', required=True); m.add_argument('--output', required=True)
+    m.add_argument('--profile', choices=('historical', 'preapproval-v6', 'pp-mc-lowpt'), default='historical')
     p = sub.add_parser('preapproval-v6')
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--baseline-manifest', type=Path, required=True)
@@ -540,9 +557,9 @@ def main():
             p.parent.mkdir(parents=True, exist_ok=True); p.write_text(text)
         elif not p.is_file() or p.read_text() != text:
             raise ValueError('Missing/stale catalog file: ' + name)
-    # Materialized and user-maintained OO campaign cards are outside this generated catalog.
+    # Materialized and user-maintained OO/pp campaign cards are outside this generated catalog.
     extra = set(str(p.relative_to(REPO)) for p in (REPO/'cards/R4').rglob('*')
-                if p.is_file() and p.relative_to(REPO/'cards/R4').parts[0] not in {'materialized', 'OO'}) - set(expected)
+                if p.is_file() and p.relative_to(REPO/'cards/R4').parts[0] not in {'materialized', 'OO', 'pp'}) - set(expected)
     if extra:
         raise ValueError('Unexpected files in generated catalog: ' + str(sorted(extra)))
     inventory = json.loads(expected['cards/R4/catalog.json'])

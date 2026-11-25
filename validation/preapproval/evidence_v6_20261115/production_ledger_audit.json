@@ -1,0 +1,11 @@
+{
+  "status": "EXACT_PHYSICAL_IDENTITY_AND_FOLD_AUDIT_PASS",
+  "events": [
+    30001,
+    29999
+  ],
+  "embedding_source_reuse": "NOT_PROVEN",
+  "algorithm_source_sha256": "8b7d1ba88744c7220ae06bd62871ddcb7c7bb430c77ea311031903c18969ad7b",
+  "scope": "One completed production shard only; full merge remains coverage-gated",
+  "receipt_job_sha256": "d7beba9bab9d39ee54e7df5cedec3b198557cabafbd0659a564d121fd8adcdd6"
+}

@@ -1,0 +1,36 @@
+MANUAL_HADD {"command": ["hadd", "-n", "20", "/tmp/jvelazqu/eec-merge-test-ud4z7jkc/merged.root", "@/dev/shm/jvelazqu_eec_hadd_test_20261116/hadd-inputs-7rq58er6/inputs.txt"], "input_count": 2, "original_input_list_sha256": "a41d5895fcadff0f4074889ca8cb00a0524b99d3269b364bfd7f2f0bd37bfff2", "exclusions": ["JCard", "MergeProvenance", "eventQA/WeightState", "metadataOnly/State", "InputFiles"], "root_version": "6.34.02"}
+hadd Target file: /tmp/jvelazqu/eec-merge-test-ud4z7jkc/merged.root
+hadd compression setting for all output: 101
+hadd Source file 1: /dev/shm/jvelazqu_eec_hadd_test_20261116/hadd-inputs-7rq58er6/input00000.root
+hadd Source file 2: /dev/shm/jvelazqu_eec_hadd_test_20261116/hadd-inputs-7rq58er6/input00001.root
+hadd Sources and Target have different compression settings
+hadd merging will be slower
+hadd Target path: /tmp/jvelazqu/eec-merge-test-ud4z7jkc/merged.root:/
+hadd Target path: /tmp/jvelazqu/eec-merge-test-ud4z7jkc/merged.root:/eventQA
+hadd Target path: /tmp/jvelazqu/eec-merge-test-ud4z7jkc/merged.root:/metadataOnly
+.MANUAL_HADD {"command": ["hadd", "-n", "20", "/tmp/jvelazqu/eec-merge-test-m_hx56hh/map_merged.root", "@/dev/shm/jvelazqu_eec_hadd_test_20261116/hadd-inputs-siiz2ryq/inputs.txt"], "input_count": 2, "original_input_list_sha256": "9aafea44579fe8a16b78ff07060eb8594bd485bf8e0b043b54dc6573dec90cfd", "exclusions": ["JCard", "MergeProvenance", "eventQA/WeightState", "metadataOnly/State", "run3JetQA/configuredJetVetoMap", "InputFiles"], "root_version": "6.34.02"}
+hadd Target file: /tmp/jvelazqu/eec-merge-test-m_hx56hh/map_merged.root
+hadd compression setting for all output: 101
+hadd Source file 1: /dev/shm/jvelazqu_eec_hadd_test_20261116/hadd-inputs-siiz2ryq/input00000.root
+hadd Source file 2: /dev/shm/jvelazqu_eec_hadd_test_20261116/hadd-inputs-siiz2ryq/input00001.root
+hadd Sources and Target have different compression settings
+hadd merging will be slower
+hadd Target path: /tmp/jvelazqu/eec-merge-test-m_hx56hh/map_merged.root:/
+hadd Target path: /tmp/jvelazqu/eec-merge-test-m_hx56hh/map_merged.root:/eventQA
+hadd Target path: /tmp/jvelazqu/eec-merge-test-m_hx56hh/map_merged.root:/metadataOnly
+hadd Target path: /tmp/jvelazqu/eec-merge-test-m_hx56hh/map_merged.root:/run3JetQA
+...MANUAL_HADD {"command": ["hadd", "-n", "20", "/tmp/jvelazqu/eec-merge-test-y9ms0r99/merged.root", "@/dev/shm/jvelazqu_eec_hadd_test_20261116/hadd-inputs-9d3_lc9d/inputs.txt"], "input_count": 2, "original_input_list_sha256": "0d944bf8d7fe51358a0f93efdf334fc822d633058d28146a71952e0396643f42", "exclusions": ["JCard", "MergeProvenance", "eventQA/WeightState", "metadataOnly/State", "InputFiles"], "root_version": "6.34.02"}
+hadd Target file: /tmp/jvelazqu/eec-merge-test-y9ms0r99/merged.root
+hadd compression setting for all output: 101
+hadd Source file 1: /dev/shm/jvelazqu_eec_hadd_test_20261116/hadd-inputs-9d3_lc9d/input00000.root
+hadd Source file 2: /dev/shm/jvelazqu_eec_hadd_test_20261116/hadd-inputs-9d3_lc9d/input00001.root
+hadd Sources and Target have different compression settings
+hadd merging will be slower
+hadd Target path: /tmp/jvelazqu/eec-merge-test-y9ms0r99/merged.root:/
+hadd Target path: /tmp/jvelazqu/eec-merge-test-y9ms0r99/merged.root:/eventQA
+hadd Target path: /tmp/jvelazqu/eec-merge-test-y9ms0r99/merged.root:/metadataOnly
+.
+----------------------------------------------------------------------
+Ran 5 tests in 131.658s
+
+OK

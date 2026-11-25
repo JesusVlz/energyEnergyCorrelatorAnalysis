@@ -48,6 +48,31 @@ TrackPairEfficiencyCorrector::TrackPairEfficiencyCorrector(TString inputFileName
 }
 
 /*
+ * Destructor
+ */
+TrackPairEfficiencyCorrector::~TrackPairEfficiencyCorrector(){
+  delete fCard;
+  fCard = nullptr;
+  if(fInputFile){
+    fInputFile->Close();
+    delete fInputFile;
+    fInputFile = nullptr;
+  }
+  for(int iCentrality = 0; iCentrality < kMaxCentralityBins; iCentrality++){
+    for(int iTriggerPt = 0; iTriggerPt < kMaxTrackPtBins; iTriggerPt++){
+      for(int iAssociatedPt = 0; iAssociatedPt < kMaxTrackPtBins; iAssociatedPt++){
+        delete fCorrectionTable[iCentrality][iTriggerPt][iAssociatedPt];
+        fCorrectionTable[iCentrality][iTriggerPt][iAssociatedPt] = nullptr;
+        for(int iJetPt = 0; iJetPt < kMaxJetPtBins; iJetPt++){
+          delete fCorrectionTableCloseToJet[iCentrality][iTriggerPt][iAssociatedPt][iJetPt];
+          fCorrectionTableCloseToJet[iCentrality][iTriggerPt][iAssociatedPt][iJetPt] = nullptr;
+        }
+      }
+    }
+  }
+}
+
+/*
  * Read the track pair efficiency correction tables from the file
  */
 void TrackPairEfficiencyCorrector::ReadCorrectionTables(){
@@ -97,13 +122,26 @@ void TrackPairEfficiencyCorrector::ReadCorrectionTables(){
     for(int iTriggerPt = 0; iTriggerPt < fnTrackPtBins; iTriggerPt++){
       for(int iAssociatedPt = 0; iAssociatedPt <= iTriggerPt; iAssociatedPt++){
         fCorrectionTable[iCentrality][iTriggerPt][iAssociatedPt] = (TH1D*) fInputFile->Get(Form("%srackPairEfficiencyCorrection_C%dT%dA%d", smoothString, iCentrality, iTriggerPt, iAssociatedPt));
+        if(fCorrectionTable[iCentrality][iTriggerPt][iAssociatedPt]){
+          fCorrectionTable[iCentrality][iTriggerPt][iAssociatedPt]->SetDirectory(nullptr);
+        }
         for(int iJetPt = 0; iJetPt < fnJetPtBins; iJetPt++){
           fCorrectionTableCloseToJet[iCentrality][iTriggerPt][iAssociatedPt][iJetPt] = (TH1D*) fInputFile->Get(Form("%srackPairEfficiencyCorrectionCloseToJet_C%dT%dA%dJ%d", smoothString, iCentrality, iTriggerPt, iAssociatedPt, iJetPt));
+          if(fCorrectionTableCloseToJet[iCentrality][iTriggerPt][iAssociatedPt][iJetPt]){
+            fCorrectionTableCloseToJet[iCentrality][iTriggerPt][iAssociatedPt][iJetPt]->SetDirectory(nullptr);
+          }
         }
       }
     }
   }
-  
+
+  delete fCard;
+  fCard = nullptr;
+  if(fInputFile){
+    fInputFile->Close();
+    delete fInputFile;
+    fInputFile = nullptr;
+  }
 }
 
 /*

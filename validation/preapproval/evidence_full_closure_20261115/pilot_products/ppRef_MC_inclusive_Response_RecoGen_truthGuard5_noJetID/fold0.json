@@ -1,0 +1,83 @@
+{
+  "input": "root://eosuser.cern.ch//eos/user/j/jvelazqu/Foresting/ppMC/HiForestMiniAOD_MC_1.root",
+  "staged_input": "/pool/condor/dir_700088/eec-r4.1IEpKP9z/job/input0.root",
+  "input_size_bytes": 338874005,
+  "input_entries": 30000,
+  "processed_entries": 1000,
+  "fold_entries": [
+    500,
+    500
+  ],
+  "sample_namespace": "ppRef2024_Pythia_QCD_2GeV_constit_cut_260926",
+  "fold_algorithm": "pair_counts.fold: namespaced FNV1a64 modulo2; 0 train,1 validation",
+  "ledger_sha256": "583455dad3467e2d59a4d694dc03bcfc5edebdf14d94b864354aea3cc466b9b9",
+  "trees": [
+    {
+      "path": "hltanalysis/HltTree",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    },
+    {
+      "path": "skimanalysis/HltTree",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    },
+    {
+      "path": "HiForestInfo/HiForest",
+      "input_entries": 1,
+      "output_entries": [
+        1,
+        1
+      ],
+      "metadata": true
+    },
+    {
+      "path": "hiEvtAnalyzer/HiTree",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    },
+    {
+      "path": "HiGenParticleAna/hi",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    },
+    {
+      "path": "ppTracks/trackTree",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    },
+    {
+      "path": "ak4PFJetAnalyzer/t",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    }
+  ],
+  "skim_bytes": [
+    5931184,
+    5814979
+  ]
+}

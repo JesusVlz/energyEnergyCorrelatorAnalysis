@@ -1,0 +1,7 @@
+{
+  "payload_sha256": "25766c98c2288185907ff0f2e899b5697dbd6a61e0d0f329a1229a30164ce53c",
+  "output_root": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_ppNoID_20261115_v2/review/screenshot_closure_01",
+  "control": "/afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_ppNoID_20261115_v2/screenshot_closure_01",
+  "channels": 10,
+  "forest_processing": false
+}

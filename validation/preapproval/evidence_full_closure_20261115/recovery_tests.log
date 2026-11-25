@@ -1,0 +1,26 @@
+RECEIPT U0 1 / 2
+RECEIPT U0 2 / 2
+RECEIPT U0 1 / 2
+RECEIPT U0 1 / 2
+RECEIPT U0 2 / 2
+test_active_old_controller_or_child_blocks (validation.preapproval.test_full_closure_recovery.RecoveryAdmission) ... ok
+test_competing_owner_or_changed_attempt_cannot_transfer (validation.preapproval.test_full_closure_recovery.RecoveryAdmission) ... ok
+test_expired_deadline_fails_before_any_scheduler_call (validation.preapproval.test_full_closure_recovery.RecoveryAdmission) ... ok
+test_other_same_campaign_worker_blocks_even_with_free_slots (validation.preapproval.test_full_closure_recovery.RecoveryAdmission) ... ok
+test_repeated_handoff_requires_exact_new_owner (validation.preapproval.test_full_closure_recovery.RecoveryAdmission) ... ok
+test_scheduler_failure_or_empty_output_is_not_an_empty_queue (validation.preapproval.test_full_closure_recovery.RecoveryAdmission) ... ok
+test_stale_terminal_file_never_admits (validation.preapproval.test_full_closure_recovery.RecoveryAdmission) ... ok
+test_unrelated_workers_cannot_exceed_total_budget (validation.preapproval.test_full_closure_recovery.RecoveryAdmission) ... ok
+test_verified_done_and_pending_keep_attempt_lineage (validation.preapproval.test_full_closure_recovery.RecoveryAdmission) ... ok
+test_wrong_schedd_or_missing_own_controller_cannot_admit (validation.preapproval.test_full_closure_recovery.RecoveryAdmission) ... ok
+test_complete_two_folds_original_identities (validation.preapproval.test_full_closure_workflow.FullClosureAdmission) ... ok
+test_float_or_capped_campaign_is_rejected (validation.preapproval.test_full_closure_workflow.FullClosureAdmission) ... ok
+test_missing_shard_never_produces_merge_plan (validation.preapproval.test_full_closure_workflow.FullClosureAdmission) ... ok
+test_published_bundle_checksum_mismatch_blocks_merge (validation.preapproval.test_full_closure_workflow.FullClosureAdmission) ... ok
+test_receipt_from_different_frozen_job_blocks_merge (validation.preapproval.test_full_closure_workflow.FullClosureAdmission) ... ok
+test_reused_physical_events_across_files_block_merge (validation.preapproval.test_full_closure_workflow.FullClosureAdmission) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.099s
+
+OK

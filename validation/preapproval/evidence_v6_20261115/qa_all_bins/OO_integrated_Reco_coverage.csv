@@ -1,0 +1,34 @@
+level,jet_low,jet_high,role,observable,status,sumw,sumw2,occupied_native_bins,underflow,overflow,upper_endpoint
+Reco,5,10,Additional stored interval,Pt,OUTSIDE_SELECTION,0,0,0,0,0,exclusive
+Reco,5,10,Additional stored interval,Eta,OUTSIDE_SELECTION,0,0,0,0,0,exclusive
+Reco,5,10,Additional stored interval,Phi,OUTSIDE_SELECTION,0,0,0,0,0,exclusive
+Reco,10,20,Reporting bin,Pt,POPULATED,190.7893532961607,253.44070740461657,194,0,0,exclusive
+Reco,10,20,Reporting bin,Eta,POPULATED,190.7893532961607,253.44070740461657,194,0,0,exclusive
+Reco,10,20,Reporting bin,Phi,POPULATED,190.7893532961607,253.44070740461657,194,0,0,exclusive
+Reco,20,30,Reporting bin,Pt,POPULATED,347.84794406592846,512.11468000691127,328,0,0,exclusive
+Reco,20,30,Reporting bin,Eta,POPULATED,347.84794406592846,512.11468000691127,328,0,0,exclusive
+Reco,20,30,Reporting bin,Phi,POPULATED,347.84794406592846,512.11468000691127,328,0,0,exclusive
+Reco,30,40,Reporting bin,Pt,POPULATED,118.96908989548683,188.42739949410833,112,0,0,exclusive
+Reco,30,40,Reporting bin,Eta,POPULATED,118.96908989548683,188.42739949410833,112,0,0,exclusive
+Reco,30,40,Reporting bin,Phi,POPULATED,118.96908989548683,188.42739949410833,112,0,0,exclusive
+Reco,40,80,Reporting bin,Pt,POPULATED,49.999119997024536,65.370166210365312,51,0,0,exclusive
+Reco,40,80,Reporting bin,Eta,POPULATED,49.999119997024536,65.370166210365312,51,0,0,exclusive
+Reco,40,80,Reporting bin,Phi,POPULATED,49.999119997024536,65.370166210365312,51,0,0,exclusive
+Reco,80,120,Reporting bin,Pt,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,80,120,Reporting bin,Eta,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,80,120,Reporting bin,Phi,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,120,160,Reporting bin,Pt,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,120,160,Reporting bin,Eta,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,120,160,Reporting bin,Phi,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,160,200,Additional stored interval,Pt,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,160,200,Additional stored interval,Eta,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,160,200,Additional stored interval,Phi,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,200,300,Additional stored interval,Pt,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,200,300,Additional stored interval,Eta,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,200,300,Additional stored interval,Phi,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,300,500,Additional stored interval,Pt,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,300,500,Additional stored interval,Eta,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,300,500,Additional stored interval,Phi,EMPTY_PILOT_BIN,0,0,0,0,0,exclusive
+Reco,500,5020,Additional stored interval,Pt,EMPTY_PILOT_BIN,0,0,0,0,0,inclusive_native_cut
+Reco,500,5020,Additional stored interval,Eta,EMPTY_PILOT_BIN,0,0,0,0,0,inclusive_native_cut
+Reco,500,5020,Additional stored interval,Phi,EMPTY_PILOT_BIN,0,0,0,0,0,inclusive_native_cut

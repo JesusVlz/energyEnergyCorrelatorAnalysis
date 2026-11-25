@@ -1,0 +1,1 @@
+PASS: ROOT 6.34.02; native THnSparseD class, all allocated contents, underflow/overflow, and stored squared errors exactly match the original TFileMerger backend in the weighted two-input covariance fixture.

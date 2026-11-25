@@ -1,0 +1,6 @@
+{
+  "check": "stat",
+  "returncode": 0,
+  "stdout": "  File: 'davs://se-wbdv-mss.jinr-t1.ru:2880/pnfs/jinr-t1.ru/data/cms/store/mc/HINOOSpring25Reco/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/AODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/02ac1de6-33d4-42bd-abe9-f2f9dde15104.root'\n  Size: 4133933631\tregular file\nAccess: (0777/-rwxrwxrwx)\tUid: 0\tGid: 0\t\nAccess: 1970-01-01 01:00:00.000000\nModify: 2026-02-27 21:04:09.000000\nChange: 2026-02-27 21:04:09.000000\n",
+  "stderr": ""
+}

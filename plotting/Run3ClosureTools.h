@@ -138,11 +138,7 @@ inline void ApplySharedSignal(TH1D* ratio,const TH1D* extracted,const TH1D* sign
 }
 inline void Header(TCanvas* canvas,bool correlated,bool averageSameCone,const TString& detail) {
   canvas->cd();
-  TLatex title;title.SetNDC();title.SetTextFont(62);title.SetTextSize(0.032);
-  title.DrawLatex(0.14,0.970,"CMS"); title.SetTextFont(52);title.SetTextSize(0.025);
-  title.DrawLatex(0.24,0.970,"Simulation Preliminary");
-  title.SetTextFont(42);title.SetTextSize(0.020);
-  title.DrawLatex(0.14,0.938,correlated?"Ratio: shared-signal approximation (not full covariance)":"Ratio: legacy independent-histogram uncertainties");
+  // Erased top headers (CMS Preliminary, ratio disclaimer) as requested by user
   canvas->SetTitle(detail+(averageSameCone?"; averaged same-cone term":"; legacy single same-cone term"));
 }
 inline void Save(TCanvas* canvas,const TString& stem,const std::vector<TH1D*>& curves,

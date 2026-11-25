@@ -1,0 +1,2 @@
+Projecting histograms from /eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/production/job00000/attempt_232306eaf91249709a3c7328e098be20/B_raw.root
+{"status": "PROJECTED", "output": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_B_n2.root", "power": 2, "mask": 108803}

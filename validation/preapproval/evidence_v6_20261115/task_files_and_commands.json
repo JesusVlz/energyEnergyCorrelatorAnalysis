@@ -1,0 +1,118 @@
+{
+  "scope": "Paths are relative to checkout for files and evidence directory for validation artifacts unless stated; command execution history below",
+  "tasks": [
+    {
+      "task": "1 / 1A / 1B \u2014 explicit native profiles and frozen execution",
+      "files": [
+        "cards/preapproval_v6.py",
+        "cards/build_r4_catalog.py",
+        "condor/prepareRun3MC.py",
+        "condor/manageRun3MC.py",
+        "condor/run3_mc_worker.py",
+        "condor/runRun3MCJob.sh",
+        "condor/prepareOOMC.py",
+        "src/ConfigurationCard.cxx",
+        "validation/preapproval/checkExtendedProfile.cxx",
+        "validation/preapproval/checkSoftware.sh"
+      ],
+      "validation": [
+        "Frozen software_evidence logs inside both source archives",
+        "validation/preapproval/test_v6_controller.py",
+        "catalog/card_catalog.json",
+        "root_metadata.tsv"
+      ],
+      "next_command": "/afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_v4/campaign.sh status"
+    },
+    {
+      "task": "2 \u2014 Jet QA including eta",
+      "files": [
+        "src/Run3JetQA.h",
+        "src/EECAnalyzer.cxx",
+        "plotting/plotRun3JetQA.C"
+      ],
+      "validation": [
+        "qa_pilots/plot_pilots.sh",
+        "qa_pilots/inputs.json",
+        "Native whole-event veto and eta/phi fixtures in checkExtendedProfile.cxx"
+      ],
+      "next_command": "bash validation/preapproval/evidence_v6_20261115/qa_pilots/plot_pilots.sh"
+    },
+    {
+      "task": "3 \u2014 tracking/pair derivation and independent diagnostics",
+      "files": [
+        "validation/run3Pairs/export_forest.py",
+        "validation/run3Pairs/prepare_inputs.py",
+        "validation/run3Pairs/pair_counts.py",
+        "validation/run3Pairs/batch_worker.py",
+        "validation/run3Pairs/batch_pairs.py",
+        "validation/run3Pairs/batch_plot.py",
+        "validation/run3Pairs/plot_closure.py",
+        "validation/run3Pairs/test_batch_plot.py"
+      ],
+      "validation": [
+        "pair_preparation_tests.log",
+        "pair_reference_schema.json",
+        "pair_plot_regression/equivalence.json",
+        "pair_count_pilot_result/receipt.json",
+        "pair_count_pilot_result/count.log",
+        "auxiliary_jobs.json"
+      ],
+      "next_command": "/afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_pairs_v5/campaign.sh submit-ready"
+    },
+    {
+      "task": "4 \u2014 OO background producer staging; closure pending",
+      "files": [
+        "cards/preapproval_v6.py",
+        "condor/run3_mc_worker.py",
+        "condor/mergeRun3MC.py",
+        "condor/prepareRun3MCMerges.py",
+        "condor/merge_root.py",
+        "condor/test_merge_root.py"
+      ],
+      "validation": [
+        "GenGen and B1 pilot native per-power receipt artifacts in product_manifest.json",
+        "merge_tests.log",
+        "Complete-only audit: main campaign/complete_v6_audit_01/payload/plan.json"
+      ],
+      "next_command": "/afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_v4/campaign.sh submit-ready --configs OO_MC_integrated_EEC_GenGen,OO_MC_split_EEC_GenGen --max-submit 6"
+    },
+    {
+      "task": "5 \u2014 response production and actual unfolding-driver attempt",
+      "files": [
+        "validation/run3Unfolding/batch/response_worker.py",
+        "validation/run3Unfolding/project_response.py",
+        "validation/run3Unfolding/study_math.py",
+        "validation/run3Unfolding/study_root.py",
+        "validation/run3Unfolding/run3_study.py",
+        "plotting/Run3ResponsePlotTools.h",
+        "validation/preapproval/prepareResponseReview.py",
+        "validation/preapproval/plotResponseInputs.C",
+        "validation/preapproval/test_v6_merge.py"
+      ],
+      "validation": [
+        "runtime/build.sh",
+        "runtime/environment.json",
+        "response_preflight_v2/commands.sh",
+        "scan_pilot_result/receipt.json",
+        "response_pilots/channels.json",
+        "production_ledger_audit.json"
+      ],
+      "next_command": "/afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_v4/campaign.sh submit-ready --configs OO_MC_integrated_Response_RecoGen_truthGuard5,OO_MC_split_Response_RecoGen_truthGuard5 --max-submit 6"
+    },
+    {
+      "task": "6 \u2014 review and readiness; full chain blocked",
+      "files": [
+        "validation/preapproval/writeReviewIndex.py"
+      ],
+      "validation": [
+        "reporting_coverage.csv",
+        "systematic_readiness.csv",
+        "jobs.csv",
+        "auxiliary_jobs.json",
+        "product_manifest.json",
+        "derived_products.json"
+      ],
+      "next_command": "python3 validation/preapproval/writeReviewIndex.py"
+    }
+  ]
+}

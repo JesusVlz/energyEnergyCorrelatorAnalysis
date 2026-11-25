@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-15T04:37:01.248213+00:00",
+  "archive": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/review_sources.tar.gz",
+  "sha256": "e0007b853b286d3046595f5463769f152693c875475283aa53b921e90fd3f9cd",
+  "bytes": 287447,
+  "meaning": "Downstream source/review evidence snapshot; distinct from both immutable native producer archives. No credentials or forest files included."
+}

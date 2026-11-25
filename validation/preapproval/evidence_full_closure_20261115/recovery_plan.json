@@ -1,0 +1,13 @@
+{
+  "production_root": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1",
+  "previous_path": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/full_dag_v4",
+  "previous_dag_id": "8f1647757d624062be8c8482b695379b",
+  "previous_cluster": 9720109,
+  "previous_total_nodes": 837,
+  "archive_sha256": "45e8a294e5b5d0ef2f5578b5ecd73de14dfa9f2b0a05540d15e108bf6cf4bec9",
+  "max_jobs": 8,
+  "reused_nodes": 43,
+  "deadline_epoch": 1794871766.254064,
+  "state_snapshot": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/full_dag_v5/controller_state_at_handoff.json",
+  "reason": "Schedd has no /eos/cms mount; remove lxplus filesystem POST, retain worker and complete-only downstream audits"
+}

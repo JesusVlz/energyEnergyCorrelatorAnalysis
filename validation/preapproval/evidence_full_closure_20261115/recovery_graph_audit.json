@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "nodes": 838,
+  "verified_done": 43,
+  "remaining_production": 791,
+  "downstream": 3,
+  "gate_nodes": 1,
+  "all_productive_nodes_wait_for_drain": true,
+  "workflow_sha256": "ef8d7a4e872ccecafa2af45374b4aae1014e60fa659667e29bcbd52ab52d9856"
+}

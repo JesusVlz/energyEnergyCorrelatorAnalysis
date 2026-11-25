@@ -1,0 +1,62 @@
+{
+  "source_config": "/eos/user/j/jvelazqu/Foresting/CMSSW_15_0_11/src/HeavyIonsAnalysis/Configuration/forest_miniAOD_run3_MC.py",
+  "source_sha256": "e637f95d4a3b8a5bdd131b9167beaca47382ff812fc66407219a6a51fc91db2b",
+  "events_per_input": 500,
+  "jobs": [
+    {
+      "label": "01_v7_QCD",
+      "input": "/store/mc/HINOOSpring25MiniAOD/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/MINIAODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/d1f329d4-2107-47e4-a6ee-c7e5fd7e8c9c.root",
+      "config": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/01_v7_QCD/test_cfg.py",
+      "directory": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/01_v7_QCD",
+      "output": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/01_v7_QCD/forest.root",
+      "status": "COMPLETE",
+      "started_utc": "2026-11-16T01:07:19.201592+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 108.91
+    },
+    {
+      "label": "02_NoPU_00d79",
+      "input": "/store/mc/HINOOSpring25MiniAOD/Dijet_pThat-15to1200_TuneCP5_5p36TeV_pythia8/MINIAODSIM/NoPU_150X_mcRun3_2025_forOO_realistic_v9-v1/2520000/00d79cc8-0102-4a3e-8693-11fd2eabc383.root",
+      "config": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/02_NoPU_00d79/test_cfg.py",
+      "directory": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/02_NoPU_00d79",
+      "output": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/02_NoPU_00d79/forest.root",
+      "status": "COMPLETE",
+      "started_utc": "2026-11-16T01:07:19.201988+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 83.55
+    },
+    {
+      "label": "03_CustomTrack_021d",
+      "input": "/store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/021d35a4-19c3-433d-b276-d69f30aef036.root",
+      "config": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/03_CustomTrack_021d/test_cfg.py",
+      "directory": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/03_CustomTrack_021d",
+      "output": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/03_CustomTrack_021d/forest.root",
+      "status": "COMPLETE",
+      "started_utc": "2026-11-16T01:08:42.758849+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 97.13
+    },
+    {
+      "label": "04_NoPU_01c9",
+      "input": "/store/mc/HINOOSpring25MiniAOD/Dijet_pThat-15to1200_TuneCP5_5p36TeV_pythia8/MINIAODSIM/NoPU_150X_mcRun3_2025_forOO_realistic_v9-v1/2520000/01c9cd33-f34f-46d4-b621-22bebb3daeb5.root",
+      "config": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/04_NoPU_01c9/test_cfg.py",
+      "directory": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/04_NoPU_01c9",
+      "output": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/04_NoPU_01c9/forest.root",
+      "status": "COMPLETE",
+      "started_utc": "2026-11-16T01:09:08.130043+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 62.52
+    },
+    {
+      "label": "05_CustomTrack_0452",
+      "input": "/store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/04520b9c-e3e6-4da1-8046-f3db5f6b324b.root",
+      "config": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/05_CustomTrack_0452/test_cfg.py",
+      "directory": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/05_CustomTrack_0452",
+      "output": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/05_CustomTrack_0452/forest.root",
+      "status": "COMPLETE",
+      "started_utc": "2026-11-16T01:10:10.659608+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 92.36
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "coverage_cells": 610,
+  "counts_by_stage": {
+    "Jet QA": 330,
+    "Pair diagnostics": 60,
+    "Jet response slice": 220
+  },
+  "counts_by_status": {
+    "OUTSIDE_SELECTION": 30,
+    "PILOT_FIGURE": 242,
+    "EMPTY_PILOT_BIN": 162,
+    "EMPTY_DIAGNOSTIC_BIN": 78,
+    "PARTIAL_PRODUCTION_FIGURE": 98
+  },
+  "unique_links_checked": 1843,
+  "all_requested_combinations_present_once": true,
+  "missing_artifacts": 0,
+  "missing": [],
+  "html_sha256": "337831158c07cc052ef4e875fae4c69a0123dbe4682d05a69287c0f51a955172",
+  "physics_processing": false
+}

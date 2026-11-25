@@ -39,7 +39,7 @@ def _root():
 #include <vector>
 namespace EECMergeRoot {
 struct Bin { long double value=0, absolute=0, error2=0; };
-struct Histogram { std::unordered_map<std::string,Bin> bins; long double entries=0; bool errors=false; };
+struct Histogram { std::unordered_map<std::string,Bin> bins; std::vector<Bin> dense; long double entries=0; bool errors=false; };
 inline void finite(double x) { if (!std::isfinite(x)) throw std::runtime_error("Nonfinite histogram value"); }
 std::vector<double> Summary(TObject* object) {
   auto* one=dynamic_cast<TH1*>(object); auto* sparse=dynamic_cast<THnBase*>(object);
@@ -66,6 +66,19 @@ public:
     h.entries+=one ? one->GetEntries() : sparse->GetEntries();
     h.errors=one ? one->GetSumw2N()>0 : sparse->GetCalculateErrors();
     const auto n=one ? static_cast<Long64_t>(one->GetNcells()) : sparse->GetNbins();
+    // Dense ROOT bins already have stable contiguous indices. Keep all cells,
+    // including under/overflow and zeros, without allocating string hash keys.
+    if (one) {
+      if (h.dense.empty()) h.dense.resize(n);
+      if (h.dense.size()!=static_cast<std::size_t>(n))
+        throw std::runtime_error("Dense histogram shape differs: "+path);
+      for (Long64_t i=0;i<n;++i) {
+        const double value=one->GetBinContent(i), e=std::pow(one->GetBinError(i),2);
+        finite(value); finite(e);
+        auto& b=h.dense[i]; b.value+=value; b.absolute+=std::abs(value); b.error2+=e;
+      }
+      return;
+    }
     std::vector<Int_t> coordinate(sparse ? sparse->GetNdimensions() : 1);
     for (Long64_t i=0;i<n;++i) {
       const double value=one ? one->GetBinContent(i) : sparse->GetBinContent(i,coordinate.data());
@@ -84,6 +97,20 @@ public:
     if (!std::isfinite(entries) || std::abs(entries-h.entries)>std::max(1.e-6L,std::abs(h.entries)*1.e-12L))
       throw std::runtime_error("Histogram entries do not sum: "+path);
     const auto n=one ? static_cast<Long64_t>(one->GetNcells()) : sparse->GetNbins();
+    if (one) {
+      if (h.dense.size()!=static_cast<std::size_t>(n))
+        throw std::runtime_error("Dense histogram shape differs: "+path);
+      for (Long64_t i=0;i<n;++i) {
+        const double v=one->GetBinContent(i), e=std::pow(one->GetBinError(i),2);
+        finite(v); finite(e);
+        const auto& b=h.dense[i];
+        const long double tolerance=path=="nEvents" ? 1.e-6L : std::max(1.e-7L,b.absolute*5.e-5L);
+        if (std::abs(v-b.value)>tolerance) throw std::runtime_error("Histogram bin does not sum: "+path);
+        if (h.errors && std::abs(e-b.error2)>std::max(1.e-7L,std::abs(b.error2)*5.e-5L))
+          throw std::runtime_error("Histogram squared errors do not sum: "+path);
+      }
+      return;
+    }
     std::vector<Int_t> coordinate(sparse ? sparse->GetNdimensions() : 1);
     std::unordered_map<std::string,bool> seen;
     for (Long64_t i=0;i<n;++i) {

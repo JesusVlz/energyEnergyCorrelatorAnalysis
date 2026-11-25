@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-11-16T04:33:40.707120+00:00",
+  "plot_directory": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/figures/OO_pp_MC_fullReview_20261116",
+  "single_tracking": "132 views of supplied OO/pp Nominal/Loose/Tight efficiency, fake, secondary and multiple maps; ROOT and CSV preserve original values",
+  "jetQA": "Complete-only native hadd; Gen/Reco pT, eta, phi in all 11 stored intervals; six reporting intervals 10-160 GeV; full Reco selection QA",
+  "pair_counts": "One independent count job per immutable paired native export bundle. Global raw-count merge before normalization. Exact raw-event identity audit and deterministic train/holdout split.",
+  "pair_plot": "n=0 single-track-corrected reco / (alpha*gen) for high particle pT 6-8 and low3-4; alpha from strict 0.1<DeltaR<0.4; no fabricated training errors",
+  "pair_validation": "Separate fixed-map validation jobs for every held-out cache, exact input/hash/exposure completeness before finalization; absolute diagnostics only when literal shape boundaries are absent",
+  "unfolding_directory": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/figures/FullClosure_20261115_v1",
+  "controllers": {
+    "review": "/tmp/jvelazqu/FullReview_20261116_v1/status.json",
+    "counts": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullReview_pair_counts_20261116_v1",
+    "finalization": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullReview_pair_finalization_20261116_v2"
+  },
+  "pp_pair_clusters": [
+    9725085,
+    9725086,
+    9725087
+  ],
+  "pp_jet_id": "OFF",
+  "qualification": "Diagnostics only; no map activated; missing response support and finite-training-map uncertainty remain explicit",
+  "source_sha256": {
+    "condor/reduceRun3PairExports.py": "3dcb7fd65c89425815da10f6ccdf24e67da2da1c51ea9531fb93a7056d0c3c69",
+    "condor/manageRun3PairCounts.py": "66be22c8aa211444ba55ad44f33c3355edc8032887897dc0ddaebfaa916cf0b2",
+    "condor/finalizeRun3PairCounts.py": "7d370570fa83b9bff0a3d1d77bb8dfb2ed4e4384978bcaa81430b5bdb2c306f2",
+    "condor/manageRun3PairFinalization.py": "f581db0a410914c11767c7fc720f78fa5725268a067a0f80965bdcbe4a149055",
+    "condor/finalizeRun3NativeQA.py": "ef2d2ed35e4004a705c9aa979120316706158d4bbd8cea681b0047fddeb560ce",
+    "condor/continueRun3FullReview.py": "34d0da70312afb8f6666ad8be338148b980414686050e92288bbe7a04eb2a191",
+    "plotting/plotRun3PairEfficiency.C": "45e9177fa3db0175a33dacb03e55ac546db4c9780ab1d5c68cf5df3373343cd5",
+    "plotting/plotRun3TrackingTables.C": "65868a577c4d7831c73e688f5c43cf637a77035590a6e274bedab4d413acff25",
+    "plotting/plotRun3JetKinematicsAllBins.C": "329ee0f09b61197042a0e75608c4c039e14c5e70a7b4187b76dd4ea41abe8997",
+    "plotting/buildRun3FullReviewIndex.py": "0bab171ccb03f1d904edb65f5a7657cc6a19b31d1a665fbe59920816aac76a11",
+    "validation/run3Pairs/plot_closure.py": "bb7a06d474ec855a5d661ee6bcd6f58bfc8874a55e7f3fee6b62a35638cd7ebf",
+    "condor/merge_root.py": "61d4c0257ed7a4aa436db472cd84c5e360d7f0bf6916db6be979541c77c14526"
+  },
+  "hadd_filter_scratch": "Memory-backed only when input bytes <=2GiB; larger inputs retain disk; numerical merge unchanged",
+  "count_source_validation": "Frozen receipt identity on submit host; mandatory downloaded receipt and export bundle SHA verification in each independent reducer"
+}

@@ -1,0 +1,317 @@
+16-Nov-2026 02:10:17 CET  Initiating request to open file root://eoscms.cern.ch//eos/cms/store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/04520b9c-e3e6-4da1-8046-f3db5f6b324b.root
+%MSG-f XrdAdaptor:  file_open 16-Nov-2026 02:10:18 CET pre-events
+Opened a file at URL root://st-096-dd905ace.cern.ch:1095//eos/cms/store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/04520b9c-e3e6-4da1-8046-f3db5f6b324b.root?cap.format=AEAD&cap.key=LoNjPjkNIX+qwWZwlmYzqFWzK3s=&cap.msg=OMufCGXSjoSenZ1E2gZA4H0Rhq4iiVaSL8c04PxdIdQAIszfnube4C9K_6NzT--AsabaOCnJybUmYVk15Mm2abD-gViMTxt4rJtzDgB9I4hwMlavSLFTPsSh_AMedysSN8NpBcE-692sDI5-gMIqv78MjGmpUN-W9HANJgKbDUKPXL2cdUWTUrm5kXoRiUqY0Msc9JO8uUlQNMQ3sl8WkyVdCrxF_RU0s1cQX7o4gxRs7LFKai7lYCi_s09M-kOc6pkIvYhMfyLEYjJcP0w3KRgit8KAzDYION4jFXTrZSaFW7TdE0T4AwhnN5w5azwjVhsdda5S2xZOgm0ys-eIVnzbKZhW3QMUYSTAeS2lG6ZSnJzz0C39qmUakfRS6ofYuHBbWZxxzXE3aKpS2891y7kqm8jPBeDq2Z2Hmr5dG6P9d1MoSTZugxj4KBS5mIweqoZ1Y9_9ZnuwK8COOabjReA48Duur2lQKT9c1yqKZn3g4VxWA1CUb1MLNbReovuzm8ljGclzWyc0rxhH35XSG9axNxaBVsct86fhDY2Y2RVf1lsAWPzpjoeL5xyhcgzALcTweyq7QYAKQ8GyMayoVc8V8oCCtKGfD8GS4knTF0hPv14JBDqJqi3U9aRaZqFi4NqTQo0JcM7xF9caeoIvI-ifodhxupdYqYCc9N8zx8Zb4IO3jA4ui00K1YqlqU85lK_98z6XjeD_EE6rPvrhM3j7U9Lrsvj1Nv7D9QX1ceuTHSKvTTvM99FCCnz77wsijGa-4SNPBLLD9Jh3O0QsyEh_g42hp4dBsD52vPXrg5AIjjU7S8fcE3Oy_Gx8R4Vh&cap.sym=AQEBAACAAAAAAAAACAAAAAAAAAABAAAAAAAAAHDxW14s5KSzGL-OkeUEvKYBXjtqmcUXBdHWPe8&eos.clientinfo=zbase64:MDAwMDAwNmJ4nBXIYQqDMAyG4at4AUsGU9ZCDqPJVyyMtsTI2O21/573bR01mTOF92cqLe0/LjUPnXJAmQb938H7lTMMOka30liRt+vro59dDOJ8+kxxnVUjLZsgCKwGOdKL4nID24kkjw==&mgm.blockchecksum=ignore&mgm.id=15f94ce6d&mgm.logid=7d336a38-e15a-11f1-8c64-a4bf0179524a&mgm.mtime=1771530387&mgm.replicahead=0&mgm.replicaindex=0&xrdcl.requuid=5ec9e866-0c67-4418-9c6f-1bb33eced642
+%MSG
+16-Nov-2026 02:10:22 CET  Successfully opened file root://eoscms.cern.ch//eos/cms/store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/04520b9c-e3e6-4da1-8046-f3db5f6b324b.root
+%MSG-f XrdAdaptor:  (NoModuleName) 16-Nov-2026 02:10:28 CET pre-events
+Opened a file at URL root://st-096-gg500gy4.cern.ch:1095//eos/cms/store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/04520b9c-e3e6-4da1-8046-f3db5f6b324b.root?cap.format=AEAD&cap.key=LoNjPjkNIX+qwWZwlmYzqFWzK3s=&cap.msg=koD8OlgNsAMm6wGt00mkiIksAquPgXLdzi0GOESn8mr5vEvcVrudT3uvhAKYHnHjog23XEmns5c0CnWJHkokkiSV3xh9fSZcYes3WZApma3DGg6iQtdMhqvhwvkVvNllbU7Vjm4Wn08Q36bLl17dPMFlDGaem8jRNO4_qEIncaIhZ9VV6pd6JTDG6yuQYhNMHWFIYa1QQUV7mWMSgwlWTJA5blZ5b9vUw59lWNu80SJ1dG9Y2lhjaarFX_NgpkHB5uZmBky1t1et2sTF7RptcBlcZMAwYdlKaW5uZZRLEtN7hTr5SdoV7MVSyqt9jh-0RcxgLp07rSPUE6kgnQFOC7171U-J-SPbOLPfwD8Grp7f7nq_hMYJ2WK0uSA25zw2iIo7w6LTIkK0ngllkp8ddZMH6F8FaqrH87xgl0SxDldu8a4OIm3vznlJrXlo1tTf8blfNWjxlQvueDWoWtyikQ6YnHTAOfhUfrJ9FCIIcMdxgTgKhEK2LeZXFmLl11bPtM22qFPq8Jb7_d2b3Q6ZIgFy4q_GoBJdnn6j1pMfAy7BamWqiuXtmQxxjVy_y1rC3fDUa1-H2TMybTI6QlW4i6Lvu6_cBdeofxQJcc6GGI6SsNxyofs8uMI0PvZasOsEmkte5VP5AvN_J73iHzFmXJyNoKKrqEHxXXhmFHh0kMreOZEi-zWcfwRpsm0knXYjQvPX8tjQBRK5N0HIOFoOjuwR8Vra-iJT5lW6Xg2QozG2wRqdn0LcT2u0yGQdpHyDaQtVS4siUL19MOlgsj4uNqcXyrPej_a5GdjmvrhMMJ2FM60nn7NWBOSeM2gUj11P&cap.sym=AQEBAACAAAAAAAAACAAAAAAAAAABAAAAAAAAAHDxW14s5KSzGL-OkeUEvKZ7gIJPVCTSthDR5wc&eos.clientinfo=zbase64:MDAwMDAwNmV4nBXIWwqAIBBA0a20gWQECxJmManjA0JlnIh2X/6de1unallQgzFK66U06x4sNU4NnykgTMrbCd0dIzGFOTqXhoHieV8y+9+FyQsOWeHY15Q2gPQa5Ymr8tlqOLYPHC0lBg==&mgm.blockchecksum=ignore&mgm.id=15f94ce6d&mgm.logid=82451be8-e15a-11f1-9ee8-a4bf0179524a&mgm.mtime=1771530387&mgm.replicahead=1&mgm.replicaindex=1&tried=st-096-dd905ace.cern.ch&triedrc=resel&xrdcl.requuid=a6b819cb-4d49-4d1c-a2b3-39ea63418e0f
+%MSG
+Begin processing the 1st record. Run 1, Event 20001010, LumiSection 20002 on stream 0 at 16-Nov-2026 02:10:29.018 CET
+#--------------------------------------------------------------------------
+#                         FastJet release 3.4.1
+#                 M. Cacciari, G.P. Salam and G. Soyez                  
+#     A software package for jet finding and analysis at colliders      
+#                           http://fastjet.fr                           
+#	                                                                      
+# Please cite EPJC72(2012)1896 [arXiv:1111.6097] if you use this package
+# for scientific work and optionally PLB641(2006)57 [hep-ph/0512210].   
+#                                                                       
+# FastJet is provided without warranty under the GNU GPL v2 or higher.  
+# It uses T. Chan's closest pair algorithm, S. Fortune's Voronoi code
+# and 3rd party plugin jet algorithms. See COPYING file for details.
+#--------------------------------------------------------------------------
+Begin processing the 101st record. Run 1, Event 20001108, LumiSection 20002 on stream 0 at 16-Nov-2026 02:10:44.725 CET
+Begin processing the 201st record. Run 1, Event 20001214, LumiSection 20002 on stream 0 at 16-Nov-2026 02:10:57.735 CET
+Begin processing the 301st record. Run 1, Event 20001288, LumiSection 20002 on stream 0 at 16-Nov-2026 02:11:12.475 CET
+Begin processing the 401st record. Run 1, Event 20001386, LumiSection 20002 on stream 0 at 16-Nov-2026 02:11:25.438 CET
+16-Nov-2026 02:11:42 CET  Closed file root://eoscms.cern.ch//eos/cms/store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/04520b9c-e3e6-4da1-8046-f3db5f6b324b.root
+
+TrigReport ---------- Event  Summary ------------
+TrigReport Events total = 500 passed = 500 failed = 0
+
+TrigReport ---------- Path   Summary ------------
+TrigReport  Trig Bit#   Executed     Passed     Failed      Error Name
+TrigReport     1    0        500        500          0          0 forest
+TrigReport     1    1        500        500          0          0 pclusterCompatibilityFilter
+TrigReport     1    2        500        500          0          0 pprimaryVertexFilter
+TrigReport     1    3        500        500          0          0 OOphfCoincFilterPF2Th4
+TrigReport     1    4        500        499          1          0 OOpfCoincFilterPF2Th10
+TrigReport     1    5        500        494          6          0 OOpfCoincFilterPF2Th13
+TrigReport     1    6        500        500          0          0 pileupVertexFilter
+
+
+TrigReport -------End-Path   Summary ------------
+TrigReport  Trig Bit#   Executed     Passed     Failed      Error Name
+TrigReport     0    0        500        500          0          0 pAna
+
+
+TrigReport ---------- Modules in Path: forest ------------
+TrigReport  Trig Bit#    Visited     Passed     Failed      Error Name
+TrigReport     1    0        500        500          0          0 HiForestInfo
+TrigReport     1    1        500        500          0          0 centralityBin
+TrigReport     1    2        500        500          0          0 hiEvtAnalyzer
+TrigReport     1    3        500        500          0          0 unpackedTracksAndVertices
+TrigReport     1    4        500        500          0          0 PbPbTracks
+TrigReport     1    5        500        500          0          0 HiGenParticleAna
+TrigReport     1    6        500        500          0          0 akCs4PFJetAnalyzer
+TrigReport     1    7        500        500          0          0 akCs8PFJetAnalyzer
+TrigReport     1    8        500        500          0          0 ggHiNtuplizer
+
+
+TrigReport ---------- Modules in Path: pclusterCompatibilityFilter ------------
+TrigReport  Trig Bit#    Visited     Passed     Failed      Error Name
+TrigReport     1    0        500        500          0          0 clusterCompatibilityFilter
+
+
+TrigReport ---------- Modules in Path: pprimaryVertexFilter ------------
+TrigReport  Trig Bit#    Visited     Passed     Failed      Error Name
+TrigReport     1    0        500        500          0          0 primaryVertexFilter
+
+
+TrigReport ---------- Modules in Path: OOphfCoincFilterPF2Th4 ------------
+TrigReport  Trig Bit#    Visited     Passed     Failed      Error Name
+TrigReport     1    0        500        500          0          0 phfCoincFilterPF2Th4
+
+
+TrigReport ---------- Modules in Path: OOpfCoincFilterPF2Th10 ------------
+TrigReport  Trig Bit#    Visited     Passed     Failed      Error Name
+TrigReport     1    0        500        499          1          0 phfCoincFilterPF2Th10
+
+
+TrigReport ---------- Modules in Path: OOpfCoincFilterPF2Th13 ------------
+TrigReport  Trig Bit#    Visited     Passed     Failed      Error Name
+TrigReport     1    0        500        494          6          0 phfCoincFilterPF2Th13
+
+
+TrigReport ---------- Modules in Path: pileupVertexFilter ------------
+TrigReport  Trig Bit#    Visited     Passed     Failed      Error Name
+TrigReport     1    0        500        500          0          0 unpackedTracksAndVertices
+TrigReport     1    1        500        500          0          0 pileupvertexfilter
+
+
+TrigReport ------ Modules in End-Path: pAna ------------
+TrigReport  Trig Bit#    Visited     Passed     Failed      Error Name
+TrigReport     0    0        500        500          0          0 skimanalysis
+
+
+TrigReport ---------- Module Summary ------------
+TrigReport    Visited   Executed     Passed     Failed      Error Name
+TrigReport        500        500        500          0          0 HiForestInfo
+TrigReport        500        500        500          0          0 HiGenParticleAna
+TrigReport        500        500        500          0          0 OOpfCoincFilterPF2Th10
+TrigReport        500        500        500          0          0 OOpfCoincFilterPF2Th13
+TrigReport        500        500        500          0          0 OOphfCoincFilterPF2Th4
+TrigReport        500        500        500          0          0 PackedPFTowers
+TrigReport        500        500        500          0          0 PbPbTracks
+TrigReport        500        500        500          0          0 TriggerResults
+TrigReport        500        500        500          0          0 ak4GenJetsReclusterNoNu
+TrigReport        500        500        500          0          0 ak4PFUnsubJetFlavourInfos
+TrigReport        500        500        500          0          0 ak4PFUnsubJets
+TrigReport        500        500        500          0          0 ak8GenJetsReclusterNoNu
+TrigReport        500        500        500          0          0 ak8PFUnsubJetFlavourInfos
+TrigReport        500        500        500          0          0 ak8PFUnsubJets
+TrigReport        500        500        500          0          0 akCs4PFJetAnalyzer
+TrigReport        500        500        500          0          0 akCs4PFJets
+TrigReport        500        500        500          0          0 akCs8PFJetAnalyzer
+TrigReport        500        500        500          0          0 akCs8PFJets
+TrigReport        500        500        500          0          0 allPartons
+TrigReport        500        500        500          0          0 centralityBin
+TrigReport        500        500        500          0          0 clusterCompatibilityFilter
+TrigReport        500        500        500          0          0 forest
+TrigReport        500        500        500          0          0 ggHiNtuplizer
+TrigReport        500        500        500          0          0 hiEvtAnalyzer
+TrigReport       1500        500        500          0          0 hiPuRho
+TrigReport        500        500        500          0          0 hiSignalGenParticles
+TrigReport        500        500        500          0          0 packedGenParticlesForJetsNoNu
+TrigReport        500        500        500          0          0 patJetCorrFactorsAK4PFBtag
+TrigReport        500        500        500          0          0 patJetCorrFactorsAK4PFUnsubJets
+TrigReport        500        500        500          0          0 patJetCorrFactorsAK8PFBtag
+TrigReport        500        500        500          0          0 patJetCorrFactorsAK8PFUnsubJets
+TrigReport        500        500        500          0          0 patJetCorrFactorsAKCs4PF
+TrigReport        500        500        500          0          0 patJetCorrFactorsAKCs8PF
+TrigReport        500        500        500          0          0 patJetFlavourAssociationAK4PFUnsubJets
+TrigReport        500        500        500          0          0 patJetFlavourAssociationAK8PFUnsubJets
+TrigReport        500        500        500          0          0 patJetFlavourAssociationLegacyAKCs4PF
+TrigReport        500        500        500          0          0 patJetFlavourAssociationLegacyAKCs8PF
+TrigReport        500        500        500          0          0 patJetGenJetMatchAK4PFUnsubJets
+TrigReport        500        500        500          0          0 patJetGenJetMatchAK8PFUnsubJets
+TrigReport        500        500        500          0          0 patJetGenJetMatchAKCs4PF
+TrigReport        500        500        500          0          0 patJetGenJetMatchAKCs8PF
+TrigReport        500        500        500          0          0 patJetPartonAssociationLegacyAKCs4PF
+TrigReport        500        500        500          0          0 patJetPartonAssociationLegacyAKCs8PF
+TrigReport        500        500        500          0          0 patJetPartonMatchAK4PFUnsubJets
+TrigReport        500        500        500          0          0 patJetPartonMatchAK8PFUnsubJets
+TrigReport        500        500        500          0          0 patJetPartonMatchAKCs4PF
+TrigReport        500        500        500          0          0 patJetPartonMatchAKCs8PF
+TrigReport       2000        500        500          0          0 patJetPartonsUnsubJets
+TrigReport        500        500        500          0          0 patJetsAK4PFUnsubJets
+TrigReport        500        500        500          0          0 patJetsAK8PFUnsubJets
+TrigReport        500        500        500          0          0 patJetsAKCs4PF
+TrigReport        500        500        500          0          0 patJetsAKCs8PF
+TrigReport        500        500        500          0          0 pclusterCompatibilityFilter
+TrigReport        500        500        499          1          0 phfCoincFilterPF2Th10
+TrigReport        500        500        494          6          0 phfCoincFilterPF2Th13
+TrigReport        500        500        500          0          0 phfCoincFilterPF2Th4
+TrigReport        500        500        500          0          0 pileupVertexFilter
+TrigReport        500        500        500          0          0 pileupvertexfilter
+TrigReport        500        500        500          0          0 pprimaryVertexFilter
+TrigReport        500        500        500          0          0 primaryVertexFilter
+TrigReport       2000        500        500          0          0 selectedHadronsAndPartons
+TrigReport        500        500        500          0          0 selectedUpdatedPatJetsAK4PFBtag
+TrigReport        500        500        500          0          0 selectedUpdatedPatJetsAK8PFBtag
+TrigReport        500        500        500          0          0 skimanalysis
+TrigReport       1000        500        500          0          0 unpackedTracksAndVertices
+TrigReport        500        500        500          0          0 updatedPatJetsAK4PFBtag
+TrigReport        500        500        500          0          0 updatedPatJetsAK8PFBtag
+
+
+TimeReport ---------- Event  Summary ---[sec]----
+TimeReport       event loop CPU/event = 0.142958
+TimeReport      event loop Real/event = 0.149205
+TimeReport     sum Streams Real/event = 0.145619
+TimeReport efficiency CPU/Real/thread = 0.958134
+
+TimeReport ---------- Path   Summary ---[Real sec]----
+TimeReport  per event     per exec  Name
+TimeReport   0.145478     0.145478  forest
+TimeReport   0.006613     0.006613  pclusterCompatibilityFilter
+TimeReport   0.008360     0.008360  pprimaryVertexFilter
+TimeReport   0.008387     0.008387  OOphfCoincFilterPF2Th4
+TimeReport   0.008380     0.008380  OOpfCoincFilterPF2Th10
+TimeReport   0.008373     0.008373  OOpfCoincFilterPF2Th13
+TimeReport   0.007831     0.007831  pileupVertexFilter
+
+TimeReport  per event     per exec  Name
+
+TimeReport -------End-Path   Summary ---[Real sec]----
+TimeReport  per event     per exec  Name
+TimeReport   0.145511     0.145511  pAna
+
+TimeReport  per event     per exec  Name
+
+TimeReport ---------- Modules in Path: forest ---[Real sec]----
+TimeReport  per event    per visit  Name
+TimeReport   0.000001     0.000001  HiForestInfo
+TimeReport   0.000008     0.000008  centralityBin
+TimeReport   0.000064     0.000064  hiEvtAnalyzer
+TimeReport   0.000000     0.000000  unpackedTracksAndVertices
+TimeReport   0.000519     0.000519  PbPbTracks
+TimeReport   0.000170     0.000170  HiGenParticleAna
+TimeReport   0.000231     0.000231  akCs4PFJetAnalyzer
+TimeReport   0.000269     0.000269  akCs8PFJetAnalyzer
+TimeReport   0.000011     0.000011  ggHiNtuplizer
+
+
+TimeReport ---------- Modules in Path: pclusterCompatibilityFilter ---[Real sec]----
+TimeReport  per event    per visit  Name
+TimeReport   0.000003     0.000003  clusterCompatibilityFilter
+
+
+TimeReport ---------- Modules in Path: pprimaryVertexFilter ---[Real sec]----
+TimeReport  per event    per visit  Name
+TimeReport   0.000014     0.000014  primaryVertexFilter
+
+
+TimeReport ---------- Modules in Path: OOphfCoincFilterPF2Th4 ---[Real sec]----
+TimeReport  per event    per visit  Name
+TimeReport   0.000005     0.000005  phfCoincFilterPF2Th4
+
+
+TimeReport ---------- Modules in Path: OOpfCoincFilterPF2Th10 ---[Real sec]----
+TimeReport  per event    per visit  Name
+TimeReport   0.000005     0.000005  phfCoincFilterPF2Th10
+
+
+TimeReport ---------- Modules in Path: OOpfCoincFilterPF2Th13 ---[Real sec]----
+TimeReport  per event    per visit  Name
+TimeReport   0.000007     0.000007  phfCoincFilterPF2Th13
+
+
+TimeReport ---------- Modules in Path: pileupVertexFilter ---[Real sec]----
+TimeReport  per event    per visit  Name
+TimeReport   0.001161     0.001161  unpackedTracksAndVertices
+TimeReport   0.000039     0.000039  pileupvertexfilter
+
+TimeReport  per event    per visit  Name
+
+TimeReport ------ Modules in End-Path: pAna ---[Real sec]----
+TimeReport  per event    per visit  Name
+TimeReport   0.000008     0.000008  skimanalysis
+
+TimeReport  per event    per visit  Name
+
+TimeReport ---------- Module Summary ---[Real sec]----
+TimeReport  per event     per exec    per visit  Name
+TimeReport   0.000001     0.000001     0.000001  HiForestInfo
+TimeReport   0.000170     0.000170     0.000170  HiGenParticleAna
+TimeReport   0.000001     0.000001     0.000001  OOpfCoincFilterPF2Th10
+TimeReport   0.000001     0.000001     0.000001  OOpfCoincFilterPF2Th13
+TimeReport   0.000001     0.000001     0.000001  OOphfCoincFilterPF2Th4
+TimeReport   0.000243     0.000243     0.000243  PackedPFTowers
+TimeReport   0.000519     0.000519     0.000519  PbPbTracks
+TimeReport   0.000003     0.000003     0.000003  TriggerResults
+TimeReport   0.000188     0.000188     0.000188  ak4GenJetsReclusterNoNu
+TimeReport   0.000252     0.000252     0.000252  ak4PFUnsubJetFlavourInfos
+TimeReport   0.007107     0.007107     0.007107  ak4PFUnsubJets
+TimeReport   0.000233     0.000233     0.000233  ak8GenJetsReclusterNoNu
+TimeReport   0.000523     0.000523     0.000523  ak8PFUnsubJetFlavourInfos
+TimeReport   0.008822     0.008822     0.008822  ak8PFUnsubJets
+TimeReport   0.000231     0.000231     0.000231  akCs4PFJetAnalyzer
+TimeReport   0.023844     0.023844     0.023844  akCs4PFJets
+TimeReport   0.000269     0.000269     0.000269  akCs8PFJetAnalyzer
+TimeReport   0.090684     0.090684     0.090684  akCs8PFJets
+TimeReport   0.000020     0.000020     0.000020  allPartons
+TimeReport   0.000008     0.000008     0.000008  centralityBin
+TimeReport   0.000003     0.000003     0.000003  clusterCompatibilityFilter
+TimeReport   0.000003     0.000003     0.000003  forest
+TimeReport   0.000011     0.000011     0.000011  ggHiNtuplizer
+TimeReport   0.000064     0.000064     0.000064  hiEvtAnalyzer
+TimeReport   0.002945     0.002945     0.002945  hiPuRho
+TimeReport   0.000016     0.000016     0.000016  hiSignalGenParticles
+TimeReport   0.000245     0.000245     0.000245  packedGenParticlesForJetsNoNu
+TimeReport   0.000030     0.000030     0.000030  patJetCorrFactorsAK4PFBtag
+TimeReport   0.000071     0.000071     0.000071  patJetCorrFactorsAK4PFUnsubJets
+TimeReport   0.000033     0.000033     0.000033  patJetCorrFactorsAK8PFBtag
+TimeReport   0.000081     0.000081     0.000081  patJetCorrFactorsAK8PFUnsubJets
+TimeReport   0.000041     0.000041     0.000041  patJetCorrFactorsAKCs4PF
+TimeReport   0.000047     0.000047     0.000047  patJetCorrFactorsAKCs8PF
+TimeReport   0.000307     0.000307     0.000307  patJetFlavourAssociationAK4PFUnsubJets
+TimeReport   0.000591     0.000591     0.000591  patJetFlavourAssociationAK8PFUnsubJets
+TimeReport   0.000009     0.000009     0.000009  patJetFlavourAssociationLegacyAKCs4PF
+TimeReport   0.000010     0.000010     0.000010  patJetFlavourAssociationLegacyAKCs8PF
+TimeReport   0.000010     0.000010     0.000010  patJetGenJetMatchAK4PFUnsubJets
+TimeReport   0.000011     0.000011     0.000011  patJetGenJetMatchAK8PFUnsubJets
+TimeReport   0.000007     0.000007     0.000007  patJetGenJetMatchAKCs4PF
+TimeReport   0.000008     0.000008     0.000008  patJetGenJetMatchAKCs8PF
+TimeReport   0.000105     0.000105     0.000105  patJetPartonAssociationLegacyAKCs4PF
+TimeReport   0.000110     0.000110     0.000110  patJetPartonAssociationLegacyAKCs8PF
+TimeReport   0.000023     0.000023     0.000023  patJetPartonMatchAK4PFUnsubJets
+TimeReport   0.000024     0.000024     0.000024  patJetPartonMatchAK8PFUnsubJets
+TimeReport   0.000017     0.000017     0.000017  patJetPartonMatchAKCs4PF
+TimeReport   0.000018     0.000018     0.000018  patJetPartonMatchAKCs8PF
+TimeReport   0.000011     0.000011     0.000011  patJetPartonsUnsubJets
+TimeReport   0.000104     0.000104     0.000104  patJetsAK4PFUnsubJets
+TimeReport   0.000115     0.000115     0.000115  patJetsAK8PFUnsubJets
+TimeReport   0.000066     0.000066     0.000066  patJetsAKCs4PF
+TimeReport   0.000080     0.000080     0.000080  patJetsAKCs8PF
+TimeReport   0.000001     0.000001     0.000001  pclusterCompatibilityFilter
+TimeReport   0.000005     0.000005     0.000005  phfCoincFilterPF2Th10
+TimeReport   0.000007     0.000007     0.000007  phfCoincFilterPF2Th13
+TimeReport   0.000005     0.000005     0.000005  phfCoincFilterPF2Th4
+TimeReport   0.000001     0.000001     0.000001  pileupVertexFilter
+TimeReport   0.000039     0.000039     0.000039  pileupvertexfilter
+TimeReport   0.000001     0.000001     0.000001  pprimaryVertexFilter
+TimeReport   0.000014     0.000014     0.000014  primaryVertexFilter
+TimeReport   0.000017     0.000017     0.000017  selectedHadronsAndPartons
+TimeReport   0.000025     0.000025     0.000025  selectedUpdatedPatJetsAK4PFBtag
+TimeReport   0.000028     0.000028     0.000028  selectedUpdatedPatJetsAK8PFBtag
+TimeReport   0.000008     0.000008     0.000008  skimanalysis
+TimeReport   0.001161     0.001161     0.000580  unpackedTracksAndVertices
+TimeReport   0.000018     0.000018     0.000018  updatedPatJetsAK4PFBtag
+TimeReport   0.000020     0.000020     0.000020  updatedPatJetsAK8PFBtag
+
+TimeReport  per event     per exec    per visit  Name
+
+T---Report end!
+
+

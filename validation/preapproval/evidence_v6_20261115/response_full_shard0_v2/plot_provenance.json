@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-15T20:06:28.129382+00:00",
+  "source_sha256": {
+    "source_snapshot/Run3ResponsePlotTools.h": "fde04045b90be2456ebf91c8071df67c234f097665335e7f6560a71cc50030ae",
+    "source_snapshot/plotResponseInputs.C": "350a27f14224e740af9542bbdd46882601a191785a7063f7a7c97a7cbb9fe2cc",
+    "source_snapshot/prepareResponseReview.py": "6769bcdee57e3c9a0e11d6866d3d6be54d5bc6bb56494f58eae3897636656c91"
+  },
+  "png_count": 154,
+  "pdf_count": 154,
+  "qualification": "INPUT_DIAGNOSTIC_ONLY"
+}

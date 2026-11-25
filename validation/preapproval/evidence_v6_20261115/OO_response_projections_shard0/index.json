@@ -1,0 +1,42 @@
+{
+  "cfc91b13edd6949761cae3d71129af7ae921bf1ea068f00a722af8c761a26de4:1": {
+    "output": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_A_n1.root",
+    "receipt": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_A_n1_receipt/projection_receipt.json",
+    "native_receipt": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/production/job00000.run.json"
+  },
+  "cfc91b13edd6949761cae3d71129af7ae921bf1ea068f00a722af8c761a26de4:2": {
+    "output": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_A_n2.root",
+    "receipt": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_A_n2_receipt/projection_receipt.json",
+    "native_receipt": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/production/job00000.run.json"
+  },
+  "54edcf1ab4c8d003419f5e24ca1275abd8990decc13716ebee0cdf4d104d16c6:1": {
+    "output": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_B_n1.root",
+    "receipt": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_B_n1_receipt/projection_receipt.json",
+    "native_receipt": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/production/job00000.run.json"
+  },
+  "54edcf1ab4c8d003419f5e24ca1275abd8990decc13716ebee0cdf4d104d16c6:2": {
+    "output": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_B_n2.root",
+    "receipt": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/integrated_B_n2_receipt/projection_receipt.json",
+    "native_receipt": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/production/job00000.run.json"
+  },
+  "8d5521a037f83a9dfdac403632e6d948884b63f39cc536958fd69282ac148873:1": {
+    "output": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_A_n1.root",
+    "receipt": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_A_n1_receipt/projection_receipt.json",
+    "native_receipt": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/production/job00000.run.json"
+  },
+  "8d5521a037f83a9dfdac403632e6d948884b63f39cc536958fd69282ac148873:2": {
+    "output": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_A_n2.root",
+    "receipt": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_A_n2_receipt/projection_receipt.json",
+    "native_receipt": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/production/job00000.run.json"
+  },
+  "ecb1646f76dc2e6a8dd9960c2348be9de7d418c2e77f67547a12c60287aa3d2f:1": {
+    "output": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_B_n1.root",
+    "receipt": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_B_n1_receipt/projection_receipt.json",
+    "native_receipt": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/production/job00000.run.json"
+  },
+  "ecb1646f76dc2e6a8dd9960c2348be9de7d418c2e77f67547a12c60287aa3d2f:2": {
+    "output": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_B_n2.root",
+    "receipt": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_B_n2_receipt/projection_receipt.json",
+    "native_receipt": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/production/job00000.run.json"
+  }
+}

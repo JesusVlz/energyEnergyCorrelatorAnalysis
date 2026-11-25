@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/run3Unfolding/run3_study.py", line 206, in main
+    record = one_channel(root,c,args.manifest.resolve().parent,folder,args.action,source.get('delta_r_region',[.008,.39]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/run3Unfolding/run3_study.py", line 93, in one_channel
+    a = Product(root,paths['train'],c,'A'); products.append(a)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/run3Unfolding/study_root.py", line 137, in __init__
+    self.metadata = card_values(self.handle)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/run3Unfolding/study_root.py", line 115, in card_values
+    result[name] = [float(obj[i]) for i in range(obj.GetLwb(),obj.GetUpb()+1)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/run3Unfolding/study_root.py", line 115, in <listcomp>
+    result[name] = [float(obj[i]) for i in range(obj.GetLwb(),obj.GetUpb()+1)]
+                          ~~~^^^
+  File "/cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/lib/ROOT/_pythonization/_generic.py", line 30, in getitem_checked
+    raise IndexError('index out of range')
+IndexError: index out of range

@@ -1,0 +1,264 @@
+{
+  "input": "synthetic fixture",
+  "adapter_sha256": "888f7abef2c4f038144777e6a3d043338b487ef61d5337db93f42cd709cd7409",
+  "core_plotter_sha256": "e1e51194c81d68b4417a964ed7dad8f68656a184a50043ef95bc3df112eb8039",
+  "ROOT_version": "6.34.02",
+  "event_counts": {
+    "raw": 5,
+    "selected": 5,
+    "train": 3,
+    "holdout": 2
+  },
+  "statistics_source": "Reduced sums of physical-event products and normalized-shape influences; no pair-Poisson errors",
+  "uncertainties": "Physical-event statistical errors conditional on fixed training map and common jet normalization; finite-training-map uncertainty remains pending",
+  "shape_uncertainties": "Joint physical-event delta-method covariance includes each curve normalization and numerator/truth covariance; conditional on fixed training map",
+  "open_marker_policy": "Open squares show supported pair contributions only; incomplete pair shapes are omitted, never partially renormalized",
+  "AN_reference": null,
+  "correction_version": "run3-an751-v1",
+  "shape_convention": "Established AN interval [0.008,0.4); full stored angular support retained in ROOT",
+  "tables": [
+    {
+      "path": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_plot_regression/batch/trackPairEfficiencyCorrection_pp_run3-an751-v1.root",
+      "system": "pp",
+      "jet_independent_unsupported": 4,
+      "jet_independent_supported": 1,
+      "jet_dependent_unsupported": 4,
+      "jet_dependent_supported": 1
+    }
+  ],
+  "closure": [
+    {
+      "channel": [
+        "pp",
+        "R04",
+        0,
+        1,
+        "ppRef"
+      ],
+      "normalization": "common selected weighted jets",
+      "weighted_jets": 2.0,
+      "unsupported_angular_bins": [],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.008,
+            0.02
+          ],
+          "ratio": 2.2,
+          "conditional_event_error": 0.0
+        },
+        {
+          "dr": [
+            0.02,
+            0.1
+          ],
+          "ratio": 0.7333333333333334,
+          "conditional_event_error": 1.4048949503631345e-08
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.008,
+            0.02
+          ],
+          "ratio": 2.4,
+          "conditional_event_error": 0.0
+        },
+        {
+          "dr": [
+            0.02,
+            0.1
+          ],
+          "ratio": 0.7999999999999999,
+          "conditional_event_error": 1.4048949503631345e-08
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_plot_regression/batch/pp_R04_0_1_ppRef.pdf"
+    },
+    {
+      "channel": [
+        "pp",
+        "R04",
+        0,
+        2,
+        "ppRef"
+      ],
+      "normalization": "common selected weighted jets",
+      "weighted_jets": 2.0,
+      "unsupported_angular_bins": [
+        {
+          "dr": [
+            0.008,
+            0.02
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 2,
+          "supported_single_weight_fraction": 0.9090909090909091,
+          "fallback_pairs": 0
+        }
+      ],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.008,
+            0.02
+          ],
+          "ratio": 4.4,
+          "conditional_event_error": 0.0
+        },
+        {
+          "dr": [
+            0.02,
+            0.1
+          ],
+          "ratio": 0.48888888888888893,
+          "conditional_event_error": 0.0
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.02,
+            0.1
+          ],
+          "ratio": 0.5333333333333333,
+          "conditional_event_error": 0.0
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_plot_regression/batch/pp_R04_0_2_ppRef.pdf"
+    }
+  ],
+  "shape_closure": [
+    {
+      "channel": [
+        "pp",
+        "R04",
+        0,
+        1,
+        "ppRef"
+      ],
+      "normalization": "unit area [0.008,0.4)",
+      "weighted_jets": 0.0,
+      "unsupported_angular_bins": [],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.008,
+            0.02
+          ],
+          "ratio": 2.0,
+          "conditional_event_error": 0.7071067811865476
+        },
+        {
+          "dr": [
+            0.02,
+            0.1
+          ],
+          "ratio": 0.6666666666666666,
+          "conditional_event_error": 0.23570226039551587
+        }
+      ],
+      "largest_supported_pair_residuals": [
+        {
+          "dr": [
+            0.008,
+            0.02
+          ],
+          "ratio": 2.0,
+          "conditional_event_error": 0.7071067811865476
+        },
+        {
+          "dr": [
+            0.02,
+            0.1
+          ],
+          "ratio": 0.6666666666666666,
+          "conditional_event_error": 0.23570226039551587
+        }
+      ],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_plot_regression/batch/pp_R04_0_1_ppRef_shape.pdf"
+    },
+    {
+      "channel": [
+        "pp",
+        "R04",
+        0,
+        2,
+        "ppRef"
+      ],
+      "normalization": "unit area [0.008,0.4)",
+      "weighted_jets": 0.0,
+      "unsupported_angular_bins": [
+        {
+          "dr": [
+            0.008,
+            0.02
+          ],
+          "masked_pairs": 1,
+          "reco_pairs": 2,
+          "supported_single_weight_fraction": 0.9090909090909091,
+          "fallback_pairs": 0
+        }
+      ],
+      "largest_single_track_residuals": [
+        {
+          "dr": [
+            0.008,
+            0.02
+          ],
+          "ratio": 5.0,
+          "conditional_event_error": 2.828427124746191
+        },
+        {
+          "dr": [
+            0.02,
+            0.1
+          ],
+          "ratio": 0.5555555555555556,
+          "conditional_event_error": 0.31426968052735443
+        }
+      ],
+      "largest_supported_pair_residuals": [],
+      "pdf": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/pair_plot_regression/batch/pp_R04_0_2_ppRef_shape.pdf"
+    }
+  ],
+  "shape_support": [
+    {
+      "channel": [
+        "pp",
+        "R04",
+        0,
+        1,
+        "ppRef"
+      ],
+      "integrals": {
+        "gen": 4.0,
+        "raw": 4.0,
+        "single": 4.4,
+        "pair": 4.8,
+        "pair_jet_independent": 4.6
+      },
+      "suppressed_curves": {}
+    },
+    {
+      "channel": [
+        "pp",
+        "R04",
+        0,
+        2,
+        "ppRef"
+      ],
+      "integrals": {
+        "gen": 10.0,
+        "raw": 8.0,
+        "single": 8.8,
+        "pair": null,
+        "pair_jet_independent": 9.2
+      },
+      "suppressed_curves": {
+        "pair": "unsupported populated bin in normalization interval"
+      }
+    }
+  ]
+}

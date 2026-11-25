@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/pool/condor/dir_1830408/analysis/validation/run3Unfolding/run3_study.py", line 245, in main
+    record = one_channel(root,c,args.manifest.resolve().parent,folder,args.action,source.get('delta_r_region',[.008,.39]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pool/condor/dir_1830408/analysis/validation/run3Unfolding/run3_study.py", line 146, in one_channel
+    if np.any((vector(measured)>0)&(vector(tm)<=0)): raise ValueError('Held-out measured bins lack training support')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Held-out measured bins lack training support

@@ -1,0 +1,99 @@
+{
+  "as_of_utc": "2026-11-15T04:36:55.831727+00:00",
+  "campaigns": [
+    {
+      "tag": "PreapprovalV6_20261115_v4",
+      "afs": "/afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_v4",
+      "output_root": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4",
+      "archive_sha256": "fc3d017c5a3c825f368503522d5f39ba7b7fc163c391412dabcb99dbe38a8df1",
+      "manifest_sha256": "e21842393251d08196617ce58eb9d8502776bb3cafc3cb90994f537785932777",
+      "max_active_jobs": 6,
+      "source_head": "f304839cdc1bc2e8e027e42948227673b309d01b",
+      "requested_resources": {
+        "cpus": 1,
+        "memory_MB": 8000,
+        "disk_MB": 24000,
+        "flavour": "workday"
+      },
+      "observed_initial_worker_allocation": {
+        "cpus": 3,
+        "memory_MB": 9000,
+        "disk_KiB": 24576000
+      },
+      "receipt_counts": {
+        "pilot": 30,
+        "production": 6
+      },
+      "controller_counts": {
+        "OUTPUT_VALIDATED": 36,
+        "ACTIVE": 6,
+        "READY": 4003,
+        "BLOCKED_INPUT": 11,
+        "BLOCKED_PILOT": 5
+      },
+      "declared_files": {
+        "OOMC": 333,
+        "ppMC": 999
+      },
+      "pilot_events_per_file": 1000,
+      "production_events_per_file": 0,
+      "control_revisions": [
+        {
+          "utc": "2026-11-15T03:24:23.741354+00:00",
+          "reason": "Bound individual submissions; reserve six of global twelve slots for pair-only metadata-fix companion v5. P0/P1 disabled here; valid Q0/G0/U0 outputs retained.",
+          "previous": "/afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_v4/control_revisions/bounded_production_pair_companion"
+        },
+        {
+          "utc": "2026-11-15T03:50:09.751591+00:00",
+          "reason": "BLOCKED_COMPLETE_COVERAGE: observed pp shard0 full-input Jet ID abort; missing jtPfCM/jtPfNM including HF constituents makes threshold indeterminate. Pilot first1000 is insufficient evidence for full declared files. Require compatible regenerated forest inputs; do not disable Jet ID.",
+          "previous": "/afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_v4/control_revisions/pp_full_input_jet_id_block"
+        }
+      ]
+    },
+    {
+      "tag": "PreapprovalV6_20261115_pairs_v5",
+      "afs": "/afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_pairs_v5",
+      "output_root": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_pairs_v5",
+      "archive_sha256": "38fcbacf909046655907be562b777c9b472f12eb18578ed2b185cc6e06fcd360",
+      "manifest_sha256": "5e13e11197fb7bf40a912a9ce953efc7e01f94a3d80a132b904cb778d7702a77",
+      "max_active_jobs": 6,
+      "source_head": "f304839cdc1bc2e8e027e42948227673b309d01b",
+      "requested_resources": {
+        "cpus": 1,
+        "memory_MB": 8000,
+        "disk_MB": 24000,
+        "flavour": "workday"
+      },
+      "observed_initial_worker_allocation": {
+        "cpus": 3,
+        "memory_MB": 9000,
+        "disk_KiB": 24576000
+      },
+      "receipt_counts": {
+        "pilot": 6,
+        "production": 18
+      },
+      "controller_counts": {
+        "OUTPUT_VALIDATED": 19,
+        "READY": 483,
+        "ACTIVE": 5,
+        "BLOCKED_INPUT": 3
+      },
+      "declared_files": {
+        "OOMC": 333,
+        "ppMC": 999
+      },
+      "pilot_events_per_file": 1000,
+      "production_events_per_file": 0,
+      "control_revisions": [
+        {
+          "utc": "2026-11-15T03:50:09.973903+00:00",
+          "reason": "BLOCKED_COMPLETE_COVERAGE: observed pp shard0 full-input Jet ID abort; missing jtPfCM/jtPfNM including HF constituents makes threshold indeterminate. Pilot first1000 is insufficient evidence for full declared files. Require compatible regenerated forest inputs; do not disable Jet ID.",
+          "previous": "/afs/cern.ch/user/j/jvelazqu/condor/production/PreapprovalV6_20261115_pairs_v5/control_revisions/pp_full_input_jet_id_block"
+        }
+      ]
+    }
+  ],
+  "global_worker_budget": 12,
+  "status_is_snapshot": true
+}

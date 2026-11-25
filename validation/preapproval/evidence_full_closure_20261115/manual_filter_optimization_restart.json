@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-16T03:17:47.172247+00:00",
+  "reason": "Resume audited pre-merge checkpoint with faster metadata-only private-file preparation; actual summation remains CLI hadd",
+  "stopped_process_group": 1996115,
+  "published_merge_receipts": 0
+}

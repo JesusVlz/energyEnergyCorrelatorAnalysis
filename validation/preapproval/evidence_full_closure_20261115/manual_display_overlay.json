@@ -1,0 +1,7 @@
+{
+  "path": "plotting/plotRun3IterationClosure.C",
+  "original_sha256": "a1ffa0db33bd6227295030c3d524610f238a6529548cb731387df761b47c4ac3",
+  "new_sha256": "25038f707dd057b7ce8edf52ab25f0fdb6018c8ae721a971de9a93f00604cb06",
+  "purpose": "Remove obsolete partial-sample label and add requested CMS Simulation Preliminary label; no numerical changes",
+  "utc": "2026-11-16T03:02:16.863065+00:00"
+}

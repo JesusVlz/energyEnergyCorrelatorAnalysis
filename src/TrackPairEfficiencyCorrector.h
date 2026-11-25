@@ -24,7 +24,7 @@ public:
   
   TrackPairEfficiencyCorrector();                   // Contructor
   TrackPairEfficiencyCorrector(TString inputFileName, bool useSmoothedCorrection, bool isPbPbData);   // Custom constructor
-  ~TrackPairEfficiencyCorrector() = default;        // Destructor
+  ~TrackPairEfficiencyCorrector();                  // Destructor
   
   std::pair<double,double> GetTrackPairEfficiencyCorrection(const double deltaR, const double centrality, const double triggerPt, const double associatedPt, const double jetPt = -1) const;
 

@@ -1,0 +1,18 @@
+{
+  "status": "WAITING_FOR_SCHEDULER",
+  "started_utc": "2026-11-16T02:48:12.212073+00:00",
+  "deadline_epoch": 1794800892.092392,
+  "parallel_id": "6928957e12114eebaf6f3493cdfe5663",
+  "configurations": [
+    "OO_MC_integrated_Response_RecoGen_truthGuard5",
+    "OO_MC_split_Response_RecoGen_truthGuard5"
+  ],
+  "attempts": 1,
+  "last_error": "ValueError('Active jobs or unknown queue state: \\n-- Failed to fetch ads from: <188.185.125.71:9618?addrs=188.185.125.71-9618+[2001-1458-d00-4a--100-15e]-9618&alias=bigbird28.cern.ch&noUDP&sock=schedd_2139_c12a> : bigbird28.cern.ch\\nSECMAN:2007:Read failure during security negotiation.\\n')",
+  "updated_utc": "2026-11-16T02:49:08.526388+00:00",
+  "submitted": {},
+  "pending": [
+    "OO_MC_integrated_Response_RecoGen_truthGuard5",
+    "OO_MC_split_Response_RecoGen_truthGuard5"
+  ]
+}

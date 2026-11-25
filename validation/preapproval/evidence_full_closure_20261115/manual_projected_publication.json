@@ -1,0 +1,55 @@
+{
+  "status": "PROJECTED_PRODUCTS_PUBLISHED_READBACK_VERIFIED",
+  "utc": "2026-11-16T03:43:55.297663+00:00",
+  "products": [
+    {
+      "config": "OO_MC_integrated_Response_RecoGen_truthGuard5",
+      "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_integrated_Response_RecoGen_truthGuard5/projected/A_n1.root",
+      "sha256": "68e6c7b967e8a901ef1791890cc564374e5f9cbdf54b45c0d34ca61c798a05e7",
+      "size_bytes": 1414441
+    },
+    {
+      "config": "OO_MC_integrated_Response_RecoGen_truthGuard5",
+      "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_integrated_Response_RecoGen_truthGuard5/projected/A_n2.root",
+      "sha256": "3db8acd78c5ae3dfd4f7343f961d988d4479efb7743362f3f44367ff6d2713b1",
+      "size_bytes": 1423233
+    },
+    {
+      "config": "OO_MC_integrated_Response_RecoGen_truthGuard5",
+      "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_integrated_Response_RecoGen_truthGuard5/projected/B_n1.root",
+      "sha256": "bbb5ead7b62c54118312af3101e1b0968b73af2aa09a6262630ec883fc27e2bb",
+      "size_bytes": 1401900
+    },
+    {
+      "config": "OO_MC_integrated_Response_RecoGen_truthGuard5",
+      "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_integrated_Response_RecoGen_truthGuard5/projected/B_n2.root",
+      "sha256": "d8d037b02c2a61d55a7308eb2f5f8fe70a220bd845f84ecaef9239d34c59e16e",
+      "size_bytes": 1411418
+    },
+    {
+      "config": "OO_MC_split_Response_RecoGen_truthGuard5",
+      "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_split_Response_RecoGen_truthGuard5/projected/A_n1.root",
+      "sha256": "f021bca3f8ee7f54db6b0ccbdf95d7ec0ad39e1c9fc951945da037770c822a1b",
+      "size_bytes": 4780789
+    },
+    {
+      "config": "OO_MC_split_Response_RecoGen_truthGuard5",
+      "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_split_Response_RecoGen_truthGuard5/projected/A_n2.root",
+      "sha256": "0cf2d97412074d023bd0d5170bcb82a0f6118365c4ac700716cbfc3502c93c3b",
+      "size_bytes": 4808500
+    },
+    {
+      "config": "OO_MC_split_Response_RecoGen_truthGuard5",
+      "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_split_Response_RecoGen_truthGuard5/projected/B_n1.root",
+      "sha256": "08d80aa574f39d532730753a4da267f53293b5580a13959f2b7e7dbbfbca135b",
+      "size_bytes": 4702946
+    },
+    {
+      "config": "OO_MC_split_Response_RecoGen_truthGuard5",
+      "path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_split_Response_RecoGen_truthGuard5/projected/B_n2.root",
+      "sha256": "9ccdbeee74dbf0d23ffef48540ae9c2983cf30b67e25194e274b9afd055663ab",
+      "size_bytes": 4732615
+    }
+  ],
+  "note": "EEC support scans are independent and still running; these projections do not establish closure."
+}

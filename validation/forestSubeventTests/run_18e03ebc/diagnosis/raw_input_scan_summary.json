@@ -1,0 +1,104 @@
+[
+  {
+    "label": "01_v7_QCD",
+    "input": "/store/mc/HINOOSpring25MiniAOD/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/MINIAODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/d1f329d4-2107-47e4-a6ee-c7e5fd7e8c9c.root",
+    "events_scanned": 500,
+    "totals": {
+      "packed_particles": 684474,
+      "signal_refs": 133338,
+      "unique_signal_refs": 133338,
+      "non_signal_packed_particles": 551136,
+      "duplicate_signal_refs": 0,
+      "signal_ref_target_mismatches": 0,
+      "pruned_particles": 64037,
+      "nonzero_pruned_collisionId": 43030,
+      "selected_signal": 14989,
+      "selected_background": 42277
+    },
+    "pruned_collisionId_counts": {
+      "0": 21007,
+      "1": 43030
+    },
+    "events_with_non_signal_packed_particles": 493
+  },
+  {
+    "label": "02_NoPU_00d79",
+    "input": "/store/mc/HINOOSpring25MiniAOD/Dijet_pThat-15to1200_TuneCP5_5p36TeV_pythia8/MINIAODSIM/NoPU_150X_mcRun3_2025_forOO_realistic_v9-v1/2520000/00d79cc8-0102-4a3e-8693-11fd2eabc383.root",
+    "events_scanned": 500,
+    "totals": {
+      "packed_particles": 152479,
+      "signal_refs": 152479,
+      "unique_signal_refs": 152479,
+      "non_signal_packed_particles": 0,
+      "duplicate_signal_refs": 0,
+      "signal_ref_target_mismatches": 0,
+      "pruned_particles": 28363,
+      "nonzero_pruned_collisionId": 0,
+      "selected_signal": 23758
+    },
+    "pruned_collisionId_counts": {
+      "0": 28363
+    },
+    "events_with_non_signal_packed_particles": 0
+  },
+  {
+    "label": "03_CustomTrack_021d",
+    "input": "/store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/021d35a4-19c3-433d-b276-d69f30aef036.root",
+    "events_scanned": 500,
+    "totals": {
+      "packed_particles": 152726,
+      "signal_refs": 152726,
+      "unique_signal_refs": 152726,
+      "non_signal_packed_particles": 0,
+      "duplicate_signal_refs": 0,
+      "signal_ref_target_mismatches": 0,
+      "pruned_particles": 28890,
+      "nonzero_pruned_collisionId": 0,
+      "selected_signal": 24241
+    },
+    "pruned_collisionId_counts": {
+      "0": 28890
+    },
+    "events_with_non_signal_packed_particles": 0
+  },
+  {
+    "label": "04_NoPU_01c9",
+    "input": "/store/mc/HINOOSpring25MiniAOD/Dijet_pThat-15to1200_TuneCP5_5p36TeV_pythia8/MINIAODSIM/NoPU_150X_mcRun3_2025_forOO_realistic_v9-v1/2520000/01c9cd33-f34f-46d4-b621-22bebb3daeb5.root",
+    "events_scanned": 500,
+    "totals": {
+      "packed_particles": 154496,
+      "signal_refs": 154496,
+      "unique_signal_refs": 154496,
+      "non_signal_packed_particles": 0,
+      "duplicate_signal_refs": 0,
+      "signal_ref_target_mismatches": 0,
+      "pruned_particles": 29385,
+      "nonzero_pruned_collisionId": 0,
+      "selected_signal": 24451
+    },
+    "pruned_collisionId_counts": {
+      "0": 29385
+    },
+    "events_with_non_signal_packed_particles": 0
+  },
+  {
+    "label": "05_CustomTrack_0452",
+    "input": "/store/mc/HINOOSpring25MiniAOD/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/MINIAODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/04520b9c-e3e6-4da1-8046-f3db5f6b324b.root",
+    "events_scanned": 500,
+    "totals": {
+      "packed_particles": 150051,
+      "signal_refs": 150051,
+      "unique_signal_refs": 150051,
+      "non_signal_packed_particles": 0,
+      "duplicate_signal_refs": 0,
+      "signal_ref_target_mismatches": 0,
+      "pruned_particles": 28299,
+      "nonzero_pruned_collisionId": 0,
+      "selected_signal": 24109
+    },
+    "pruned_collisionId_counts": {
+      "0": 28299
+    },
+    "events_with_non_signal_packed_particles": 0
+  }
+]

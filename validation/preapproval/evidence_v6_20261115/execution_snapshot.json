@@ -1,0 +1,54 @@
+{
+  "utc": "2026-11-15T20:23:15.994173+00:00",
+  "active_jobs": [
+    {
+      "ClusterId": 9720003,
+      "ProcId": 0,
+      "JobStatus": 2,
+      "EECV6LogicalJob": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID:production:0",
+      "EECRun3Campaign": "2d737050e92e4b89"
+    },
+    {
+      "ClusterId": 9720004,
+      "ProcId": 0,
+      "JobStatus": 2,
+      "EECV6LogicalJob": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID:production:1",
+      "EECRun3Campaign": "2d737050e92e4b89"
+    },
+    {
+      "ClusterId": 9720007,
+      "ProcId": 0,
+      "JobStatus": 2,
+      "EECV6LogicalJob": "ppRef_MC_inclusive_EEC_GenGen_noJetID:production:0",
+      "EECRun3Campaign": "2d737050e92e4b89"
+    },
+    {
+      "ClusterId": 9720008,
+      "ProcId": 0,
+      "JobStatus": 2,
+      "EECV6LogicalJob": "ppRef_MC_inclusive_EEC_GenGen_noJetID:production:1",
+      "EECRun3Campaign": "2d737050e92e4b89"
+    },
+    {
+      "ClusterId": 9720015,
+      "ProcId": 0,
+      "JobStatus": 2,
+      "EECV6LogicalJob": "OO_MC_split_Response_RecoGen_truthGuard5:production:1",
+      "EECRun3Campaign": "fc3d017c5a3c825f"
+    },
+    {
+      "ClusterId": 9720016,
+      "ProcId": 0,
+      "JobStatus": 2,
+      "EECV6LogicalJob": "OO_MC_split_Response_RecoGen_truthGuard5:production:2",
+      "EECRun3Campaign": "fc3d017c5a3c825f"
+    }
+  ],
+  "status_codes": {
+    "1": "IDLE",
+    "2": "RUNNING",
+    "5": "HELD"
+  },
+  "closure_job": 9720010,
+  "closure_receipt": "validation/preapproval/evidence_v6_20261115/closure_review/receipt.json"
+}

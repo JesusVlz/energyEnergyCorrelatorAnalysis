@@ -1,0 +1,91 @@
+{
+  "input": "root://cmsxrootd-site.fnal.gov//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root",
+  "forest": "forest_500.root",
+  "gen_process": "SIM",
+  "events_checked": 500,
+  "tree_entries": {
+    "HiGenParticleAna/hi": 500,
+    "hiEvtAnalyzer/HiTree": 500,
+    "PbPbTracks/trackTree": 500,
+    "akCs4PFJetAnalyzer/t": 500,
+    "akCs8PFJetAnalyzer/t": 500,
+    "skimanalysis/HltTree": 500,
+    "ggHiNtuplizer/EventTree": 500
+  },
+  "input_selected_particle_counts": {
+    "0": 15280,
+    "1": 42659
+  },
+  "forest_particle_counts": {
+    "0": 15280,
+    "1": 42659
+  },
+  "events_with_background": 490,
+  "stored_tracks": 65016,
+  "stored_jets_by_radius": {
+    "4": 297,
+    "8": 504
+  },
+  "event_or_truth_mismatches": [
+    {
+      "entry": 87,
+      "input_event": [
+        1,
+        8247,
+        8246085
+      ],
+      "output_event": [
+        1,
+        8247,
+        8246085
+      ],
+      "input_counts": {
+        "0": 47,
+        "1": 307
+      },
+      "forest_counts": {
+        "0": 46,
+        "1": 307
+      },
+      "vector_sizes": {
+        "pt": 353,
+        "eta": 353,
+        "phi": 353,
+        "chg": 353,
+        "sube": 353
+      }
+    },
+    {
+      "entry": 123,
+      "input_event": [
+        1,
+        8247,
+        8246117
+      ],
+      "output_event": [
+        1,
+        8247,
+        8246117
+      ],
+      "input_counts": {
+        "0": 51,
+        "1": 24
+      },
+      "forest_counts": {
+        "0": 52,
+        "1": 24
+      },
+      "vector_sizes": {
+        "pt": 76,
+        "eta": 76,
+        "phi": 76,
+        "chg": 76,
+        "sube": 76
+      }
+    }
+  ]
+}
+Traceback (most recent call last):
+  File "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/aod_config_validation/check_aod_forest.py", line 74, in <module>
+    assert len(rows) == args.events and not errors, 'Forest/input comparison failed (see report)'
+AssertionError: Forest/input comparison failed (see report)

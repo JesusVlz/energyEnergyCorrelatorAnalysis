@@ -1,0 +1,259 @@
+{
+  "product_sha256": {
+    "train": "5ab70d0a78ca5fca59a2cf25e348d7fe55a7c2348b9862c7834374245f9dac93",
+    "validation": "ed8e55a2c46a9b9b25b88b42de440f517602dcb8dd5056a30b913b51f95df46d"
+  },
+  "ledgers": [
+    {
+      "path": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/OO_MC_integrated_Response_RecoGen_truthGuard5/event_identity0.csv.gz",
+      "sha256": "93f32cf8e68a53ce760b7b8ad999f8006e40cbe33a102b84fc2f9ab8044a6794"
+    },
+    {
+      "path": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/OO_MC_integrated_Response_RecoGen_truthGuard5/event_identity1.csv.gz",
+      "sha256": "03543edaa934660d208623d19c10cf66d48c72501c261aff9ee7bc40c9b4e690"
+    }
+  ],
+  "skim_provenance": [
+    {
+      "input": "root://eosuser.cern.ch//eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_1.root",
+      "staged_input": "/pool/condor/dir_2620699/eec-r4.pHhZfEkq/job/input0.root",
+      "input_size_bytes": 662981066,
+      "input_entries": 30000,
+      "processed_entries": 30000,
+      "fold_entries": [
+        14998,
+        15002
+      ],
+      "sample_namespace": "OO2025_PHOO_pythia_embedded_2GeV_constit_cut_260926",
+      "fold_algorithm": "pair_counts.fold: namespaced FNV1a64 modulo2; 0 train,1 validation",
+      "ledger_sha256": "93f32cf8e68a53ce760b7b8ad999f8006e40cbe33a102b84fc2f9ab8044a6794",
+      "trees": [
+        {
+          "path": "hltanalysis/HltTree",
+          "input_entries": 30000,
+          "output_entries": [
+            14998,
+            15002
+          ],
+          "metadata": false
+        },
+        {
+          "path": "skimanalysis/HltTree",
+          "input_entries": 30000,
+          "output_entries": [
+            14998,
+            15002
+          ],
+          "metadata": false
+        },
+        {
+          "path": "HiForestInfo/HiForest",
+          "input_entries": 1,
+          "output_entries": [
+            1,
+            1
+          ],
+          "metadata": true
+        },
+        {
+          "path": "hiEvtAnalyzer/HiTree",
+          "input_entries": 30000,
+          "output_entries": [
+            14998,
+            15002
+          ],
+          "metadata": false
+        },
+        {
+          "path": "PbPbTracks/trackTree",
+          "input_entries": 30000,
+          "output_entries": [
+            14998,
+            15002
+          ],
+          "metadata": false
+        },
+        {
+          "path": "HiGenParticleAna/hi",
+          "input_entries": 30000,
+          "output_entries": [
+            14998,
+            15002
+          ],
+          "metadata": false
+        },
+        {
+          "path": "akCs4PFJetAnalyzer/t",
+          "input_entries": 30000,
+          "output_entries": [
+            14998,
+            15002
+          ],
+          "metadata": false
+        },
+        {
+          "path": "akCs8PFJetAnalyzer/t",
+          "input_entries": 30000,
+          "output_entries": [
+            14998,
+            15002
+          ],
+          "metadata": false
+        },
+        {
+          "path": "rhoAnalysis/t",
+          "input_entries": 30000,
+          "output_entries": [
+            14998,
+            15002
+          ],
+          "metadata": false
+        },
+        {
+          "path": "randomConeAnalysisR4/t",
+          "input_entries": 30000,
+          "output_entries": [
+            14998,
+            15002
+          ],
+          "metadata": false
+        },
+        {
+          "path": "randomConeAnalysisR8/t",
+          "input_entries": 30000,
+          "output_entries": [
+            14998,
+            15002
+          ],
+          "metadata": false
+        }
+      ],
+      "skim_bytes": [
+        330275847,
+        331833649
+      ]
+    },
+    {
+      "input": "root://eosuser.cern.ch//eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_2.root",
+      "staged_input": "/pool/condor/dir_2620699/eec-r4.pHhZfEkq/job/input1.root",
+      "input_size_bytes": 658197679,
+      "input_entries": 30000,
+      "processed_entries": 30000,
+      "fold_entries": [
+        15003,
+        14997
+      ],
+      "sample_namespace": "OO2025_PHOO_pythia_embedded_2GeV_constit_cut_260926",
+      "fold_algorithm": "pair_counts.fold: namespaced FNV1a64 modulo2; 0 train,1 validation",
+      "ledger_sha256": "03543edaa934660d208623d19c10cf66d48c72501c261aff9ee7bc40c9b4e690",
+      "trees": [
+        {
+          "path": "hltanalysis/HltTree",
+          "input_entries": 30000,
+          "output_entries": [
+            15003,
+            14997
+          ],
+          "metadata": false
+        },
+        {
+          "path": "skimanalysis/HltTree",
+          "input_entries": 30000,
+          "output_entries": [
+            15003,
+            14997
+          ],
+          "metadata": false
+        },
+        {
+          "path": "HiForestInfo/HiForest",
+          "input_entries": 1,
+          "output_entries": [
+            1,
+            1
+          ],
+          "metadata": true
+        },
+        {
+          "path": "hiEvtAnalyzer/HiTree",
+          "input_entries": 30000,
+          "output_entries": [
+            15003,
+            14997
+          ],
+          "metadata": false
+        },
+        {
+          "path": "PbPbTracks/trackTree",
+          "input_entries": 30000,
+          "output_entries": [
+            15003,
+            14997
+          ],
+          "metadata": false
+        },
+        {
+          "path": "HiGenParticleAna/hi",
+          "input_entries": 30000,
+          "output_entries": [
+            15003,
+            14997
+          ],
+          "metadata": false
+        },
+        {
+          "path": "akCs4PFJetAnalyzer/t",
+          "input_entries": 30000,
+          "output_entries": [
+            15003,
+            14997
+          ],
+          "metadata": false
+        },
+        {
+          "path": "akCs8PFJetAnalyzer/t",
+          "input_entries": 30000,
+          "output_entries": [
+            15003,
+            14997
+          ],
+          "metadata": false
+        },
+        {
+          "path": "rhoAnalysis/t",
+          "input_entries": 30000,
+          "output_entries": [
+            15003,
+            14997
+          ],
+          "metadata": false
+        },
+        {
+          "path": "randomConeAnalysisR4/t",
+          "input_entries": 30000,
+          "output_entries": [
+            15003,
+            14997
+          ],
+          "metadata": false
+        },
+        {
+          "path": "randomConeAnalysisR8/t",
+          "input_entries": 30000,
+          "output_entries": [
+            15003,
+            14997
+          ],
+          "metadata": false
+        }
+      ],
+      "skim_bytes": [
+        329352228,
+        327877481
+      ]
+    }
+  ],
+  "embedding_source_reuse": "NOT_PROVEN",
+  "scope": "PARTIAL PRODUCTION DIAGNOSTIC: complete entries of one shard; not full campaign; shard 0",
+  "processed_expected": 60000
+}

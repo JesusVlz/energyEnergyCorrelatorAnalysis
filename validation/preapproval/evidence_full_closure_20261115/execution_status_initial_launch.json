@@ -1,0 +1,80 @@
+{
+  "utc": "2026-11-15T20:52:28.016649+00:00",
+  "campaign": "FullClosure_20261115_v1",
+  "status": "DAG_ACTIVE",
+  "dag_cluster": 9720109,
+  "analysis_sha256": "45e8a294e5b5d0ef2f5578b5ecd73de14dfa9f2b0a05540d15e108bf6cf4bec9",
+  "workflow_sha256": "ef8d7a4e872ccecafa2af45374b4aae1014e60fa659667e29bcbd52ab52d9856",
+  "files": {
+    "OOMC": 333,
+    "ppMC": 999
+  },
+  "production_jobs": 834,
+  "downstream_jobs": 3,
+  "max_workers": 8,
+  "pilot_status": "3_OUTPUT_VALIDATED",
+  "controls": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1",
+  "dag_controls": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/full_dag_v4",
+  "output_root": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1",
+  "merged_roots": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/merged_full",
+  "projected_roots": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/<config>/projected/{A,B}_n{1,2}.root",
+  "results": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/<config>/closure_results.tar.gz",
+  "closure_receipts": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/<config>/closure_receipt.json",
+  "full_sample_results_available": false,
+  "qualification": "Production scheduled; no full-sample closure result yet",
+  "workers": [
+    {
+      "ClusterId": 9720110,
+      "ProcId": 0,
+      "JobStatus": 2,
+      "EECV6LogicalJob": "OO_MC_integrated_Response_RecoGen_truthGuard5:production:0"
+    },
+    {
+      "ClusterId": 9720111,
+      "ProcId": 0,
+      "JobStatus": 2,
+      "EECV6LogicalJob": "OO_MC_split_Response_RecoGen_truthGuard5:production:0"
+    },
+    {
+      "ClusterId": 9720112,
+      "ProcId": 0,
+      "JobStatus": 2,
+      "EECV6LogicalJob": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID:production:0"
+    },
+    {
+      "ClusterId": 9720113,
+      "ProcId": 0,
+      "JobStatus": 2,
+      "EECV6LogicalJob": "OO_MC_integrated_Response_RecoGen_truthGuard5:production:1"
+    },
+    {
+      "ClusterId": 9720114,
+      "ProcId": 0,
+      "JobStatus": 2,
+      "EECV6LogicalJob": "OO_MC_split_Response_RecoGen_truthGuard5:production:1"
+    },
+    {
+      "ClusterId": 9720115,
+      "ProcId": 0,
+      "JobStatus": 2,
+      "EECV6LogicalJob": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID:production:1"
+    },
+    {
+      "ClusterId": 9720116,
+      "ProcId": 0,
+      "JobStatus": 2,
+      "EECV6LogicalJob": "OO_MC_integrated_Response_RecoGen_truthGuard5:production:2"
+    },
+    {
+      "ClusterId": 9720118,
+      "ProcId": 0,
+      "JobStatus": 2,
+      "EECV6LogicalJob": "OO_MC_split_Response_RecoGen_truthGuard5:production:2"
+    }
+  ],
+  "global_workers": 11,
+  "failed_startup_superseded": 9720102,
+  "covariance_pilot_audit": "10/10 PASS at unchanged relative PSD tolerance 1e-8",
+  "pilot_covariance_summary": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_full_closure_20261115/pilot_products/covariance_summary.json",
+  "historical_float_reader_projection": "PASS with rebuilt standard manager"
+}

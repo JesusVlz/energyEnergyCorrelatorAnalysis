@@ -1,0 +1,11 @@
+{
+  "label": "01_v7_QCD",
+  "input": "/store/mc/HINOOSpring25MiniAOD/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/MINIAODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/d1f329d4-2107-47e4-a6ee-c7e5fd7e8c9c.root",
+  "config": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/01_v7_QCD/test_cfg.py",
+  "directory": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/01_v7_QCD",
+  "output": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/forestSubeventTests/run_18e03ebc/01_v7_QCD/forest.root",
+  "status": "COMPLETE",
+  "started_utc": "2026-11-16T01:07:19.201592+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 108.91
+}

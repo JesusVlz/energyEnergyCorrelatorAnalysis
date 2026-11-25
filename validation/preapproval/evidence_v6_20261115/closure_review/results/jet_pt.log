@@ -1,0 +1,213 @@
+
+Processing runJetPt.C...
+Info in <TCanvas::Print>: pdf file jet_pt/OO_integrated/jetPtResponse_split1.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/OO_integrated/jetPtResponse_split1.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_integrated/jetPtResponse_split2.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/OO_integrated/jetPtResponse_split2.png has been created
+RUN3_RESPONSE_PLOT_SAVED jet_pt/OO_integrated/jetPtResponse_split1
+MATRIX_FLOW jetPtResponse_split1 sumw=0 (flow retained, excluded from conditional normalization)
+RUN3_RESPONSE_PLOT_SAVED jet_pt/OO_integrated/jetPtResponse_split2
+MATRIX_FLOW jetPtResponse_split2 sumw=0 (flow retained, excluded from conditional normalization)
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Info in <TCanvas::Print>: png file jet_pt/OO_integrated/jetPt_split1_unfolded.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_integrated/jetPt_split1_unfolded.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/OO_integrated/jetPt_split1_refolded.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_integrated/jetPt_split1_refolded.pdf has been created
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Info in <TCanvas::Print>: png file jet_pt/OO_integrated/jetPt_split2_unfolded.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_integrated/jetPt_split2_unfolded.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/OO_integrated/jetPt_split2_refolded.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_integrated/jetPt_split2_refolded.pdf has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_0_30/jetPtResponse_split1.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/OO_0_30/jetPtResponse_split1.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_0_30/jetPtResponse_split2.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/OO_0_30/jetPtResponse_split2.png has been created
+RUN3_RESPONSE_PLOT_SAVED jet_pt/OO_0_30/jetPtResponse_split1
+MATRIX_FLOW jetPtResponse_split1 sumw=0 (flow retained, excluded from conditional normalization)
+RUN3_RESPONSE_PLOT_SAVED jet_pt/OO_0_30/jetPtResponse_split2
+MATRIX_FLOW jetPtResponse_split2 sumw=0 (flow retained, excluded from conditional normalization)
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Info in <TCanvas::Print>: png file jet_pt/OO_0_30/jetPt_split1_unfolded.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_0_30/jetPt_split1_unfolded.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/OO_0_30/jetPt_split1_refolded.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_0_30/jetPt_split1_refolded.pdf has been created
+JET_PT_CLOSURE_BLOCKED split=2 Held-out measured bin lacks training support
+Info in <TCanvas::Print>: pdf file jet_pt/OO_30_50/jetPtResponse_split1.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/OO_30_50/jetPtResponse_split1.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_30_50/jetPtResponse_split2.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/OO_30_50/jetPtResponse_split2.png has been created
+RUN3_RESPONSE_PLOT_SAVED jet_pt/OO_30_50/jetPtResponse_split1
+MATRIX_FLOW jetPtResponse_split1 sumw=0 (flow retained, excluded from conditional normalization)
+RUN3_RESPONSE_PLOT_SAVED jet_pt/OO_30_50/jetPtResponse_split2
+MATRIX_FLOW jetPtResponse_split2 sumw=0 (flow retained, excluded from conditional normalization)
+JET_PT_CLOSURE_BLOCKED split=1 Held-out truth bin 7 lacks positive training efficiency
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Info in <TCanvas::Print>: png file jet_pt/OO_30_50/jetPt_split2_unfolded.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_30_50/jetPt_split2_unfolded.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/OO_30_50/jetPt_split2_refolded.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_30_50/jetPt_split2_refolded.pdf has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_50_90/jetPtResponse_split1.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/OO_50_90/jetPtResponse_split1.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_50_90/jetPtResponse_split2.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/OO_50_90/jetPtResponse_split2.png has been created
+RUN3_RESPONSE_PLOT_SAVED jet_pt/OO_50_90/jetPtResponse_split1
+MATRIX_FLOW jetPtResponse_split1 sumw=0 (flow retained, excluded from conditional normalization)
+RUN3_RESPONSE_PLOT_SAVED jet_pt/OO_50_90/jetPtResponse_split2
+MATRIX_FLOW jetPtResponse_split2 sumw=0 (flow retained, excluded from conditional normalization)
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Info in <TCanvas::Print>: png file jet_pt/OO_50_90/jetPt_split1_unfolded.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_50_90/jetPt_split1_unfolded.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/OO_50_90/jetPt_split1_refolded.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/OO_50_90/jetPt_split1_refolded.pdf has been created
+JET_PT_CLOSURE_BLOCKED split=2 Held-out truth bin 7 lacks positive training efficiency
+Info in <TCanvas::Print>: pdf file jet_pt/pp_inclusive/jetPtResponse_split1.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/pp_inclusive/jetPtResponse_split1.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/pp_inclusive/jetPtResponse_split2.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/pp_inclusive/jetPtResponse_split2.png has been created
+RUN3_RESPONSE_PLOT_SAVED jet_pt/pp_inclusive/jetPtResponse_split1
+MATRIX_FLOW jetPtResponse_split1 sumw=0 (flow retained, excluded from conditional normalization)
+RUN3_RESPONSE_PLOT_SAVED jet_pt/pp_inclusive/jetPtResponse_split2
+MATRIX_FLOW jetPtResponse_split2 sumw=0 (flow retained, excluded from conditional normalization)
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Info in <TCanvas::Print>: png file jet_pt/pp_inclusive/jetPt_split1_unfolded.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/pp_inclusive/jetPt_split1_unfolded.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/pp_inclusive/jetPt_split1_refolded.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/pp_inclusive/jetPt_split1_refolded.pdf has been created
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Using response matrix priors
+Info in <TCanvas::Print>: png file jet_pt/pp_inclusive/jetPt_split2_unfolded.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/pp_inclusive/jetPt_split2_unfolded.pdf has been created
+Info in <TCanvas::Print>: png file jet_pt/pp_inclusive/jetPt_split2_refolded.png has been created
+Info in <TCanvas::Print>: pdf file jet_pt/pp_inclusive/jetPt_split2_refolded.pdf has been created

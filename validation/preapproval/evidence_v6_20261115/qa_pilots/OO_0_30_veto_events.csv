@@ -1,0 +1,2 @@
+activity_low,activity_high,tested_events,kept_events,rejected_events,rejected_fraction,status
+0,30,664,638,26,0.0391566,PILOT_OR_PRODUCTION_COUNTS

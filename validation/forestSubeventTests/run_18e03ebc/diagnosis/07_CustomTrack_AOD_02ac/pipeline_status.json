@@ -1,0 +1,8 @@
+{
+  "input": "/store/mc/HINOOSpring25Reco/QCD-dijet_pThat15-event-weighted_TuneCP5_5p36TeV_pythia8/AODSIM/CustomTrack_150X_mcRun3_2025_forOO_realistic_v9-v2/120000/02ac1de6-33d4-42bd-abe9-f2f9dde15104.root",
+  "events_requested": 500,
+  "status": "STAGING_TIMEOUT",
+  "workflow": "AODPAT plus HiForest in one cmsRun",
+  "gen_process": "SIM",
+  "updated_utc": "2026-11-16T02:27:12.249403+00:00"
+}

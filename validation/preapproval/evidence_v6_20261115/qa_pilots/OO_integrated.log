@@ -1,0 +1,52 @@
+Processing plotting/plotRun3JetQA.C("/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_JetQA_RecoReco/pilot/job00000/attempt_3fca314ee0dc4f70ad9e9964fb3789a2/raw.root","validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated",-1,100)...
+JECState: Run-3 jet-pT JEC: OO L2Relative
+JetIDTable: MiniPOG20261108
+SelectionDefinition: Reco analysis-jet modes only; after trigger and standard event cuts; common analysis-axis eta and final-pT/matching cuts; before trackMax/ID/event-veto rejection. No selection means no jet-quality selection, not no event/kinematic selection. All curves share the same input exposure; do not unit-normalize separately.
+CalibrationDefinition: Fixed jets passing trackMax/rawPt AND Jet ID and configured event selection, with final calibrated pT in the analysis range; identical jets at every active JEC level. No inactive or absent level is fabricated.
+VetoState: ENABLED: whole-event mask; trackMax is NOT an eligibility condition for the veto scan
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_selection_cumulative.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_selection_cumulative.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_selection_independent.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_selection_independent.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_calibration_fixed_jets.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_calibration_fixed_jets.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetEta_10_20.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetEta_10_20.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetEta_20_30.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetEta_20_30.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetEta_30_40.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetEta_30_40.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetEta_40_80.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetEta_40_80.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetPhi_10_20.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetPhi_10_20.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetPhi_20_30.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetPhi_20_30.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetPhi_30_40.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetPhi_30_40.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetPhi_40_80.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_jetPhi_40_80.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_veto_occupancy_before.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_veto_occupancy_before.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_veto_occupancy_after.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_veto_occupancy_after.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_applied_veto_map.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/OO_integrated_applied_veto_map.pdf has been created
+JET_KINEMATICS_COUNT Reco, centrality integrated Eta 10 20 190.789
+JET_KINEMATICS_COUNT Reco, centrality integrated Eta 20 30 347.848
+JET_KINEMATICS_COUNT Reco, centrality integrated Eta 30 40 118.969
+JET_KINEMATICS_COUNT Reco, centrality integrated Eta 40 80 49.9991
+JET_KINEMATICS_COUNT Reco, centrality integrated Eta 80 120 0
+EMPTY no figure for jetEta_80_120
+JET_KINEMATICS_COUNT Reco, centrality integrated Eta 120 160 0
+EMPTY no figure for jetEta_120_160
+JET_KINEMATICS_COUNT Reco, centrality integrated Phi 10 20 190.789
+JET_KINEMATICS_COUNT Reco, centrality integrated Phi 20 30 347.848
+JET_KINEMATICS_COUNT Reco, centrality integrated Phi 30 40 118.969
+JET_KINEMATICS_COUNT Reco, centrality integrated Phi 40 80 49.9991
+JET_KINEMATICS_COUNT Reco, centrality integrated Phi 80 120 0
+EMPTY no figure for jetPhi_80_120
+JET_KINEMATICS_COUNT Reco, centrality integrated Phi 120 160 0
+EMPTY no figure for jetPhi_120_160
+VETO_EVENTS Reco, centrality integrated tested=1990 kept=1924 rejected=66
+Ratios are central values only; no independent/binomial error assumption. Do not normalize each selection separately.

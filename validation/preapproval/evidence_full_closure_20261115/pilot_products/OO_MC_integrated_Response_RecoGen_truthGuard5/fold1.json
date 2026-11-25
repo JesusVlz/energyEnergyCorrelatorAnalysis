@@ -1,0 +1,119 @@
+{
+  "input": "root://eosuser.cern.ch//eos/user/j/jvelazqu/Foresting/OOMC/unembedded_L1HLT_objects_MC_2.root",
+  "staged_input": "/pool/condor/dir_4020781/eec-r4.igqCHVZx/job/input1.root",
+  "input_size_bytes": 658197679,
+  "input_entries": 30000,
+  "processed_entries": 1000,
+  "fold_entries": [
+    500,
+    500
+  ],
+  "sample_namespace": "OO2025_PHOO_pythia_embedded_2GeV_constit_cut_260926",
+  "fold_algorithm": "pair_counts.fold: namespaced FNV1a64 modulo2; 0 train,1 validation",
+  "ledger_sha256": "8bbfcf1e411573aa694b66c82f85077e15b4afaf1a4af71a227de2d80921d66d",
+  "trees": [
+    {
+      "path": "hltanalysis/HltTree",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    },
+    {
+      "path": "skimanalysis/HltTree",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    },
+    {
+      "path": "HiForestInfo/HiForest",
+      "input_entries": 1,
+      "output_entries": [
+        1,
+        1
+      ],
+      "metadata": true
+    },
+    {
+      "path": "hiEvtAnalyzer/HiTree",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    },
+    {
+      "path": "PbPbTracks/trackTree",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    },
+    {
+      "path": "HiGenParticleAna/hi",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    },
+    {
+      "path": "akCs4PFJetAnalyzer/t",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    },
+    {
+      "path": "akCs8PFJetAnalyzer/t",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    },
+    {
+      "path": "rhoAnalysis/t",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    },
+    {
+      "path": "randomConeAnalysisR4/t",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    },
+    {
+      "path": "randomConeAnalysisR8/t",
+      "input_entries": 30000,
+      "output_entries": [
+        500,
+        500
+      ],
+      "metadata": false
+    }
+  ],
+  "skim_bytes": [
+    11467342,
+    10898374
+  ]
+}

@@ -1,0 +1,1071 @@
+16-Nov-2026 02:44:32 CET  Initiating request to open file root://cmsxrootd-site.fnal.gov//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root
+%MSG-f XrdAdaptor:  file_open 16-Nov-2026 02:44:36 CET pre-events
+Opened a file at URL root://cmsstor716.fnal.gov:24378//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root?org.dcache.uuid=d67e0f0b-d718-42bc-994e-2649a55e495d&org.dcache.xrootd.client=jvelazqu.1869314@lxplus992.cern.ch&xrd.logintoken=org.dcache.door=2620:6a:0:8420:f0:0:205:69:1095&xrdcl.requuid=a5076688-ed47-4c23-946d-6810fe798fe6
+%MSG
+16-Nov-2026 02:44:37 CET  Successfully opened file root://cmsxrootd-site.fnal.gov//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root
+%MSG-f XrdAdaptor:  (NoModuleName) 16-Nov-2026 02:44:55 CET pre-events
+Opened a file at URL root://cmsstor716.fnal.gov:24378//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root?org.dcache.uuid=5ca5d74d-04a7-49fd-b655-4178c29df6f3&org.dcache.xrootd.client=jvelazqu.1869314@lxplus992.cern.ch&tried=cmsxrootd-site2.fnal.gov&triedrc=resel&xrd.logintoken=org.dcache.door=2620:6a:0:8420:f0:0:205:69:1095&xrdcl.requuid=89a00b8d-408a-42fe-a5d3-a76e51132406
+%MSG
+Begin processing the 1st record. Run 1, Event 8246006, LumiSection 8247 on stream 0 at 16-Nov-2026 02:44:57.245 CET
+#--------------------------------------------------------------------------
+#                         FastJet release 3.4.1
+#                 M. Cacciari, G.P. Salam and G. Soyez                  
+#     A software package for jet finding and analysis at colliders      
+#                           http://fastjet.fr                           
+#	                                                                      
+# Please cite EPJC72(2012)1896 [arXiv:1111.6097] if you use this package
+# for scientific work and optionally PLB641(2006)57 [hep-ph/0512210].   
+#                                                                       
+# FastJet is provided without warranty under the GNU GPL v2 or higher.  
+# It uses T. Chan's closest pair algorithm, S. Fortune's Voronoi code
+# and 3rd party plugin jet algorithms. See COPYING file for details.
+#--------------------------------------------------------------------------
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:00 CET Run: 1 Event: 8246008
+The reclustered and original jet 0 have different Pt's (13.8628 vs 18.8229 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:01 CET Run: 1 Event: 8246009
+The reclustered and original jet 0 have different Pt's (31.4523 vs 31.8103 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:01 CET Run: 1 Event: 8246009
+The reclustered and original jet 2 have different Pt's (16.4215 vs 21.886 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:01 CET Run: 1 Event: 8246003
+The reclustered and original jet 0 have different Pt's (32.7026 vs 35.163 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:01 CET Run: 1 Event: 8246003
+The reclustered and original jet 2 have different Pt's (20.0358 vs 20.4947 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:03 CET Run: 1 Event: 8246013
+The reclustered and original jet 0 have different Pt's (16.6104 vs 23.4132 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-f XrdAdaptor:  (NoModuleName) 16-Nov-2026 02:45:06 CET pre-events
+Opened a file at URL root://cmsstor716.fnal.gov:24378//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root?org.dcache.uuid=b63ae1c1-4639-443a-b3a2-d28a6e9a3022&org.dcache.xrootd.client=jvelazqu.1869314@lxplus992.cern.ch&tried=cmsxrootd-site2.fnal.gov&triedrc=resel&xrd.logintoken=org.dcache.door=2620:6a:0:8420:f0:0:205:69:1095&xrdcl.requuid=fee40ec0-8083-4015-810f-29a4fa8306a0
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:07 CET Run: 1 Event: 8246026
+The reclustered and original jet 2 have different Pt's (15.8106 vs 18.7651 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:08 CET Run: 1 Event: 8246028
+The reclustered and original jet 4 have different Pt's (16.7777 vs 17.9295 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:09 CET Run: 1 Event: 8246036
+The reclustered and original jet 1 have different Pt's (14.8708 vs 16.1607 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:09 CET Run: 1 Event: 8246036
+The reclustered and original jet 2 have different Pt's (14.9672 vs 15.9175 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:09 CET Run: 1 Event: 8246036
+The reclustered and original jet 0 have different Pt's (22.961 vs 23.397 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:09 CET Run: 1 Event: 8246029
+The reclustered and original jet 0 have different Pt's (35.3794 vs 35.8848 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:09 CET Run: 1 Event: 8246029
+The reclustered and original jet 1 have different Pt's (21.9633 vs 23.2137 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:09 CET Run: 1 Event: 8246029
+The reclustered and original jet 2 have different Pt's (21.8674 vs 23.0095 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:10 CET Run: 1 Event: 8246042
+The reclustered and original jet 0 have different Pt's (27.1883 vs 28.9278 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:10 CET Run: 1 Event: 8246047
+The reclustered and original jet 1 have different Pt's (16.8528 vs 17.2406 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:11 CET Run: 1 Event: 8246057
+The reclustered and original jet 0 have different Pt's (15.2293 vs 16.1046 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:12 CET Run: 1 Event: 8246044
+The reclustered and original jet 0 have different Pt's (17.8835 vs 17.4671 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:12 CET Run: 1 Event: 8246044
+The reclustered and original jet 1 have different Pt's (9.32173 vs 15.4064 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:12 CET Run: 1 Event: 8246052
+The reclustered and original jet 0 have different Pt's (27.9955 vs 29.947 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:12 CET Run: 1 Event: 8246052
+The reclustered and original jet 2 have different Pt's (15.5229 vs 18.2733 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:13 CET Run: 1 Event: 8246058
+The reclustered and original jet 0 have different Pt's (22.4874 vs 22.7493 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:13 CET Run: 1 Event: 8246058
+The reclustered and original jet 1 have different Pt's (21.271 vs 21.9422 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:13 CET Run: 1 Event: 8246064
+The reclustered and original jet 0 have different Pt's (18.3989 vs 19.5388 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:14 CET Run: 1 Event: 8246067
+The reclustered and original jet 1 have different Pt's (17.8194 vs 22.2094 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:15 CET Run: 1 Event: 8246070
+The reclustered and original jet 1 have different Pt's (44.4527 vs 45.6634 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:15 CET Run: 1 Event: 8246070
+The reclustered and original jet 2 have different Pt's (19.4601 vs 23.4151 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:15 CET Run: 1 Event: 8246070
+The reclustered and original jet 1 have different Pt's (19.3981 vs 19.631 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:15 CET Run: 1 Event: 8246070
+The reclustered and original jet 2 have different Pt's (16.0824 vs 16.5884 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:15 CET Run: 1 Event: 8246070
+The reclustered and original jet 3 have different Pt's (14.6284 vs 15.2954 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:16 CET Run: 1 Event: 8246080
+The reclustered and original jet 1 have different Pt's (35.3791 vs 35.471 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:16 CET Run: 1 Event: 8246080
+The reclustered and original jet 1 have different Pt's (24.0875 vs 25.0086 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:16 CET Run: 1 Event: 8246082
+The reclustered and original jet 0 have different Pt's (14.7808 vs 18.165 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:17 CET Run: 1 Event: 8246079
+The reclustered and original jet 0 have different Pt's (20.2454 vs 22.0629 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:18 CET Run: 1 Event: 8246074
+The reclustered and original jet 2 have different Pt's (38.609 vs 39.2715 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:19 CET Run: 1 Event: 8246085
+The reclustered and original jet 0 have different Pt's (13.3141 vs 17.422 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:19 CET Run: 1 Event: 8246085
+The reclustered and original jet 1 have different Pt's (14.2194 vs 16.8607 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:19 CET Run: 1 Event: 8246085
+The reclustered and original jet 2 have different Pt's (13.3924 vs 16.3013 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:19 CET Run: 1 Event: 8246077
+The reclustered and original jet 1 have different Pt's (15.3471 vs 19.2433 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:20 CET Run: 1 Event: 8246089
+The reclustered and original jet 1 have different Pt's (46.2446 vs 47.7189 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:20 CET Run: 1 Event: 8246089
+The reclustered and original jet 3 have different Pt's (16.7318 vs 15.8527 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+Begin processing the 101st record. Run 1, Event 8246095, LumiSection 8247 on stream 0 at 16-Nov-2026 02:45:21.352 CET
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:21 CET Run: 1 Event: 8246095
+The reclustered and original jet 3 have different Pt's (16.7918 vs 18.3095 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:21 CET Run: 1 Event: 8246096
+The reclustered and original jet 0 have different Pt's (20.8981 vs 21.2364 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:23 CET Run: 1 Event: 8246102
+The reclustered and original jet 2 have different Pt's (18.5852 vs 18.9426 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:25 CET Run: 1 Event: 8246133
+The reclustered and original jet 1 have different Pt's (17.8018 vs 18.5895 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:25 CET Run: 1 Event: 8246129
+The reclustered and original jet 0 have different Pt's (16.6693 vs 18.5134 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:26 CET Run: 1 Event: 8246130
+The reclustered and original jet 0 have different Pt's (35.2682 vs 36.0311 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:26 CET Run: 1 Event: 8246130
+The reclustered and original jet 1 have different Pt's (16.0324 vs 17.4302 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:26 CET Run: 1 Event: 8246130
+The reclustered and original jet 0 have different Pt's (23.8074 vs 25.162 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:29 CET Run: 1 Event: 8246139
+The reclustered and original jet 0 have different Pt's (29.6076 vs 31.7084 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:29 CET Run: 1 Event: 8246139
+The reclustered and original jet 1 have different Pt's (12.7865 vs 15.199 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:30 CET Run: 1 Event: 8246141
+The reclustered and original jet 1 have different Pt's (17.9381 vs 20.3556 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:30 CET Run: 1 Event: 8246148
+The reclustered and original jet 0 have different Pt's (16.0256 vs 16.6266 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:30 CET Run: 1 Event: 8246149
+The reclustered and original jet 1 have different Pt's (29.6373 vs 29.7462 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:30 CET Run: 1 Event: 8246149
+The reclustered and original jet 2 have different Pt's (19.8823 vs 20.2274 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:31 CET Run: 1 Event: 8246151
+The reclustered and original jet 1 have different Pt's (32.0072 vs 33.9549 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:31 CET Run: 1 Event: 8246156
+The reclustered and original jet 1 have different Pt's (16.4579 vs 16.6167 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:33 CET Run: 1 Event: 8246161
+The reclustered and original jet 0 have different Pt's (15.9411 vs 16.6184 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:33 CET Run: 1 Event: 8246161
+The reclustered and original jet 1 have different Pt's (13.3237 vs 16.5253 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:33 CET Run: 1 Event: 8246174
+The reclustered and original jet 0 have different Pt's (15.2757 vs 16.0602 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:35 CET Run: 1 Event: 8246182
+The reclustered and original jet 0 have different Pt's (29.4207 vs 30.0157 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:35 CET Run: 1 Event: 8246135
+The reclustered and original jet 1 have different Pt's (34.9994 vs 36.1265 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:35 CET Run: 1 Event: 8246135
+The reclustered and original jet 3 have different Pt's (24.4667 vs 23.2253 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:36 CET Run: 1 Event: 8246164
+The reclustered and original jet 0 have different Pt's (82.4903 vs 84.1602 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:36 CET Run: 1 Event: 8246164
+The reclustered and original jet 3 have different Pt's (24.8644 vs 28.5767 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:36 CET Run: 1 Event: 8246164
+The reclustered and original jet 4 have different Pt's (22.1895 vs 22.3646 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:36 CET Run: 1 Event: 8246164
+The reclustered and original jet 6 have different Pt's (15.0245 vs 15.5178 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:36 CET Run: 1 Event: 8246164
+The reclustered and original jet 4 have different Pt's (15.2238 vs 15.9524 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-f XrdAdaptor:  (NoModuleName) 16-Nov-2026 02:45:38 CET pre-events
+Opened a file at URL root://cmsstor716.fnal.gov:24378//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root?org.dcache.uuid=e631f59c-9533-4eea-b6bd-0e9f4c5319b9&org.dcache.xrootd.client=jvelazqu.1869314@lxplus992.cern.ch&tried=cmsxrootd-site2.fnal.gov&triedrc=resel&xrd.logintoken=org.dcache.door=2620:6a:0:8420:f0:0:205:69:1095&xrdcl.requuid=5fe1868b-40c5-4fa6-9c58-2a8e1596a342
+%MSG
+Begin processing the 201st record. Run 1, Event 8246202, LumiSection 8247 on stream 0 at 16-Nov-2026 02:45:40.715 CET
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:41 CET Run: 1 Event: 8246207
+The reclustered and original jet 0 have different Pt's (12.8624 vs 17.194 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:42 CET Run: 1 Event: 8246208
+The reclustered and original jet 0 have different Pt's (16.7311 vs 17.8478 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:43 CET Run: 1 Event: 8246210
+The reclustered and original jet 1 have different Pt's (22.9679 vs 24.1715 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:44 CET Run: 1 Event: 8246221
+The reclustered and original jet 0 have different Pt's (22.987 vs 24.5975 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:44 CET Run: 1 Event: 8246229
+The reclustered and original jet 1 have different Pt's (17.4453 vs 17.5899 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:45 CET Run: 1 Event: 8246231
+The reclustered and original jet 0 have different Pt's (21.3093 vs 24.4273 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:45 CET Run: 1 Event: 8246232
+The reclustered and original jet 2 have different Pt's (14.9496 vs 16.6144 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:45 CET Run: 1 Event: 8246241
+The reclustered and original jet 0 have different Pt's (14.956 vs 15.9879 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:46 CET Run: 1 Event: 8246236
+The reclustered and original jet 0 have different Pt's (18.926 vs 21.0829 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:46 CET Run: 1 Event: 8246236
+The reclustered and original jet 1 have different Pt's (18.694 vs 19.9962 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:46 CET Run: 1 Event: 8246235
+The reclustered and original jet 0 have different Pt's (27.0536 vs 28.0658 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:46 CET Run: 1 Event: 8246235
+The reclustered and original jet 1 have different Pt's (13.7644 vs 23.5521 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:46 CET Run: 1 Event: 8246235
+The reclustered and original jet 0 have different Pt's (17.3564 vs 17.8507 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:46 CET Run: 1 Event: 8246238
+The reclustered and original jet 0 have different Pt's (36.8615 vs 37.7422 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:46 CET Run: 1 Event: 8246238
+The reclustered and original jet 1 have different Pt's (24.8861 vs 26.3551 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:46 CET Run: 1 Event: 8246238
+The reclustered and original jet 1 have different Pt's (15.8719 vs 16.0836 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:47 CET Run: 1 Event: 8246246
+The reclustered and original jet 1 have different Pt's (15.7586 vs 16.4384 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:47 CET Run: 1 Event: 8246243
+The reclustered and original jet 1 have different Pt's (15.9781 vs 17.3989 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:48 CET Run: 1 Event: 8246234
+The reclustered and original jet 0 have different Pt's (16.1779 vs 26.7912 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:48 CET Run: 1 Event: 8246234
+The reclustered and original jet 1 have different Pt's (25.4996 vs 26.3804 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:48 CET Run: 1 Event: 8246234
+The reclustered and original jet 2 have different Pt's (16.1954 vs 21.1987 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:48 CET Run: 1 Event: 8246234
+The reclustered and original jet 0 have different Pt's (15.8536 vs 16.6031 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:48 CET Run: 1 Event: 8246256
+The reclustered and original jet 0 have different Pt's (21.0923 vs 21.1833 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:49 CET Run: 1 Event: 8246255
+The reclustered and original jet 1 have different Pt's (19.9083 vs 20.3218 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:49 CET Run: 1 Event: 8246226
+The reclustered and original jet 0 have different Pt's (19.4768 vs 24.4638 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:49 CET Run: 1 Event: 8246226
+The reclustered and original jet 1 have different Pt's (19.2623 vs 21.1058 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:49 CET Run: 1 Event: 8246226
+The reclustered and original jet 2 have different Pt's (20.1405 vs 15.4322 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:50 CET Run: 1 Event: 8246266
+The reclustered and original jet 0 have different Pt's (24.2127 vs 27.3235 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:51 CET Run: 1 Event: 8246263
+The reclustered and original jet 1 have different Pt's (16.1267 vs 16.8098 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:51 CET Run: 1 Event: 8246268
+The reclustered and original jet 1 have different Pt's (19.516 vs 21.7599 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:51 CET Run: 1 Event: 8246268
+The reclustered and original jet 2 have different Pt's (23.3115 vs 20.9047 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:52 CET Run: 1 Event: 8246276
+The reclustered and original jet 0 have different Pt's (17.5192 vs 19.5069 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:52 CET Run: 1 Event: 8246281
+The reclustered and original jet 1 have different Pt's (26.5255 vs 30.4744 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:53 CET Run: 1 Event: 8246267
+The reclustered and original jet 0 have different Pt's (16.9971 vs 20.0244 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:53 CET Run: 1 Event: 8246267
+The reclustered and original jet 0 have different Pt's (17.1549 vs 17.5807 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:54 CET Run: 1 Event: 8246283
+The reclustered and original jet 0 have different Pt's (19.2188 vs 22.109 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:56 CET Run: 1 Event: 8246300
+The reclustered and original jet 0 have different Pt's (35.0604 vs 35.4443 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:56 CET Run: 1 Event: 8246300
+The reclustered and original jet 2 have different Pt's (16.2033 vs 17.4139 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:56 CET Run: 1 Event: 8246300
+The reclustered and original jet 3 have different Pt's (13.339 vs 16.722 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:57 CET Run: 1 Event: 8246297
+The reclustered and original jet 0 have different Pt's (17.8743 vs 21.2703 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:45:57 CET Run: 1 Event: 8246297
+The reclustered and original jet 0 have different Pt's (16.2375 vs 16.8458 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+Begin processing the 301st record. Run 1, Event 8246304, LumiSection 8247 on stream 0 at 16-Nov-2026 02:45:57.733 CET
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:58 CET Run: 1 Event: 8246304
+The reclustered and original jet 0 have different Pt's (17.1247 vs 17.35 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:58 CET Run: 1 Event: 8246307
+The reclustered and original jet 1 have different Pt's (10.6476 vs 16.1419 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:59 CET Run: 1 Event: 8246280
+The reclustered and original jet 0 have different Pt's (61.3311 vs 63.6364 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:45:59 CET Run: 1 Event: 8246317
+The reclustered and original jet 0 have different Pt's (26.1776 vs 26.8829 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:00 CET Run: 1 Event: 8246311
+The reclustered and original jet 0 have different Pt's (67.1709 vs 67.5884 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:00 CET Run: 1 Event: 8246311
+The reclustered and original jet 1 have different Pt's (21.3078 vs 22.9596 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:00 CET Run: 1 Event: 8246313
+The reclustered and original jet 1 have different Pt's (8.50484 vs 16.1005 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:01 CET Run: 1 Event: 8246322
+The reclustered and original jet 1 have different Pt's (13.2223 vs 16.3492 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:01 CET Run: 1 Event: 8246322
+The reclustered and original jet 2 have different Pt's (14.9083 vs 15.7796 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:01 CET Run: 1 Event: 8246328
+The reclustered and original jet 1 have different Pt's (17.2121 vs 18.1847 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:03 CET Run: 1 Event: 8246337
+The reclustered and original jet 0 have different Pt's (16.528 vs 18.452 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:03 CET Run: 1 Event: 8246343
+The reclustered and original jet 0 have different Pt's (12.719 vs 17.5599 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:46:03 CET Run: 1 Event: 8246341
+The reclustered and original jet 0 have different Pt's (20.4294 vs 21.8755 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:46:03 CET Run: 1 Event: 8246341
+The reclustered and original jet 1 have different Pt's (17.1429 vs 17.8294 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:04 CET Run: 1 Event: 8246331
+The reclustered and original jet 2 have different Pt's (14.8188 vs 15.9471 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:05 CET Run: 1 Event: 8246347
+The reclustered and original jet 0 have different Pt's (35.6896 vs 36.1812 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:08 CET Run: 1 Event: 8246365
+The reclustered and original jet 0 have different Pt's (22.2425 vs 23.0428 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:08 CET Run: 1 Event: 8246365
+The reclustered and original jet 1 have different Pt's (20.4206 vs 22.218 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:08 CET Run: 1 Event: 8246366
+The reclustered and original jet 0 have different Pt's (18.787 vs 19.735 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:08 CET Run: 1 Event: 8246366
+The reclustered and original jet 1 have different Pt's (17.0645 vs 17.5196 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:46:09 CET Run: 1 Event: 8246373
+The reclustered and original jet 1 have different Pt's (14.1815 vs 15.4907 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:10 CET Run: 1 Event: 8246377
+The reclustered and original jet 0 have different Pt's (18.5585 vs 19.1448 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:10 CET Run: 1 Event: 8246379
+The reclustered and original jet 0 have different Pt's (17.2031 vs 17.486 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:15 CET Run: 1 Event: 8246386
+The reclustered and original jet 0 have different Pt's (31.6126 vs 33.4405 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:46:15 CET Run: 1 Event: 8246386
+The reclustered and original jet 0 have different Pt's (16.9309 vs 19.0548 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+Begin processing the 401st record. Run 1, Event 8246411, LumiSection 8247 on stream 0 at 16-Nov-2026 02:46:16.388 CET
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:46:16 CET Run: 1 Event: 8246403
+The reclustered and original jet 0 have different Pt's (13.3501 vs 16.2237 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:17 CET Run: 1 Event: 8246410
+The reclustered and original jet 1 have different Pt's (15.3421 vs 15.8749 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:17 CET Run: 1 Event: 8246407
+The reclustered and original jet 1 have different Pt's (16.3736 vs 16.5933 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:17 CET Run: 1 Event: 8246415
+The reclustered and original jet 0 have different Pt's (19.4555 vs 21.2495 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:18 CET Run: 1 Event: 8246417
+The reclustered and original jet 0 have different Pt's (21.9434 vs 27.6419 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:19 CET Run: 1 Event: 8246422
+The reclustered and original jet 0 have different Pt's (22.9104 vs 23.4349 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:20 CET Run: 1 Event: 8246423
+The reclustered and original jet 0 have different Pt's (28.0789 vs 32.913 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:20 CET Run: 1 Event: 8246423
+The reclustered and original jet 1 have different Pt's (17.4335 vs 18.049 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:21 CET Run: 1 Event: 8246441
+The reclustered and original jet 1 have different Pt's (23.1467 vs 25.1166 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:22 CET Run: 1 Event: 8246444
+The reclustered and original jet 1 have different Pt's (29.3012 vs 30.834 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:22 CET Run: 1 Event: 8246408
+The reclustered and original jet 0 have different Pt's (30.7925 vs 34.2074 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:46:22 CET Run: 1 Event: 8246435
+The reclustered and original jet 1 have different Pt's (15.3775 vs 16.4287 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:23 CET Run: 1 Event: 8246451
+The reclustered and original jet 1 have different Pt's (26.8477 vs 27.1031 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:24 CET Run: 1 Event: 8246460
+The reclustered and original jet 1 have different Pt's (12.616 vs 15.3255 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:25 CET Run: 1 Event: 8246458
+The reclustered and original jet 0 have different Pt's (23.3925 vs 23.6697 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:27 CET Run: 1 Event: 8246469
+The reclustered and original jet 0 have different Pt's (26.2683 vs 27.1312 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:28 CET Run: 1 Event: 8246471
+The reclustered and original jet 0 have different Pt's (9.65429 vs 15.4116 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:46:28 CET Run: 1 Event: 8246481
+The reclustered and original jet 1 have different Pt's (13.5936 vs 16.3847 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:28 CET Run: 1 Event: 8246485
+The reclustered and original jet 0 have different Pt's (40.417 vs 40.8243 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:28 CET Run: 1 Event: 8246485
+The reclustered and original jet 1 have different Pt's (16.2102 vs 16.4268 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:29 CET Run: 1 Event: 8246455
+The reclustered and original jet 0 have different Pt's (40.6625 vs 41.3969 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs4PF  16-Nov-2026 02:46:30 CET Run: 1 Event: 8246455
+The reclustered and original jet 1 have different Pt's (10.6172 vs 15.9011 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:30 CET Run: 1 Event: 8246496
+The reclustered and original jet 1 have different Pt's (15.8512 vs 16.3493 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:31 CET Run: 1 Event: 8246498
+The reclustered and original jet 0 have different Pt's (26.9818 vs 27.2342 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+%MSG-e JetPtMismatch:  JetFlavourClustering:patJetFlavourAssociationAKCs8PF  16-Nov-2026 02:46:31 CET Run: 1 Event: 8246492
+The reclustered and original jet 1 have different Pt's (18.8536 vs 20.4262 GeV, respectively).
+Please check that the jet algorithm and jet size match those used for the original jet collection and also make sure the original jets are uncorrected. In addition, make sure you are not using CaloJets which are presently not supported.
+
+In extremely rare instances the mismatch could be caused by a difference in the machine precision in which case make sure the original jet collection is produced and reclustering is performed in the same job.
+%MSG
+16-Nov-2026 02:46:31 CET  Closed file root://cmsxrootd-site.fnal.gov//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root
+
+TrigReport ---------- Event  Summary ------------
+TrigReport Events total = 500 passed = 500 failed = 0
+
+TrigReport ---------- Path   Summary ------------
+TrigReport  Trig Bit#   Executed     Passed     Failed      Error Name
+
+
+TrigReport -------End-Path   Summary ------------
+TrigReport  Trig Bit#   Executed     Passed     Failed      Error Name
+
+
+TrigReport ---------- Module Summary ------------
+TrigReport    Visited   Executed     Passed     Failed      Error Name
+TrigReport        500        500        500          0          0 TriggerResults
+TrigReport        500        500        500          0          0 centralityBin
+TrigReport        500        500        500          0          0 hiEvtPlane
+TrigReport        500        500        500          0          0 hiEvtPlaneFlat
+TrigReport        500        500        500          0          0 lostTrackChi2
+TrigReport       1500        500        500          0          0 lostTracks
+TrigReport        500        500        500          0          0 offlineSlimmedPrimaryVertices
+TrigReport       1000        500        500          0          0 packedGenParticles
+TrigReport        500        500        500          0          0 packedGenParticlesSignal
+TrigReport        500        500        500          0          0 packedPFCandidateTrackChi2
+TrigReport       1500        500        500          0          0 packedPFCandidates
+TrigReport          0          0          0          0          0 patJetPartons
+TrigReport        500        500        500          0          0 prepareAOD
+TrigReport       1500        500        500          0          0 primaryVertexAssociation
+TrigReport       1000        500        500          0          0 prunedGenParticles
+TrigReport       1000        500        500          0          0 prunedGenParticlesWithStatusOne
+TrigReport          0          0          0          0          0 selectedHadronsAndPartons
+TrigReport        500        500        500          0          0 slimmedCaloJets
+TrigReport        500        500        500          0          0 slimmedSecondaryVertices
+
+
+TimeReport ---------- Event  Summary ---[sec]----
+TimeReport       event loop CPU/event = 0.171977
+TimeReport      event loop Real/event = 0.194548
+TimeReport     sum Streams Real/event = 0.000117
+TimeReport efficiency CPU/Real/thread = 0.883986
+
+TimeReport ---------- Path   Summary ---[Real sec]----
+TimeReport  per event     per exec  Name
+TimeReport   0.000000     0.000000  prepareAOD
+
+TimeReport  per event     per exec  Name
+
+TimeReport -------End-Path   Summary ---[Real sec]----
+TimeReport  per event     per exec  Name
+
+TimeReport  per event     per exec  Name
+
+TimeReport ---------- Modules in Path: prepareAOD ---[Real sec]----
+TimeReport  per event    per visit  Name
+
+TimeReport  per event    per visit  Name
+
+TimeReport ---------- Module Summary ---[Real sec]----
+TimeReport  per event     per exec    per visit  Name
+TimeReport   0.000001     0.000001     0.000001  TriggerResults
+TimeReport   0.000010     0.000010     0.000010  centralityBin
+TimeReport   0.000099     0.000099     0.000099  hiEvtPlane
+TimeReport   0.000023     0.000023     0.000023  hiEvtPlaneFlat
+TimeReport   0.000011     0.000011     0.000011  lostTrackChi2
+TimeReport   0.000236     0.000236     0.000236  lostTracks
+TimeReport   0.000011     0.000011     0.000011  offlineSlimmedPrimaryVertices
+TimeReport   0.000985     0.000985     0.000985  packedGenParticles
+TimeReport   0.000042     0.000042     0.000042  packedGenParticlesSignal
+TimeReport   0.000066     0.000066     0.000066  packedPFCandidateTrackChi2
+TimeReport   0.002345     0.002345     0.002345  packedPFCandidates
+TimeReport   0.000000     0.000000     0.000000  patJetPartons
+TimeReport   0.000003     0.000003     0.000003  prepareAOD
+TimeReport   0.000713     0.000713     0.000713  primaryVertexAssociation
+TimeReport   0.008733     0.008733     0.008733  prunedGenParticles
+TimeReport   0.017741     0.017741     0.017741  prunedGenParticlesWithStatusOne
+TimeReport   0.000000     0.000000     0.000000  selectedHadronsAndPartons
+TimeReport   0.000014     0.000014     0.000014  slimmedCaloJets
+TimeReport   0.000006     0.000006     0.000006  slimmedSecondaryVertices
+
+TimeReport  per event     per exec    per visit  Name
+
+T---Report end!
+
+

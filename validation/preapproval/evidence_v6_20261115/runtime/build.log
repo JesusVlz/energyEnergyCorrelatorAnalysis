@@ -1,0 +1,39 @@
+6.34.02
+src/EECHistograms.cxx: In member function 'void EECHistograms::CreateHistograms()':
+src/EECHistograms.cxx:379:65: warning: arithmetic between enumeration type 'EECHistograms::enumClosureParticleType' and floating-point type 'double' is deprecated [-Wdeprecated-enum-float-conversion]
+  379 |   const Double_t maxClosureParticleType = knClosureParticleTypes-0.5;  // Maximum closure particle type index
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~^~~~
+src/EECHistograms.cxx:384:54: warning: arithmetic between enumeration type 'EECHistograms::enumPairingType' and floating-point type 'double' is deprecated [-Wdeprecated-enum-float-conversion]
+  384 |   const Double_t maxTrackPairingType = knPairingTypes-0.5;  // Maximum track pairing type index
+      |                                        ~~~~~~~~~~~~~~^~~~
+src/EECHistograms.cxx:389:51: warning: arithmetic between enumeration type 'EECHistograms::enumSubeventTypes' and floating-point type 'double' is deprecated [-Wdeprecated-enum-float-conversion]
+  389 |   const Double_t maxSubeventType = knSubeventTypes-0.5;
+      |                                    ~~~~~~~~~~~~~~~^~~~
+src/EECHistograms.cxx:394:65: warning: arithmetic between enumeration type 'EECHistograms::enumSubeventCombinations' and floating-point type 'double' is deprecated [-Wdeprecated-enum-float-conversion]
+  394 |   const Double_t maxSubeventCombination = knSubeventCombinations-0.5;
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~^~~~
+src/EECHistograms.cxx:399:49: warning: arithmetic between enumeration type 'EECHistograms::enumJetConeTypes' and floating-point type 'double' is deprecated [-Wdeprecated-enum-float-conversion]
+  399 |   const Double_t maxJetConeType = knJetConeTypes-0.5;
+      |                                   ~~~~~~~~~~~~~~^~~~
+src/EECHistograms.cxx:632:73: warning: arithmetic between enumeration type 'EECHistograms::enumEventTypes' and floating-point type 'double' is deprecated [-Wdeprecated-enum-float-conversion]
+  632 |   fhEvents = new TH1F("nEvents","nEvents",knEventTypes,-0.5,knEventTypes-0.5); fhEvents->Sumw2();
+      |                                                             ~~~~~~~~~~~~^~~~
+src/EECHistograms.cxx:646:95: warning: arithmetic between enumeration type 'EECHistograms::enumTriggerBits' and floating-point type 'double' is deprecated [-Wdeprecated-enum-float-conversion]
+  646 |   fhTriggers = new TH1F("triggers","triggers",knTriggerCombinations,-0.5,knTriggerCombinations-0.5); fhTriggers->Sumw2();
+      |                                                                          ~~~~~~~~~~~~~~~~~~~~~^~~~
+src/EECHistograms.cxx:647:137: warning: arithmetic between enumeration type 'EECHistograms::enumTriggerBits' and floating-point type 'double' is deprecated [-Wdeprecated-enum-float-conversion]
+  647 |   fhTriggersAfterSelection = new TH1F("triggersAfterSelection","triggersAfterSelection",knTriggerCombinations,-0.5,knTriggerCombinations-0.5); fhTriggersAfterSelection->Sumw2();
+      |                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~^~~~
+src/EECHistograms.cxx:648:78: warning: arithmetic between enumeration type 'EECHistograms::enumTrackCuts' and floating-point type 'double' is deprecated [-Wdeprecated-enum-float-conversion]
+  648 |   fhTrackCuts = new TH1F("trackCuts","trackCuts",knTrackCuts,-0.5,knTrackCuts-0.5); fhTrackCuts->Sumw2();
+      |                                                                   ~~~~~~~~~~~^~~~
+{
+  "status": "LOAD_AND_DICTIONARY_PASS",
+  "root_version": "6.34.02",
+  "setup": "/cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/setup.sh",
+  "drawing_sha256": "95d2e43876e1611cab7ba3e20664030c8693a09b22a7a2e39f22f440c13476e2",
+  "roounfold_path": "/cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/lib/libRooUnfold.so",
+  "solver": "RooUnfoldBayes",
+  "qualification": "runtime only; no closure inferred"
+}
+

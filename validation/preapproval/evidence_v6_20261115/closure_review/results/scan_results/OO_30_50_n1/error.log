@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/pool/condor/dir_1830408/analysis/validation/run3Unfolding/run3_study.py", line 245, in main
+    record = one_channel(root,c,args.manifest.resolve().parent,folder,args.action,source.get('delta_r_region',[.008,.39]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pool/condor/dir_1830408/analysis/validation/run3Unfolding/run3_study.py", line 138, in one_channel
+    references = [(r[0],r[1],p.measured_cov(r[0])) for r,p in zip(responses,(a,b))]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pool/condor/dir_1830408/analysis/validation/run3Unfolding/run3_study.py", line 138, in <listcomp>
+    references = [(r[0],r[1],p.measured_cov(r[0])) for r,p in zip(responses,(a,b))]
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/pool/condor/dir_1830408/analysis/validation/run3Unfolding/study_root.py", line 185, in measured_cov
+    return covariance(hmatrix(c),h.GetNbinsX(),True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pool/condor/dir_1830408/analysis/validation/run3Unfolding/study_math.py", line 66, in covariance
+    raise ValueError('Materially indefinite covariance')
+ValueError: Materially indefinite covariance

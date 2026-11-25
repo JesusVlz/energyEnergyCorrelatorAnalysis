@@ -1,0 +1,56 @@
+Processing plotting/plotRun3JetQA.C("/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/ppMC/ppRef_MC_inclusive_JetQA_RecoReco/pilot/job00000/attempt_557bba3f444a447788b3f4ceee422af0/raw.root","validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive",-1,0)...
+JECState: Run-3 jet-pT JEC: pp L2Relative V2->[data residual]; L1FastJet disabled by card
+JetIDTable: MiniPOG20261108
+SelectionDefinition: Reco analysis-jet modes only; after trigger and standard event cuts; common analysis-axis eta and final-pT/matching cuts; before trackMax/ID/event-veto rejection. No selection means no jet-quality selection, not no event/kinematic selection. All curves share the same input exposure; do not unit-normalize separately.
+CalibrationDefinition: Fixed jets passing trackMax/rawPt AND Jet ID and configured event selection, with final calibrated pT in the analysis range; identical jets at every active JEC level. No inactive or absent level is fabricated.
+VetoState: ENABLED: whole-event mask; trackMax is NOT an eligibility condition for the veto scan
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_selection_cumulative.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_selection_cumulative.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_selection_independent.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_selection_independent.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_calibration_fixed_jets.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_calibration_fixed_jets.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetEta_10_20.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetEta_10_20.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetEta_20_30.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetEta_20_30.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetEta_30_40.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetEta_30_40.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetEta_40_80.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetEta_40_80.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetEta_80_120.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetEta_80_120.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetEta_120_160.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetEta_120_160.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetPhi_10_20.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetPhi_10_20.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetPhi_20_30.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetPhi_20_30.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetPhi_30_40.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetPhi_30_40.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetPhi_40_80.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetPhi_40_80.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetPhi_80_120.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetPhi_80_120.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetPhi_120_160.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_jetPhi_120_160.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_veto_occupancy_before.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_veto_occupancy_before.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_veto_occupancy_after.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_veto_occupancy_after.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_applied_veto_map.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/qa_pilots/pp_inclusive_applied_veto_map.pdf has been created
+JET_KINEMATICS_COUNT Reco Eta 10 20 94.3898
+JET_KINEMATICS_COUNT Reco Eta 20 30 528.251
+JET_KINEMATICS_COUNT Reco Eta 30 40 332.947
+JET_KINEMATICS_COUNT Reco Eta 40 80 753.263
+JET_KINEMATICS_COUNT Reco Eta 80 120 460.424
+JET_KINEMATICS_COUNT Reco Eta 120 160 273.499
+JET_KINEMATICS_COUNT Reco Phi 10 20 94.3898
+JET_KINEMATICS_COUNT Reco Phi 20 30 528.251
+JET_KINEMATICS_COUNT Reco Phi 30 40 332.947
+JET_KINEMATICS_COUNT Reco Phi 40 80 753.263
+JET_KINEMATICS_COUNT Reco Phi 80 120 460.424
+JET_KINEMATICS_COUNT Reco Phi 120 160 273.499
+VETO_EVENTS Reco tested=1988 kept=1695 rejected=293
+Ratios are central values only; no independent/binomial error assumption. Do not normalize each selection separately.

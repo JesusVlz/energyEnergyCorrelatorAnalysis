@@ -1,0 +1,9 @@
+{
+  "status": "LOAD_AND_DICTIONARY_PASS",
+  "root_version": "6.34.02",
+  "setup": "/cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/setup.sh",
+  "drawing_sha256": "95d2e43876e1611cab7ba3e20664030c8693a09b22a7a2e39f22f440c13476e2",
+  "roounfold_path": "/cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/lib/libRooUnfold.so",
+  "solver": "RooUnfoldBayes",
+  "qualification": "runtime only; no closure inferred"
+}

@@ -1,0 +1,383 @@
+{
+  "campaign": "PreapprovalV6_20261115_v4",
+  "archive_sha256": "fc3d017c5a3c825f368503522d5f39ba7b7fc163c391412dabcb99dbe38a8df1",
+  "products": [
+    {
+      "config": "OO_MC_integrated_Response_RecoGen_truthGuard5",
+      "phase": "pilot",
+      "fold": "A",
+      "power": 1,
+      "raw": {
+        "name": "A_raw.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/pilot/job00000/attempt_e8cff0bfda094078a8304de608bb8813/A_raw.root",
+        "sha256": "391018ee4a7351b95d86eb8a1c5fe800fcdf33734e8c44b26c87a9eb1fdd71ef",
+        "size": 618441
+      },
+      "projected": {
+        "name": "product0_n1.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/pilot/job00000/attempt_e8cff0bfda094078a8304de608bb8813/product0_n1.root",
+        "sha256": "49c6e7a39f2c0e5f6d49cbff4c25bf6c40a57fdc8c128cf887fe67efd64c2648",
+        "size": 1071089
+      },
+      "projection": {
+        "mode": 1,
+        "projected_power": 1,
+        "status": "METADATA_VALIDATED",
+        "input_sha256": "391018ee4a7351b95d86eb8a1c5fe800fcdf33734e8c44b26c87a9eb1fdd71ef",
+        "output_sha256": "49c6e7a39f2c0e5f6d49cbff4c25bf6c40a57fdc8c128cf887fe67efd64c2648",
+        "library_sha256": "abc8b95f98694f0654c934a02a5e8c244cb0c4991c808400a1f6a256fa285ce8",
+        "macro_sha256": "36c9d98bb514448e9fda2493d70eec6deed52e0a40937b72a3e2f2ad677952c6"
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/pilot/job00000.run.json"
+    },
+    {
+      "config": "OO_MC_integrated_Response_RecoGen_truthGuard5",
+      "phase": "pilot",
+      "fold": "B",
+      "power": 1,
+      "raw": {
+        "name": "B_raw.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/pilot/job00000/attempt_e8cff0bfda094078a8304de608bb8813/B_raw.root",
+        "sha256": "bd5c3fcfead7ee7abd64137af0ab4806785040df9c2e6486dfd7900cd24c9ea7",
+        "size": 642529
+      },
+      "projected": {
+        "name": "product1_n1.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/pilot/job00000/attempt_e8cff0bfda094078a8304de608bb8813/product1_n1.root",
+        "sha256": "2fa30bfaeca5e3e4151c91f99e382dc2321d258a925b91740a02a09f42a13fb2",
+        "size": 1082761
+      },
+      "projection": {
+        "mode": 1,
+        "projected_power": 1,
+        "status": "METADATA_VALIDATED",
+        "input_sha256": "bd5c3fcfead7ee7abd64137af0ab4806785040df9c2e6486dfd7900cd24c9ea7",
+        "output_sha256": "2fa30bfaeca5e3e4151c91f99e382dc2321d258a925b91740a02a09f42a13fb2",
+        "library_sha256": "abc8b95f98694f0654c934a02a5e8c244cb0c4991c808400a1f6a256fa285ce8",
+        "macro_sha256": "36c9d98bb514448e9fda2493d70eec6deed52e0a40937b72a3e2f2ad677952c6"
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/pilot/job00000.run.json"
+    },
+    {
+      "config": "OO_MC_integrated_Response_RecoGen_truthGuard5",
+      "phase": "pilot",
+      "fold": "A",
+      "power": 2,
+      "raw": {
+        "name": "A_raw.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/pilot/job00000/attempt_e8cff0bfda094078a8304de608bb8813/A_raw.root",
+        "sha256": "391018ee4a7351b95d86eb8a1c5fe800fcdf33734e8c44b26c87a9eb1fdd71ef",
+        "size": 618441
+      },
+      "projected": {
+        "name": "product0_n2.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/pilot/job00000/attempt_e8cff0bfda094078a8304de608bb8813/product0_n2.root",
+        "sha256": "0ee500e0dea7048a31fcacfb15592f7897d69db90893c09658bb0406505a0e8f",
+        "size": 1073924
+      },
+      "projection": {
+        "mode": 1,
+        "projected_power": 2,
+        "status": "METADATA_VALIDATED",
+        "input_sha256": "391018ee4a7351b95d86eb8a1c5fe800fcdf33734e8c44b26c87a9eb1fdd71ef",
+        "output_sha256": "0ee500e0dea7048a31fcacfb15592f7897d69db90893c09658bb0406505a0e8f",
+        "library_sha256": "abc8b95f98694f0654c934a02a5e8c244cb0c4991c808400a1f6a256fa285ce8",
+        "macro_sha256": "36c9d98bb514448e9fda2493d70eec6deed52e0a40937b72a3e2f2ad677952c6"
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/pilot/job00000.run.json"
+    },
+    {
+      "config": "OO_MC_integrated_Response_RecoGen_truthGuard5",
+      "phase": "pilot",
+      "fold": "B",
+      "power": 2,
+      "raw": {
+        "name": "B_raw.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/pilot/job00000/attempt_e8cff0bfda094078a8304de608bb8813/B_raw.root",
+        "sha256": "bd5c3fcfead7ee7abd64137af0ab4806785040df9c2e6486dfd7900cd24c9ea7",
+        "size": 642529
+      },
+      "projected": {
+        "name": "product1_n2.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/pilot/job00000/attempt_e8cff0bfda094078a8304de608bb8813/product1_n2.root",
+        "sha256": "0fda791d4645f7429ba349e6d66056ca9244d4427942882501cb6e5c81c68f7e",
+        "size": 1086200
+      },
+      "projection": {
+        "mode": 1,
+        "projected_power": 2,
+        "status": "METADATA_VALIDATED",
+        "input_sha256": "bd5c3fcfead7ee7abd64137af0ab4806785040df9c2e6486dfd7900cd24c9ea7",
+        "output_sha256": "0fda791d4645f7429ba349e6d66056ca9244d4427942882501cb6e5c81c68f7e",
+        "library_sha256": "abc8b95f98694f0654c934a02a5e8c244cb0c4991c808400a1f6a256fa285ce8",
+        "macro_sha256": "36c9d98bb514448e9fda2493d70eec6deed52e0a40937b72a3e2f2ad677952c6"
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_integrated_Response_RecoGen_truthGuard5/pilot/job00000.run.json"
+    },
+    {
+      "config": "OO_MC_split_Response_RecoGen_truthGuard5",
+      "phase": "pilot",
+      "fold": "A",
+      "power": 1,
+      "raw": {
+        "name": "A_raw.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/pilot/job00000/attempt_49cf3e2c8f6e4fe09ae91e71dd770c92/A_raw.root",
+        "sha256": "5bd0437208d1c7659be42ba0b176cb91c9989d9a6326ce339e9140059020b806",
+        "size": 987868
+      },
+      "projected": {
+        "name": "product0_n1.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/pilot/job00000/attempt_49cf3e2c8f6e4fe09ae91e71dd770c92/product0_n1.root",
+        "sha256": "c115d67a2fa454da003b6f23d18594f85e96d8f5ecc2110764c9b1741cbe6e5d",
+        "size": 3670001
+      },
+      "projection": {
+        "mode": 1,
+        "projected_power": 1,
+        "status": "METADATA_VALIDATED",
+        "input_sha256": "5bd0437208d1c7659be42ba0b176cb91c9989d9a6326ce339e9140059020b806",
+        "output_sha256": "c115d67a2fa454da003b6f23d18594f85e96d8f5ecc2110764c9b1741cbe6e5d",
+        "library_sha256": "abc8b95f98694f0654c934a02a5e8c244cb0c4991c808400a1f6a256fa285ce8",
+        "macro_sha256": "36c9d98bb514448e9fda2493d70eec6deed52e0a40937b72a3e2f2ad677952c6"
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/pilot/job00000.run.json"
+    },
+    {
+      "config": "OO_MC_split_Response_RecoGen_truthGuard5",
+      "phase": "pilot",
+      "fold": "B",
+      "power": 1,
+      "raw": {
+        "name": "B_raw.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/pilot/job00000/attempt_49cf3e2c8f6e4fe09ae91e71dd770c92/B_raw.root",
+        "sha256": "368370fce3d1e43969592787ad869282f0630788b3e5446cc7f8c532a70ccd42",
+        "size": 993682
+      },
+      "projected": {
+        "name": "product1_n1.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/pilot/job00000/attempt_49cf3e2c8f6e4fe09ae91e71dd770c92/product1_n1.root",
+        "sha256": "e9b9f73bdf2a47dbc3dd8497b36463101043872d48cbba841b488fb51f995aa9",
+        "size": 3703450
+      },
+      "projection": {
+        "mode": 1,
+        "projected_power": 1,
+        "status": "METADATA_VALIDATED",
+        "input_sha256": "368370fce3d1e43969592787ad869282f0630788b3e5446cc7f8c532a70ccd42",
+        "output_sha256": "e9b9f73bdf2a47dbc3dd8497b36463101043872d48cbba841b488fb51f995aa9",
+        "library_sha256": "abc8b95f98694f0654c934a02a5e8c244cb0c4991c808400a1f6a256fa285ce8",
+        "macro_sha256": "36c9d98bb514448e9fda2493d70eec6deed52e0a40937b72a3e2f2ad677952c6"
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/pilot/job00000.run.json"
+    },
+    {
+      "config": "OO_MC_split_Response_RecoGen_truthGuard5",
+      "phase": "pilot",
+      "fold": "A",
+      "power": 2,
+      "raw": {
+        "name": "A_raw.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/pilot/job00000/attempt_49cf3e2c8f6e4fe09ae91e71dd770c92/A_raw.root",
+        "sha256": "5bd0437208d1c7659be42ba0b176cb91c9989d9a6326ce339e9140059020b806",
+        "size": 987868
+      },
+      "projected": {
+        "name": "product0_n2.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/pilot/job00000/attempt_49cf3e2c8f6e4fe09ae91e71dd770c92/product0_n2.root",
+        "sha256": "5362ae64509ea5151b27cb404af95c4244278ca1c792556a995aff612b156eac",
+        "size": 3678982
+      },
+      "projection": {
+        "mode": 1,
+        "projected_power": 2,
+        "status": "METADATA_VALIDATED",
+        "input_sha256": "5bd0437208d1c7659be42ba0b176cb91c9989d9a6326ce339e9140059020b806",
+        "output_sha256": "5362ae64509ea5151b27cb404af95c4244278ca1c792556a995aff612b156eac",
+        "library_sha256": "abc8b95f98694f0654c934a02a5e8c244cb0c4991c808400a1f6a256fa285ce8",
+        "macro_sha256": "36c9d98bb514448e9fda2493d70eec6deed52e0a40937b72a3e2f2ad677952c6"
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/pilot/job00000.run.json"
+    },
+    {
+      "config": "OO_MC_split_Response_RecoGen_truthGuard5",
+      "phase": "pilot",
+      "fold": "B",
+      "power": 2,
+      "raw": {
+        "name": "B_raw.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/pilot/job00000/attempt_49cf3e2c8f6e4fe09ae91e71dd770c92/B_raw.root",
+        "sha256": "368370fce3d1e43969592787ad869282f0630788b3e5446cc7f8c532a70ccd42",
+        "size": 993682
+      },
+      "projected": {
+        "name": "product1_n2.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/pilot/job00000/attempt_49cf3e2c8f6e4fe09ae91e71dd770c92/product1_n2.root",
+        "sha256": "d7934b4848e7db0c2de573451bdd4114cd8849cab4b73611bae8f696c57dd06c",
+        "size": 3712568
+      },
+      "projection": {
+        "mode": 1,
+        "projected_power": 2,
+        "status": "METADATA_VALIDATED",
+        "input_sha256": "368370fce3d1e43969592787ad869282f0630788b3e5446cc7f8c532a70ccd42",
+        "output_sha256": "d7934b4848e7db0c2de573451bdd4114cd8849cab4b73611bae8f696c57dd06c",
+        "library_sha256": "abc8b95f98694f0654c934a02a5e8c244cb0c4991c808400a1f6a256fa285ce8",
+        "macro_sha256": "36c9d98bb514448e9fda2493d70eec6deed52e0a40937b72a3e2f2ad677952c6"
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/OOMC/OO_MC_split_Response_RecoGen_truthGuard5/pilot/job00000.run.json"
+    },
+    {
+      "config": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5",
+      "phase": "pilot",
+      "fold": "A",
+      "power": 1,
+      "raw": {
+        "name": "A_raw.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5/pilot/job00000/attempt_05e0ac33cbd04c4abb1413a59b8b2732/A_raw.root",
+        "sha256": "080a09c3e52ad77dddca6c058640e0d9c442944bce389b103c175bc84915a6e9",
+        "size": 1394432
+      },
+      "projected": {
+        "name": "product0_n1.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5/pilot/job00000/attempt_05e0ac33cbd04c4abb1413a59b8b2732/product0_n1.root",
+        "sha256": "c09ba7cbaabed37c28ed736d565c8e9cb1e1590449d22ac4c13c3c9393094835",
+        "size": 1490563
+      },
+      "projection": {
+        "mode": 1,
+        "projected_power": 1,
+        "status": "METADATA_VALIDATED",
+        "input_sha256": "080a09c3e52ad77dddca6c058640e0d9c442944bce389b103c175bc84915a6e9",
+        "output_sha256": "c09ba7cbaabed37c28ed736d565c8e9cb1e1590449d22ac4c13c3c9393094835",
+        "library_sha256": "abc8b95f98694f0654c934a02a5e8c244cb0c4991c808400a1f6a256fa285ce8",
+        "macro_sha256": "36c9d98bb514448e9fda2493d70eec6deed52e0a40937b72a3e2f2ad677952c6"
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5/pilot/job00000.run.json"
+    },
+    {
+      "config": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5",
+      "phase": "pilot",
+      "fold": "B",
+      "power": 1,
+      "raw": {
+        "name": "B_raw.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5/pilot/job00000/attempt_05e0ac33cbd04c4abb1413a59b8b2732/B_raw.root",
+        "sha256": "df29f90635e1fc8d8cb5a74d803386ba85b732b3982fd2517128edbf7d22bfaf",
+        "size": 1419711
+      },
+      "projected": {
+        "name": "product1_n1.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5/pilot/job00000/attempt_05e0ac33cbd04c4abb1413a59b8b2732/product1_n1.root",
+        "sha256": "882b95f324bf5d829c202876073a8924b2a2181d4e97b80e18e29baffd662d24",
+        "size": 1556048
+      },
+      "projection": {
+        "mode": 1,
+        "projected_power": 1,
+        "status": "METADATA_VALIDATED",
+        "input_sha256": "df29f90635e1fc8d8cb5a74d803386ba85b732b3982fd2517128edbf7d22bfaf",
+        "output_sha256": "882b95f324bf5d829c202876073a8924b2a2181d4e97b80e18e29baffd662d24",
+        "library_sha256": "abc8b95f98694f0654c934a02a5e8c244cb0c4991c808400a1f6a256fa285ce8",
+        "macro_sha256": "36c9d98bb514448e9fda2493d70eec6deed52e0a40937b72a3e2f2ad677952c6"
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5/pilot/job00000.run.json"
+    },
+    {
+      "config": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5",
+      "phase": "pilot",
+      "fold": "A",
+      "power": 2,
+      "raw": {
+        "name": "A_raw.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5/pilot/job00000/attempt_05e0ac33cbd04c4abb1413a59b8b2732/A_raw.root",
+        "sha256": "080a09c3e52ad77dddca6c058640e0d9c442944bce389b103c175bc84915a6e9",
+        "size": 1394432
+      },
+      "projected": {
+        "name": "product0_n2.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5/pilot/job00000/attempt_05e0ac33cbd04c4abb1413a59b8b2732/product0_n2.root",
+        "sha256": "4373e40b657f509dca688968e7ebc8f41e01b1d426b9fdd268451f4d0dbe72d5",
+        "size": 1503736
+      },
+      "projection": {
+        "mode": 1,
+        "projected_power": 2,
+        "status": "METADATA_VALIDATED",
+        "input_sha256": "080a09c3e52ad77dddca6c058640e0d9c442944bce389b103c175bc84915a6e9",
+        "output_sha256": "4373e40b657f509dca688968e7ebc8f41e01b1d426b9fdd268451f4d0dbe72d5",
+        "library_sha256": "abc8b95f98694f0654c934a02a5e8c244cb0c4991c808400a1f6a256fa285ce8",
+        "macro_sha256": "36c9d98bb514448e9fda2493d70eec6deed52e0a40937b72a3e2f2ad677952c6"
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5/pilot/job00000.run.json"
+    },
+    {
+      "config": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5",
+      "phase": "pilot",
+      "fold": "B",
+      "power": 2,
+      "raw": {
+        "name": "B_raw.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5/pilot/job00000/attempt_05e0ac33cbd04c4abb1413a59b8b2732/B_raw.root",
+        "sha256": "df29f90635e1fc8d8cb5a74d803386ba85b732b3982fd2517128edbf7d22bfaf",
+        "size": 1419711
+      },
+      "projected": {
+        "name": "product1_n2.root",
+        "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5/pilot/job00000/attempt_05e0ac33cbd04c4abb1413a59b8b2732/product1_n2.root",
+        "sha256": "993271ad3e15ba46d4ec8fd1f5a828e13a604f39c003766cb89415252045e0d2",
+        "size": 1571066
+      },
+      "projection": {
+        "mode": 1,
+        "projected_power": 2,
+        "status": "METADATA_VALIDATED",
+        "input_sha256": "df29f90635e1fc8d8cb5a74d803386ba85b732b3982fd2517128edbf7d22bfaf",
+        "output_sha256": "993271ad3e15ba46d4ec8fd1f5a828e13a604f39c003766cb89415252045e0d2",
+        "library_sha256": "abc8b95f98694f0654c934a02a5e8c244cb0c4991c808400a1f6a256fa285ce8",
+        "macro_sha256": "36c9d98bb514448e9fda2493d70eec6deed52e0a40937b72a3e2f2ad677952c6"
+      },
+      "receipt_path": "/eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/PreapprovalV6_20261115_v4/ppMC/ppRef_MC_inclusive_Response_RecoGen_truthGuard5/pilot/job00000.run.json"
+    }
+  ],
+  "jet_bins": [
+    5,
+    10,
+    20,
+    30,
+    40,
+    80,
+    120,
+    160,
+    200,
+    300,
+    500,
+    5020
+  ],
+  "reported_bins": [
+    [
+      10,
+      20
+    ],
+    [
+      20,
+      30
+    ],
+    [
+      30,
+      40
+    ],
+    [
+      40,
+      80
+    ],
+    [
+      80,
+      120
+    ],
+    [
+      120,
+      160
+    ]
+  ],
+  "status": "OUTPUT_VALIDATED_PILOT_PRODUCTS"
+}

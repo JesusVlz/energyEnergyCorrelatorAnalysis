@@ -1,0 +1,86 @@
+
+Processing validation/preapproval/plotResponseInputs.C("/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/validation/preapproval/evidence_v6_20261115/OO_response_projections_shard0/split_A_n2.root","validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2",30.0,50.0)...
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetResponse.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetResponse.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetResponseConditional.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetResponseConditional.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen5-10.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen5-10.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco10-20.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco10-20.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen10-20.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen10-20.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco20-30.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco20-30.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen20-30.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen20-30.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco30-40.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco30-40.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen30-40.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen30-40.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco40-80.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco40-80.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen40-80.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen40-80.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco80-120.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco80-120.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen80-120.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen80-120.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/eecResponse.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/eecResponse.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/eecResponseNativeCoordinate.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/eecResponseNativeCoordinate.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/eecTruth.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/eecTruth.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/eecMeasured.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/eecMeasured.png has been created
+Info in <TCanvas::Print>: pdf file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/storedCovariance.pdf has been created
+Info in <TCanvas::Print>: png file validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/storedCovariance.png has been created
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetResponse
+MATRIX_FLOW nativeJetResponse sumw=0 (flow retained, excluded from conditional normalization)
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetResponseConditional
+MATRIX_FLOW nativeJetResponseConditional sumw=0 (flow retained, excluded from conditional normalization)
+EMPTY_MATCHED_SLICE 5-10
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen5-10
+SPECTRUM_FLOW nativeJetSlice_fixedGen5-10 sumw=0
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco10-20
+SPECTRUM_FLOW nativeJetSlice_fixedReco10-20 sumw=0
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen10-20
+SPECTRUM_FLOW nativeJetSlice_fixedGen10-20 sumw=0
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco20-30
+SPECTRUM_FLOW nativeJetSlice_fixedReco20-30 sumw=0
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen20-30
+SPECTRUM_FLOW nativeJetSlice_fixedGen20-30 sumw=0
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco30-40
+SPECTRUM_FLOW nativeJetSlice_fixedReco30-40 sumw=0
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen30-40
+SPECTRUM_FLOW nativeJetSlice_fixedGen30-40 sumw=0
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco40-80
+SPECTRUM_FLOW nativeJetSlice_fixedReco40-80 sumw=0
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen40-80
+SPECTRUM_FLOW nativeJetSlice_fixedGen40-80 sumw=0
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedReco80-120
+SPECTRUM_FLOW nativeJetSlice_fixedReco80-120 sumw=0
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/nativeJetSlice_fixedGen80-120
+SPECTRUM_FLOW nativeJetSlice_fixedGen80-120 sumw=0
+EMPTY_MATCHED_SLICE 120-160
+EMPTY_MATCHED_SLICE 120-160
+EMPTY_MATCHED_SLICE 160-200
+EMPTY_MATCHED_SLICE 160-200
+EMPTY_MATCHED_SLICE 200-300
+EMPTY_MATCHED_SLICE 200-300
+EMPTY_MATCHED_SLICE 300-500
+EMPTY_MATCHED_SLICE 300-500
+EMPTY_MATCHED_SLICE 500-5020
+EMPTY_MATCHED_SLICE 500-5020
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/eecResponse
+MATRIX_FLOW eecResponse sumw=0 (flow retained, excluded from conditional normalization)
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/eecResponseNativeCoordinate
+MATRIX_FLOW eecResponseNativeCoordinate sumw=0 (flow retained, excluded from conditional normalization)
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/eecTruth
+SPECTRUM_FLOW eecTruth sumw=0
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/eecMeasured
+SPECTRUM_FLOW eecMeasured sumw=0
+RUN3_RESPONSE_PLOT_SAVED validation/preapproval/evidence_v6_20261115/response_full_shard0_v2/figures/OO_30_50_n2/storedCovariance
+MATRIX_FLOW storedCovariance sumw=0 (flow retained, excluded from conditional normalization)
+RUN3_RESPONSE_PLOTTING_PASS family=unfoldingInputs plots=18; no unfolding, iteration choice, or independent closure performed

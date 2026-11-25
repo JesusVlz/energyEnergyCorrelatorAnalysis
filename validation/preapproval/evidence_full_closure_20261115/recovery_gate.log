@@ -1,0 +1,2 @@
+*** Node=RECOVERY_DRAIN Type=PRE ExitCode=75 Completion=1794785568 Cmd='/usr/bin/python3 /afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/full_dag_v5/fullClosureRecoveryGate.py /afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/full_dag_v5'
+DEFER: previous DAG has not written terminal metrics

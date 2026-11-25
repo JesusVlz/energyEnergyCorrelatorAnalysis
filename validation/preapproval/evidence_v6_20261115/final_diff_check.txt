@@ -1,0 +1,2 @@
+Full working tree exit code: 2
+mixingFileList/ppRef2024_pool_pilot.txt:6: new blank line at EOF.

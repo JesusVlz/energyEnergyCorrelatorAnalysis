@@ -1,0 +1,14 @@
+*** Node=CHECK Type=POST ExitCode=1 Completion=1794785110 Cmd='/usr/bin/python3 /afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/post_diagnostic_v1/diagnostic.py /afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/full_dag_v4/verify_node.py OO_MC_integrated_Response_RecoGen_truthGuard5 0 0'
+{"host": "bigbird28.cern.ch", "python": "3.9.25 (main, Oct 14 2026, 00:00:00) \n[GCC 11.5.0 20240719 (Red Hat 11.5.0-14)]", "executable": "/usr/bin/python3", "argv": ["/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/post_diagnostic_v1/diagnostic.py", "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/full_dag_v4/verify_node.py", "OO_MC_integrated_Response_RecoGen_truthGuard5", "0", "0"], "cwd": "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/post_diagnostic_v1", "eos_exists": false}
+Traceback (most recent call last):
+  File "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/post_diagnostic_v1/diagnostic.py", line 5, in <module>
+    runpy.run_path(sys.argv[0],run_name='__main__')
+  File "/usr/lib64/python3.9/runpy.py", line 288, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/usr/lib64/python3.9/runpy.py", line 97, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/usr/lib64/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/afs/cern.ch/user/j/jvelazqu/condor/production/FullClosure_20261115_v1/full_dag_v4/verify_node.py", line 13, in <module>
+    assert v6_receipt(ROOT,manifest,config,'production',int(sys.argv[2])) is not None
+AssertionError

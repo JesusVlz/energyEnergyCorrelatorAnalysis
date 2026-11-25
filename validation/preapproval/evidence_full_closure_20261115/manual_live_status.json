@@ -1,0 +1,444 @@
+{
+  "updated_utc": "2026-11-16T06:42:48.913230+00:00",
+  "host": "lxplus992.cern.ch",
+  "mirror_pid": 2125338,
+  "preview_gallery": "/eos/home-j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/figures/FullClosure_20261115_v1/manual_preview.html",
+  "manual_status": {
+    "status": "FINISHED",
+    "utc": "2026-11-16T03:00:44.558716+00:00",
+    "host": "lxplus992.cern.ch",
+    "runtime": "/tmp/jvelazqu/FullClosure_manual_20261116_v1/analysis",
+    "archive_sha256": {
+      "analysis_payload.tar.gz": "45e8a294e5b5d0ef2f5578b5ecd73de14dfa9f2b0a05540d15e108bf6cf4bec9",
+      "workflow.tar.gz": "ef8d7a4e872ccecafa2af45374b4aae1014e60fa659667e29bcbd52ab52d9856"
+    },
+    "merge_backend": "hadd -n 20; no skipped inputs",
+    "operational_overlay": {
+      "path": "condor/merge_root.py",
+      "original_sha256": "72951e8febf9ce7fcba4c2da1ee7c63948fae136f4c91d31bba8db8fc39e3018",
+      "manual_sha256": "a6b9746338179779e4d27bf9c966a12e840d9a18552bd45b250ac4f0b66e3fa3",
+      "preparation": "Single-input metadata filter then actual CLI hadd"
+    },
+    "configs": [
+      "OO_MC_integrated_Response_RecoGen_truthGuard5",
+      "OO_MC_split_Response_RecoGen_truthGuard5"
+    ],
+    "cancelled_jobs": [
+      "9724961.0",
+      "9724964.0"
+    ],
+    "previous_operational_overlays": [
+      {
+        "path": "condor/merge_root.py",
+        "original_sha256": "72951e8febf9ce7fcba4c2da1ee7c63948fae136f4c91d31bba8db8fc39e3018",
+        "manual_sha256": "5c494d0aef47bd5b2f56cf1a64eaecd0729e737ef119ef9e22e95e27e74088ae"
+      }
+    ],
+    "supervisor_pid": 2043175,
+    "workers": {
+      "OO_MC_integrated_Response_RecoGen_truthGuard5": {
+        "pid": 2043176,
+        "log": "/tmp/jvelazqu/FullClosure_manual_20261116_v1/OO_MC_integrated_Response_RecoGen_truthGuard5.resume1.log",
+        "returncode": 2,
+        "finished_utc": "2026-11-16T03:52:51.078396+00:00"
+      },
+      "OO_MC_split_Response_RecoGen_truthGuard5": {
+        "pid": 2043177,
+        "log": "/tmp/jvelazqu/FullClosure_manual_20261116_v1/OO_MC_split_Response_RecoGen_truthGuard5.resume1.log",
+        "returncode": 2,
+        "finished_utc": "2026-11-16T04:53:02.002251+00:00"
+      }
+    }
+  },
+  "pp_manual_status": {
+    "config": "ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID",
+    "status": "FINISHED",
+    "pid": 2015698,
+    "host": "lxplus992.cern.ch",
+    "deadline_utc": "2026-11-16T15:07:12.833650+00:00",
+    "receipts": 500,
+    "expected": 500,
+    "updated_utc": "2026-11-16T06:39:44.955908+00:00",
+    "worker_pid": 2110295,
+    "returncode": 0
+  },
+  "review_status": {
+    "status": "FINISHED",
+    "pid": 2027914,
+    "configs": {
+      "OO_MC_integrated_Response_RecoGen_truthGuard5": {
+        "status": "PUBLISHED",
+        "returncode": 0
+      },
+      "OO_MC_split_Response_RecoGen_truthGuard5": {
+        "status": "PUBLISHED",
+        "returncode": 0
+      },
+      "ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID": {
+        "status": "PUBLISHED",
+        "returncode": 0
+      }
+    },
+    "updated_utc": "2026-11-16T06:41:58.454960+00:00"
+  },
+  "configurations": {
+    "OO_MC_integrated_Response_RecoGen_truthGuard5": {
+      "closure_status": {
+        "status": "FULL_SAMPLE_SCAN_BLOCKED",
+        "channels": [
+          {
+            "channel": "OO_integrated_n1",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_integrated_n2",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          }
+        ],
+        "jet_pt_status": [
+          {
+            "split": "1",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "OO_integrated_n1"
+          },
+          {
+            "split": "2",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "OO_integrated_n1"
+          }
+        ]
+      },
+      "closure_receipt": {
+        "status": "FULL_SAMPLE_SCAN_BLOCKED",
+        "channels": [
+          {
+            "channel": "OO_integrated_n1",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_integrated_n2",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          }
+        ],
+        "jet_pt_status": [
+          {
+            "split": "1",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "OO_integrated_n1"
+          },
+          {
+            "split": "2",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "OO_integrated_n1"
+          }
+        ],
+        "artifact": {
+          "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_integrated_Response_RecoGen_truthGuard5/closure_results.tar.gz",
+          "sha256": "742f1537ba18f66c12829eb47f2f8d46e421594e2ff63a6a17b8f971eac9b29b",
+          "size_bytes": 211336878
+        }
+      },
+      "scan_channels": [
+        {
+          "channel": "OO_integrated_n1",
+          "status": "BLOCKED",
+          "reason": "Held-out measured bins lack training support"
+        },
+        {
+          "channel": "OO_integrated_n2",
+          "status": "BLOCKED",
+          "reason": "Held-out measured bins lack training support"
+        }
+      ],
+      "projected_files_present": [
+        "A_n1.root",
+        "A_n2.root",
+        "B_n1.root",
+        "B_n2.root"
+      ]
+    },
+    "OO_MC_split_Response_RecoGen_truthGuard5": {
+      "closure_status": {
+        "status": "FULL_SAMPLE_SCAN_BLOCKED",
+        "channels": [
+          {
+            "channel": "OO_0_30_n1",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_30_50_n1",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_50_90_n1",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_0_30_n2",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_30_50_n2",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_50_90_n2",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          }
+        ],
+        "jet_pt_status": [
+          {
+            "split": "1",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "OO_0_30_n1"
+          },
+          {
+            "split": "2",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "OO_0_30_n1"
+          },
+          {
+            "split": "1",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "OO_30_50_n1"
+          },
+          {
+            "split": "2",
+            "status": "BLOCKED",
+            "reason": "Held-out truth bin 10 lacks positive training efficiency",
+            "channel": "OO_30_50_n1"
+          },
+          {
+            "split": "1",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "OO_50_90_n1"
+          },
+          {
+            "split": "2",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "OO_50_90_n1"
+          }
+        ]
+      },
+      "closure_receipt": {
+        "status": "FULL_SAMPLE_SCAN_BLOCKED",
+        "channels": [
+          {
+            "channel": "OO_0_30_n1",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_30_50_n1",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_50_90_n1",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_0_30_n2",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_30_50_n2",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          },
+          {
+            "channel": "OO_50_90_n2",
+            "status": "BLOCKED",
+            "reason": "Held-out measured bins lack training support"
+          }
+        ],
+        "jet_pt_status": [
+          {
+            "split": "1",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "OO_0_30_n1"
+          },
+          {
+            "split": "2",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "OO_0_30_n1"
+          },
+          {
+            "split": "1",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "OO_30_50_n1"
+          },
+          {
+            "split": "2",
+            "status": "BLOCKED",
+            "reason": "Held-out truth bin 10 lacks positive training efficiency",
+            "channel": "OO_30_50_n1"
+          },
+          {
+            "split": "1",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "OO_50_90_n1"
+          },
+          {
+            "split": "2",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "OO_50_90_n1"
+          }
+        ],
+        "artifact": {
+          "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/OO_MC_split_Response_RecoGen_truthGuard5/closure_results.tar.gz",
+          "sha256": "434b1714c7c84690f56cffb84e7716d125b23e854424390e7047d583043476da",
+          "size_bytes": 260758912
+        }
+      },
+      "scan_channels": [
+        {
+          "channel": "OO_0_30_n1",
+          "status": "BLOCKED",
+          "reason": "Held-out measured bins lack training support"
+        },
+        {
+          "channel": "OO_0_30_n2",
+          "status": "BLOCKED",
+          "reason": "Held-out measured bins lack training support"
+        },
+        {
+          "channel": "OO_30_50_n1",
+          "status": "BLOCKED",
+          "reason": "Held-out measured bins lack training support"
+        },
+        {
+          "channel": "OO_30_50_n2",
+          "status": "BLOCKED",
+          "reason": "Held-out measured bins lack training support"
+        },
+        {
+          "channel": "OO_50_90_n1",
+          "status": "BLOCKED",
+          "reason": "Held-out measured bins lack training support"
+        },
+        {
+          "channel": "OO_50_90_n2",
+          "status": "BLOCKED",
+          "reason": "Held-out measured bins lack training support"
+        }
+      ],
+      "projected_files_present": [
+        "A_n1.root",
+        "A_n2.root",
+        "B_n1.root",
+        "B_n2.root"
+      ]
+    },
+    "ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID": {
+      "closure_status": {
+        "status": "FULL_SAMPLE_SCAN_COMPLETED",
+        "channels": [
+          {
+            "channel": "pp_inclusive_n1",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": ""
+          },
+          {
+            "channel": "pp_inclusive_n2",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": ""
+          }
+        ],
+        "jet_pt_status": [
+          {
+            "split": "1",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "pp_inclusive_n1"
+          },
+          {
+            "split": "2",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "pp_inclusive_n1"
+          }
+        ]
+      },
+      "closure_receipt": {
+        "status": "FULL_SAMPLE_SCAN_COMPLETED",
+        "channels": [
+          {
+            "channel": "pp_inclusive_n1",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": ""
+          },
+          {
+            "channel": "pp_inclusive_n2",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": ""
+          }
+        ],
+        "jet_pt_status": [
+          {
+            "split": "1",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "pp_inclusive_n1"
+          },
+          {
+            "split": "2",
+            "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+            "reason": "20 iterations; fixed-exposure refold",
+            "channel": "pp_inclusive_n1"
+          }
+        ],
+        "artifact": {
+          "url": "root://eoscms.cern.ch//eos/cms/store/group/phys_heavyions/condor_out/jvelazqu/FullClosure_20261115_v1/closure_full/ppRef_MC_inclusive_Response_RecoGen_truthGuard5_noJetID/closure_results.tar.gz",
+          "sha256": "e1444ad34b96874302c658fac23e3656ea326caeb65122bd6c12360760e02341",
+          "size_bytes": 734914223
+        }
+      },
+      "scan_channels": [
+        {
+          "channel": "pp_inclusive_n1",
+          "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+          "reason": ""
+        },
+        {
+          "channel": "pp_inclusive_n2",
+          "status": "SCAN_EXECUTED_DIAGNOSTIC_ONLY",
+          "reason": ""
+        }
+      ],
+      "projected_files_present": [
+        "A_n1.root",
+        "A_n2.root",
+        "B_n1.root",
+        "B_n2.root"
+      ]
+    }
+  },
+  "mirror_status": "FINAL_SNAPSHOT"
+}

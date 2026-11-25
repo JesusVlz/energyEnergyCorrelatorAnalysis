@@ -64,12 +64,14 @@ void Draw(TH3D* source,const std::vector<int>& stages,int low,int high,const std
   upper.Draw(); upper.cd();
   std::vector<std::unique_ptr<TH1D>> histograms;
   std::vector<std::unique_ptr<TGraph>> ratioGraphs;
-  const int colors[]={kBlue,kRed,kBlack,kGreen+2};
+  const int colors[]={kBlue+1,kRed+1,kBlack,kGreen+2,kMagenta+2,kOrange+7,kCyan+2};
+  const int markers[]={kFullCircle,kFullSquare,kFullTriangleUp,kFullDiamond,kFullCross,kFullStar,kOpenCircle};
+  const double markerSizes[]={0.95,0.90,1.05,1.20,1.10,1.20,0.95};
   double maximum=0,smallest=std::numeric_limits<double>::max();
   for(size_t j=0;j<stages.size();++j) {
     auto h=Project(source,stages[j],low,high,"stage_"+std::to_string(stages[j]));
-    h->SetLineColor(colors[j]); h->SetMarkerColor(colors[j]);
-    h->SetLineWidth(2); h->SetLineStyle(1); h->SetMarkerStyle(kOpenCircle); h->SetMarkerSize(.95);
+    h->SetLineColor(colors[j % 7]); h->SetMarkerColor(colors[j % 7]);
+    h->SetLineWidth(2); h->SetLineStyle(1); h->SetMarkerStyle(markers[j % 7]); h->SetMarkerSize(markerSizes[j % 7]);
     for(int b=1;b<=h->GetNbinsX();++b) {
       if(h->GetBinCenter(b)>450) continue;
       const double y=h->GetBinContent(b);
@@ -106,8 +108,8 @@ void Draw(TH3D* source,const std::vector<int>& stages,int low,int high,const std
     double ratioLow=.80,ratioHigh=1.12;
     for(size_t j=1;j<histograms.size();++j) {
       auto ratio=std::make_unique<TGraph>(); ratio->SetName(("ratio_stage_"+std::to_string(stages[j])).c_str());
-      ratio->SetMarkerColor(colors[j]); ratio->SetLineColor(colors[j]);
-      ratio->SetMarkerStyle(kOpenCircle); ratio->SetMarkerSize(.95); ratio->SetLineStyle(1); ratio->SetLineWidth(2);
+      ratio->SetMarkerColor(colors[j % 7]); ratio->SetLineColor(colors[j % 7]);
+      ratio->SetMarkerStyle(markers[j % 7]); ratio->SetMarkerSize(markerSizes[j % 7]); ratio->SetLineStyle(1); ratio->SetLineWidth(2);
       for(int b=1;b<=histograms[0]->GetNbinsX();++b) {
         const double denominator=histograms[0]->GetBinContent(b);
         if(denominator<=0) continue; // Unsupported bins are omitted, never drawn as zero efficiency.

@@ -1,0 +1,106 @@
+16-Nov-2026 02:47:09 CET  Initiating request to open file root://cmsxrootd-site.fnal.gov//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root
+%MSG-f XrdAdaptor:  file_open 16-Nov-2026 02:47:13 CET pre-events
+Opened a file at URL root://cmsstor716.fnal.gov:24378//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root?org.dcache.uuid=10d0bb71-7156-41cb-ac37-e7fa36e8d54e&org.dcache.xrootd.client=jvelazqu.1872305@lxplus992.cern.ch&xrd.logintoken=org.dcache.door=2620:6a:0:8420:f0:0:205:69:1095&xrdcl.requuid=08fb8cf5-9683-4a22-a569-cb12451bfd9f
+%MSG
+16-Nov-2026 02:47:14 CET  Successfully opened file root://cmsxrootd-site.fnal.gov//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root
+Begin processing the 1st record. Run 1, Event 8246006, LumiSection 8247 on stream 0 at 16-Nov-2026 02:47:34.260 CET
+#--------------------------------------------------------------------------
+#                         FastJet release 3.4.1
+#                 M. Cacciari, G.P. Salam and G. Soyez                  
+#     A software package for jet finding and analysis at colliders      
+#                           http://fastjet.fr                           
+#	                                                                      
+# Please cite EPJC72(2012)1896 [arXiv:1111.6097] if you use this package
+# for scientific work and optionally PLB641(2006)57 [hep-ph/0512210].   
+#                                                                       
+# FastJet is provided without warranty under the GNU GPL v2 or higher.  
+# It uses T. Chan's closest pair algorithm, S. Fortune's Voronoi code
+# and 3rd party plugin jet algorithms. See COPYING file for details.
+#--------------------------------------------------------------------------
+Begin processing the 101st record. Run 1, Event 8246095, LumiSection 8247 on stream 0 at 16-Nov-2026 02:47:58.759 CET
+Begin processing the 201st record. Run 1, Event 8246202, LumiSection 8247 on stream 0 at 16-Nov-2026 02:48:17.798 CET
+Begin processing the 301st record. Run 1, Event 8246304, LumiSection 8247 on stream 0 at 16-Nov-2026 02:48:34.222 CET
+Begin processing the 401st record. Run 1, Event 8246411, LumiSection 8247 on stream 0 at 16-Nov-2026 02:48:52.441 CET
+16-Nov-2026 02:49:07 CET  Closed file root://cmsxrootd-site.fnal.gov//store/mc/HINOOSpring25Reco/QCD-dijet_Pthat-15_TuneCP5_OO_5p36TeV_pythia8/AODSIM/150X_mcRun3_2025_forOO_realistic_v7-v2/2520000/3127ceb9-213c-443e-8068-712c71455f9a.root
+
+TrigReport ---------- Event  Summary ------------
+TrigReport Events total = 500 passed = 500 failed = 0
+
+TrigReport ---------- Path   Summary ------------
+TrigReport  Trig Bit#   Executed     Passed     Failed      Error Name
+
+
+TrigReport -------End-Path   Summary ------------
+TrigReport  Trig Bit#   Executed     Passed     Failed      Error Name
+
+
+TrigReport ---------- Module Summary ------------
+TrigReport    Visited   Executed     Passed     Failed      Error Name
+TrigReport        500        500        500          0          0 TriggerResults
+TrigReport        500        500        500          0          0 centralityBin
+TrigReport        500        500        500          0          0 hiEvtPlane
+TrigReport        500        500        500          0          0 hiEvtPlaneFlat
+TrigReport        500        500        500          0          0 lostTrackChi2
+TrigReport       1500        500        500          0          0 lostTracks
+TrigReport        500        500        500          0          0 offlineSlimmedPrimaryVertices
+TrigReport       1000        500        500          0          0 packedGenParticles
+TrigReport        500        500        500          0          0 packedGenParticlesSignal
+TrigReport        500        500        500          0          0 packedPFCandidateTrackChi2
+TrigReport       1500        500        500          0          0 packedPFCandidates
+TrigReport        500        500        500          0          0 prepareAOD
+TrigReport       1500        500        500          0          0 primaryVertexAssociation
+TrigReport       1000        500        500          0          0 prunedGenParticles
+TrigReport       1000        500        500          0          0 prunedGenParticlesWithStatusOne
+TrigReport          0          0          0          0          0 selectedHadronsAndPartons
+TrigReport        500        500        500          0          0 slimmedCaloJets
+TrigReport        500        500        500          0          0 slimmedSecondaryVertices
+
+
+TimeReport ---------- Event  Summary ---[sec]----
+TimeReport       event loop CPU/event = 0.172327
+TimeReport      event loop Real/event = 0.191441
+TimeReport     sum Streams Real/event = 0.000122
+TimeReport efficiency CPU/Real/thread = 0.900155
+
+TimeReport ---------- Path   Summary ---[Real sec]----
+TimeReport  per event     per exec  Name
+TimeReport   0.000000     0.000000  prepareAOD
+
+TimeReport  per event     per exec  Name
+
+TimeReport -------End-Path   Summary ---[Real sec]----
+TimeReport  per event     per exec  Name
+
+TimeReport  per event     per exec  Name
+
+TimeReport ---------- Modules in Path: prepareAOD ---[Real sec]----
+TimeReport  per event    per visit  Name
+
+TimeReport  per event    per visit  Name
+
+TimeReport ---------- Module Summary ---[Real sec]----
+TimeReport  per event     per exec    per visit  Name
+TimeReport   0.000001     0.000001     0.000001  TriggerResults
+TimeReport   0.000009     0.000009     0.000009  centralityBin
+TimeReport   0.000097     0.000097     0.000097  hiEvtPlane
+TimeReport   0.000024     0.000024     0.000024  hiEvtPlaneFlat
+TimeReport   0.000011     0.000011     0.000011  lostTrackChi2
+TimeReport   0.000254     0.000254     0.000254  lostTracks
+TimeReport   0.000010     0.000010     0.000010  offlineSlimmedPrimaryVertices
+TimeReport   0.000987     0.000987     0.000987  packedGenParticles
+TimeReport   0.000040     0.000040     0.000040  packedGenParticlesSignal
+TimeReport   0.000066     0.000066     0.000066  packedPFCandidateTrackChi2
+TimeReport   0.002437     0.002437     0.002437  packedPFCandidates
+TimeReport   0.000003     0.000003     0.000003  prepareAOD
+TimeReport   0.000705     0.000705     0.000705  primaryVertexAssociation
+TimeReport   0.008755     0.008755     0.008755  prunedGenParticles
+TimeReport   0.017873     0.017873     0.017873  prunedGenParticlesWithStatusOne
+TimeReport   0.000000     0.000000     0.000000  selectedHadronsAndPartons
+TimeReport   0.000013     0.000013     0.000013  slimmedCaloJets
+TimeReport   0.000006     0.000006     0.000006  slimmedSecondaryVertices
+
+TimeReport  per event     per exec    per visit  Name
+
+T---Report end!
+
+
