@@ -11,8 +11,8 @@ FilledHistograms 63
 JetType 1
 JetAxis 1
 JetEtaCut 1.6
-MinJetPtCut 40
-MaxJetPtCut 200
+MinJetPtCut 10
+MaxJetPtCut 5020
 CutBadPhi 0
 CutWithEtaCM 0
 MinMaxTrackPtFraction 0.01
@@ -50,14 +50,14 @@ MultiplicityMode 0
 
 JetRadius 0.4
 WeightExponent 1 2
-MinPairTrackPt 2
+MinPairTrackPt 0.5
 SmearDeltaR 0
 SmearEnergyWeight 0
-JetPtBinEdgesEEC 40 80 120 160 200
+JetPtBinEdgesEEC 5 10 20 30 40 80 120 160 200 300 500 5020
 TrackPtBinEdgesEEC 0.5 1 1.5 2 2.5 3 3.5 4 300
 
 SkipCovarianceMatrix 0
-MinJetPtUnfoldingReco 40
+MinJetPtUnfoldingReco 10
 MinJetPtUnfoldingTruth 5
 
 CentralityBinEdges 0 30 50 90
@@ -81,5 +81,5 @@ MultiplicityMixingBins -0.5 1
 HFEnergyShift 0
 DebugLevel 1
 
-FirstUnfoldedJetPtBin 0
-LastUnfoldedJetPtBin 3
+FirstUnfoldedJetPtBin 4
+LastUnfoldedJetPtBin 6

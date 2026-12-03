@@ -9,6 +9,7 @@
 //===========================================================
 // ROOT includes
 #include <TMath.h>
+#include <cmath>
 
 // Own includes
 #include "HighForestReader.h"
@@ -1567,7 +1568,7 @@ Int_t HighForestReader::GetMatchingIndex(Int_t iJet) const{
   Int_t matchedIndex = -1;
   for(Int_t iMatched = 0; iMatched < fnMatchedJets; iMatched++){
     if(TMath::Abs(fJetRefEtaArray[iJet] - fMatchedJetEtaArray[iMatched]) < 0.015){
-      if(TMath::Abs(fJetRefPhiArray[iJet] - fMatchedJetPhiArray[iMatched]) < 0.015){
+      if(std::abs(std::remainder(static_cast<double>(fJetRefPhiArray[iJet]) - static_cast<double>(fMatchedJetPhiArray[iMatched]), 2.0 * TMath::Pi())) < 0.015){
         if(TMath::Abs(fJetRefPtArray[iJet] - fMatchedJetPtArray[iMatched]) < 0.03*fMatchedJetPtArray[iMatched]){
           matchedIndex = iMatched;
           break;

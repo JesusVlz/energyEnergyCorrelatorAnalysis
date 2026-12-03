@@ -4,6 +4,7 @@
 #include <TMath.h>
 
 // C++ includes
+#include <cmath>
 #include <stdexcept>
 #include <string>
 
@@ -970,7 +971,7 @@ Int_t UnfoldingForestReader::GetMatchingGenIndex(Int_t iJet) const{
   // If our generator level pT is found from this array, it is matched to the given reconstructed jet
   for(Int_t iGenJet = 0; iGenJet < fnGenJets; iGenJet++){
     if(TMath::Abs(fJetRefEtaArray[iJet] - fGenJetEtaArray[iGenJet]) < 0.015){
-      if(TMath::Abs(fJetRefPhiArray[iJet] - fGenJetPhiArray[iGenJet]) < 0.015){
+      if(std::abs(std::remainder(static_cast<double>(fJetRefPhiArray[iJet]) - static_cast<double>(fGenJetPhiArray[iGenJet]), 2.0 * TMath::Pi())) < 0.015){
         if(TMath::Abs(fJetRefPtArray[iJet] - fGenJetPtArray[iGenJet]) < 0.03*fGenJetPtArray[iGenJet]){
           return iGenJet;
         }
@@ -1062,7 +1063,7 @@ Bool_t UnfoldingForestReader::HasMatchingRecoJet(Int_t iJet) const{
   Double_t jetPt = GetGeneratorJetPt(iJet);
   for(Int_t iRef = 0; iRef < fnJets; iRef++){
     if(TMath::Abs(fGenJetEtaArray[iJet] - fJetRefEtaArray[iRef]) < 0.015){
-      if(TMath::Abs(fGenJetPhiArray[iJet] - fJetRefPhiArray[iRef]) < 0.015){
+      if(std::abs(std::remainder(static_cast<double>(fGenJetPhiArray[iJet]) - static_cast<double>(fJetRefPhiArray[iRef]), 2.0 * TMath::Pi())) < 0.015){
         if(TMath::Abs(jetPt - fJetRefPtArray[iRef]) < 0.03*jetPt) {
           return true;
         }
@@ -1083,7 +1084,7 @@ Int_t UnfoldingForestReader::GetMatchingRecoIndex(Int_t iJet) const{
   Double_t jetPt = GetGeneratorJetPt(iJet);
   for(Int_t iRef = 0; iRef < fnJets; iRef++){
     if(TMath::Abs(fGenJetEtaArray[iJet] - fJetRefEtaArray[iRef]) < 0.015){
-      if(TMath::Abs(fGenJetPhiArray[iJet] - fJetRefPhiArray[iRef]) < 0.015){
+      if(std::abs(std::remainder(static_cast<double>(fGenJetPhiArray[iJet]) - static_cast<double>(fJetRefPhiArray[iRef]), 2.0 * TMath::Pi())) < 0.015){
         if(TMath::Abs(jetPt - fJetRefPtArray[iRef]) < 0.03*jetPt) {
           return iRef;
         }

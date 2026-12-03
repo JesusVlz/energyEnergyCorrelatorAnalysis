@@ -26,11 +26,12 @@ JetVetoPtConvention stored
 JetVetoInputMinPt 15
 Run3TrackSelection Nominal
 TrackEtaCut 2.4
-MinTrackPtCut 2
+MinTrackPtCut 0.5
 MaxTrackPtCut 500
 MaxTrackPtRelativeError 0.1
 VertexMaxDistance 3
 SubeventCut 2
+UnfoldingResponseSubeventCut 0
 TrackEfficiencyVariation 0
 JetPtWeight 2
 Run3JetPtWeightLogPoly 0.0010177196 0.0071482671 -0.0993976143 0.4803337605 -0.2895266169
@@ -65,7 +66,7 @@ HFEnergyShift 0
 DebugLevel 0
 MaxEventsPerFile 0
 ChannelRadiusCode 4
-MinPairTrackPt 2
-FirstUnfoldedJetPtBin 1
+MinPairTrackPt 0.5
+FirstUnfoldedJetPtBin 4
 LastUnfoldedJetPtBin 6
 DoublePrecisionCovariance 1

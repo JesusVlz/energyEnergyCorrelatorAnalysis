@@ -903,10 +903,13 @@ void EECHistogramManager::SubtractBackgroundFromUnfolded(int iMethod, const int 
   if(iMethod < 0) iMethod = 0;
   if(iMethod > 2) iMethod = 2;
 
+  const TNamed* bgOrderTag = fInputFile ? dynamic_cast<const TNamed*>(fInputFile->Get("BackgroundSubtractionOrder")) : nullptr;
+  const bool alreadyPreSubtracted = bgOrderTag && TString(bgOrderTag->GetTitle()) == "PRE_UNFOLDING_MIXED_CONE";
+
   double scalingFactor;
   EECBackgroundScale* scaleProvider = new EECBackgroundScale(true, iSystematic, fCard->GetWeightExponent()); // Always use gen level correction for unfolded histograms
   EECSignalToBackgroundUnfoldingScale* signalToBackgroundScaleProvider = new EECSignalToBackgroundUnfoldingScale(fCard);
-  if(!run3ScaleFile.IsNull()) signalToBackgroundScaleProvider->LoadRun3Factors(run3ScaleFile.Data());
+  if(!alreadyPreSubtracted && !run3ScaleFile.IsNull()) signalToBackgroundScaleProvider->LoadRun3Factors(run3ScaleFile.Data());
   bool isPbPb = fSystemAndEnergy.Contains("PbPb");
   
   // Bin borders that are searched from the background scaler
@@ -942,6 +945,15 @@ void EECHistogramManager::SubtractBackgroundFromUnfolded(int iMethod, const int 
           unfoldedHistogram = GetHistogramEnergyEnergyCorrelatorProcessed(iEnergyEnergyCorrelatorType, iCentrality, iJetPt, iTrackPt, kEnergyEnergyCorrelatorUnfolded);
           if(!unfoldedHistogram)throw std::runtime_error("Missing unfolded histogram for requested family/channel");
           fhEnergyEnergyCorrelatorProcessed[iEnergyEnergyCorrelatorType][iCentrality][iJetPt][iTrackPt][kEnergyEnergyCorrelatorUnfoldedSignal] = (TH1D*) unfoldedHistogram->Clone(Form("%s%s_C%dT%dJ%d",fEnergyEnergyCorrelatorHistogramNames[iEnergyEnergyCorrelatorType], fEnergyEnergyCorrelatorProcessedSaveString[kEnergyEnergyCorrelatorUnfoldedSignal], iCentrality, iTrackPt, iJetPt));
+
+          if(alreadyPreSubtracted){
+            // Background was already subtracted before unfolding (with variance propagated into unfolded covariance).
+            // Store an explicit zeroed post-unfolding background histogram so downstream consumers do not double-subtract.
+            TH1D* zeroBg = (TH1D*) unfoldedHistogram->Clone(Form("%s%s_C%dT%dJ%d",fEnergyEnergyCorrelatorHistogramNames[iEnergyEnergyCorrelatorType], fEnergyEnergyCorrelatorProcessedSaveString[kEnergyEnergyCorrelatorBackgroundAfterUnfolding], iCentrality, iTrackPt, iJetPt));
+            zeroBg->Reset("ICES");
+            fhEnergyEnergyCorrelatorProcessed[iEnergyEnergyCorrelatorType][iCentrality][iJetPt][iTrackPt][kEnergyEnergyCorrelatorBackgroundAfterUnfolding] = zeroBg;
+            continue;
+          }
           
           // Next, find the scaling factor for background from integrals of the unfolded, and the non-unfolded distributions
           rawHistogram = GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelatorType, iCentrality, iJetPt, iTrackPt, EECHistograms::kSameJetPair, EECHistograms::knSubeventCombinations);
@@ -965,10 +977,9 @@ void EECHistogramManager::SubtractBackgroundFromUnfolded(int iMethod, const int 
             fhEnergyEnergyCorrelatorProcessed[iEnergyEnergyCorrelatorType][iCentrality][iJetPt][iTrackPt][kEnergyEnergyCorrelatorBackgroundAfterUnfolding]->Add(signalFakeHistogram2);
             fhEnergyEnergyCorrelatorProcessed[iEnergyEnergyCorrelatorType][iCentrality][iJetPt][iTrackPt][kEnergyEnergyCorrelatorBackgroundAfterUnfolding]->Scale(0.5);
 
-            // For Run-3 (OO / ppRef), freeze to the tested legacyC1 estimator (C1C1, matching closure).
-            // For Run-2 PbPb/pp, retain the two-cone average 0.5*(C1C1 + C2C2).
-            const bool isRun3System = fSystemAndEnergy.Contains("OO") || fSystemAndEnergy.Contains("ppRef");
-            if(isRun3System){
+            // Average C1C1 and C2C2 whenever SecondMixedConePair is present (matching SubtractBackground
+            // and buildLowPtWeightedDataUnfoldingCache.py); fall back to C1C1 only if C2C2 is absent.
+            if(sameConeFakeFakeHistogram2 == NULL){
               fhEnergyEnergyCorrelatorProcessed[iEnergyEnergyCorrelatorType][iCentrality][iJetPt][iTrackPt][kEnergyEnergyCorrelatorBackgroundAfterUnfolding]->Add(sameConeFakeFakeHistogram1);
             } else {
               trueFakeBackground = (TH1D*) sameConeFakeFakeHistogram1->Clone(Form("trueFakeBackground_%d%d%d%d", iEnergyEnergyCorrelatorType, iCentrality, iJetPt, iTrackPt));

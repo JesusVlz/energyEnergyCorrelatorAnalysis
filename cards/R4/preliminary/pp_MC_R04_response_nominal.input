@@ -37,6 +37,7 @@ MaxTrackPtCut 500
 MaxTrackPtRelativeError 0.1
 VertexMaxDistance 3
 SubeventCut 0
+UnfoldingResponseSubeventCut 0
 
 TrackEfficiencyVariation 0.0
 JetPtWeight 0
@@ -49,7 +50,7 @@ MultiplicityMode 0
 
 JetRadius 0.4
 WeightExponent 1 2
-MinPairTrackPt 2
+MinPairTrackPt 0.5
 SmearDeltaR 0
 SmearEnergyWeight 0
 JetPtBinEdgesEEC 5 10 20 30 40 80 120 160 200 300 500 5020
@@ -75,3 +76,5 @@ HFEnergyMixingBins 0 1
 MultiplicityMixingBins -0.5 1
 HFEnergyShift 0
 DebugLevel 1
+FirstUnfoldedJetPtBin 4
+LastUnfoldedJetPtBin 6
