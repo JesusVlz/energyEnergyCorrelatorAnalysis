@@ -6,6 +6,7 @@
 
 // Own includes
 #include "EECCard.h"
+#include "Run3BackgroundFactors.h"
 
 /*
  * EECSignalToBackgroundUnfoldingScale class
@@ -29,7 +30,13 @@ public:
   // Getter for the background scale
   double GetEECSignalToBackgroundUnfoldingScale(const std::pair<double,double> centralityBinBorders, const std::pair<double,double> jetPtBinBorders, const double trackPtLowBorder, const bool isPbPbData, int iSystematic = 0) const;
   
+  void LoadRun3Factors(const std::string& path){ fRun3Factors.Load(path,fRun3System,fPower); }
+  const char* GetRun3Status() const {return fRun3Factors.Status();}
 private:
+  bool fIsRun3=false;
+  std::string fRun3System;
+  int fPower=1;
+  Run3BackgroundFactors fRun3Factors;
   
   // Binning information for the scaling tables
   const double fCentralityBinBorderLow[kNCentralityBins] = {0, 10, 30, 50};

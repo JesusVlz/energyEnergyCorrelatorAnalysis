@@ -80,6 +80,10 @@ SystematicUncertaintyOrganizer::SystematicUncertaintyOrganizer()
   fIsRelevant[1][kMonteCarloStatistics] = true;
   fIsRelevant[1][kMonteCarloNonClosure] = false;
   fIsRelevant[1][kAll] = true;
+
+  for(int iUncertainty = 0; iUncertainty < knUncertaintySources; iUncertainty++){
+    fSourceStatus[iUncertainty] = kStatusNotEvaluated;
+  }
 }
 
 /*
@@ -106,6 +110,9 @@ SystematicUncertaintyOrganizer::SystematicUncertaintyOrganizer(const SystematicU
       } // Track pT loop
     } // Jet pT loop
   } // Centrality loop
+  for(int iUncertainty = 0; iUncertainty < knUncertaintySources; iUncertainty++){
+    fSourceStatus[iUncertainty] = in.fSourceStatus[iUncertainty];
+  }
 }
 
 // Read the input file containing the uncertainty histograms
@@ -258,4 +265,45 @@ bool SystematicUncertaintyOrganizer::GetSystematicUncertaintyRelevancyForPbPb(co
 // Getter for information if a systematic uncertainty is relevant for a system (pp or PbPb)
 bool SystematicUncertaintyOrganizer::GetSystematicUncertaintyRelevancy(const int iUncertainty, const bool isPbPb) const{
   return fIsRelevant[isPbPb][iUncertainty];
+}
+
+void SystematicUncertaintyOrganizer::SetSourceStatus(const int iUncertainty, const enumUncertaintyStatus status){
+  if(iUncertainty >= 0 && iUncertainty < knUncertaintySources){
+    fSourceStatus[iUncertainty] = status;
+  }
+}
+
+SystematicUncertaintyOrganizer::enumUncertaintyStatus SystematicUncertaintyOrganizer::GetSourceStatus(const int iUncertainty) const{
+  if(iUncertainty < 0 || iUncertainty >= knUncertaintySources) return kStatusNotEvaluated;
+  return fSourceStatus[iUncertainty];
+}
+
+TString SystematicUncertaintyOrganizer::GetSourceStatusString(const int iUncertainty) const{
+  switch(GetSourceStatus(iUncertainty)){
+    case kStatusDeferredByOwner: return "DEFERRED_BY_OWNER / PENDING_CALIBRATION_INPUT";
+    case kStatusReadyImplemented: return "READY_IMPLEMENTED";
+    case kStatusValidatedMC: return "VALIDATED_MC";
+    case kStatusEvaluatedData: return "EVALUATED_DATA";
+    case kStatusNotEvaluated:
+    default: return "NOT_EVALUATED";
+  }
+}
+
+void SystematicUncertaintyOrganizer::ConfigureRun3PreliminaryStatus(){
+  fSourceStatus[kJetEnergyResolution] = kStatusDeferredByOwner;
+  fSourceStatus[kTrackSelection] = kStatusDeferredByOwner;
+  fSourceStatus[kJetEnergyScale] = kStatusNotEvaluated;
+  fSourceStatus[kUnfoldingTruth] = kStatusReadyImplemented;
+  fSourceStatus[kUnfoldingIterations] = kStatusReadyImplemented;
+  fSourceStatus[kSingleTrackEfficiency] = kStatusNotEvaluated;
+  fSourceStatus[kTrackPairEfficiency] = kStatusNotEvaluated;
+  fSourceStatus[kBackgroundSubtraction] = kStatusReadyImplemented;
+  fSourceStatus[kSignalToBackgroundRatio] = kStatusNotEvaluated;
+  fSourceStatus[kCentralityShift] = kStatusNotEvaluated;
+  fSourceStatus[kMonteCarloStatistics] = kStatusReadyImplemented;
+  fSourceStatus[kMonteCarloNonClosure] = kStatusReadyImplemented;
+  fIsRelevant[0][kJetEnergyResolution] = false;
+  fIsRelevant[1][kJetEnergyResolution] = false;
+  fIsRelevant[0][kTrackSelection] = false;
+  fIsRelevant[1][kTrackSelection] = false;
 }

@@ -148,9 +148,26 @@ EECUnfoldConfiguration::EECUnfoldConfiguration(EECCard* card, const int iSplit, 
     throw std::invalid_argument("iWeightExponent in EECUnfoldConfiguration is out of allowed range!");
   }
 
+  if((collisionSystem.Contains("OO") || collisionSystem.Contains("ppRef")) &&
+     (iSystematic==kJetPtResolutionUncertaintyDown || iSystematic==kJetPtResolutionUncertaintyUp))
+    throw std::invalid_argument("DEFERRED_BY_OWNER: Run-3 JER variations are disabled, including explicit responses");
+  if(iSystematic<0 || iSystematic>=kNParameterSets) throw std::invalid_argument("Invalid unfolding systematic index");
   if(!responseFile.IsNull()){
     if(iterations <= 0) throw std::invalid_argument("Explicit response requires a positive independently validated iteration count");
     ValidateResponse(*card, responseFile, fWeightExponent);
+    if(collisionSystem.Contains("OO") || collisionSystem.Contains("ppRef")){
+      std::unique_ptr<TFile> response(TFile::Open(responseFile,"READ"));
+      auto* uncertainty=dynamic_cast<TVectorT<float>*>(response->Get("JCard/JetUncertainty"));
+      if(iSystematic==kJetEnergyScaleUncertaintyDown || iSystematic==kJetEnergyScaleUncertaintyUp){
+        const int expected=iSystematic==kJetEnergyScaleUncertaintyDown?1:2;
+        if(!uncertainty || (*uncertainty)[1]!=expected)throw std::invalid_argument("NOT_EVALUATED_MISSING_INPUT: JES requires the corresponding Run-3 varied MC response, not a nominal response");
+        const auto* dataUncertainty=card->GetCardEntry(EECCard::kJetUncertaintyMode);
+        if(!dataUncertainty || (*dataUncertainty)[1]!=0)throw std::invalid_argument("Response-based JES requires nominal fixed data");
+      }
+      if(iSystematic==kJetPtPriorUncertainty && !response->Get("Run3PriorPrescription"))
+        throw std::invalid_argument("NOT_EVALUATED_MISSING_INPUT: documented consistent Run-3 prior response prescription required");
+    }
+
     fResponseMatrixFileName = responseFile;
     fExplicitIterations = iterations;
     return;

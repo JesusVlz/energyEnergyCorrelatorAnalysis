@@ -209,6 +209,11 @@ int EECCard::GetJetType() const{
   return (*fCardEntries[kJetType])[1];
 }
 
+int EECCard::GetSkipCovarianceMatrix() const{
+  if(!fCardEntries[kSkipCovarianceMatrix]) return 1;
+  return static_cast<int>((*fCardEntries[kSkipCovarianceMatrix])[1]);
+}
+
 // Getter for the minimum jet pT cut
 double EECCard::GetJetPtCut() const{
   return (*fCardEntries[kMinPtCut])[1];

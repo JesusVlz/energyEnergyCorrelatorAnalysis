@@ -143,6 +143,8 @@ bool MixingLookupTable::WriteToFile(const std::string& outputPath, const MixingL
     out << std::setprecision(17);
     out << "# META ZVertexCut=" << config.vzCut << "\n";
     out << "# META TriggerSelection=" << config.triggerSelection << "\n";
+    out << "# META DonorTriggerSelection=" << config.donorTriggerSelection << "\n";
+    out << "# META DonorPolicy=" << config.donorPolicy << "\n";
     out << "# META ApplyJetVeto=" << (config.applyJetVeto ? 1 : 0) << "\n";
     out << "# META JetVetoMapFile=" << config.jetVetoMapFile << "\n";
     out << "# META JetVetoMapHistogram=" << config.jetVetoMapHistogram << "\n";
@@ -232,6 +234,15 @@ bool MixingLookupTable::TryLoadFromFile(const std::string& inputPath,
       }
       if (!NearlyEqual(std::stod(meta.at("ZVertexCut")), expected.vzCut)) {
         rejectReason = "ZVertexCut mismatch";
+        return false;
+      }
+      if (meta.find("DonorPolicy") == meta.end() || meta.at("DonorPolicy") != expected.donorPolicy) {
+        rejectReason = "DonorPolicy mismatch / stale lookup table";
+        return false;
+      }
+      if (meta.find("DonorTriggerSelection") == meta.end() ||
+          std::stoi(meta.at("DonorTriggerSelection")) != expected.donorTriggerSelection) {
+        rejectReason = "DonorTriggerSelection mismatch";
         return false;
       }
       if ((expected.dataType == 9 || expected.ooClosurePilot) &&
@@ -452,6 +463,12 @@ void MixingLookupTable::BuildIndex(Int_t matchMode,
 
   fActiveRecordIndices.clear();
   fEligibleActiveCount = 0;
+  fDuplicatePhysicalSkipped = 0;
+  fTotalMatchRequests = 0;
+  fMatchedSuccess = 0;
+  fMatchedWithWidening = 0;
+  fMatchedFailed = 0;
+  fMaxWideningObserved = 0;
   fUnbinnedHiBinBuckets.clear();
   fUnbinnedSortedActivityBuckets.clear();
   fBinnedBuckets.clear();
@@ -465,10 +482,18 @@ void MixingLookupTable::BuildIndex(Int_t matchMode,
   fMinActBin = std::numeric_limits<Int_t>::max();
   fMaxActBin = std::numeric_limits<Int_t>::min();
 
+  std::set<std::tuple<UInt_t, UInt_t, ULong64_t>> seenPhysicalIds;
   for (const auto& rec : fRecords) {
     if (!activeFiles.empty() && activeFiles.count(rec.fileIndex) == 0) continue;
     fActiveRecordIndices.push_back(rec.globalIndex);
     if (!rec.IsEligible(fDataType, fMegaSkimMode)) continue;
+    if (rec.hasPhysicalId) {
+      const auto physKey = std::make_tuple(rec.run, rec.lumi, rec.eventNumber);
+      if (!seenPhysicalIds.insert(physKey).second) {
+        ++fDuplicatePhysicalSkipped;
+        continue;
+      }
+    }
 
     ++fEligibleActiveCount;
     fMinVz = std::min(fMinVz, rec.vz);
@@ -549,10 +574,19 @@ void MixingLookupTable::FindMatchedDonors(std::vector<Int_t>& matchedGlobalIndic
                                           TRandom3* rng,
                                           Bool_t hasSignalPhysicalId,
                                           UInt_t signalRun,
-                                          UInt_t signalLumi) const {
+                                          UInt_t signalLumi,
+                                          Int_t maxWideningStep,
+                                          Bool_t* matchFailedOut) const {
   matchedGlobalIndices.clear();
+  if (matchFailedOut) *matchFailedOut = false;
   if (nEventsToMatch <= 0) return;
+  ++fTotalMatchRequests;
   if (static_cast<Int_t>(fEligibleActiveCount) < nEventsToMatch) {
+    ++fMatchedFailed;
+    if (matchFailedOut) {
+      *matchFailedOut = true;
+      return;
+    }
     throw std::runtime_error("MixingLookupTable: fewer eligible donor events than required matches");
   }
 
@@ -575,10 +609,13 @@ void MixingLookupTable::FindMatchedDonors(std::vector<Int_t>& matchedGlobalIndic
 
     const Int_t maxVzDist = std::max(std::abs(fMaxVzBin - vzBin), std::abs(vzBin - fMinVzBin));
     const Int_t maxActDist = std::max(std::abs(fMaxActBin - actBin), std::abs(actBin - fMinActBin));
-    const Int_t maxStep = std::max(maxVzDist, maxActDist);
+    Int_t maxStep = std::max(maxVzDist, maxActDist);
+    if (maxWideningStep >= 0) maxStep = std::min(maxStep, maxWideningStep);
 
     std::vector<Int_t> stepCandidates;
+    Int_t lastStepUsed = 0;
     for (Int_t step = 0; step <= maxStep && static_cast<Int_t>(matchedGlobalIndices.size()) < nEventsToMatch; ++step) {
+      lastStepUsed = step;
       if (step > 0 && debugLevel > 0) {
         std::cout << "Could not find matching mixed events for event " << signalLoopIndex
                   << " at bin step " << (step - 1) << "; widening bin tolerance to " << step << std::endl;
@@ -599,8 +636,17 @@ void MixingLookupTable::FindMatchedDonors(std::vector<Int_t>& matchedGlobalIndic
     }
 
     if (static_cast<Int_t>(matchedGlobalIndices.size()) < nEventsToMatch) {
+      ++fMatchedFailed;
+      if (matchFailedOut) {
+        *matchFailedOut = true;
+        matchedGlobalIndices.clear();
+        return;
+      }
       throw std::runtime_error("MixingLookupTable: fewer than required non-self eligible donor events in binned pool");
     }
+    ++fMatchedSuccess;
+    if (lastStepUsed > 0) ++fMatchedWithWidening;
+    if (lastStepUsed > fMaxWideningObserved) fMaxWideningObserved = lastStepUsed;
     return;
   }
 
@@ -619,7 +665,10 @@ void MixingLookupTable::FindMatchedDonors(std::vector<Int_t>& matchedGlobalIndic
   const Double_t maxActSpan = std::max(std::abs(fMaxActivity - targetActivity), std::abs(targetActivity - fMinActivity));
 
   std::vector<Int_t> stepCandidates;
+  Int_t lastStepUsed = 0;
   for (Int_t step = 0; static_cast<Int_t>(matchedGlobalIndices.size()) < nEventsToMatch; ++step) {
+    if (maxWideningStep >= 0 && step > maxWideningStep) break;
+    lastStepUsed = step;
     if (step > 0 && debugLevel > 0) {
       std::cout << "Could not find matching mixed events for event " << signalLoopIndex
                 << "; increasing unbinned tolerance to step " << step << std::endl;
@@ -693,6 +742,15 @@ void MixingLookupTable::FindMatchedDonors(std::vector<Int_t>& matchedGlobalIndic
   }
 
   if (static_cast<Int_t>(matchedGlobalIndices.size()) < nEventsToMatch) {
+    ++fMatchedFailed;
+    if (matchFailedOut) {
+      *matchFailedOut = true;
+      matchedGlobalIndices.clear();
+      return;
+    }
     throw std::runtime_error("MixingLookupTable: fewer than required non-self eligible donor events in pool");
   }
+  ++fMatchedSuccess;
+  if (lastStepUsed > 0) ++fMatchedWithWidening;
+  if (lastStepUsed > fMaxWideningObserved) fMaxWideningObserved = lastStepUsed;
 }

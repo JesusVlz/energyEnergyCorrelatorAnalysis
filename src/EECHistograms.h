@@ -78,6 +78,7 @@ public:
   THnSparseF* fhParticleMultiplicityInJetUncorrected;           // Uncorrected multiplicity of particles within the studied jet cones
   THnSparseF* fhParticleMultiplicityInReflectedConeUncorrected; // Uncorrected multiplicity of particles within the reflected jet cones
   THnSparseF* fhMaxPtParticleInJet;                // Histogram for maximum pT particle found in the jet
+  THnSparseD* fhRun3PairCorrectionUsage = nullptr; // Nominal EEC weights, same axes plus lookup-kind
   THnSparseF* fhEnergyEnergyCorrelator;                  // Histogram for energy-energy correlator. Axes: [dR][jetPt][trackPt][centrality]
   THnSparseF* fhEnergyEnergyCorrelatorEfficiencyVariationPlus;  // Histogram for energy-energy correlator with track efficiency correction increased by systematic variation amount. Axes: [dR][jetPt][trackPt][centrality]
   THnSparseF* fhEnergyEnergyCorrelatorEfficiencyVariationMinus; // Histogram for energy-energy correlator with track efficiency correction decreased by systematic variation amount. Axes: [dR][jetPt][trackPt][centrality]

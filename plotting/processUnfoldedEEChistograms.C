@@ -23,7 +23,7 @@
  *                           4: Higher scaling estimate for signal-to-background ratio after unfolding
  *   const int iEnergyEnergyCorrelator = Energy-energy correlator index for the unfolded correlator. Indices are explained in EECHistogramManager.h
  */
-void processUnfoldedEEChistograms(TString fileName, TString outputFileName, const int iBackgroundMethod, const int iSystematic, const int iEnergyEnergyCorrelator = EECHistogramManager::kEnergyEnergyCorrelator){
+void processUnfoldedEEChistograms(TString fileName, TString outputFileName, const int iBackgroundMethod, const int iSystematic, const int iEnergyEnergyCorrelator = EECHistogramManager::kEnergyEnergyCorrelator, TString run3ScaleFile = ""){
 
   // Print the file name to console
   cout << "Processing unfolded histograms from " << fileName.Data() << endl;
@@ -73,7 +73,7 @@ void processUnfoldedEEChistograms(TString fileName, TString outputFileName, cons
   histograms->SetJetPtBinRangeEEC(card->GetFirstUnfoldedJetPtBin(), card->GetLastUnfoldedJetPtBin());
   
   // Subtract the background from the unfolded energy-energy correlator histograms
-  histograms->SubtractBackgroundFromUnfolded(iBackgroundMethod, iSystematic);
+  histograms->SubtractBackgroundFromUnfolded(iBackgroundMethod, iSystematic, run3ScaleFile);
   
   // Save the processed histograms to the file
   histograms->WriteProcessedAfterUnfolding(outputFileName,fileWriteMode);

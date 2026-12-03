@@ -11,6 +11,7 @@
 #include <TH1.h>
 #include <TH2.h>
 #include <THnBase.h>
+#include <TMatrixD.h>
 #include <TString.h>
 #include <TLegend.h>
 #include <TStyle.h>
@@ -370,7 +371,12 @@ public:
   
   // Post-processing the energy-energy correlator histograms
   void SubtractBackground(int iMethod, const int iSystematic);             // Subtract the background from the energy-energy correlator histograms
-  void SubtractBackgroundFromUnfolded(int iMethod, const int iSystematic); // Subtract the background from unfolded energy-energy correlator histograms
+  void SubtractBackgroundFromUnfolded(int iMethod, const int iSystematic, const TString run3ScaleFile = ""); // Subtract the background from unfolded energy-energy correlator histograms
+  static void PropagateCovarianceSubtractionAndNormalization(const TH1D* unfoldedSpectrum, const TMatrixD* unfoldedCov,
+                                                             const TH1D* backgroundSpectrum, const TMatrixD* backgroundCov,
+                                                             TH1D* normalizedOut, TMatrixD* normalizedCovOut,
+                                                             double normMinDeltaR, double normMaxDeltaR,
+                                                             const TMatrixD* unfoldedBackgroundCrossCov = nullptr);
   
 private:
   

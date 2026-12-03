@@ -18,6 +18,8 @@ struct MixingLookupConfig {
   Bool_t megaSkimMode = false;
   Double_t vzCut = 15.0;
   Int_t triggerSelection = 0;
+  Int_t donorTriggerSelection = 0;
+  std::string donorPolicy = "v2_oo_mb_pp_zb";
   Bool_t applyJetVeto = false;
   std::string jetVetoMapFile;
   std::string jetVetoMapHistogram;
@@ -62,7 +64,8 @@ struct MixingDonorRecord {
 
   Bool_t IsEligible(Int_t dataType, Bool_t megaSkimMode) const {
     if (megaSkimMode) return true;
-    const Bool_t mbOk = (dataType != 9 /* ForestReader::kOO */) || passMBTrigger;
+    const Bool_t mbOk = (dataType != 9 /* ForestReader::kOO */ &&
+                         dataType != 11 /* ForestReader::kPpRef5p36TeV */) || passMBTrigger;
     return passEventCuts && mbOk;
   }
 };
@@ -123,12 +126,20 @@ public:
                          TRandom3* rng,
                          Bool_t hasSignalPhysicalId = false,
                          UInt_t signalRun = 0,
-                         UInt_t signalLumi = 0) const;
+                         UInt_t signalLumi = 0,
+                         Int_t maxWideningStep = -1,
+                         Bool_t* matchFailedOut = nullptr) const;
 
   const std::vector<MixingDonorRecord>& GetRecords() const { return fRecords; }
   const MixingDonorRecord& GetRecord(Int_t globalIndex) const { return fRecords.at(globalIndex); }
   const std::vector<Int_t>& GetActiveRecordIndices() const { return fActiveRecordIndices; }
   std::size_t GetEligibleActiveCount() const { return fEligibleActiveCount; }
+  std::size_t GetDuplicatePhysicalSkipped() const { return fDuplicatePhysicalSkipped; }
+  std::size_t GetTotalMatchRequests() const { return fTotalMatchRequests; }
+  std::size_t GetMatchedSuccess() const { return fMatchedSuccess; }
+  std::size_t GetMatchedWithWidening() const { return fMatchedWithWidening; }
+  std::size_t GetMatchedFailed() const { return fMatchedFailed; }
+  Int_t GetMaxWideningObserved() const { return fMaxWideningObserved; }
   std::size_t GetTotalRecordCount() const { return fRecords.size(); }
 
   static Int_t ComputeMixingBin(Double_t value, const std::vector<Double_t>& borders);
@@ -154,6 +165,12 @@ private:
 
   std::vector<Int_t> fActiveRecordIndices;
   std::size_t fEligibleActiveCount = 0;
+  std::size_t fDuplicatePhysicalSkipped = 0;
+  mutable std::size_t fTotalMatchRequests = 0;
+  mutable std::size_t fMatchedSuccess = 0;
+  mutable std::size_t fMatchedWithWidening = 0;
+  mutable std::size_t fMatchedFailed = 0;
+  mutable Int_t fMaxWideningObserved = 0;
   Double_t fMinVz = 0.0;
   Double_t fMaxVz = 0.0;
   Double_t fMinActivity = 0.0;

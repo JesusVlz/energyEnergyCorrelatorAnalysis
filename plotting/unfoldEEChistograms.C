@@ -1,3 +1,6 @@
+#include "CoherentResponseReplica.h"
+#include <TNamed.h>
+#include <TParameter.h>
 #include "EECHistogramManager.h" R__LOAD_LIBRARY(plotting/DrawingClasses.so)
 #include "EECCard.h"
 #include "EECUnfoldConfiguration.h"
@@ -8,7 +11,9 @@
  */
 void removeOutOfRange(TH1D* histogramInNeedOfTrimming){
    histogramInNeedOfTrimming->SetBinContent(0, 0);
+   histogramInNeedOfTrimming->SetBinError(0, 0);
    histogramInNeedOfTrimming->SetBinContent(histogramInNeedOfTrimming->GetNbinsX()+1, 0);
+   histogramInNeedOfTrimming->SetBinError(histogramInNeedOfTrimming->GetNbinsX()+1, 0);
 }
 
 /*
@@ -22,12 +27,16 @@ void removeOutOfRange(TH2D* histogramInNeedOfTrimming)
    for(int iX = 0; iX <= NX + 1; iX++)
    {
       histogramInNeedOfTrimming->SetBinContent(iX, 0, 0);
+      histogramInNeedOfTrimming->SetBinError(iX, 0, 0);
       histogramInNeedOfTrimming->SetBinContent(iX, NY+1, 0);
+      histogramInNeedOfTrimming->SetBinError(iX, NY+1, 0);
    }
    for(int iY = 0; iY <= NY + 1; iY++)
    {
       histogramInNeedOfTrimming->SetBinContent(0, iY, 0);
+      histogramInNeedOfTrimming->SetBinError(0, iY, 0);
       histogramInNeedOfTrimming->SetBinContent(NX+1, iY, 0);
+      histogramInNeedOfTrimming->SetBinError(NX+1, iY, 0);
    }
 }
 
@@ -93,7 +102,7 @@ void randomizeWithinUncertainties(TH2D* randomizedHistogram){
  *                               >0: Use manually defined exponent. Currently 1 and 2 are implemented.
  */
 // responseFile/iterations: explicit independently validated Run-3 inputs; no integrated-specific mode.
-void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int iSplit = 0, const int iSystematic = 0, const int iEnergyEnergyCorrelator = EECHistogramManager::kEnergyEnergyCorrelator, int iWeightExponent = 0, TString responseFile = "", const int iterations = 0){
+void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int iSplit = 0, const int iSystematic = 0, const int iEnergyEnergyCorrelator = EECHistogramManager::kEnergyEnergyCorrelator, int iWeightExponent = 0, TString responseFile = "", const int iterations = 0, const unsigned int replicaSeed = 12345, const int centralityIndex = -1, const double trackPtThreshold = -1){
 
   // **********************************
   //       Open the input files
@@ -102,11 +111,11 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
   // First, open the data iput file and obtain the EECCard from the file
   TFile* dataInputFile = TFile::Open(dataFileName);
 
-  if(dataInputFile == NULL) {
+  if(dataInputFile == NULL || dataInputFile->IsZombie()) {
     cout << "Error! The file " << dataFileName.Data() << " does not exist!" << endl;
     cout << "Maybe you forgot the data/ folder path?" << endl;
     cout << "Will not execute the code" << endl;
-    return;
+    throw std::runtime_error("unfoldEEChistograms: input/response compatibility failure; see diagnostics");
   }
 
   EECCard* dataCard = new EECCard(dataInputFile);
@@ -134,7 +143,7 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
     cout << "Error! The file " << unfoldConfigurationProvider->GetResponseFileName().Data() << " does not exist!" << endl;
     cout << "Maybe you forgot the data/ folder path?" << endl;
     cout << "Will not execute the code" << endl;
-    return;
+    throw std::runtime_error("unfoldEEChistograms: input/response compatibility failure; see diagnostics");
   }
 
   // Get the EECCard also from the response matrix file
@@ -153,7 +162,7 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
      std::abs(dataCard->GetJetRadius()-responseCard->GetJetRadius()) > 1e-5){
     cout << "You are trying to unfold pp with PbPb unfolding histograms or vice versa!" << endl;
     cout << "Please ensure that the data and unfolding histograms are comparible!" << endl;
-    return;
+    throw std::runtime_error("unfoldEEChistograms: input/response compatibility failure; see diagnostics");
   }
 
   // Only check compatible centrality bins for PbPb
@@ -161,47 +170,47 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
     const double centralityTolerance = isOOData ? 1e-4 : 6.;
     if(responseCard->GetNCentralityBins() != dataCard->GetNCentralityBins()) {
       cout << "Error! Centrality bins do not match between the two files! Cannot execute the code!" << endl;
-      return;
+      throw std::runtime_error("unfoldEEChistograms: input/response compatibility failure; see diagnostics");
     }
     for(int iCentrality = 0; iCentrality < responseCard->GetNCentralityBins(); iCentrality++){
       if(TMath::Abs(responseCard->GetLowBinBorderCentrality(iCentrality) - dataCard->GetLowBinBorderCentrality(iCentrality)) > centralityTolerance){
         cout << "Error! Centrality bins do not match between the two files! Cannot execute the code!" << endl;
-        return;
+        throw std::runtime_error("unfoldEEChistograms: input/response compatibility failure; see diagnostics");
       }
       if(TMath::Abs(responseCard->GetHighBinBorderCentrality(iCentrality) - dataCard->GetHighBinBorderCentrality(iCentrality)) > centralityTolerance){
         cout << "Error! Centrality bins do not match between the two files! Cannot execute the code!" << endl;
-        return;
+        throw std::runtime_error("unfoldEEChistograms: input/response compatibility failure; see diagnostics");
       }
     }
   }  // Checking compatible centrality bins
 
   if(responseCard->GetNTrackPtBinsEEC() != dataCard->GetNTrackPtBinsEEC()){
     cout << "Error! Track pT bins do not match between the two files! Cannot execute the code!" << endl;
-    return;
+    throw std::runtime_error("unfoldEEChistograms: input/response compatibility failure; see diagnostics");
   }
   for(int iTrackPt = 0; iTrackPt < responseCard->GetNTrackPtBinsEEC(); iTrackPt++){
     if(TMath::Abs(responseCard->GetLowBinBorderTrackPtEEC(iTrackPt) - dataCard->GetLowBinBorderTrackPtEEC(iTrackPt)) > 0.01){
       cout << "Error! Track pT bins do not match between the two files! Cannot execute the code!" << endl;
-      return;
+      throw std::runtime_error("unfoldEEChistograms: input/response compatibility failure; see diagnostics");
     }
     if(TMath::Abs(responseCard->GetHighBinBorderTrackPtEEC(iTrackPt) - dataCard->GetHighBinBorderTrackPtEEC(iTrackPt)) > 0.01){
       cout << "Error! Track pT bins do not match between the two files! Cannot execute the code!" << endl;
-      return;
+      throw std::runtime_error("unfoldEEChistograms: input/response compatibility failure; see diagnostics");
     }
   }  // Checking the compatibility of track pT bins
 
   if(responseCard->GetNJetPtBinsEEC() != dataCard->GetNJetPtBinsEEC()){
     cout << "Error! Measured jet pT bins do not match between the two files! Cannot execute the code!" << endl;
-    return;
+    throw std::runtime_error("unfoldEEChistograms: input/response compatibility failure; see diagnostics");
   }
   for(int iJetPt = 0; iJetPt < responseCard->GetNJetPtBinsEEC(); iJetPt++){
     if(TMath::Abs(responseCard->GetLowBinBorderJetPtEEC(iJetPt) - dataCard->GetLowBinBorderJetPtEEC(iJetPt)) > 0.01){
       cout << "Error! Measured jet pT bins do not match between the two files! Cannot execute the code!" << endl;
-      return;
+      throw std::runtime_error("unfoldEEChistograms: input/response compatibility failure; see diagnostics");
     }
     if(TMath::Abs(responseCard->GetHighBinBorderJetPtEEC(iJetPt) - dataCard->GetHighBinBorderJetPtEEC(iJetPt)) > 0.01){
       cout << "Error! Measured jet pT bins do not match between the two files! Cannot execute the code!" << endl;
-      return;
+      throw std::runtime_error("unfoldEEChistograms: input/response compatibility failure; see diagnostics");
     }
   }  // Checking the compatibility of reconstructed jet pT bins
 
@@ -217,17 +226,33 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
   // Bin range to be studied
   int firstStudiedCentralityBin = 0;
   int lastStudiedCentralityBin = nCentralityBins-1;
+  if(centralityIndex>=0){
+    if(centralityIndex>=nCentralityBins) throw std::out_of_range("Invalid unfolding centrality channel");
+    firstStudiedCentralityBin=lastStudiedCentralityBin=centralityIndex;
+  }
   
   int firstStudiedTrackPtBinEEC = 1;
-  int lastStudiedTrackPtBinEEC = 5;
+  int lastStudiedTrackPtBinEEC = std::min(5,nTrackPtBins-1);
+  const double selectedThreshold=trackPtThreshold>=0?trackPtThreshold:((isOOData || collisionSystem.Contains("ppRef"))?2.:-1.);
+  if(selectedThreshold>=0){
+    int selected=-1;
+    for(int t=0;t<nTrackPtBins;++t)if(std::abs(dataCard->GetLowBinBorderTrackPtEEC(t)-selectedThreshold)<1e-5)selected=t;
+    if(selected<0)throw std::invalid_argument("Track threshold absent from native unfolding bins");
+    firstStudiedTrackPtBinEEC=lastStudiedTrackPtBinEEC=selected;
+  }
+  if(replicaSeed==0) throw std::invalid_argument("Response replica seed must be reproducible and nonzero");
+  TRandom3 replicaRandom(replicaSeed);
 
   // Use explicit card bins, native Run-3 fallback, or legacy study intervals.
-  const std::vector<std::pair<double,double>> unfoldedJetPtBins =
-    EECUnfoldConfiguration::SelectUnfoldedJetPtBins(*dataCard);
+  std::vector<std::pair<double,double>> unfoldedJetPtBins = EECUnfoldConfiguration::SelectUnfoldedJetPtBins(*dataCard);
+  if((isOOData || collisionSystem.Contains("ppRef")) && !dataCard->GetCardEntry(EECCard::kFirstUnfoldedJetPtBin)){
+    unfoldedJetPtBins={{40,80},{80,120},{120,160}};
+    for(const auto& bin:unfoldedJetPtBins)if(dataCard->FindBinIndexJetPtEEC(bin)<0)throw std::invalid_argument("Reporting interval absent from native response/data support");
+  }
 
   const int nUnfoldedJetPtBins = unfoldedJetPtBins.size();
 
-  bool includeCovariance = false;
+  bool includeCovariance = (!genJetsInData) && (dataCard->GetSkipCovarianceMatrix() == 0);
 
   bool saveFigures = false;
   TString saveComment = "_matrixInversion";
@@ -289,21 +314,32 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
 
       // If we are estimating systematic uncertainty due to limited statistics in MC randomize response matrix, fakes, and misses within their uncertainties
       if(iSystematic == 10){
-        cout << "Going to randomize" << endl;
-        randomizeWithinUncertainties(hUnfoldingMeasured[iCentrality][iTrackPt]);
-        randomizeWithinUncertainties(hUnfoldingTruth[iCentrality][iTrackPt]);
-        randomizeWithinUncertainties(hUnfoldingResponse[iCentrality][iTrackPt]);
-        cout << "Done!" << endl;
+        if((isOOData || collisionSystem.Contains("ppRef"))){
+          auto* weights=dynamic_cast<TVectorT<float>*>(responseInputFile->Get("JCard/JetPtWeight"));
+          if(!weights || (*weights)[1]!=0)throw std::runtime_error("NOT_EVALUATED_MISSING_INPUT: response toys require verified identical matched/total fill weights; JetPtWeight 0");
+        }
+        EECResponseStatistics::Randomize(*hUnfoldingMeasured[iCentrality][iTrackPt],*hUnfoldingTruth[iCentrality][iTrackPt],*hUnfoldingResponse[iCentrality][iTrackPt],replicaRandom);
       }
 
       // Create the response object with trimmed histograms
       rooResponse[iCentrality][iTrackPt] = new RooUnfoldResponse(hUnfoldingMeasured[iCentrality][iTrackPt], hUnfoldingTruth[iCentrality][iTrackPt], hUnfoldingResponse[iCentrality][iTrackPt]);
 
-      // Read the covariance matrix from the data file
+      // Read the covariance matrix from the data file and allocate truth-space output covariance
       if(includeCovariance) {
         hUnfoldingCovariance[iCentrality][iTrackPt] = dataHistograms->GetHistogramJetPtUnfoldingCovariance(EECHistogramManager::kCovarianceMatrixMeasured, iCentrality, iTrackPt);
-        hCovarianceAfterUnfolding[iCentrality][iTrackPt] = (TH2D*) hUnfoldingCovariance[iCentrality][iTrackPt]->Clone(Form("covarianceAfterUnfolding%d%d", iCentrality, iTrackPt));
-        hCovarianceAfterUnfolding[iCentrality][iTrackPt]->Reset();
+        if(!hUnfoldingCovariance[iCentrality][iTrackPt]){
+          throw std::runtime_error(Form("unfoldEEChistograms: missing measured covariance for C%d T%d with SkipCovarianceMatrix 0", iCentrality, iTrackPt));
+        }
+        const TAxis* truthAxis = hUnfoldingTruth[iCentrality][iTrackPt]->GetXaxis();
+        const int nTruthBins = truthAxis->GetNbins();
+        std::vector<double> truthEdges(nTruthBins + 1);
+        for(int b = 1; b <= nTruthBins; ++b) truthEdges[b - 1] = truthAxis->GetBinLowEdge(b);
+        truthEdges[nTruthBins] = truthAxis->GetBinUpEdge(nTruthBins);
+        hCovarianceAfterUnfolding[iCentrality][iTrackPt] = new TH2D(
+          Form("covarianceAfterUnfolding%d%d", iCentrality, iTrackPt),
+          Form("covarianceAfterUnfolding%d%d", iCentrality, iTrackPt),
+          nTruthBins, truthEdges.data(), nTruthBins, truthEdges.data());
+        hCovarianceAfterUnfolding[iCentrality][iTrackPt]->SetDirectory(nullptr);
       }
 
       for(int iJetPt = 0; iJetPt < nJetPtBins; iJetPt++){
@@ -325,9 +361,13 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
       energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->Reset();
       for(int iJetPt = 0; iJetPt < nJetPtBins; iJetPt++){
         jetPtLowerBound = dataCard->GetLowBinBorderJetPtEEC(iJetPt);
+        const auto* guard=dynamic_cast<TVectorT<float>*>(responseInputFile->Get("JCard/MinJetPtUnfoldingReco"));
+        const bool belowRecoGuard=guard && jetPtLowerBound<(*guard)[1]-1e-5;
         for(int iBin = 1; iBin <= nDeltaRBinsData; iBin++){
           energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->SetBinContent(iBin + nDeltaRBinsData*iJetPt, energyEnergyCorrelatorsFromData[iCentrality][iJetPt][iTrackPt]->GetBinContent(iBin) * energyEnergyCorrelatorsFromData[iCentrality][iJetPt][iTrackPt]->GetBinWidth(iBin));
           energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->SetBinError(iBin + nDeltaRBinsData*iJetPt, energyEnergyCorrelatorsFromData[iCentrality][iJetPt][iTrackPt]->GetBinError(iBin) * energyEnergyCorrelatorsFromData[iCentrality][iJetPt][iTrackPt]->GetBinWidth(iBin));
+          if(belowRecoGuard){energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->SetBinContent(iBin+nDeltaRBinsData*iJetPt,0);energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->SetBinError(iBin+nDeltaRBinsData*iJetPt,0);}
+
         } // DeltaR bin loop
       } // Jet pT loop
     } // Track pT loop
@@ -345,21 +385,28 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
 
   // Unfolding using Bayesian unfolding
   RooUnfoldBayes* bayesUnfold[nCentralityBins][nTrackPtBins];
-  int nMatrixBins = 0;
-  //int nIterations = 8;
-  if(includeCovariance) nMatrixBins = hUnfoldingCovariance[firstStudiedCentralityBin][firstStudiedTrackPtBinEEC]->GetNbinsX();
   for(int iCentrality = firstStudiedCentralityBin; iCentrality <= lastStudiedCentralityBin; iCentrality++){
     if(genJetsInData) break; // No unfolding for gen jets
     for(int iTrackPt = firstStudiedTrackPtBinEEC; iTrackPt <= lastStudiedTrackPtBinEEC; iTrackPt++){
       bayesUnfold[iCentrality][iTrackPt] = new RooUnfoldBayes(rooResponse[iCentrality][iTrackPt], energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt], unfoldConfigurationProvider->GetNumberOfIterations(dataCard->GetBinBordersCentrality(iCentrality), dataCard->GetLowBinBorderTrackPtEEC(iTrackPt)));
-      //bayesUnfold[iCentrality][iTrackPt] = new RooUnfoldBayes(rooResponse[iCentrality][iTrackPt], energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt], nIterations);
 
       // Create a matrix and set it as covariance
       if(includeCovariance){
-        TMatrixD covarianceMatrix(nMatrixBins, nMatrixBins);
-        for(int iBin = 0; iBin < nMatrixBins; iBin++){
-          for(int jBin = 0; jBin < nMatrixBins; jBin++){
+        const int nMeasuredBins = hUnfoldingMeasured[iCentrality][iTrackPt]->GetNbinsX();
+        const int nTruthBins = hUnfoldingTruth[iCentrality][iTrackPt]->GetNbinsX();
+        if(hUnfoldingCovariance[iCentrality][iTrackPt]->GetNbinsX() != nMeasuredBins ||
+           hUnfoldingCovariance[iCentrality][iTrackPt]->GetNbinsY() != nMeasuredBins){
+          throw std::runtime_error(Form("unfoldEEChistograms: measured covariance dimensions (%dx%d) != measured histogram (%d)",
+            hUnfoldingCovariance[iCentrality][iTrackPt]->GetNbinsX(),
+            hUnfoldingCovariance[iCentrality][iTrackPt]->GetNbinsY(), nMeasuredBins));
+        }
+        TMatrixD covarianceMatrix(nMeasuredBins, nMeasuredBins);
+        for(int iBin = 0; iBin < nMeasuredBins; iBin++){
+          for(int jBin = 0; jBin < nMeasuredBins; jBin++){
             covarianceMatrix(iBin, jBin) = hUnfoldingCovariance[iCentrality][iTrackPt]->GetBinContent(iBin+1, jBin+1);
+            const auto* recoGuard=dynamic_cast<TVectorT<float>*>(responseInputFile->Get("JCard/MinJetPtUnfoldingReco"));
+            if(recoGuard && (dataCard->GetLowBinBorderJetPtEEC(iBin/nDeltaRBinsData)<(*recoGuard)[1]-1e-5 || dataCard->GetLowBinBorderJetPtEEC(jBin/nDeltaRBinsData)<(*recoGuard)[1]-1e-5))covarianceMatrix(iBin,jBin)=0;
+
           }
         }
         bayesUnfold[iCentrality][iTrackPt]->SetMeasuredCov(covarianceMatrix);
@@ -367,18 +414,19 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
         // Do the actual unfolding
         hUnfoldedDistribution[iCentrality][iTrackPt] = (TH1D*)bayesUnfold[iCentrality][iTrackPt]->Hunfold(RooUnfolding::kCovariance);
 
-        // After unfolding, extract the unfolded coveriance matrix
-        TMatrixD unfoldedCovarianceMatrix(nMatrixBins, nMatrixBins);
-        unfoldedCovarianceMatrix = bayesUnfold[iCentrality][iTrackPt]->GetMeasuredCov();
+        // Extract the UNFOLDED covariance matrix in truth space (not GetMeasuredCov!)
+        TMatrixD unfoldedCovarianceMatrix = bayesUnfold[iCentrality][iTrackPt]->Eunfold(RooUnfolding::kCovariance);
+        if(unfoldedCovarianceMatrix.GetNrows() != nTruthBins || unfoldedCovarianceMatrix.GetNcols() != nTruthBins){
+          throw std::runtime_error(Form("unfoldEEChistograms: unfolded covariance dimensions (%dx%d) != truth bins (%d)",
+            unfoldedCovarianceMatrix.GetNrows(), unfoldedCovarianceMatrix.GetNcols(), nTruthBins));
+        }
         
-        // Put the information from TMatrixD to TH2D:
-        for(int iBin = 0; iBin < nMatrixBins; iBin++){
-          for(int jBin = 0; jBin < nMatrixBins; jBin++){
-            hCovarianceAfterUnfolding[iCentrality][iTrackPt]->SetBinContent(iBin+1, jBin+1, unfoldedCovarianceMatrix(iBin, jBin));
+        // Put the information from TMatrixD to truth-space TH2D:
+        for(int iBin = 0; iBin < nTruthBins; iBin++){
+          for(int jBin = 0; jBin < nTruthBins; jBin++){
+            hCovarianceAfterUnfolding[iCentrality][iTrackPt]->SetBinContent(iBin+1, jBin+1, unfoldedCovarianceMatrix(iBin, jBin) / (hUnfoldingTruth[iCentrality][iTrackPt]->GetBinWidth(iBin+1)*hUnfoldingTruth[iCentrality][iTrackPt]->GetBinWidth(jBin+1)));
           }
         }
-
-
       } else {
 
         // Do the actual unfolding
@@ -446,8 +494,10 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
         jetPtUnfoldIndex = dataCard->FindBinIndexJetPtEEC(unfoldedJetPtBins.at(iJetPt));
 
         for(int iBin = 1; iBin <= nDeltaRBins; iBin++){
-          hUnfolded[iCentrality][iJetPt][iTrackPt]->SetBinContent(iBin, hUnfoldedDistribution[iCentrality][iTrackPt]->GetBinContent(iBin + nDeltaRBins*jetPtUnfoldIndex) / hUnfoldedDistribution[iCentrality][iTrackPt]->GetBinWidth(iBin));
-          hUnfolded[iCentrality][iJetPt][iTrackPt]->SetBinError(iBin, hUnfoldedDistribution[iCentrality][iTrackPt]->GetBinError(iBin + nDeltaRBins*jetPtUnfoldIndex) / hUnfoldedDistribution[iCentrality][iTrackPt]->GetBinWidth(iBin));
+          const int flatBin = iBin + nDeltaRBins*jetPtUnfoldIndex;
+          const double width = hUnfoldedDistribution[iCentrality][iTrackPt]->GetBinWidth(flatBin);
+          hUnfolded[iCentrality][iJetPt][iTrackPt]->SetBinContent(iBin, hUnfoldedDistribution[iCentrality][iTrackPt]->GetBinContent(flatBin) / width);
+          hUnfolded[iCentrality][iJetPt][iTrackPt]->SetBinError(iBin, hUnfoldedDistribution[iCentrality][iTrackPt]->GetBinError(flatBin) / width);
         } // DeltaR bin loop
 
       } // Jet pT loop
@@ -493,6 +543,19 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
     } // Track pT loop
   } // Centrality loop
 
+  if(outputFileName!=dataFileName && gSystem->AccessPathName(outputFileName)){
+    if(gSystem->CopyFile(dataFileName,outputFileName,true)!=0)throw std::runtime_error("Cannot preserve raw/background/covariance objects in unfolding output");
+  }
   histogramsSavedToFile->WriteUnfoldedEnergyEnergyCorrelators(outputFileName, "UPDATE");
   if(includeCovariance) histogramsSavedToFile->WriteCovarianceMatrixAfterUnfolding(outputFileName, "UPDATE");
+  {
+    TFile metadata(outputFileName,"UPDATE");
+    TNamed("UnfoldedCovarianceStatus",iEnergyEnergyCorrelator==0?"NOMINAL_MEASURED_PER_JET_COVARIANCE":"NOMINAL_COVARIANCE_REFERENCE_FOR_VARIATION_CENTRAL_VALUES; varied measured covariance not saved by producer").Write("UnfoldedCovarianceStatus",TObject::kOverwrite);
+    TNamed("UnfoldedCovarianceUnits","density_per_delta_r; truth-space covariance divided by both bin widths").Write("UnfoldedCovarianceUnits",TObject::kOverwrite);
+    TNamed("UnfoldingResponse",unfoldConfigurationProvider->GetResponseFileName().Data()).Write("UnfoldingResponse",TObject::kOverwrite);
+    TParameter<int>("ExplicitIterations",iterations).Write("ExplicitIterations",TObject::kOverwrite);
+    TParameter<Long64_t>("ResponseReplicaSeed",replicaSeed).Write("ResponseReplicaSeed",TObject::kOverwrite);
+    if(iSystematic==10)TNamed("ResponseStatisticsApproximation","AN9.1.6 Gaussian matched/fake/miss Sumw2; totals reconstructed coherently; independent-fill approximation, shared-event correlations omitted; data fixed").Write();
+  }
+
 }
