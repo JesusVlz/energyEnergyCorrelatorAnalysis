@@ -408,6 +408,8 @@ class PR7ReviewContractTests(unittest.TestCase):
             REPO / "plotting/makeJussiRepoComparisonPlot.py",
             REPO / "plotting/makeMethodSuperiorityProof.py",
             REPO / "plotting/makeLiteratureTheoryComparisonPlot.py",
+            REPO / "plotting/evaluateControlledSubevent0Check.py",
+            REPO / "condor/prepareControlledLowPtSubeventCheck.py",
             REPO / "validation/run3Workflow/runRootMacro.sh",
             REPO / "processRun3Channel.sh",
         ]
@@ -418,6 +420,12 @@ class PR7ReviewContractTests(unittest.TestCase):
                 self.assertNotIn("1.020", txt, msg=f"Value-dependent selection token found in {s}")
                 res = subprocess.run([sys.executable, str(s), "--help"], text=True, capture_output=True)
                 self.assertEqual(res.returncode, 0, msg=res.stderr)
+
+        # Verify eecAnalysis.cxx persists *_pythiaPrior.root with JetPtWeight=0 when WritePythiaPriorCompanion 1 is set
+        eec_main = (REPO / "eecAnalysis.cxx").read_text()
+        self.assertIn("GetCompanionHistograms()", eec_main)
+        self.assertIn('"_pythiaPrior.root"', eec_main)
+        self.assertIn('vZero.Write("JetPtWeight"', eec_main)
 
     def test_process_run3_channel_driver_pre_post_and_tail_truncation_modes(self):
         with tempfile.TemporaryDirectory(prefix="eec-driver-") as td:
