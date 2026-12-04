@@ -74,6 +74,11 @@ public:
     kLastUnfoldedJetPtBin,        // Index of the last jet pT bin that has been unfolded
     kBackgroundMethod,            // Index for the method used to perform background subtraction
     kBackgroundSystematic,        // Index for the systematic uncertainty estimation for background subtraction
+    kUnfoldingResponseSubeventCut,// Effective particle subevent selection used when filling MC unfolding response
+    kRejectEmbeddedOutlierJets,   // Effective reco-level embedded-outlier jet veto flag in MC response production
+    kRun3JetPtWeightLogPoly,      // Log-polynomial coefficients for Run-3 MC generator jet-pT reweighting
+    kRun3JetPtWeightClampGeV,     // [lo, hi] GeV clamp bounds for Run-3 MC generator jet-pT reweighting
+    kWritePythiaPriorCompanion,   // Flag indicating companion unweighted pythiaPrior response output
     knEntries};                   // Number of entries in the card
   
   // Enumeration for input files used in postprocessing
@@ -82,7 +87,7 @@ public:
 private:
   
   // Names for each entry read from the configuration card
-  const char* fCardEntryNames[knEntries] = {"DataType","McCorrelationType","MatchJets","TriggerSelection","JetType","JetAxis","JetEtaCut","MinJetPtCut","MaxJetPtCut","CutBadPhi","MinMaxTrackPtFraction","MaxMaxTrackPtFraction","JetUncertainty","TrackEtaCut","MinTrackPtCut","MaxTrackPtCut","MaxTrackPtRelativeError","VertexMaxDistance","CalorimeterSignalLimitPt","HighPtEtFraction","Chi2QualityCut","MinimumTrackHits","SubeventCut","TrackEfficiencyVariation","JetPtWeight","DisableTrackPairEfficiencyCorrection","ZVertexCut","LowPtHatCut","HighPtHatCut","MultiplicityMode","JetRadius","WeightExponent","JetPtBinEdgesEEC","TrackPtBinEdgesEEC","SkipCovarianceMatrix","MinJetPtUnfoldingReco","MinJetPtUnfoldingTruth","CentralityBinEdges","TrackPtBinEdges","PtHatBinEdges","BackgroundMethods","MegaSkimMixing","AllowJetsInReflectedCone","FirstUnfoldedCentralityBin","LastUnfoldedCentralityBin","FirstUnfoldedTrackPtBin","LastUnfoldedTrackPtBin","FirstUnfoldedJetPtBin","LastUnfoldedJetPtBin","BackgroundSubtractionMethod","BackgroundSubtractionSystematic"};
+  const char* fCardEntryNames[knEntries] = {"DataType","McCorrelationType","MatchJets","TriggerSelection","JetType","JetAxis","JetEtaCut","MinJetPtCut","MaxJetPtCut","CutBadPhi","MinMaxTrackPtFraction","MaxMaxTrackPtFraction","JetUncertainty","TrackEtaCut","MinTrackPtCut","MaxTrackPtCut","MaxTrackPtRelativeError","VertexMaxDistance","CalorimeterSignalLimitPt","HighPtEtFraction","Chi2QualityCut","MinimumTrackHits","SubeventCut","TrackEfficiencyVariation","JetPtWeight","DisableTrackPairEfficiencyCorrection","ZVertexCut","LowPtHatCut","HighPtHatCut","MultiplicityMode","JetRadius","WeightExponent","JetPtBinEdgesEEC","TrackPtBinEdgesEEC","SkipCovarianceMatrix","MinJetPtUnfoldingReco","MinJetPtUnfoldingTruth","CentralityBinEdges","TrackPtBinEdges","PtHatBinEdges","BackgroundMethods","MegaSkimMixing","AllowJetsInReflectedCone","FirstUnfoldedCentralityBin","LastUnfoldedCentralityBin","FirstUnfoldedTrackPtBin","LastUnfoldedTrackPtBin","FirstUnfoldedJetPtBin","LastUnfoldedJetPtBin","BackgroundSubtractionMethod","BackgroundSubtractionSystematic","UnfoldingResponseSubeventCut","RejectEmbeddedOutlierJets","Run3JetPtWeightLogPoly","Run3JetPtWeightClampGeV","WritePythiaPriorCompanion"};
   const char* fFileNameType[knFileNames] = {"input", "response matrix"};
   const char* fFileNameSaveName[knFileNames] = {"InputFile", "ResponseMatrixFile"};
   
@@ -164,7 +169,10 @@ public:
   int GetFirstUnfoldedJetPtBin() const;      // Getter for the first unfolded jet pT bin index
   int GetLastUnfoldedJetPtBin() const;       // Getter for the last unfolded jet pT bin index
   int GetSubeventCut() const;       // Get the index for used subevent cut
+  int GetUnfoldingResponseSubeventCut() const; // Get explicit response subevent cut (-1 if absent)
+  int GetRejectEmbeddedOutlierJets() const;    // Get explicit embedded-outlier jet veto flag (-1 if absent)
   int GetJetType() const;           // Get the jet type index
+  int GetSkipCovarianceMatrix() const; // Get SkipCovarianceMatrix flag (0 = fill covariance, 1 = skip)
   double GetJetPtCut() const;       // Get the minimum jet pT cut
   double GetJetRadius() const;   // Getter for the jet radius R
   int GetBackgroundMethods() const; // Get infprmation which backgorund methods are included in the file

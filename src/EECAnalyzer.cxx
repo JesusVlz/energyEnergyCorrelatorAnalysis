@@ -1,3 +1,4 @@
+#include "Run3PairVariation.h"
 // Class for the main analysis algorithms for the energy-energy correlator analysis
 
 // Root includes
@@ -117,6 +118,8 @@ EECAnalyzer::EECAnalyzer() :
   fReconstructedJetMinimumPtCut(0),
   fGeneratorJetMinimumPtCut(0),
   fSkipCovarianceMatrix(false),
+  fRejectEmbeddedOutlierJets(false),
+  fUnfoldingResponseSubeventCut(-1),
   fMcCorrelationType(0),
   fJetRadius(0.4),
   fWeightExponent(0),
@@ -526,6 +529,17 @@ EECAnalyzer::EECAnalyzer(std::vector<TString> fileNameVector, ConfigurationCard 
   if(fTrackPairEfficiencyCorrector != NULL) {
     fTrackPairEfficiencyCorrector->SetDisableCorrection(disableTrackPairEfficiencyCorrection);
   }
+
+  if(fCard && fCard->HasKey("WritePythiaPriorCompanion") && fCard->Get("WritePythiaPriorCompanion") == 1){
+    if(fJetPtWeightConfiguration != 2 || !(fIsOOData || fIsPp2024Data)){
+      throw std::invalid_argument("WritePythiaPriorCompanion 1 requires Run-3 MC with JetPtWeight 2.");
+    }
+    const Bool_t prevAddDir = TH1::AddDirectoryStatus();
+    TH1::AddDirectory(kFALSE);
+    fCompanionHistograms = new EECHistograms(fCard);
+    fCompanionHistograms->CreateHistograms();
+    TH1::AddDirectory(prevAddDir);
+  }
 }
 
 /*
@@ -594,9 +608,15 @@ EECAnalyzer::EECAnalyzer(const EECAnalyzer& in) :
   fTrackEfficiencyVariation(in.fTrackEfficiencyVariation),
   fTrackSelectionVariation(in.fTrackSelectionVariation),
   fJetPtWeightConfiguration(in.fJetPtWeightConfiguration),
+  fUseRun3LogPolyJetWeight(in.fUseRun3LogPolyJetWeight),
+  fRun3JetWeightLogPoly(in.fRun3JetWeightLogPoly),
+  fRun3JetWeightClampMin(in.fRun3JetWeightClampMin),
+  fRun3JetWeightClampMax(in.fRun3JetWeightClampMax),
   fReconstructedJetMinimumPtCut(in.fReconstructedJetMinimumPtCut),
   fGeneratorJetMinimumPtCut(in.fGeneratorJetMinimumPtCut),
   fSkipCovarianceMatrix(in.fSkipCovarianceMatrix),
+  fRejectEmbeddedOutlierJets(in.fRejectEmbeddedOutlierJets),
+  fUnfoldingResponseSubeventCut(in.fUnfoldingResponseSubeventCut),
   fMcCorrelationType(in.fMcCorrelationType),
   fJetRadius(in.fJetRadius),
   fWeightExponent(in.fWeightExponent),
@@ -717,11 +737,19 @@ EECAnalyzer& EECAnalyzer::operator=(const EECAnalyzer& in){
   fMinimumTrackHits = in.fMinimumTrackHits;
   fSubeventCut = in.fSubeventCut;
   fTrackEfficiencyVariation = in.fTrackEfficiencyVariation;
+
+
   fTrackSelectionVariation = in.fTrackSelectionVariation;
   fJetPtWeightConfiguration = in.fJetPtWeightConfiguration;
+  fUseRun3LogPolyJetWeight = in.fUseRun3LogPolyJetWeight;
+  fRun3JetWeightLogPoly = in.fRun3JetWeightLogPoly;
+  fRun3JetWeightClampMin = in.fRun3JetWeightClampMin;
+  fRun3JetWeightClampMax = in.fRun3JetWeightClampMax;
   fReconstructedJetMinimumPtCut = in.fReconstructedJetMinimumPtCut;
   fGeneratorJetMinimumPtCut = in.fGeneratorJetMinimumPtCut;
   fSkipCovarianceMatrix = in.fSkipCovarianceMatrix;
+  fRejectEmbeddedOutlierJets = in.fRejectEmbeddedOutlierJets;
+  fUnfoldingResponseSubeventCut = in.fUnfoldingResponseSubeventCut;
   fMcCorrelationType = in.fMcCorrelationType;
   fJetRadius = in.fJetRadius;
   fWeightExponent = in.fWeightExponent;
@@ -779,6 +807,7 @@ EECAnalyzer& EECAnalyzer::operator=(const EECAnalyzer& in){
 EECAnalyzer::~EECAnalyzer(){
   // destructor
   delete fHistograms;
+  if(fCompanionHistograms) delete fCompanionHistograms;
   if(fVzWeightFunction) delete fVzWeightFunction;
   if(fTrackEfficiencyCorrector) delete fTrackEfficiencyCorrector;
   if(fJetCorrector) delete fJetCorrector;
@@ -940,6 +969,11 @@ void EECAnalyzer::ReadConfigurationFromCard(){
   //****************************************
 
   fTrackEfficiencyVariation = fCard->Get("TrackEfficiencyVariation"); // Relative amount with which the tracking efficiency corrections are varied to estimate systematic uncertainties
+  if((fIsOOData || fIsPp2024Data) && (!std::isfinite(fTrackEfficiencyVariation) || fTrackEfficiencyVariation<0 || fTrackEfficiencyVariation>=1))
+    throw std::invalid_argument("Run-3 TrackEfficiencyVariation must be finite and in [0,1)");
+  if((fIsOOData || fIsPp2024Data) && fTrackEfficiencyVariation>0 &&
+     (!fCard->HasKey("Run3TrackEfficiencyUncertaintySource") || fCard->GetStr("Run3TrackEfficiencyUncertaintySource").IsNull()))
+    throw std::invalid_argument("NOT_EVALUATED_MISSING_INPUT: nonzero Run-3 tracking/pair nuisance requires Run3TrackEfficiencyUncertaintySource");
 
   if(fIsOOData || fIsPp2024Data){
     const std::string requested = fCard->HasKey("Run3TrackSelection")
@@ -1056,6 +1090,15 @@ void EECAnalyzer::ReadConfigurationFromCard(){
     fMixingMaxOpenFiles = 4;
   }
 
+  if(fCard->HasKey("MixingMaxWideningStep")){
+    const double maxWiden = fCard->Get("MixingMaxWideningStep");
+    if(!std::isfinite(maxWiden) || maxWiden < -1 || maxWiden != std::floor(maxWiden))
+      throw std::invalid_argument("MixingMaxWideningStep must be an integer >= -1.");
+    fMixingMaxWideningStep = static_cast<Int_t>(maxWiden);
+  } else {
+    fMixingMaxWideningStep = -1;
+  }
+
   if(fCard->HasKey("MixingShardIndex")){
     const double shardIdx = fCard->Get("MixingShardIndex");
     if(!std::isfinite(shardIdx) || shardIdx < 0 || shardIdx != std::floor(shardIdx))
@@ -1090,12 +1133,62 @@ void EECAnalyzer::ReadConfigurationFromCard(){
     if(fCard->HasKey("Run3TrackPairCorrectionFile") && std::abs(fJetRadius-.4)>1e-6)
       throw std::invalid_argument("Run3TrackPairCorrectionFile supports R4 only");
     if(fJetPtWeightConfiguration != 0){
-      throw std::invalid_argument(
-        "Run-3 OO/ppRef jet-spectrum weights are not configured. Use JetPtWeight 0.");
+      if(fJetPtWeightConfiguration != 2 || fIsRealData){
+        throw std::invalid_argument(
+          "Run-3 jet-spectrum reweighting supports MC with JetPtWeight 2 only.");
+      }
+      if(!fCard->HasKey("Run3JetPtWeightLogPoly") || !fCard->HasKey("Run3JetPtWeightClampGeV") ||
+         fCard->GetN("Run3JetPtWeightClampGeV") != 2){
+        throw std::invalid_argument(
+          "Run-3 JetPtWeight 2 requires Run3JetPtWeightLogPoly and Run3JetPtWeightClampGeV <min> <max>.");
+      }
+      fUseRun3LogPolyJetWeight = true;
+      fRun3JetWeightLogPoly.clear();
+      for(int ip = 0; ip < fCard->GetN("Run3JetPtWeightLogPoly"); ++ip){
+        fRun3JetWeightLogPoly.push_back(fCard->Get("Run3JetPtWeightLogPoly", ip));
+      }
+      fRun3JetWeightClampMin = fCard->Get("Run3JetPtWeightClampGeV", 0);
+      fRun3JetWeightClampMax = fCard->Get("Run3JetPtWeightClampGeV", 1);
+      if(!(fRun3JetWeightClampMin > 0 && fRun3JetWeightClampMax > fRun3JetWeightClampMin) || fRun3JetWeightLogPoly.empty()){
+        throw std::invalid_argument("Invalid Run3JetPtWeightClampGeV or empty Run3JetPtWeightLogPoly.");
+      }
     }
-    if(fJetUncertaintyMode != 0){
+    fRejectEmbeddedOutlierJets = fCard->HasKey("RejectEmbeddedOutlierJets") && (fCard->Get("RejectEmbeddedOutlierJets") == 1);
+    if(fCard->HasKey("UnfoldingResponseSubeventCut")){
+      fUnfoldingResponseSubeventCut = static_cast<Int_t>(fCard->Get("UnfoldingResponseSubeventCut"));
+      if(fUnfoldingResponseSubeventCut < kSubeventZero || fUnfoldingResponseSubeventCut >= knSubeventCuts){
+        throw std::invalid_argument("Invalid UnfoldingResponseSubeventCut: expected 0 (sube==0), 1 (sube>0), or 2 (any).");
+      }
+    } else if(!fIsRealData){
+      // Default Run-3 MC unfolding responses to pure Pythia signal particles (sube == 0)
+      // to match the pre-unfolding mixed-cone signal-extraction target (R - B_mix).
+      fUnfoldingResponseSubeventCut = kSubeventZero;
+    }
+    if(!fIsRealData){
+      fCard->SetScalar("UnfoldingResponseSubeventCut", static_cast<float>(fUnfoldingResponseSubeventCut));
+      fCard->SetScalar("RejectEmbeddedOutlierJets", fRejectEmbeddedOutlierJets ? 1.0f : 0.0f);
+    }
+    if(fJetUncertaintyMode >= 3){
       throw std::invalid_argument(
-        "Run-3 OO/ppRef JES/JER variations require dedicated calibration inputs. Use JetUncertainty 0.");
+        "Run-3 OO/ppRef JER scaling/smearing (JetUncertainty 3/4/5) is DEFERRED_BY_OWNER / PENDING_CALIBRATION_INPUT.");
+    }
+    if(fJetUncertaintyMode == 1 || fJetUncertaintyMode == 2){
+      if(fIsRealData){
+        throw std::invalid_argument(
+          "Nominal Run-3 data cards must use JetUncertainty 0; JES variations are response-based on MC.");
+      }
+      const std::string uncPath = fCard->HasKey("Run3JetUncertaintyFile") ? fCard->GetStr("Run3JetUncertaintyFile").Data() : "";
+      if(uncPath.empty() || uncPath.find("CorrectionNotApplied") != std::string::npos){
+        throw std::invalid_argument(
+          "Run-3 JES uncertainty payload is not available (NOT_EVALUATED); provide Run3JetUncertaintyFile or keep JetUncertainty 0.");
+      }
+      std::ifstream uncStream(uncPath);
+      if(!uncStream.good()){
+        throw std::invalid_argument("Missing Run3JetUncertaintyFile: " + uncPath);
+      }
+    }
+    if(fJetUncertaintyMode < 0 || fJetUncertaintyMode > 5){
+      throw std::invalid_argument("Unsupported JetUncertainty mode.");
     }
     if(fSmearDeltaR || fSmearEnergyWeight){
       throw std::invalid_argument(
@@ -1312,10 +1405,13 @@ void EECAnalyzer::RunAnalysis(){
   
   // Histograms that should be filled
   Int_t filledHistograms = fCard->Get("FilledHistograms");
+  const Bool_t needMainTracks = fFillTrackHistograms || fFillJetConeHistograms ||
+                                fFillEnergyEnergyCorrelators || fFillEnergyEnergyCorrelatorsSystematics ||
+                                fMultiplicityMode || fOOClosure->enabled || fCard->HasKey("PairExportFile");
   Bool_t readTrackTree = true;
-  if(filledHistograms < 4) {
+  if(!needMainTracks) {
     useDifferentReaderForJetsAndTracks = false;
-    readTrackTree = false;  // Do not read track trees if only jets are used. Makes things much faster in this case.
+    readTrackTree = false;  // Do not read track trees if only event/jet/unfolding-response histograms are filled.
   }
   
   // Fillers for THnSparses
@@ -1359,9 +1455,9 @@ void EECAnalyzer::RunAnalysis(){
 
   // CRAB running, regular mixing forest
   fileListName[0][ForestReader::kPp][0] = "none";  // only mega skimmed mixing available for pp
-  fileListName[0][ForestReader::kPbPb][0] = Form("mixingFileList/PbPbData2018_minBiasFiles_copy%d.txt", fMixingListIndex); // PbPb data for CRAB
+  fileListName[0][ForestReader::kPbPb][0] = Form("mixingFileList/archive/run2/PbPbData2018_minBiasFiles_copy%d.txt", fMixingListIndex); // PbPb data for CRAB
   fileListName[0][ForestReader::kPpMC][0] = "none";  // only mega skimmed mixing available for pp MC
-  fileListName[0][ForestReader::kPbPbMC][0] = Form("mixingFileList/PbPbMC2018_minBiasHydjetFiles_copy%d.txt", fMixingListIndex); // PbPb MC for CRAB
+  fileListName[0][ForestReader::kPbPbMC][0] = Form("mixingFileList/archive/run2/PbPbMC2018_minBiasHydjetFiles_copy%d.txt", fMixingListIndex); // PbPb MC for CRAB
   fileListName[0][ForestReader::kPPb_pToMinusEta][0] = "none"; // only mega skimmed mixing available for pPb p -> -eta
   fileListName[0][ForestReader::kPPb_pToPlusEta][0] = "none"; // only mega skimmed mixing available for pPb p -> +eta
   fileListName[0][ForestReader::kPPb_pToMinusEta_5TeV][0] = "none"; // only mega skimmed mixing available for pPb p -> -eta 5 TeV
@@ -1373,41 +1469,41 @@ void EECAnalyzer::RunAnalysis(){
 
   // Local test, regular mixing forest
   fileListName[1][ForestReader::kPp][0] = "none";  // only mega skimmed mixing available for pp
-  fileListName[1][ForestReader::kPbPb][0] = "mixingFileList/mixingFilesPbPb.txt"; // PbPb data for local test
+  fileListName[1][ForestReader::kPbPb][0] = "mixingFileList/archive/run2/mixingFilesPbPb.txt"; // PbPb data for local test
   fileListName[1][ForestReader::kPpMC][0] = "none";  // only mega skimmed mixing available for pp MC
-  fileListName[1][ForestReader::kPbPbMC][0] = "mixingFileList/mixingFilesPbPbMC.txt";  // PbPb MC for local test
+  fileListName[1][ForestReader::kPbPbMC][0] = "mixingFileList/archive/run2/mixingFilesPbPbMC.txt";  // PbPb MC for local test
   fileListName[1][ForestReader::kPPb_pToMinusEta][0] = "none"; // only mega skimmed mixing available for pPb p -> -eta
   fileListName[1][ForestReader::kPPb_pToPlusEta][0] = "none"; // only mega skimmed mixing available for pPb p -> +eta
   fileListName[1][ForestReader::kPPb_pToMinusEta_5TeV][0] = "none"; // only mega skimmed mixing available for pPb p -> -eta 5 TeV
   fileListName[1][ForestReader::kPPbMC_pToMinusEta][0] = "none"; // currently no mixing implemented for pPb MC
-  fileListName[1][ForestReader::kPPbMC_pToPlusEta][0] = "mixingFileList/mixingFilesPPb_pToPlusEta.txt"; // low statistics test mixing file for pPb MC p -> + eta
+  fileListName[1][ForestReader::kPPbMC_pToPlusEta][0] = "mixingFileList/archive/run2/mixingFilesPPb_pToPlusEta.txt"; // low statistics test mixing file for pPb MC p -> + eta
   fileListName[1][ForestReader::kOO][0] = "mixingFileList/OO2025_MB_pool_pilot.txt"; // currently no mixing implemented for OO
   fileListName[1][ForestReader::kOOMC][0] = "none"; // currently no mixing implemented for OOMC
 
   // CRAB running, mega skimmed mixing forest
-  fileListName[0][ForestReader::kPp][1] = "mixingFileList/zeroBiasPp2017_5TeV_megaSkim_2025-06-24.txt"; // pp data for CRAB
-  fileListName[0][ForestReader::kPbPb][1] = Form("mixingFileList/PbPbData2018_minBiasMegaSkims_copy%d.txt", fMixingListIndex); // PbPb data for CRAB
+  fileListName[0][ForestReader::kPp][1] = "mixingFileList/archive/run2/zeroBiasPp2017_5TeV_megaSkim_2025-06-24.txt"; // pp data for CRAB
+  fileListName[0][ForestReader::kPbPb][1] = Form("mixingFileList/archive/run2/PbPbData2018_minBiasMegaSkims_copy%d.txt", fMixingListIndex); // PbPb data for CRAB
   fileListName[0][ForestReader::kPpMC][1] = "none";  // no mixing currently implemented for pp MC
-  fileListName[0][ForestReader::kPbPbMC][1] = Form("mixingFileList/PbPbMC2018_minBiasHydjetMegaSkims_copy%d.txt", fMixingListIndex); // PbPb MC for CRAB
-  fileListName[0][ForestReader::kPPb_pToMinusEta][1] = Form("mixingFileList/minimumBiasPPb2016_8TeV_megaSkim_pToMinusEta_part%d.txt", fMixingListIndex); // pPb p -> -eta for CRAB
-  fileListName[0][ForestReader::kPPb_pToPlusEta][1] = Form("mixingFileList/minimumBiasPPb2016_8TeV_megaSkim_pToPlusEta_part%d.txt", fMixingListIndex); // pPb p -> +eta for CRAB
-  fileListName[0][ForestReader::kPPb_pToMinusEta_5TeV][1] = "mixingFileList/minimumBiasPPb2016_5TeV_megaSkim_pToMinusEta.txt"; // pPb pToMinusEta 5 TeV for CRAB
+  fileListName[0][ForestReader::kPbPbMC][1] = Form("mixingFileList/archive/run2/PbPbMC2018_minBiasHydjetMegaSkims_copy%d.txt", fMixingListIndex); // PbPb MC for CRAB
+  fileListName[0][ForestReader::kPPb_pToMinusEta][1] = Form("mixingFileList/archive/run2/minimumBiasPPb2016_8TeV_megaSkim_pToMinusEta_part%d.txt", fMixingListIndex); // pPb p -> -eta for CRAB
+  fileListName[0][ForestReader::kPPb_pToPlusEta][1] = Form("mixingFileList/archive/run2/minimumBiasPPb2016_8TeV_megaSkim_pToPlusEta_part%d.txt", fMixingListIndex); // pPb p -> +eta for CRAB
+  fileListName[0][ForestReader::kPPb_pToMinusEta_5TeV][1] = "mixingFileList/archive/run2/minimumBiasPPb2016_5TeV_megaSkim_pToMinusEta.txt"; // pPb pToMinusEta 5 TeV for CRAB
   fileListName[0][ForestReader::kPPbMC_pToMinusEta][1] = "none"; // currently no mixing implemented for pPb MC
-  fileListName[0][ForestReader::kPPbMC_pToPlusEta][1] = "mixingFileList/EPOS_pToPlusEta_pPb816Summer16DR_megaSkim_2026-02-13.txt"; // currently no mixing implemented for pPb MC
+  fileListName[0][ForestReader::kPPbMC_pToPlusEta][1] = "mixingFileList/archive/run2/EPOS_pToPlusEta_pPb816Summer16DR_megaSkim_2026-02-13.txt"; // currently no mixing implemented for pPb MC
   fileListName[0][ForestReader::kOO][0] = "mixingFileList/OO2025_MB_pool_pilot.txt"; // currently no mixing implemented for OO
   fileListName[0][ForestReader::kOOMC][0] = "none"; // currently no mixing implemented for OOMC
 
 
   // Local test, mega skimmed mixing forest
-  fileListName[1][ForestReader::kPp][1] = "mixingFileList/mixingFilesPp_zeroBias_megaSkim.txt";  // pp data for local test
-  fileListName[1][ForestReader::kPbPb][1] = "mixingFileList/mixingFilesPbPb_megaSkim.txt"; // PbPb data for local test
+  fileListName[1][ForestReader::kPp][1] = "mixingFileList/archive/run2/mixingFilesPp_zeroBias_megaSkim.txt";  // pp data for local test
+  fileListName[1][ForestReader::kPbPb][1] = "mixingFileList/archive/run2/mixingFilesPbPb_megaSkim.txt"; // PbPb data for local test
   fileListName[1][ForestReader::kPpMC][1] = "none";  // no mixing currently implemented for pp MC
-  fileListName[1][ForestReader::kPbPbMC][1] = "mixingFileList/mixingFilesPbPbMC_megaSkim.txt";  // PbPb MC for local test
-  fileListName[1][ForestReader::kPPb_pToMinusEta][1] = "mixingFileList/mixingFilesPPb_pToMinusEta_megaSkim.txt"; // pPb p -> -eta for local test
-  fileListName[1][ForestReader::kPPb_pToPlusEta][1] = "mixingFileList/mixingFilesPPb_pToPlusEta_megaSkim.txt";  // pPb p -> +eta for local test
-  fileListName[1][ForestReader::kPPb_pToMinusEta_5TeV][1] = "mixingFileList/mixingFilesPPb_pToMinusEta_megaSkim.txt"; // pPb p -> -eta 5 TeV for local test
+  fileListName[1][ForestReader::kPbPbMC][1] = "mixingFileList/archive/run2/mixingFilesPbPbMC_megaSkim.txt";  // PbPb MC for local test
+  fileListName[1][ForestReader::kPPb_pToMinusEta][1] = "mixingFileList/archive/run2/mixingFilesPPb_pToMinusEta_megaSkim.txt"; // pPb p -> -eta for local test
+  fileListName[1][ForestReader::kPPb_pToPlusEta][1] = "mixingFileList/archive/run2/mixingFilesPPb_pToPlusEta_megaSkim.txt";  // pPb p -> +eta for local test
+  fileListName[1][ForestReader::kPPb_pToMinusEta_5TeV][1] = "mixingFileList/archive/run2/mixingFilesPPb_pToMinusEta_megaSkim.txt"; // pPb p -> -eta 5 TeV for local test
   fileListName[1][ForestReader::kPPbMC_pToMinusEta][1] = "none"; // currently no mixing implemented for pPb MC
-  fileListName[1][ForestReader::kPPbMC_pToPlusEta][1] = "mixingFileList/mixingFilesEpos_pToPlusEta_megaSkim.txt"; // pPb MC p -> +eta
+  fileListName[1][ForestReader::kPPbMC_pToPlusEta][1] = "mixingFileList/archive/run2/mixingFilesEpos_pToPlusEta_megaSkim.txt"; // pPb MC p -> +eta
   fileListName[1][ForestReader::kOO][0] = "mixingFileList/OO2025_MB_pool_pilot.txt"; // currently no mixing implemented for OO
   fileListName[1][ForestReader::kOOMC][0] = "none"; // currently no mixing implemented for OOMC
 
@@ -1629,7 +1725,6 @@ void EECAnalyzer::RunAnalysis(){
       
       // If track reader is not the same as jet reader, read the event to memory in trackReader
       if(useDifferentReaderForJetsAndTracks) fTrackReader->GetEvent(iEvent);
-      if(fFillJetPtUnfoldingResponse || fFillTrackParticleMatchingHistograms) fUnfoldingForestReader->GetEvent(iEvent);
 
       // Get vz, centrality and pT hat information
       vz = fJetReader->GetVz();
@@ -1671,10 +1766,10 @@ void EECAnalyzer::RunAnalysis(){
       }
       fHistograms->FillEventCoverage(fJetReader->GetStoredHiBin(), 1, fIsOOData);
 
-      // Run-3 generator/cross-section normalization is not established by the
-      // processed marginal histograms. Keep that factor at unity while
-      // applying the validated OO/ppRef vertex and OO centrality fits.
+      // Apply stored generator cross-section/bias weights by default for Run-3 MC,
+      // with an explicit optional DisableGeneratorWeight 1 escape hatch for legacy diagnostics.
       const bool run3MC = (fDataType == ForestReader::kOOMC || fDataType == ForestReader::kPpRef5p36TeVMC);
+      const bool disableGenWeight = fCard->HasKey("DisableGeneratorWeight") && (fCard->Get("DisableGeneratorWeight") == 1);
       
       // Get the weighting for the event
       fVzWeight = GetVzWeight(vz);
@@ -1688,11 +1783,11 @@ void EECAnalyzer::RunAnalysis(){
         fCentralityWeight = GetCentralityWeight(hiBin);
       }
 
-      // Event weight for 2018 MC
+      // Event weight for MC
       if(!(fDataType == ForestReader::kPPbMC_pToMinusEta) && !(fDataType == ForestReader::kPPbMC_pToPlusEta)){
 
-        // Event-by-event weight for pp and PbPb MC
-        fPtHatWeight = run3MC ? 1.0 : fJetReader->GetEventWeight();
+        // Event-by-event generator weight for pp, PbPb, OO, and ppRef MC
+        fPtHatWeight = disableGenWeight ? 1.0 : fJetReader->GetEventWeight();
 
       } 
       fTotalEventWeight = fVzWeight*fCentralityWeight*fPtHatWeight;
@@ -1813,6 +1908,7 @@ void EECAnalyzer::RunAnalysis(){
       if(fOOClosure->enabled) AssignOOClosurePartners(iEvent);
 
       // The unfolding study is completely separate from regular analysis to make code easier to follow
+      if(fFillJetPtUnfoldingResponse || fFillTrackParticleMatchingHistograms) fUnfoldingForestReader->GetEvent(iEvent);
       if(fFillJetPtUnfoldingResponse) FillUnfoldingResponse();
       if(fFillTrackParticleMatchingHistograms) ConstructParticleResponses(); // Construct DeltaR and pT1*pT2 response matrices
 
@@ -1960,22 +2056,8 @@ void EECAnalyzer::RunAnalysis(){
             ConfigureJetUncertainty(jetPt,jetPtCorrected,fUseRun3JEC?detector.eta:jetEta,fUseRun3JEC?detector.phi:jetPhi);
           }
           
-          // No jet pT correction for generator level jets
           if(!(fMcCorrelationType == kGenGen || fMcCorrelationType == kGenReco)) {
-            jetPt = jetPtCorrected;
-            
-            // If we are using smearing scenario, modify the jet pT using gaussian smearing
-            // Note that for MC, we need to smear the jet pT to match the resolution in data
-            if(fJetUncertaintyMode > 0){
-              smearingFactor = GetSmearingFactor(jetPt, jetEta, centrality);
-              jetPt = jetPt * fRng->Gaus(1,smearingFactor);
-            }
-
-            // If we are making runs using variation of jet pT within uncertainties, modify the jet pT here
-            // Notice that we still need to apply the nominal jet pT smearing in MC before varying the scale
-            if(fJetUncertaintyMode == 1) jetPt = jetPt * (1 - fJetUncertainty->GetUncertainty().first);
-            if(fJetUncertaintyMode == 2) jetPt = jetPt * (1 + fJetUncertainty->GetUncertainty().second);
-            
+            jetPt = ApplyJetUncertainty(jetPtCorrected, jetEta, centrality);
           }
           
           // After the jet pT can been corrected, apply analysis jet pT cuts
@@ -2079,6 +2161,7 @@ void EECAnalyzer::RunAnalysis(){
           fillerJet[5] = jetFlavor;               // Axis 5 = flavor of the jet
           
           fHistograms->fhInclusiveJet->Fill(fillerJet,fTotalEventWeight*jetPtWeight); // Fill the data point to histogram
+          if(fCompanionHistograms) fCompanionHistograms->fhInclusiveJet->Fill(fillerJet, fTotalEventWeight);
           
           
         } // Check if we want to fill any jet histograms
@@ -2324,6 +2407,7 @@ void EECAnalyzer::RunAnalysis(){
           //***********************************************
 
           // Estimate background from cones dropped to mixed events.
+          fLastMixingMatchFailed = false;
           if(fDoMixedCone){
 
             // Match donor events in memory from the lookup table (zero ROOT I/O in jet loop)
@@ -2337,6 +2421,11 @@ void EECAnalyzer::RunAnalysis(){
             } else {
               currentMultiplicity = GetGenMultiplicity(fTrackReader, kSubeventNonZero, false);
               FindMultiplicityMatchedEvents(mixedEventIndices, 2, vz, currentMultiplicity, eventNumber, iEvent, fBinnedMixing); 
+            }
+
+            if(fLastMixingMatchFailed){
+              ++fUnmatchedMixingJets;
+              continue; // Equal-exposure policy: skip signal & background together when bounded mixing fails
             }
 
           } // Event mixing partner matching
@@ -2563,6 +2652,15 @@ void EECAnalyzer::RunAnalysis(){
 
   if(fDoMixedCone){
     FlushPendingMixedJets(mixingFiles);
+    if(fMixingLookupTable.GetTotalRecordCount() > 0){
+      cout << "MixingLookup summary: requests=" << fMixingLookupTable.GetTotalMatchRequests()
+           << " matched=" << fMixingLookupTable.GetMatchedSuccess()
+           << " widened=" << fMixingLookupTable.GetMatchedWithWidening()
+           << " maxWideningStep=" << fMixingLookupTable.GetMaxWideningObserved()
+           << " failed=" << fMixingLookupTable.GetMatchedFailed()
+           << " skippedUnmatchedJets=" << fUnmatchedMixingJets
+           << " duplicatePhysicalSkipped=" << fMixingLookupTable.GetDuplicatePhysicalSkipped() << endl;
+    }
   }
 
   if(fOOClosure->enabled){
@@ -2571,6 +2669,32 @@ void EECAnalyzer::RunAnalysis(){
       fOOClosure->poolLedger<<oo_eec::PilotKey(event.id,true)<<','<<event.id.run<<','<<event.id.lumi<<','<<event.id.event<<','<<event.entry<<','<<event.vz<<','<<event.nh<<','<<event.hiBin<<','<<event.hf<<','<<event.weight<<','<<event.eligible<<','<<(oo_eec::PilotPool(event,fOOClosure->seed)==0?'A':'B')<<','<<fOOClosure->uses[index]<<",unknown_lineage_fingerprint_screened,"<<(event.backgroundKnown?event.background:0)<<','<<event.SignatureText()<<','<<event.backgroundExcluded<<','<<event.physicalExcluded<<','<<fOOClosure->partitionPolicy<<'\n';
     }
     fOOClosure->partners.flush();fOOClosure->poolLedger.flush();fOOClosure->jets.flush();fOOClosure->contributions.flush();
+  }
+
+  if(fCompanionHistograms){
+    auto copyTH1 = [](TH1* src, TH1* dst){
+      if(src && dst){
+        dst->Reset();
+        dst->Add(src);
+      }
+    };
+    copyTH1(fHistograms->fhEvents, fCompanionHistograms->fhEvents);
+    copyTH1(fHistograms->fhVertexZ, fCompanionHistograms->fhVertexZ);
+    copyTH1(fHistograms->fhVertexZWeighted, fCompanionHistograms->fhVertexZWeighted);
+    copyTH1(fHistograms->fhCentrality, fCompanionHistograms->fhCentrality);
+    copyTH1(fHistograms->fhCentralityWeighted, fCompanionHistograms->fhCentralityWeighted);
+    copyTH1(fHistograms->fhPtHat, fCompanionHistograms->fhPtHat);
+    copyTH1(fHistograms->fhPtHatWeighted, fCompanionHistograms->fhPtHatWeighted);
+    copyTH1(fHistograms->fhInputStatus, fCompanionHistograms->fhInputStatus);
+    copyTH1(fHistograms->fhTriggers, fCompanionHistograms->fhTriggers);
+    copyTH1(fHistograms->fhTriggersAfterSelection, fCompanionHistograms->fhTriggersAfterSelection);
+    copyTH1(fHistograms->fhJetExposure, fCompanionHistograms->fhJetExposure);
+    copyTH1(fHistograms->fhEventCoverage, fCompanionHistograms->fhEventCoverage);
+    copyTH1(fHistograms->fhSelectedActivityWeighted, fCompanionHistograms->fhSelectedActivityWeighted);
+    if(fHistograms->fhEventActivity && fCompanionHistograms->fhEventActivity){
+      fCompanionHistograms->fhEventActivity->Reset();
+      fCompanionHistograms->fhEventActivity->Add(fHistograms->fhEventActivity);
+    }
   }
 
   // Release the memory for arrays reserved with new operator
@@ -2823,6 +2947,12 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelator(const vector<double> selectedT
           if(fFillEnergyEnergyCorrelators){
             fHistograms->fhEnergyEnergyCorrelator->Fill(fillerEnergyEnergyCorrelator, trackEfficiencyCorrection1 * trackEfficiencyCorrection2 * fTotalEventWeight * correlatorWeight * trackPairEfficiencyCorrection * jetPtWeight);  // Fill the energy-energy correlator histogram
 
+            if(fHistograms->fhRun3PairCorrectionUsage && fTrackPairEfficiencyCorrector && !fTrackPairEfficiencyCorrector->GetDisableCorrection() && physicalSameCone){
+              double usage[8];for(int axis=0;axis<7;++axis)usage[axis]=fillerEnergyEnergyCorrelator[axis];
+              usage[7]=fTrackPairEfficiencyCorrector->GetLastLookupKind();
+              fHistograms->fhRun3PairCorrectionUsage->Fill(usage,trackEfficiencyCorrection1*trackEfficiencyCorrection2*fTotalEventWeight*correlatorWeight*trackPairEfficiencyCorrection*jetPtWeight);
+            }
+
             if(fOOClosure->enabled){
               auto* histogram=fHistograms->fhEnergyEnergyCorrelator;
               const int drBin=histogram->GetAxis(0)->FindBin(trackDeltaR);
@@ -2830,9 +2960,12 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelator(const vector<double> selectedT
               pilotContributions[std::make_tuple(weightIndex,iPairingType,subeventCombination,drBin,ptBin)] += trackEfficiencyCorrection1*trackEfficiencyCorrection2*fTotalEventWeight*correlatorWeight*trackPairEfficiencyCorrection*jetPtWeight;
             }
 
-            // Fill also the histograms just from this jet to calculate covariances
-            // Covariance matrix calculation only for data, not needed in MC
-            if(!fSkipCovarianceMatrix){
+            // Fill also the histograms just from this jet to calculate covariances.
+            // Covariance matrix calculation only for data (or explicit covariance studies).
+            // Accumulate ONLY same-jet pairs so enabling diagnostic background cones
+            // never contaminates the same-jet measured covariance.
+            // Note: each entry accumulates within-jet second moments sum_jets(y_a * y_b).
+            if(!fSkipCovarianceMatrix && iPairingType == EECHistograms::kSameJetPair){
               for(Int_t iTrackPt = 0; iTrackPt < nTrackPtBinsEEC; iTrackPt++){
                 if(lowerTrackPt >= fCard->Get("TrackPtBinEdgesEEC", iTrackPt)){
                   fThisEventCorrelator[weightIndex][iTrackPt]->Fill(trackDeltaR, trackEfficiencyCorrection1 * trackEfficiencyCorrection2 * fTotalEventWeight * correlatorWeight * trackPairEfficiencyCorrection * jetPtWeight);
@@ -2849,19 +2982,30 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelator(const vector<double> selectedT
             // For second systematic variation, decrease the track efficiency corrections by the defined amount
             fHistograms->fhEnergyEnergyCorrelatorEfficiencyVariationMinus->Fill(fillerEnergyEnergyCorrelator, (trackEfficiencyCorrection1 - trackEfficiencyCorrection1*fTrackEfficiencyVariation) * (trackEfficiencyCorrection2 - trackEfficiencyCorrection2*fTrackEfficiencyVariation) * fTotalEventWeight *  correlatorWeight * trackPairEfficiencyCorrection * jetPtWeight);
 
-            // For the systematic uncertainties vary the track pair inefficiency either by twice the track efficiency uncertainty or by it's error, which one is bigger
-            trackPairInefficiency = 1.0 - (1.0 / trackPairEfficiencyCorrection);
-            trackPairInefficiencyVariation = (2*fTrackEfficiencyVariation*trackPairInefficiency > trackPairEfficiencyError) ? 2*fTrackEfficiencyVariation*trackPairInefficiency : trackPairEfficiencyError;
-            variedTrackPairEfficiencyCorrection = 1.0 / (1.0 - (trackPairInefficiency + trackPairInefficiencyVariation));
-
-            // Fill the histogram with decresed track pair efficiency
-            fHistograms->fhEnergyEnergyCorrelatorPairEfficiencyVariationMinus->Fill(fillerEnergyEnergyCorrelator, trackEfficiencyCorrection1 * trackEfficiencyCorrection2 * fTotalEventWeight * correlatorWeight * variedTrackPairEfficiencyCorrection * jetPtWeight); 
-
-            // Next, vary the track pair inefficiency to the other direction
-            variedTrackPairEfficiencyCorrection = 1.0 / (1.0 - (trackPairInefficiency - trackPairInefficiencyVariation));
-
-            // Fill the histogarm with increased track pair efficiency
-            fHistograms->fhEnergyEnergyCorrelatorPairEfficiencyVariationPlus->Fill(fillerEnergyEnergyCorrelator, trackEfficiencyCorrection1 * trackEfficiencyCorrection2 * fTotalEventWeight * correlatorWeight * variedTrackPairEfficiencyCorrection * jetPtWeight);
+            // For the systematic uncertainties vary the track pair inefficiency either by twice the track efficiency uncertainty or by it's error, which one is bigger.
+            // Guard finite positive denominators and preserve unity for uncorrected/cross-event pairs.
+            if(!std::isfinite(trackPairEfficiencyCorrection) || trackPairEfficiencyCorrection <= 0.0){
+              throw std::runtime_error("Nonpositive or nonfinite trackPairEfficiencyCorrection in systematics calculation");
+            }
+            if(trackPairEfficiencyCorrection == 1.0 && trackPairEfficiencyError == 0.0){
+              fHistograms->fhEnergyEnergyCorrelatorPairEfficiencyVariationMinus->Fill(fillerEnergyEnergyCorrelator, trackEfficiencyCorrection1 * trackEfficiencyCorrection2 * fTotalEventWeight * correlatorWeight * jetPtWeight);
+              fHistograms->fhEnergyEnergyCorrelatorPairEfficiencyVariationPlus->Fill(fillerEnergyEnergyCorrelator, trackEfficiencyCorrection1 * trackEfficiencyCorrection2 * fTotalEventWeight * correlatorWeight * jetPtWeight);
+            } else {
+              trackPairInefficiency = 1.0 - (1.0 / trackPairEfficiencyCorrection);
+              trackPairInefficiencyVariation = (2*fTrackEfficiencyVariation*std::abs(trackPairInefficiency) > trackPairEfficiencyError) ? 2*fTrackEfficiencyVariation*std::abs(trackPairInefficiency) : trackPairEfficiencyError;
+              if(fIsOOData || fIsPp2024Data){
+                const auto varied = EECRun3Pair::Vary(trackPairEfficiencyCorrection, trackPairEfficiencyError, fTrackEfficiencyVariation);
+                fHistograms->fhEnergyEnergyCorrelatorPairEfficiencyVariationMinus->Fill(fillerEnergyEnergyCorrelator, trackEfficiencyCorrection1 * trackEfficiencyCorrection2 * fTotalEventWeight * correlatorWeight * varied.second * jetPtWeight);
+                fHistograms->fhEnergyEnergyCorrelatorPairEfficiencyVariationPlus->Fill(fillerEnergyEnergyCorrelator, trackEfficiencyCorrection1 * trackEfficiencyCorrection2 * fTotalEventWeight * correlatorWeight * varied.first * jetPtWeight);
+              } else {
+                const double denomMinus = std::max(1.0 - (trackPairInefficiency + trackPairInefficiencyVariation), 1e-4);
+                variedTrackPairEfficiencyCorrection = 1.0 / denomMinus;
+                fHistograms->fhEnergyEnergyCorrelatorPairEfficiencyVariationMinus->Fill(fillerEnergyEnergyCorrelator, trackEfficiencyCorrection1 * trackEfficiencyCorrection2 * fTotalEventWeight * correlatorWeight * variedTrackPairEfficiencyCorrection * jetPtWeight);
+                const double denomPlus = std::max(1.0 - (trackPairInefficiency - trackPairInefficiencyVariation), 1e-4);
+                variedTrackPairEfficiencyCorrection = 1.0 / denomPlus;
+                fHistograms->fhEnergyEnergyCorrelatorPairEfficiencyVariationPlus->Fill(fillerEnergyEnergyCorrelator, trackEfficiencyCorrection1 * trackEfficiencyCorrection2 * fTotalEventWeight * correlatorWeight * variedTrackPairEfficiencyCorrection * jetPtWeight);
+              }
+            }
           } // Fill systematic uncertainty evaluation correlators
 
           weightIndex++;
@@ -2929,19 +3073,23 @@ void EECAnalyzer::FillJetPtClosureHistograms(const Int_t jetIndex){
       reco=fRecoJetReader; recoIndex=generator->GetMatchedRecoIndex(jetIndex);
       if(recoIndex<0) throw std::runtime_error("Run-3 closure has no matching reconstructed jet");
     }
+    const Double_t rawPtForUncertainty = reco->GetJetRawPt(recoIndex);
     recoPt=CorrectRecoJet(reco,recoIndex).back();
+    if(fIsOOData || fIsPp2024Data){
+      const auto detector = reco->GetJetSelectionInputs(recoIndex);
+      ConfigureJetUncertainty(rawPtForUncertainty, recoPt, detector.eta, detector.phi);
+    }
   } else {
+    const Double_t rawPtForUncertainty = recoPt;
     fJetCorrector->SetJetPT(recoPt);
     fJetCorrector->SetJetEta(jetEta);
     fJetCorrector->SetJetPhi(jetPhi);
     recoPt = fJetCorrector->GetCorrectedPT();
+    if(fIsOOData || fIsPp2024Data){
+      ConfigureJetUncertainty(rawPtForUncertainty, recoPt, jetEta, jetPhi);
+    }
   }
-  
-  // If we are using smearing scenario, modify the reconstructed jet pT using gaussian smearing
-  if(fJetUncertaintyMode > 0){
-    smearingFactor = GetSmearingFactor(recoPt, jetEta, centrality);
-    recoPt = recoPt * fRng->Gaus(1,smearingFactor);
-  }
+  recoPt = ApplyJetUncertainty(recoPt, jetEta, centrality);
   
   
   // Define index for parton flavor using algoritm: [-6,-1] U [1,6] -> kQuark, 21 -> kGluon, anything else -> -1
@@ -2991,6 +3139,25 @@ void EECAnalyzer::FillUnfoldingResponse(){
   vector<int> mathedGenIndices;       // Indices of the gen jets that have been matched with reconstructed jets
   Double_t deltaRTrackJet;            // Delta R between reconstructed jet, and generator level particles
 
+  // Pre-filter selected generator particles once per event for unfolding response filling.
+  // When fUnfoldingResponseSubeventCut >= 0 (default kSubeventZero for Run-3 MC), isolate pure Pythia
+  // signal particles (sube == 0) so embedded HIJING UE/minijets do not contaminate the signal response.
+  std::vector<std::tuple<Double_t, Double_t, Double_t>> acceptedGenParticles;
+  const Int_t nTotalGenParticles = fUnfoldingForestReader->GetNGenParticles();
+  acceptedGenParticles.reserve(32);
+  const Int_t savedSubeventCut = fSubeventCut;
+  if(fUnfoldingResponseSubeventCut >= kSubeventZero && fUnfoldingResponseSubeventCut < knSubeventCuts){
+    fSubeventCut = fUnfoldingResponseSubeventCut;
+  }
+  for(Int_t iTrack = 0; iTrack < nTotalGenParticles; iTrack++){
+    if(!PassGenParticleSelection(fUnfoldingForestReader, iTrack)) continue;
+    acceptedGenParticles.emplace_back(
+      fUnfoldingForestReader->GetGenParticlePt(iTrack),
+      fUnfoldingForestReader->GetGenParticleEta(iTrack),
+      fUnfoldingForestReader->GetGenParticlePhi(iTrack));
+  }
+  fSubeventCut = savedSubeventCut;
+
   // Reconstructed jet loop
   nJets = fUnfoldingForestReader->GetNJets();
   mathedGenIndices.clear();
@@ -3026,17 +3193,7 @@ void EECAnalyzer::FillUnfoldingResponse(){
     const auto detector=fUseRun3JEC ? fUnfoldingForestReader->GetJetSelectionInputs(jetIndex) : EECJetSelection::JetInputs{};
     ConfigureJetUncertainty(rawPtForUncertainty,jetPt,fUseRun3JEC?detector.eta:jetEta,fUseRun3JEC?detector.phi:jetPhi);
 
-    // If we are using smearing scenario, modify the jet pT using gaussian smearing
-    // Note that for MC, we need to smear the jet pT to match the resolution in data
-    if(fJetUncertaintyMode > 0) {
-      smearingFactor = GetSmearingFactor(jetPt, jetEta, centrality);
-      jetPt = jetPt * fRng->Gaus(1, smearingFactor);
-    }
-
-    // If we are making runs using variation of jet pT within uncertainties, modify the jet pT here
-    // Notice that we still need to use nominal jet pT smearing in MC before applying the shift
-    if(fJetUncertaintyMode == 1) jetPt = jetPt * (1 - fJetUncertainty->GetUncertainty().first);
-    if(fJetUncertaintyMode == 2) jetPt = jetPt * (1 + fJetUncertainty->GetUncertainty().second);
+    jetPt = ApplyJetUncertainty(jetPt, jetEta, centrality);
 
     // After the jet pT can been corrected, apply analysis jet pT cuts
     if(jetPt < fReconstructedJetMinimumPtCut) continue;
@@ -3052,16 +3209,10 @@ void EECAnalyzer::FillUnfoldingResponse(){
     relativeTrackPhi.clear();
 
     // For now, only use generator level particles for the unfolding study
-    nTracks = fUnfoldingForestReader->GetNGenParticles();
-    for(Int_t iTrack = 0; iTrack < nTracks; iTrack++) {
-
-      // Check that all the generator level particle selections are passed
-      if(!PassGenParticleSelection(fUnfoldingForestReader, iTrack)) continue;
-
-      // Find the track kinematics
-      trackPt = fUnfoldingForestReader->GetGenParticlePt(iTrack);
-      trackEta = fUnfoldingForestReader->GetGenParticleEta(iTrack);
-      trackPhi = fUnfoldingForestReader->GetGenParticlePhi(iTrack);
+    for(const auto& gp : acceptedGenParticles) {
+      trackPt = std::get<0>(gp);
+      trackEta = std::get<1>(gp);
+      trackPhi = std::get<2>(gp);
 
       // If the track is close to a jet, change the track eta-phi coordinates to a system where the jet axis is at origin
       deltaRTrackJet = GetDeltaR(jetEta, jetPhi, trackEta, trackPhi);
@@ -3073,11 +3224,29 @@ void EECAnalyzer::FillUnfoldingResponse(){
     } // Track loop
 
     // Find a matching generator level jet for the reconstructed jet
+    Int_t matchedGenIdx = -1;
     if(fUnfoldingForestReader->HasMatchingGenJet(jetIndex)){
       genPt = fUnfoldingForestReader->GetMatchedGenPt(jetIndex);
-      mathedGenIndices.push_back(fUnfoldingForestReader->GetMatchingGenIndex(jetIndex));
+      matchedGenIdx = fUnfoldingForestReader->GetMatchingGenIndex(jetIndex);
     } else {
       genPt = -1;
+    }
+
+    if(fRejectEmbeddedOutlierJets && !fIsRealData){
+      const Double_t evPtHat = fJetReader ? fJetReader->GetPtHat() : fUnfoldingForestReader->GetPtHat();
+      if(evPtHat > 0 && ((genPt < fGeneratorJetMinimumPtCut && jetPt > 3.5 * evPtHat) || jetPt > 4.0 * evPtHat)){
+        continue;
+      }
+      if(genPt >= fGeneratorJetMinimumPtCut && jetPt > 2.5 * genPt){
+        continue;
+      }
+    }
+
+    // Only mark matchedGenIdx as consumed once the reconstructed jet passes all reco-level
+    // acceptance/outlier checks; otherwise the generator loop retains the truth jet once in
+    // fhUnfoldingTruth as an unmeasured miss rather than deleting truth conditional on reco.
+    if(matchedGenIdx >= 0){
+      mathedGenIndices.push_back(matchedGenIdx);
     }
 
     // Calculate the energy-energy correlator within this jet
@@ -3120,16 +3289,10 @@ void EECAnalyzer::FillUnfoldingResponse(){
     relativeTrackPhi.clear();
 
     // For now, only use generator level particles for the unfolding study
-    nTracks = fUnfoldingForestReader->GetNGenParticles();
-    for(Int_t iTrack = 0; iTrack < nTracks; iTrack++){
-
-      // Check that all the generator level particle selections are passed
-      if(!PassGenParticleSelection(fUnfoldingForestReader, iTrack)) continue;
-
-      // Find the track kinematics
-      trackPt = fUnfoldingForestReader->GetGenParticlePt(iTrack);
-      trackEta = fUnfoldingForestReader->GetGenParticleEta(iTrack);
-      trackPhi = fUnfoldingForestReader->GetGenParticlePhi(iTrack);
+    for(const auto& gp : acceptedGenParticles){
+      trackPt = std::get<0>(gp);
+      trackEta = std::get<1>(gp);
+      trackPhi = std::get<2>(gp);
 
       // If the track is close to a jet, change the track eta-phi coordinates to a system where the jet axis is at origin
       deltaRTrackJet = GetDeltaR(jetEta, jetPhi, trackEta, trackPhi);
@@ -3186,9 +3349,21 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelatorForUnfolding(const vector<doubl
   Double_t unfoldingDeltaRGeneratorLevel; // DeltaR transformed into generator level unfulding axis
   Double_t unfoldingDeltaRReconstructed;  // DeltaR transformed into reconstructed unfolding axis
 
-  // For MC: reweight only true jet pT
-  Double_t jetPtWeightReco = (fJetPtWeightConfiguration == 2) ? 1 : GetJetPtWeight(jetPt);
-  Double_t jetPtWeightGen = GetJetPtWeight(genPt);
+  // For MC: reweight jet pT coherently for Run-3 JetPtWeight 2 so M >= sum_j A and T >= sum_i A identically.
+  const Bool_t coherentRun3Weight = (fIsOOData || fIsPp2024Data) && (fJetPtWeightConfiguration == 2);
+  Double_t jetPtWeightReco = 1.0;
+  Double_t jetPtWeightGen = 1.0;
+  Double_t jetPtWeightResponse = 1.0;
+  if(coherentRun3Weight){
+    const Double_t wJet = (genPt >= fGeneratorJetMinimumPtCut) ? GetJetPtWeight(genPt) : GetJetPtWeight(jetPt);
+    jetPtWeightReco = wJet;
+    jetPtWeightGen = wJet;
+    jetPtWeightResponse = wJet;
+  } else {
+    jetPtWeightReco = (fJetPtWeightConfiguration == 2) ? 1 : GetJetPtWeight(jetPt);
+    jetPtWeightGen = GetJetPtWeight(genPt);
+    jetPtWeightResponse = jetPtWeightReco * jetPtWeightGen;
+  }
 
   // Find the numbers of tracks for the track loops
   nTracks = selectedTrackPt.size();
@@ -3252,7 +3427,8 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelatorForUnfolding(const vector<doubl
           fillerResponse[2] = lowerTrackPt;
           fillerResponse[3] = centrality;
           fillerResponse[4] = weightIndex;
-          fHistograms->fhUnfoldingResponse->Fill(fillerResponse, fTotalEventWeight * correlatorWeight * jetPtWeightReco * jetPtWeightGen);
+          fHistograms->fhUnfoldingResponse->Fill(fillerResponse, fTotalEventWeight * correlatorWeight * jetPtWeightResponse);
+          if(fCompanionHistograms) fCompanionHistograms->fhUnfoldingResponse->Fill(fillerResponse, fTotalEventWeight * correlatorWeight);
         }
 
         // If the reconstructed jet pT is given, fill the reconstructed distribution for unfolding
@@ -3262,6 +3438,7 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelatorForUnfolding(const vector<doubl
           fillerDistribution[2] = centrality;
           fillerDistribution[3] = weightIndex;
           fHistograms->fhUnfoldingMeasured->Fill(fillerDistribution, fTotalEventWeight * correlatorWeight * jetPtWeightReco);
+          if(fCompanionHistograms) fCompanionHistograms->fhUnfoldingMeasured->Fill(fillerDistribution, fTotalEventWeight * correlatorWeight);
         }
 
         // If the generator level jet pT is given, fill the generator level distribution for unfolding
@@ -3271,6 +3448,7 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelatorForUnfolding(const vector<doubl
           fillerDistribution[2] = centrality;
           fillerDistribution[3] = weightIndex;
           fHistograms->fhUnfoldingTruth->Fill(fillerDistribution, fTotalEventWeight * correlatorWeight * jetPtWeightGen);
+          if(fCompanionHistograms) fCompanionHistograms->fhUnfoldingTruth->Fill(fillerDistribution, fTotalEventWeight * correlatorWeight);
         }
 
         weightIndex++;
@@ -3295,16 +3473,29 @@ void EECAnalyzer::FillOneDimensionalJetPtUnfoldingHistograms(const double jetPt,
   Double_t centrality = fUnfoldingForestReader->GetCentrality();
   if(fMultiplicityMode) centrality = GetCentralityFromMultiplicity(GetMultiplicity());
 
-  // For MC: reweight only true jet pT
-  Double_t jetPtWeightReco = (fJetPtWeightConfiguration == 2) ? 1 : GetJetPtWeight(jetPt);
-  Double_t jetPtWeightGen = GetJetPtWeight(genPt);
+  // For MC: reweight jet pT coherently for Run-3 JetPtWeight 2 so M >= sum_j A and T >= sum_i A identically.
+  const Bool_t coherentRun3Weight = (fIsOOData || fIsPp2024Data) && (fJetPtWeightConfiguration == 2);
+  Double_t jetPtWeightReco = 1.0;
+  Double_t jetPtWeightGen = 1.0;
+  Double_t jetPtWeightResponse = 1.0;
+  if(coherentRun3Weight){
+    const Double_t wJet = (genPt >= fGeneratorJetMinimumPtCut) ? GetJetPtWeight(genPt) : GetJetPtWeight(jetPt);
+    jetPtWeightReco = wJet;
+    jetPtWeightGen = wJet;
+    jetPtWeightResponse = wJet;
+  } else {
+    jetPtWeightReco = (fJetPtWeightConfiguration == 2) ? 1 : GetJetPtWeight(jetPt);
+    jetPtWeightGen = GetJetPtWeight(genPt);
+    jetPtWeightResponse = jetPtWeightReco * jetPtWeightGen;
+  }
 
   // If both reconstructed and generator level jet pT are given, fill the response matrix
   if(jetPt >= fReconstructedJetMinimumPtCut && genPt >= fGeneratorJetMinimumPtCut){
     fillerResponse[0] = jetPt;
     fillerResponse[1] = genPt;
     fillerResponse[2] = centrality;
-    fHistograms->fhJetPtUnfoldingResponse->Fill(fillerResponse, fTotalEventWeight * jetPtWeightReco * jetPtWeightGen);
+    fHistograms->fhJetPtUnfoldingResponse->Fill(fillerResponse, fTotalEventWeight * jetPtWeightResponse);
+    if(fCompanionHistograms) fCompanionHistograms->fhJetPtUnfoldingResponse->Fill(fillerResponse, fTotalEventWeight);
   }
 
   // If the reconstructed jet pT is given, fill the reconstructed distribution for unfolding
@@ -3312,6 +3503,7 @@ void EECAnalyzer::FillOneDimensionalJetPtUnfoldingHistograms(const double jetPt,
     fillerDistribution[0] = jetPt;
     fillerDistribution[1] = centrality;
     fHistograms->fhJetPtUnfoldingMeasured->Fill(fillerDistribution, fTotalEventWeight * jetPtWeightReco);
+    if(fCompanionHistograms) fCompanionHistograms->fhJetPtUnfoldingMeasured->Fill(fillerDistribution, fTotalEventWeight);
   }
 
   // If the generator level jet pT is given, fill the generator level distribution for unfolding
@@ -3319,6 +3511,7 @@ void EECAnalyzer::FillOneDimensionalJetPtUnfoldingHistograms(const double jetPt,
     fillerDistribution[0] = genPt;
     fillerDistribution[1] = centrality;
     fHistograms->fhJetPtUnfoldingTruth->Fill(fillerDistribution, fTotalEventWeight * jetPtWeightGen);
+    if(fCompanionHistograms) fCompanionHistograms->fhJetPtUnfoldingTruth->Fill(fillerDistribution, fTotalEventWeight);
   }
 }
 
@@ -3399,16 +3592,7 @@ void EECAnalyzer::ConstructParticleResponses(){
     const auto detector=fUseRun3JEC ? fUnfoldingForestReader->GetJetSelectionInputs(jetIndex) : EECJetSelection::JetInputs{};
     ConfigureJetUncertainty(rawPtForUncertainty,jetPt,fUseRun3JEC?detector.eta:jetEta,fUseRun3JEC?detector.phi:jetPhi);
 
-    // If we are using smearing scenario, modify the jet pT using gaussian smearing
-    if(fJetUncertaintyMode > 0) {
-      smearingFactor = GetSmearingFactor(jetPt, jetEta, centrality);
-      jetPt = jetPt * fRng->Gaus(1, smearingFactor);
-    }
-
-    // If we are making runs using variation of jet pT within uncertainties, modify the jet pT here
-    // Notice that we still need to use nominal jet pT smearing in MC before applying the shift
-    if(fJetUncertaintyMode == 1) jetPt = jetPt * (1 - fJetUncertainty->GetUncertainty().first);
-    if(fJetUncertaintyMode == 2) jetPt = jetPt * (1 + fJetUncertainty->GetUncertainty().second);
+    jetPt = ApplyJetUncertainty(jetPt, jetEta, centrality);
 
     // After the jet pT can been corrected, apply analysis jet pT cuts
     if(jetPt < fReconstructedJetMinimumPtCut) continue;
@@ -3597,9 +3781,37 @@ void EECAnalyzer::ConstructParticleResponses(){
 // No lookup-coordinate convention is changed: callers retain their selected WTA or
 // standard axes. Run-3 JES remains disabled until applicable payloads are supplied.
 void EECAnalyzer::ConfigureJetUncertainty(const Double_t rawPt, const Double_t correctedPt, const Double_t eta, const Double_t phi){
+  if(!fJetUncertainty) return;
   fJetUncertainty->SetJetPT((fIsOOData || fIsPp2024Data) ? correctedPt : rawPt);
   fJetUncertainty->SetJetEta(eta);
   fJetUncertainty->SetJetPhi(phi);
+}
+
+Double_t EECAnalyzer::ApplyJetUncertainty(const Double_t jetPt, const Double_t jetEta, const Double_t centrality){
+  if(fJetUncertaintyMode == 0) return jetPt;
+  if(fIsOOData || fIsPp2024Data){
+    // Run-3 JER scaling is DEFERRED_BY_OWNER / PENDING_CALIBRATION_INPUT:
+    // never invoke GetSmearingFactor / JER smearing on OO/ppRef.
+    if(fJetUncertaintyMode >= 3){
+      throw std::logic_error("Run-3 JER scaling/smearing is deferred and must not be invoked");
+    }
+    if(!fJetUncertainty){
+      throw std::runtime_error("Run-3 JES uncertainty requested without initialized JetUncertainty payload");
+    }
+    const auto unc = fJetUncertainty->GetUncertainty();
+    if(fJetUncertaintyMode == 1) return jetPt * (1.0 - unc.first);
+    if(fJetUncertaintyMode == 2) return jetPt * (1.0 + unc.second);
+    return jetPt;
+  }
+  // Preserved Run-2 PbPb/pp/pPb behavior: nominal JER smearing followed by optional JES shift
+  Double_t adjustedPt = jetPt;
+  if(fJetUncertaintyMode > 0){
+    const Double_t smearingFactor = GetSmearingFactor(adjustedPt, jetEta, centrality);
+    adjustedPt = adjustedPt * fRng->Gaus(1, smearingFactor);
+  }
+  if(fJetUncertaintyMode == 1) adjustedPt = adjustedPt * (1.0 - fJetUncertainty->GetUncertainty().first);
+  if(fJetUncertaintyMode == 2) adjustedPt = adjustedPt * (1.0 + fJetUncertainty->GetUncertainty().second);
+  return adjustedPt;
 }
 
 /*
@@ -3662,6 +3874,17 @@ Double_t EECAnalyzer::GetMultiplicityWeight(const Double_t multiplicity) const{
 Double_t EECAnalyzer::GetJetPtWeight(const Double_t jetPt) const{
   if(fJetPtWeightConfiguration == 0) return 1.0; // If jet weighting is disabled, apply no weight
   if(fIsRealData) return 1.0;  // No weight for data
+  if(fUseRun3LogPolyJetWeight){
+    const double clamped = std::min(std::max(static_cast<double>(jetPt), fRun3JetWeightClampMin), fRun3JetWeightClampMax);
+    const double u = std::log(clamped / 80.0);
+    double logW = 0.0;
+    double uPow = 1.0;
+    for(double c : fRun3JetWeightLogPoly){
+      logW += c * uPow;
+      uPow *= u;
+    }
+    return std::exp(logW);
+  }
 
   return fPtWeightFunction->Eval(jetPt);
 }
@@ -4679,7 +4902,7 @@ void EECAnalyzer::FindMultiplicityMatchedEvents(std::vector<int>& mixedEventIndi
 
   if(fMixingLookupTable.GetTotalRecordCount() > 0){
     const Bool_t hasPhys = fJetReader && fJetReader->HasPhysicalEventIdentity() && fJetReader->GetEventNumber() == eventNumber;
-    fMixingLookupTable.FindMatchedDonors(mixedEventIndices, nEventsToMatch, vz, static_cast<Double_t>(currentMultiplicity), fHFEnergyMatchingShift, eventNumber, iEvent, fDebugLevel, fRng, hasPhys, hasPhys ? fJetReader->GetRunNumber() : 0, hasPhys ? fJetReader->GetLumiNumber() : 0);
+    fMixingLookupTable.FindMatchedDonors(mixedEventIndices, nEventsToMatch, vz, static_cast<Double_t>(currentMultiplicity), fHFEnergyMatchingShift, eventNumber, iEvent, fDebugLevel, fRng, hasPhys, hasPhys ? fJetReader->GetRunNumber() : 0, hasPhys ? fJetReader->GetLumiNumber() : 0, fMixingMaxWideningStep, &fLastMixingMatchFailed);
     return;
   }
 
@@ -4783,7 +5006,7 @@ void EECAnalyzer::FindHiBinMatchedEvents(std::vector<int>& mixedEventIndices, co
 
   if(fMixingLookupTable.GetTotalRecordCount() > 0){
     const Bool_t hasPhys = fJetReader && fJetReader->HasPhysicalEventIdentity() && fJetReader->GetEventNumber() == eventNumber;
-    fMixingLookupTable.FindMatchedDonors(mixedEventIndices, nEventsToMatch, vz, static_cast<Double_t>(hiBin), fHFEnergyMatchingShift, eventNumber, iEvent, fDebugLevel, fRng, hasPhys, hasPhys ? fJetReader->GetRunNumber() : 0, hasPhys ? fJetReader->GetLumiNumber() : 0);
+    fMixingLookupTable.FindMatchedDonors(mixedEventIndices, nEventsToMatch, vz, static_cast<Double_t>(hiBin), fHFEnergyMatchingShift, eventNumber, iEvent, fDebugLevel, fRng, hasPhys, hasPhys ? fJetReader->GetRunNumber() : 0, hasPhys ? fJetReader->GetLumiNumber() : 0, fMixingMaxWideningStep, &fLastMixingMatchFailed);
     return;
   }
 
@@ -4882,7 +5105,7 @@ void EECAnalyzer::FindHFEnergyMatchedEvents(std::vector<int>& mixedEventIndices,
 
   if(fMixingLookupTable.GetTotalRecordCount() > 0){
     const Bool_t hasPhys = fJetReader && fJetReader->HasPhysicalEventIdentity() && fJetReader->GetEventNumber() == eventNumber;
-    fMixingLookupTable.FindMatchedDonors(mixedEventIndices, nEventsToMatch, vz, hfEnergy, fHFEnergyMatchingShift, eventNumber, iEvent, fDebugLevel, fRng, hasPhys, hasPhys ? fJetReader->GetRunNumber() : 0, hasPhys ? fJetReader->GetLumiNumber() : 0);
+    fMixingLookupTable.FindMatchedDonors(mixedEventIndices, nEventsToMatch, vz, hfEnergy, fHFEnergyMatchingShift, eventNumber, iEvent, fDebugLevel, fRng, hasPhys, hasPhys ? fJetReader->GetRunNumber() : 0, hasPhys ? fJetReader->GetLumiNumber() : 0, fMixingMaxWideningStep, &fLastMixingMatchFailed);
     return;
   }
 
@@ -4994,7 +5217,7 @@ void EECAnalyzer::FindBinnedMultiplicityMatchedEvents(std::vector<int>& mixedEve
 
   if(fMixingLookupTable.GetTotalRecordCount() > 0){
     const Bool_t hasPhys = fJetReader && fJetReader->HasPhysicalEventIdentity() && fJetReader->GetEventNumber() == eventNumber;
-    fMixingLookupTable.FindMatchedDonors(mixedEventIndices, nEventsToMatch, vz, static_cast<Double_t>(currentMultiplicity), fHFEnergyMatchingShift, eventNumber, iEvent, fDebugLevel, fRng, hasPhys, hasPhys ? fJetReader->GetRunNumber() : 0, hasPhys ? fJetReader->GetLumiNumber() : 0);
+    fMixingLookupTable.FindMatchedDonors(mixedEventIndices, nEventsToMatch, vz, static_cast<Double_t>(currentMultiplicity), fHFEnergyMatchingShift, eventNumber, iEvent, fDebugLevel, fRng, hasPhys, hasPhys ? fJetReader->GetRunNumber() : 0, hasPhys ? fJetReader->GetLumiNumber() : 0, fMixingMaxWideningStep, &fLastMixingMatchFailed);
     return;
   }
 
@@ -5088,7 +5311,7 @@ void EECAnalyzer::FindBinnedHiBinMatchedEvents(std::vector<int>& mixedEventIndic
 
   if(fMixingLookupTable.GetTotalRecordCount() > 0){
     const Bool_t hasPhys = fJetReader && fJetReader->HasPhysicalEventIdentity() && fJetReader->GetEventNumber() == eventNumber;
-    fMixingLookupTable.FindMatchedDonors(mixedEventIndices, nEventsToMatch, vz, static_cast<Double_t>(hiBin), fHFEnergyMatchingShift, eventNumber, iEvent, fDebugLevel, fRng, hasPhys, hasPhys ? fJetReader->GetRunNumber() : 0, hasPhys ? fJetReader->GetLumiNumber() : 0);
+    fMixingLookupTable.FindMatchedDonors(mixedEventIndices, nEventsToMatch, vz, static_cast<Double_t>(hiBin), fHFEnergyMatchingShift, eventNumber, iEvent, fDebugLevel, fRng, hasPhys, hasPhys ? fJetReader->GetRunNumber() : 0, hasPhys ? fJetReader->GetLumiNumber() : 0, fMixingMaxWideningStep, &fLastMixingMatchFailed);
     return;
   }
 
@@ -5183,7 +5406,7 @@ void EECAnalyzer::FindBinnedHFEnergyMatchedEvents(std::vector<int>& mixedEventIn
 
   if(fMixingLookupTable.GetTotalRecordCount() > 0){
     const Bool_t hasPhys = fJetReader && fJetReader->HasPhysicalEventIdentity() && fJetReader->GetEventNumber() == eventNumber;
-    fMixingLookupTable.FindMatchedDonors(mixedEventIndices, nEventsToMatch, vz, hfEnergy, fHFEnergyMatchingShift, eventNumber, iEvent, fDebugLevel, fRng, hasPhys, hasPhys ? fJetReader->GetRunNumber() : 0, hasPhys ? fJetReader->GetLumiNumber() : 0);
+    fMixingLookupTable.FindMatchedDonors(mixedEventIndices, nEventsToMatch, vz, hfEnergy, fHFEnergyMatchingShift, eventNumber, iEvent, fDebugLevel, fRng, hasPhys, hasPhys ? fJetReader->GetRunNumber() : 0, hasPhys ? fJetReader->GetLumiNumber() : 0, fMixingMaxWideningStep, &fLastMixingMatchFailed);
     return;
   }
 
@@ -5433,7 +5656,7 @@ void EECAnalyzer::PrepareMixingVectors(){
         fMixedEventHiBin.push_back(fMixedEventReader->GetHiBin());
       } else {
         const Bool_t passCuts = PassEventCuts(fMixedEventReader, false);
-        const Bool_t passMB = (fDataType != ForestReader::kOO || fMixedEventReader->GetCaloJet15FilterBit() == 1);
+        const Bool_t passMB = ((fDataType != ForestReader::kOO && fDataType != ForestReader::kPpRef5p36TeV) || fMixedEventReader->GetCaloJet15FilterBit() == 1);
 
         nPV     += (fMixedEventReader->GetPrimaryVertexFilterBit() != 0);
         nHF     += (fMixedEventReader->GetHfCoincidenceFilterBit() != 0);
@@ -5851,7 +6074,16 @@ void EECAnalyzer::InitializeJetCalibrationAndReaders(Bool_t readTrackTree){
     std::cout<<"Run3JEC 0: legacy calibration retained for comparison; current Run-3 L2 calibration is NOT active."<<std::endl;
   }
   fJetCorrector = new JetCorrector(correctionFiles);
-  fJetUncertainty = new JetUncertainty(uncertaintyFile[fDataType]);
+  if(fIsOOData || fIsPp2024Data){
+    if(fCard && fCard->HasKey("Run3JetUncertaintyFile")){
+      const std::string uncPath = fCard->GetStr("Run3JetUncertaintyFile").Data();
+      if(!uncPath.empty() && uncPath.find("CorrectionNotApplied") == std::string::npos){
+        fJetUncertainty = new JetUncertainty(uncPath);
+      }
+    }
+  } else {
+    fJetUncertainty = new JetUncertainty(uncertaintyFile[fDataType]);
+  }
 
   if(fMcCorrelationType == kGenReco || fMcCorrelationType == kGenGen){
     fJetReader = new GeneratorLevelForestReader(fDataType,fTriggerSelection,fJetType,fJetAxis,fMatchJets,readTrackTree);
@@ -5870,16 +6102,20 @@ void EECAnalyzer::InitializeJetCalibrationAndReaders(Bool_t readTrackTree){
   }
 
   if(fDoMixedCone){
+    // Separate donor-trigger selection from signal-trigger selection:
+    // Run-3 data donors always bind the MB (OO) / ZeroBias (ppRef) trigger slot (8).
+    const Int_t donorTriggerSelection = ((fIsOOData || fIsPp2024Data) && fIsRealData && !fMegaSkimMode) ? 8 : fTriggerSelection;
     if(fMcCorrelationType == kRecoGen || fMcCorrelationType == kGenGen){
-      fMixedEventReader = new GeneratorLevelForestReader(fDataType,fTriggerSelection,fJetType,fJetAxis,false,true,true,fMegaSkimMode);
+      fMixedEventReader = new GeneratorLevelForestReader(fDataType,donorTriggerSelection,fJetType,fJetAxis,false,true,true,fMegaSkimMode);
     } else {
-      fMixedEventReader = new HighForestReader(fDataType,fTriggerSelection,fJetType,fJetAxis,false,true,true,fMegaSkimMode);
+      fMixedEventReader = new HighForestReader(fDataType,donorTriggerSelection,fJetType,fJetAxis,false,true,true,fMegaSkimMode);
     }
     fOwnsMixedEventReader = true;
   }
 
   if(fFillJetPtUnfoldingResponse || fFillTrackParticleMatchingHistograms){
     fUnfoldingForestReader = new UnfoldingForestReader(fDataType,fJetType,fJetAxis);
+    fUnfoldingForestReader->SetReadTrackTree(fFillTrackParticleMatchingHistograms);
     fOwnsUnfoldingReader = true;
   }
 
@@ -5914,6 +6150,7 @@ void EECAnalyzer::InitializeJetCalibrationAndReaders(Bool_t readTrackTree){
 
 std::vector<TString> EECAnalyzer::ParseMixingFileList(const TString& mixingListPath) const{
   std::vector<TString> mixingFiles;
+  std::set<std::string> seenCanonicalPaths;
   std::string lineInFile;
   std::ifstream mixingFileStream(mixingListPath.Data());
   if(!mixingFileStream)
@@ -5924,12 +6161,17 @@ std::vector<TString> EECAnalyzer::ParseMixingFileList(const TString& mixingListP
     lineInFile = lineInFile.substr(first, lineInFile.find_last_not_of(" \t\r") - first + 1);
 
     // Strip an xrootd redirector only when local mixing was explicitly selected.
+    TString resolvedPath;
     if(fLocalMixing && lineInFile.rfind("root://", 0) == 0){
       const auto pathStart = lineInFile.find("//", 7);
       if(pathStart == std::string::npos) throw std::runtime_error("Malformed xrootd mixing path");
-      mixingFiles.push_back(lineInFile.substr(pathStart + 1));
+      resolvedPath = lineInFile.substr(pathStart + 1);
     } else {
-      mixingFiles.push_back(lineInFile);
+      resolvedPath = lineInFile;
+    }
+    const std::string canonical = MixingLookupTable::CanonicalizeMixingPath(resolvedPath.Data());
+    if(seenCanonicalPaths.insert(canonical).second){
+      mixingFiles.push_back(resolvedPath);
     }
   }
   return mixingFiles;
@@ -5941,6 +6183,8 @@ MixingLookupConfig EECAnalyzer::MakeMixingLookupConfig() const{
   cfg.megaSkimMode = fMegaSkimMode;
   cfg.vzCut = fVzCut;
   cfg.triggerSelection = fTriggerSelection;
+  cfg.donorTriggerSelection = ((fIsOOData || fIsPp2024Data) && fIsRealData && !fMegaSkimMode) ? 8 : fTriggerSelection;
+  cfg.donorPolicy = "v2_oo_mb_pp_zb";
   cfg.applyJetVeto = fApplyJetVeto;
   if(fApplyJetVeto){
     cfg.jetVetoMapFile = fCard->HasKey("JetVetoMapFile") ? fCard->GetStr("JetVetoMapFile").Data() : "";

@@ -6,9 +6,11 @@
 // Root includes
 #include <THnSparse.h>
 #include <TPad.h>
+#include <TParameter.h>
 
 // Own includes
 #include "EECHistogramManager.h"
+#include "EECPreSubtractionContract.h"
 
 /*
  * Default constructor
@@ -804,6 +806,85 @@ void EECHistogramManager::SubtractBackground(int iMethod, const int iSystematic)
   } // Energy-energy correlator type loop
 }
 
+
+void EECHistogramManager::PropagateCovarianceSubtractionAndNormalization(const TH1D* unfoldedSpectrum, const TMatrixD* unfoldedCov,
+                                                                         const TH1D* backgroundSpectrum, const TMatrixD* backgroundCov,
+                                                                         TH1D* normalizedOut, TMatrixD* normalizedCovOut,
+                                                                         double normMinDeltaR, double normMaxDeltaR, const TMatrixD* unfoldedBackgroundCrossCov){
+  if(!unfoldedSpectrum || !normalizedOut) throw std::invalid_argument("PropagateCovarianceSubtractionAndNormalization: null histogram");
+  const int nBins = unfoldedSpectrum->GetNbinsX();
+  if(normalizedOut->GetNbinsX() != nBins) throw std::invalid_argument("PropagateCovarianceSubtractionAndNormalization: bin count mismatch");
+
+  if(!std::isfinite(normMinDeltaR) || !std::isfinite(normMaxDeltaR) || normMinDeltaR>=normMaxDeltaR)throw std::invalid_argument("Invalid explicit normalization window");
+  if(backgroundSpectrum && backgroundSpectrum->GetNbinsX()!=nBins)throw std::invalid_argument("Background bin count differs");
+  for(int i=1;i<=nBins+1;++i){
+    const double edge=unfoldedSpectrum->GetXaxis()->GetBinLowEdge(i);
+    if(std::abs(edge-normalizedOut->GetXaxis()->GetBinLowEdge(i))>1e-8 ||
+       (backgroundSpectrum && std::abs(edge-backgroundSpectrum->GetXaxis()->GetBinLowEdge(i))>1e-8))throw std::invalid_argument("Common native angular binning required");
+  }
+  for(const TMatrixD* matrix:{unfoldedCov,backgroundCov,unfoldedBackgroundCrossCov})
+    if(matrix && (matrix->GetNrows()!=nBins || matrix->GetNcols()!=nBins))throw std::invalid_argument("Covariance dimensions differ from angular bins");
+  if(normalizedCovOut)normalizedCovOut->ResizeTo(nBins,nBins);
+  std::vector<double> sub(nBins, 0.0);
+  std::vector<double> widths(nBins, 0.0);
+  std::vector<bool> inNorm(nBins, false);
+  double integral = 0.0;
+
+  for(int i = 0; i < nBins; ++i){
+    const int b = i + 1;
+    const double bg = backgroundSpectrum ? backgroundSpectrum->GetBinContent(b) : 0.0;
+    sub[i] = unfoldedSpectrum->GetBinContent(b) - bg; // Never clip negative subtracted bins
+    widths[i] = unfoldedSpectrum->GetBinWidth(b);
+    const double center = unfoldedSpectrum->GetBinCenter(b);
+    if(center >= normMinDeltaR && center <= normMaxDeltaR){
+      inNorm[i] = true;
+      integral += sub[i] * widths[i];
+    }
+  }
+  if(!std::isfinite(integral) || integral <= 0.0){
+    throw std::runtime_error("PropagateCovarianceSubtractionAndNormalization: nonpositive normalization integral");
+  }
+
+  TMatrixD covSub(nBins, nBins);
+  covSub.Zero();
+  for(int i = 0; i < nBins; ++i){
+    for(int j = 0; j < nBins; ++j){
+      double v = 0.0;
+      if(unfoldedCov) v += (*unfoldedCov)(i, j);
+      else if(i == j) v += std::pow(unfoldedSpectrum->GetBinError(i + 1), 2);
+      if(backgroundCov) v += (*backgroundCov)(i, j);
+      else if(backgroundSpectrum && i == j) v += std::pow(backgroundSpectrum->GetBinError(i + 1), 2);
+      if(unfoldedBackgroundCrossCov) v-=(*unfoldedBackgroundCrossCov)(i,j)+(*unfoldedBackgroundCrossCov)(j,i);
+      if(!std::isfinite(v))throw std::runtime_error("Nonfinite subtraction covariance");
+      covSub(i, j) = v;
+    }
+  }
+
+  // Exact unit-area Jacobian: f_i = sub_i / I, J_{ij} = delta_{ij}/I - (sub_i * w_j * 1_{j in W}) / I^2
+  TMatrixD J(nBins, nBins);
+  J.Zero();
+  for(int i = 0; i < nBins; ++i){
+    normalizedOut->SetBinContent(i + 1, sub[i] / integral);
+    for(int j = 0; j < nBins; ++j){
+      double val = (i == j) ? (1.0 / integral) : 0.0;
+      if(inNorm[j]) val -= (sub[i] * widths[j]) / (integral * integral);
+      J(i, j) = val;
+    }
+  }
+
+  TMatrixD covNorm(J, TMatrixD::kMult, TMatrixD(covSub, TMatrixD::kMultTranspose, J));
+  for(int i = 0; i < nBins; ++i){
+    if(!std::isfinite(covNorm(i,i)) || covNorm(i,i)<-1e-10)throw std::runtime_error("Invalid normalized covariance diagonal");
+    const double var = std::max(0.0, covNorm(i, i));
+    normalizedOut->SetBinError(i + 1, std::sqrt(var));
+    if(normalizedCovOut){
+      for(int j = 0; j < nBins; ++j){
+        (*normalizedCovOut)(i, j) = covNorm(i, j);
+      }
+    }
+  }
+}
+
 /*
  * Subtract the background from unfolded histograms
  *
@@ -818,15 +899,19 @@ void EECHistogramManager::SubtractBackground(int iMethod, const int iSystematic)
  *                          3: Systematic uncertainty by lower estimate for unfolded signal-to-background ratio scaling
  *                          4: Systematic uncertainty by higher estimate for unfolded signal-to-background ratio scaling
  */
-void EECHistogramManager::SubtractBackgroundFromUnfolded(int iMethod, const int iSystematic){
+void EECHistogramManager::SubtractBackgroundFromUnfolded(int iMethod, const int iSystematic, const TString run3ScaleFile){
   
   // Sanity check for selected background subtraction method
   if(iMethod < 0) iMethod = 0;
   if(iMethod > 2) iMethod = 2;
 
+  const TNamed* bgOrderTag = fInputFile ? dynamic_cast<const TNamed*>(fInputFile->Get("BackgroundSubtractionOrder")) : nullptr;
+  const std::string fileOrderStr = bgOrderTag ? bgOrderTag->GetTitle() : "";
+
   double scalingFactor;
   EECBackgroundScale* scaleProvider = new EECBackgroundScale(true, iSystematic, fCard->GetWeightExponent()); // Always use gen level correction for unfolded histograms
-  EECSignalToBackgroundUnfoldingScale* signalToBackgroundScaleProvider = new EECSignalToBackgroundUnfoldingScale(fCard->GetWeightExponent());
+  EECSignalToBackgroundUnfoldingScale* signalToBackgroundScaleProvider = new EECSignalToBackgroundUnfoldingScale(fCard);
+  bool run3ScaleLoaded = false;
   bool isPbPb = fSystemAndEnergy.Contains("PbPb");
   
   // Bin borders that are searched from the background scaler
@@ -849,6 +934,18 @@ void EECHistogramManager::SubtractBackgroundFromUnfolded(int iMethod, const int 
     
     // Only subtract background from selected types of histograms
     if(!fLoadEnergyEnergyCorrelatorHistograms[iEnergyEnergyCorrelatorType]) continue;
+
+    const TNamed* famOrderTag = fInputFile ? dynamic_cast<const TNamed*>(fInputFile->Get(Form("BackgroundSubtractionOrder_family%d", iEnergyEnergyCorrelatorType))) : nullptr;
+    const TParameter<int>* famVerified = fInputFile ? dynamic_cast<const TParameter<int>*>(fInputFile->Get(Form("PreSubtractionVerified_family%d", iEnergyEnergyCorrelatorType))) : nullptr;
+    const bool alreadyPreSubtracted = EECPreSubtractionContract::ResolveVerifiedFamilyPreSubtractionFlag(
+      fileOrderStr,
+      famOrderTag ? famOrderTag->GetTitle() : "",
+      famVerified != nullptr,
+      famVerified ? famVerified->GetVal() : 0);
+    if(!alreadyPreSubtracted && !run3ScaleLoaded && !run3ScaleFile.IsNull()){
+      signalToBackgroundScaleProvider->LoadRun3Factors(run3ScaleFile.Data());
+      run3ScaleLoaded = true;
+    }
     
     // Loop over selected bin range
     for(int iCentrality = fFirstLoadedCentralityBin; iCentrality <= fLastLoadedCentralityBin; iCentrality++){
@@ -860,11 +957,24 @@ void EECHistogramManager::SubtractBackgroundFromUnfolded(int iMethod, const int 
           
           // First, clone the unfolded distribution
           unfoldedHistogram = GetHistogramEnergyEnergyCorrelatorProcessed(iEnergyEnergyCorrelatorType, iCentrality, iJetPt, iTrackPt, kEnergyEnergyCorrelatorUnfolded);
+          if(!unfoldedHistogram)throw std::runtime_error("Missing unfolded histogram for requested family/channel");
           fhEnergyEnergyCorrelatorProcessed[iEnergyEnergyCorrelatorType][iCentrality][iJetPt][iTrackPt][kEnergyEnergyCorrelatorUnfoldedSignal] = (TH1D*) unfoldedHistogram->Clone(Form("%s%s_C%dT%dJ%d",fEnergyEnergyCorrelatorHistogramNames[iEnergyEnergyCorrelatorType], fEnergyEnergyCorrelatorProcessedSaveString[kEnergyEnergyCorrelatorUnfoldedSignal], iCentrality, iTrackPt, iJetPt));
+
+          if(alreadyPreSubtracted){
+            // Background was already subtracted before unfolding (with variance propagated into unfolded covariance).
+            // Store an explicit zeroed post-unfolding background histogram so downstream consumers do not double-subtract.
+            TH1D* zeroBg = (TH1D*) unfoldedHistogram->Clone(Form("%s%s_C%dT%dJ%d",fEnergyEnergyCorrelatorHistogramNames[iEnergyEnergyCorrelatorType], fEnergyEnergyCorrelatorProcessedSaveString[kEnergyEnergyCorrelatorBackgroundAfterUnfolding], iCentrality, iTrackPt, iJetPt));
+            zeroBg->Reset("ICES");
+            fhEnergyEnergyCorrelatorProcessed[iEnergyEnergyCorrelatorType][iCentrality][iJetPt][iTrackPt][kEnergyEnergyCorrelatorBackgroundAfterUnfolding] = zeroBg;
+            continue;
+          }
           
           // Next, find the scaling factor for background from integrals of the unfolded, and the non-unfolded distributions
           rawHistogram = GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelatorType, iCentrality, iJetPt, iTrackPt, EECHistograms::kSameJetPair, EECHistograms::knSubeventCombinations);
+          if(!unfoldedHistogram || !rawHistogram || rawHistogram->Integral("width")<=0)
+            throw std::runtime_error("Missing/empty raw or unfolded histogram in background subtraction");
           scalingFactor = unfoldedHistogram->Integral("width") / rawHistogram->Integral("width");
+          if(!std::isfinite(scalingFactor) || scalingFactor<=0) throw std::runtime_error("Invalid unfolded/raw background yield scale");
           
           // Mixed and perpendicular cone background subtraction methods. In these method, jet cone is placed on the location of the original jet in a minimum bias events, or the jet cone is rotated 90 degrees in phi. Particles from original jet cone are paired with particles in the mixed/perpendicular cone. For this pairing, the fake+fake pairs will be mistreated since local correlations there are killed, and pairs are double counted. To correct for this, we find another mixed event/perpendicular cone, subtract the pairing between two different mixed/perpendicular cones, and add back pairings from a single mixed/perpendicular cone. This gives the most accurate estimation of the background.
           if(iMethod < 2){
@@ -881,13 +991,18 @@ void EECHistogramManager::SubtractBackgroundFromUnfolded(int iMethod, const int 
             fhEnergyEnergyCorrelatorProcessed[iEnergyEnergyCorrelatorType][iCentrality][iJetPt][iTrackPt][kEnergyEnergyCorrelatorBackgroundAfterUnfolding]->Add(signalFakeHistogram2);
             fhEnergyEnergyCorrelatorProcessed[iEnergyEnergyCorrelatorType][iCentrality][iJetPt][iTrackPt][kEnergyEnergyCorrelatorBackgroundAfterUnfolding]->Scale(0.5);
 
-            // Since mixed/perpendicular cone pairs in two used mixed events/perpendicular cones both have the same information, get the average of them to suppress fluctuations in the background
-            trueFakeBackground = (TH1D*) sameConeFakeFakeHistogram1->Clone(Form("trueFakeBackground_%d%d%d%d", iEnergyEnergyCorrelatorType, iCentrality, iJetPt, iTrackPt));
-            trueFakeBackground->Add(sameConeFakeFakeHistogram2);
-            trueFakeBackground->Scale(0.5);
+            // Average C1C1 and C2C2 whenever SecondMixedConePair is present (matching SubtractBackground
+            // and buildLowPtWeightedDataUnfoldingCache.py); fall back to C1C1 only if C2C2 is absent.
+            if(sameConeFakeFakeHistogram2 == NULL){
+              fhEnergyEnergyCorrelatorProcessed[iEnergyEnergyCorrelatorType][iCentrality][iJetPt][iTrackPt][kEnergyEnergyCorrelatorBackgroundAfterUnfolding]->Add(sameConeFakeFakeHistogram1);
+            } else {
+              trueFakeBackground = (TH1D*) sameConeFakeFakeHistogram1->Clone(Form("trueFakeBackground_%d%d%d%d", iEnergyEnergyCorrelatorType, iCentrality, iJetPt, iTrackPt));
+              trueFakeBackground->Add(sameConeFakeFakeHistogram2);
+              trueFakeBackground->Scale(0.5);
 
-            // Add the true fake background and subtract the fake fake background
-            fhEnergyEnergyCorrelatorProcessed[iEnergyEnergyCorrelatorType][iCentrality][iJetPt][iTrackPt][kEnergyEnergyCorrelatorBackgroundAfterUnfolding]->Add(trueFakeBackground);
+              // Add the true fake background and subtract the fake fake background
+              fhEnergyEnergyCorrelatorProcessed[iEnergyEnergyCorrelatorType][iCentrality][iJetPt][iTrackPt][kEnergyEnergyCorrelatorBackgroundAfterUnfolding]->Add(trueFakeBackground);
+            }
             fhEnergyEnergyCorrelatorProcessed[iEnergyEnergyCorrelatorType][iCentrality][iJetPt][iTrackPt][kEnergyEnergyCorrelatorBackgroundAfterUnfolding]->Add(mixedConeFakeFakeHistogram, -1);
           }
 
@@ -919,6 +1034,8 @@ void EECHistogramManager::SubtractBackgroundFromUnfolded(int iMethod, const int 
     } // Centrality loop
   } // Energy-energy correlator type loop
 }
+
+
 
 /*
  * Stabilize the background histograms by combining all jet pT bins for histograms that do not depend on jet pT
@@ -967,6 +1084,7 @@ void EECHistogramManager::StabilizeBackground(){
     } // Centrality loop
   } // Energy-energy correlator type loop
 }
+
 
 /*
  * Combine mixed cone histograms from other histogram manager to those in this histogram manager
@@ -4025,10 +4143,19 @@ void EECHistogramManager::WriteProcessedAfterUnfolding(const char* fileName, con
  *  const char* fileName = Name of the file to which the histograms are written
  *  const char* fileOption = Option given to the file when it is loaded
  */
-void EECHistogramManager::WriteCovarianceMatrixAfterUnfolding(const char* fileName, const char* fileOption){
+void EECHistogramManager::WriteCovarianceMatrixAfterUnfolding(const char* fileName, const char* fileOption, const int iEnergyEnergyCorrelatorType){
   
   // Create the output file
   TFile* outputFile = new TFile(fileName,fileOption);
+  bool hasDistinctFamily = false;
+  if(iEnergyEnergyCorrelatorType >= 0){
+    for(int f = 0; f < knEnergyEnergyCorrelatorTypes; ++f){
+      if(f != iEnergyEnergyCorrelatorType && outputFile->Get(Form("BackgroundSubtractionOrder_family%d", f))){
+        hasDistinctFamily = true;
+        break;
+      }
+    }
+  }
   
   // Helper variable for renaming the saved histograms
   TString histogramNamer;
@@ -4045,8 +4172,14 @@ void EECHistogramManager::WriteCovarianceMatrixAfterUnfolding(const char* fileNa
 
       // Only write histograms that are non-NULL
       if(fhJetPtUnfoldingCovariance[kCovarianceMatrixUnfolded][iCentrality][iTrackPt]){
-        histogramNamer = Form("%s_C%dT%d", fJetPtCovarianceMatrixName[kCovarianceMatrixUnfolded], iCentrality, iTrackPt);
-        fhJetPtUnfoldingCovariance[kCovarianceMatrixUnfolded][iCentrality][iTrackPt]->Write(histogramNamer.Data(), TObject::kOverwrite);
+        if(iEnergyEnergyCorrelatorType >= 0){
+          histogramNamer = Form("%s_C%dT%d_family%d", fJetPtCovarianceMatrixName[kCovarianceMatrixUnfolded], iCentrality, iTrackPt, iEnergyEnergyCorrelatorType);
+          fhJetPtUnfoldingCovariance[kCovarianceMatrixUnfolded][iCentrality][iTrackPt]->Write(histogramNamer.Data(), TObject::kOverwrite);
+        }
+        if(iEnergyEnergyCorrelatorType < 0 || (iEnergyEnergyCorrelatorType == 0 && !hasDistinctFamily)){
+          histogramNamer = Form("%s_C%dT%d", fJetPtCovarianceMatrixName[kCovarianceMatrixUnfolded], iCentrality, iTrackPt);
+          fhJetPtUnfoldingCovariance[kCovarianceMatrixUnfolded][iCentrality][iTrackPt]->Write(histogramNamer.Data(), TObject::kOverwrite);
+        }
       }
 
     } // Track pT loop
@@ -5751,10 +5884,22 @@ TH2D* EECHistogramManager::GetHistogramJetPtUnfoldingResponse(const int iCentral
 }
 
 // Getter for jet pT unfolding covariance
-TH2D* EECHistogramManager::GetHistogramJetPtUnfoldingCovariance(const int iCovarianceMatrixType, const int iCentrality, const int iTrackPt){
+TH2D* EECHistogramManager::GetHistogramJetPtUnfoldingCovariance(const int iCovarianceMatrixType, const int iCentrality, const int iTrackPt, const int iEnergyEnergyCorrelatorType){
+
+  if(iCovarianceMatrixType == kCovarianceMatrixUnfolded && iEnergyEnergyCorrelatorType >= 0 && fInputFile != NULL){
+    TH2D* familyCov = (TH2D*) fInputFile->Get(Form("%s/%s_C%dT%d_family%d", fJetPtCovarianceMatrixName[iCovarianceMatrixType], fJetPtCovarianceMatrixName[iCovarianceMatrixType], iCentrality, iTrackPt, iEnergyEnergyCorrelatorType));
+    if(familyCov != NULL) return familyCov;
+    if(iEnergyEnergyCorrelatorType != 0) return NULL;
+    for(int f = 1; f < knEnergyEnergyCorrelatorTypes; ++f){
+      if(fInputFile->Get(Form("BackgroundSubtractionOrder_family%d", f)) ||
+         fInputFile->Get(Form("%s/%s_C%dT%d_family%d", fJetPtCovarianceMatrixName[iCovarianceMatrixType], fJetPtCovarianceMatrixName[iCovarianceMatrixType], iCentrality, iTrackPt, f))){
+        return NULL;
+      }
+    }
+  }
 
   // If the histogram is NULL, try to load it from the input file
-  if(fhJetPtUnfoldingCovariance[iCovarianceMatrixType][iCentrality][iTrackPt] == NULL){
+  if(fhJetPtUnfoldingCovariance[iCovarianceMatrixType][iCentrality][iTrackPt] == NULL && fInputFile != NULL){
     fhJetPtUnfoldingCovariance[iCovarianceMatrixType][iCentrality][iTrackPt] = (TH2D*) fInputFile->Get(Form("%s/%s_C%dT%d", fJetPtCovarianceMatrixName[iCovarianceMatrixType], fJetPtCovarianceMatrixName[iCovarianceMatrixType], iCentrality, iTrackPt));
   }
 

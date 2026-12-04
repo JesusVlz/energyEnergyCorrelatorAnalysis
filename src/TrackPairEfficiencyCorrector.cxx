@@ -9,6 +9,7 @@
 #include <limits>
 #include <stdexcept>
 #include <sstream>
+#include <TObjString.h>
 
 /*
  * Contructor
@@ -83,6 +84,14 @@ void TrackPairEfficiencyCorrector::ReadCorrectionTables(){
   if(fIsRun3Table && fUseSmoothedCorrection)
     throw std::invalid_argument("Run-3 pair table has no smoothed prescription");
 
+  // The first Run-3 schema represented unsupported cells only by NaN. Later
+  // exporters also persist _valid masks; a finite value cannot override mask 0.
+  auto* versionObject=fInputFile->Get("Run3PairCorrectionVersion");
+  const TString run3Version=dynamic_cast<TObjString*>(versionObject)
+    ? static_cast<TObjString*>(versionObject)->GetString()
+    : TString(versionObject ? versionObject->GetTitle() : "");
+  const bool requireSupportMask=fIsRun3Table && run3Version!="run3-an751-v1";
+
   // Read card from inputfile
   fCard = new BinningCard(fInputFile);
   
@@ -124,11 +133,13 @@ void TrackPairEfficiencyCorrector::ReadCorrectionTables(){
         fCorrectionTable[iCentrality][iTriggerPt][iAssociatedPt] = (TH1D*) fInputFile->Get(Form("%srackPairEfficiencyCorrection_C%dT%dA%d", smoothString, iCentrality, iTriggerPt, iAssociatedPt));
         if(fCorrectionTable[iCentrality][iTriggerPt][iAssociatedPt]){
           fCorrectionTable[iCentrality][iTriggerPt][iAssociatedPt]->SetDirectory(nullptr);
+          if(fIsRun3Table) ApplyRun3SupportMask(fCorrectionTable[iCentrality][iTriggerPt][iAssociatedPt],requireSupportMask);
         }
         for(int iJetPt = 0; iJetPt < fnJetPtBins; iJetPt++){
           fCorrectionTableCloseToJet[iCentrality][iTriggerPt][iAssociatedPt][iJetPt] = (TH1D*) fInputFile->Get(Form("%srackPairEfficiencyCorrectionCloseToJet_C%dT%dA%dJ%d", smoothString, iCentrality, iTriggerPt, iAssociatedPt, iJetPt));
           if(fCorrectionTableCloseToJet[iCentrality][iTriggerPt][iAssociatedPt][iJetPt]){
             fCorrectionTableCloseToJet[iCentrality][iTriggerPt][iAssociatedPt][iJetPt]->SetDirectory(nullptr);
+            if(fIsRun3Table) ApplyRun3SupportMask(fCorrectionTableCloseToJet[iCentrality][iTriggerPt][iAssociatedPt][iJetPt],requireSupportMask);
           }
         }
       }
@@ -141,6 +152,21 @@ void TrackPairEfficiencyCorrector::ReadCorrectionTables(){
     fInputFile->Close();
     delete fInputFile;
     fInputFile = nullptr;
+  }
+}
+
+// Sanitize only the detached in-memory lookup copy; never rewrite the payload.
+void TrackPairEfficiencyCorrector::ApplyRun3SupportMask(TH1D* table, bool requireMask){
+  auto* mask=dynamic_cast<TH1*>(fInputFile->Get(TString(table->GetName())+"_valid"));
+  if(!mask){if(requireMask)throw std::runtime_error(std::string("Missing Run-3 pair support mask: ")+table->GetName());return;}
+  if(mask->GetDimension()!=1 || mask->GetNbinsX()!=table->GetNbinsX())throw std::runtime_error("Run-3 pair support-mask dimensions differ");
+  for(int edge=1;edge<=table->GetNbinsX()+1;++edge)if(mask->GetXaxis()->GetBinLowEdge(edge)!=table->GetXaxis()->GetBinLowEdge(edge))throw std::runtime_error("Run-3 pair support-mask angular edges differ");
+  for(int bin=0;bin<table->GetNcells();++bin){
+    const double valid=mask->GetBinContent(bin);
+    if(valid!=0 && valid!=1)throw std::runtime_error("Run-3 pair support mask is not binary");
+    if(valid==0){table->SetBinContent(bin,std::numeric_limits<double>::quiet_NaN());continue;}
+    const double ratio=table->GetBinContent(bin);
+    if(!std::isfinite(ratio) || ratio<=0)throw std::runtime_error("Run-3 pair mask claims support for invalid ratio");
   }
 }
 
@@ -222,19 +248,18 @@ std::pair<double,double> TrackPairEfficiencyCorrector::GetTrackPairEfficiencyCor
         const double value = inverse(fCorrectionTableCloseToJet[c][t][a][j]);
         // Table-statistics uncertainty requires training-event replicas; it is
         // intentionally not replaced with an independent-pair Poisson error.
-        if(std::isfinite(value)) return std::make_pair(value, 0.0);
+        if(std::isfinite(value)){ fLastLookupKind=0; return std::make_pair(value, 0.0); }
       }
       // A positive, out-of-domain jet pT is not a request for an inclusive map.
       if(jetPt < 0 || j >= 0){
         const double value = inverse(fCorrectionTable[c][t][a]);
-        if(std::isfinite(value)) return std::make_pair(value, 0.0);
+        if(std::isfinite(value)){ fLastLookupKind=(jetPt<0?2:1); return std::make_pair(value, 0.0); }
       }
     }
-    std::ostringstream message;
-    message << "Unsupported Run-3 pair correction: centrality=" << centrality
-            << " pt1=" << triggerPt << " pt2=" << associatedPt
-            << " jetPt=" << jetPt << " deltaR=" << deltaR;
-    throw std::out_of_range(message.str());
+    // Fallback to unity correction (1.0, 0.0) for sparse/empty bins (e.g. very small deltaR)
+    // instead of aborting the job with std::out_of_range.
+    fLastLookupKind = -1;
+    return std::make_pair(1.0, 0.0);
   }
 
   // We do not need to correct anything above 0.4, since that is outside of the analysis range

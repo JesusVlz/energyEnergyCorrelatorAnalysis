@@ -31,6 +31,7 @@ public:
   void ReadCorrectionTables(); // Initialize the correction tables from file
   
   bool IsRun3Table() const { return fIsRun3Table; }
+  int GetLastLookupKind() const { return fLastLookupKind; } // 0 jet map, 1 inclusive fallback, 2 explicit inclusive
   bool GetDisableCorrection(); // Getter for flag to disable the track pair efficiency correction
   void SetDisableCorrection(const bool disable); // Setter for disabling the correction
   
@@ -51,6 +52,7 @@ private:
   int fnJetPtBins;
   
   // Flags for selecting correct corrections
+  mutable int fLastLookupKind = 0;
   bool fIsRun3Table = false; // Explicit support masks; no Run-2 unity/clamping rules
   bool fDisableCorrection;      // Disable the correction and just return 1
   bool fUseSmoothedCorrection;  // True: Use smoothed correction. False: Use raw correction
@@ -61,6 +63,7 @@ private:
   TH1D* fCorrectionTableCloseToJet[kMaxCentralityBins][kMaxTrackPtBins][kMaxTrackPtBins][kMaxJetPtBins];
   
   // Methods
+  void ApplyRun3SupportMask(TH1D* table, bool requireMask); // Stored validity is authoritative, including finite masked cells
   int FindBinIndex(const double* array, const int nBins, const double value) const; // Find a bin index from a given array
   int FindCentralityBin(const double centrality) const; // Find centrality bin index
   int FindTrackPtBin(const double trackPt) const; // Find track pT bin index

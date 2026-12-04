@@ -27,6 +27,7 @@ public:
   
   enum enumUncertaintySources{kJetEnergyResolution, kJetEnergyScale, kUnfoldingTruth, kUnfoldingIterations, kTrackSelection, kSingleTrackEfficiency, kTrackPairEfficiency, kBackgroundSubtraction, kSignalToBackgroundRatio, kCentralityShift, kMonteCarloStatistics, kMonteCarloNonClosure, kAll, knUncertaintySources};
   enum enumGroupFlagExplanation{kCorrelatedInDeltaR, kUncorrelatedInDeltaR, kSkipped, kGroupForAll, knUncertaintyGroups};
+  enum enumUncertaintyStatus{kStatusNotEvaluated, kStatusDeferredByOwner, kStatusReadyImplemented, kStatusValidatedMC, kStatusEvaluatedData};
   
   SystematicUncertaintyOrganizer();                                          // Default constructor
   SystematicUncertaintyOrganizer(TFile* inputFile);                          // Constructor
@@ -49,6 +50,10 @@ public:
   bool GetSystematicUncertaintyRelevancy(const int iUncertainty, const bool isPbPb) const;
   bool GetSystematicUncertaintyRelevancyForPp(const int iUncertainty) const;
   bool GetSystematicUncertaintyRelevancyForPbPb(const int iUncertainty) const;
+  void SetSourceStatus(const int iUncertainty, const enumUncertaintyStatus status);
+  enumUncertaintyStatus GetSourceStatus(const int iUncertainty) const;
+  TString GetSourceStatusString(const int iUncertainty) const;
+  void ConfigureRun3PreliminaryStatus();
   
   
 private:
@@ -67,6 +72,7 @@ private:
   int fSystematicsGroupFlag[knUncertaintySources];
   int fUncertaintyColor[knUncertaintySources];      // Standardized color scheme for different uncertainty sources
   bool fIsRelevant[2][knUncertaintySources];        // Define if this uncertainty is included in total uncertainty estimate (0 = pp, 1 = PbPb)
+  enumUncertaintyStatus fSourceStatus[knUncertaintySources]; // Explicit status per source (never treat missing/deferred as evaluated zero)
 };
 
 #endif

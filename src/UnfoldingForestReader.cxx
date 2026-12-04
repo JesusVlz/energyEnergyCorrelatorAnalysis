@@ -4,6 +4,7 @@
 #include <TMath.h>
 
 // C++ includes
+#include <cmath>
 #include <stdexcept>
 #include <string>
 
@@ -385,6 +386,7 @@ UnfoldingForestReader::UnfoldingForestReader(const UnfoldingForestReader& in) :
   fGenParticleSubeventArray(in.fGenParticleSubeventArray)
 {
   // Copy constructor
+  fReadTrackTree = in.fReadTrackTree;
   fRun3JetSelectionEnabled = in.fRun3JetSelectionEnabled;
   fRun3JetInputsBound = in.fRun3JetInputsBound;
   fRun3PFJetInputs = in.fRun3PFJetInputs;
@@ -436,6 +438,7 @@ UnfoldingForestReader& UnfoldingForestReader::operator=(const UnfoldingForestRea
   
   if (&in==this) return *this;
   
+  fReadTrackTree = in.fReadTrackTree;
   fRun3JetSelectionEnabled = in.fRun3JetSelectionEnabled;
   fRun3JetInputsBound = in.fRun3JetInputsBound;
   fRun3PFJetInputs = in.fRun3PFJetInputs;
@@ -662,6 +665,7 @@ void UnfoldingForestReader::Initialize(){
   fTrackEnergyEcalBranch = nullptr;
   fTrackEnergyHcalBranch = nullptr;
 
+  if(fReadTrackTree && fTrackTree){
   fTrackTree->SetBranchStatus("*",0);
   
   // We need to read the forest to vectors for MiniAODs and to arrays for AODs
@@ -707,6 +711,7 @@ void UnfoldingForestReader::Initialize(){
       BindForestBranch(fTrackTree, "pfHcal", &fTrackEnergyHcalArray, &fTrackEnergyHcalBranch, false);
     }
     BindForestBranch(fTrackTree, "trkCharge", &fTrackChargeArray, &fTrackChargeBranch, IsRun3());
+  }
   }
   
   // Connect the branches to the generator level particle tree
@@ -789,7 +794,7 @@ void UnfoldingForestReader::ReadForestFromFile(TFile* inputFile){
     throw std::invalid_argument("UnfoldingForestReader: jet type is unavailable for this collision system");
   }
   fJetTree = RequireForestTree(inputFile, treeName[fJetType]);
-  fTrackTree = RequireForestTree(inputFile, fIsMiniAOD ? miniAODTrackTree : "ppTrack/trackTree");
+  fTrackTree = fReadTrackTree ? RequireForestTree(inputFile, fIsMiniAOD ? miniAODTrackTree : "ppTrack/trackTree") : nullptr;
 
   // Read the generator level particle tree if we are analyzing simulation
   if(IsMC()){
@@ -800,7 +805,7 @@ void UnfoldingForestReader::ReadForestFromFile(TFile* inputFile){
 
   if(IsRun3()){
     const Long64_t nEvents = fHeavyIonTree->GetEntries();
-    if(fJetTree->GetEntries() != nEvents || fTrackTree->GetEntries() != nEvents ||
+    if(fJetTree->GetEntries() != nEvents || (fReadTrackTree && fTrackTree->GetEntries() != nEvents) ||
        (IsMC() && fGenParticleTree->GetEntries() != nEvents)){
       throw std::runtime_error("UnfoldingForestReader: event counts differ between required trees");
     }
@@ -840,7 +845,7 @@ void UnfoldingForestReader::BurnForest(){
  * Load an event to memory
  */
 void UnfoldingForestReader::GetEvent(Int_t nEvent){
-  if(!fHeavyIonTree || !fJetTree || !fTrackTree || nEvent < 0 || nEvent >= GetNEvents()){
+  if(!fHeavyIonTree || !fJetTree || (fReadTrackTree && !fTrackTree) || nEvent < 0 || nEvent >= GetNEvents()){
     throw std::out_of_range("UnfoldingForestReader: event is outside the open forest");
   }
   // Read multiplicities first so a larger production cannot overwrite the fixed
@@ -858,7 +863,7 @@ void UnfoldingForestReader::GetEvent(Int_t nEvent){
   if(fnJets < 0 || fnJets > fnMaxJet || fnGenJets < 0 || fnGenJets > fnMaxJet){
     throw std::runtime_error("UnfoldingForestReader: jet multiplicity exceeds the reader buffer");
   }
-  if(!fIsMiniAOD && fnTracksBranch){
+  if(fReadTrackTree && fTrackTree && !fIsMiniAOD && fnTracksBranch){
     fnTracksBranch->GetEntry(nEvent);
     if(fnTracks < 0 || fnTracks > fnMaxTrack){
       throw std::runtime_error("UnfoldingForestReader: track multiplicity exceeds the reader buffer");
@@ -868,21 +873,25 @@ void UnfoldingForestReader::GetEvent(Int_t nEvent){
   const Long64_t jetBytes = fJetTree->GetEntry(nEvent);
   if(fRun3JetSelectionEnabled && jetBytes <= 0)
     throw std::runtime_error("UnfoldingForestReader: failed to read Run-3 native jet payload");
-  fTrackTree->GetEntry(nEvent);
-  if(fIsMiniAOD){
-    if(!fTrackPtVector) throw std::runtime_error("UnfoldingForestReader: track pT vector was not read");
-    fnTracks = fTrackPtVector->size();
-    if(IsRun3()){
-      CheckVectorSize(fTrackPtErrorVector, fnTracks, "trkPtError");
-      CheckVectorSize(fTrackPhiVector, fnTracks, "trkPhi");
-      CheckVectorSize(fTrackEtaVector, fnTracks, "trkEta");
-      CheckVectorSize(fHighPurityTrackVector, fnTracks, "highPurity");
-      CheckVectorSize(fTrackVertexDistanceZVector, fnTracks, "trkDzFirstVtx");
-      CheckVectorSize(fTrackVertexDistanceZErrorVector, fnTracks, "trkDzErrFirstVtx");
-      CheckVectorSize(fTrackVertexDistanceXYVector, fnTracks, "trkDxyFirstVtx");
-      CheckVectorSize(fTrackVertexDistanceXYErrorVector, fnTracks, "trkDxyErrFirstVtx");
-      CheckVectorSize(fTrackChargeVector, fnTracks, "trkCharge");
+  if(fReadTrackTree && fTrackTree){
+    fTrackTree->GetEntry(nEvent);
+    if(fIsMiniAOD){
+      if(!fTrackPtVector) throw std::runtime_error("UnfoldingForestReader: track pT vector was not read");
+      fnTracks = fTrackPtVector->size();
+      if(IsRun3()){
+        CheckVectorSize(fTrackPtErrorVector, fnTracks, "trkPtError");
+        CheckVectorSize(fTrackPhiVector, fnTracks, "trkPhi");
+        CheckVectorSize(fTrackEtaVector, fnTracks, "trkEta");
+        CheckVectorSize(fHighPurityTrackVector, fnTracks, "highPurity");
+        CheckVectorSize(fTrackVertexDistanceZVector, fnTracks, "trkDzFirstVtx");
+        CheckVectorSize(fTrackVertexDistanceZErrorVector, fnTracks, "trkDzErrFirstVtx");
+        CheckVectorSize(fTrackVertexDistanceXYVector, fnTracks, "trkDxyFirstVtx");
+        CheckVectorSize(fTrackVertexDistanceXYErrorVector, fnTracks, "trkDxyErrFirstVtx");
+        CheckVectorSize(fTrackChargeVector, fnTracks, "trkCharge");
+      }
     }
+  } else {
+    fnTracks = 0;
   }
   if(IsMC()) {
     fGenParticleTree->GetEntry(nEvent);
@@ -962,7 +971,7 @@ Int_t UnfoldingForestReader::GetMatchingGenIndex(Int_t iJet) const{
   // If our generator level pT is found from this array, it is matched to the given reconstructed jet
   for(Int_t iGenJet = 0; iGenJet < fnGenJets; iGenJet++){
     if(TMath::Abs(fJetRefEtaArray[iJet] - fGenJetEtaArray[iGenJet]) < 0.015){
-      if(TMath::Abs(fJetRefPhiArray[iJet] - fGenJetPhiArray[iGenJet]) < 0.015){
+      if(std::abs(std::remainder(static_cast<double>(fJetRefPhiArray[iJet]) - static_cast<double>(fGenJetPhiArray[iGenJet]), 2.0 * TMath::Pi())) < 0.015){
         if(TMath::Abs(fJetRefPtArray[iJet] - fGenJetPtArray[iGenJet]) < 0.03*fGenJetPtArray[iGenJet]){
           return iGenJet;
         }
@@ -1054,7 +1063,7 @@ Bool_t UnfoldingForestReader::HasMatchingRecoJet(Int_t iJet) const{
   Double_t jetPt = GetGeneratorJetPt(iJet);
   for(Int_t iRef = 0; iRef < fnJets; iRef++){
     if(TMath::Abs(fGenJetEtaArray[iJet] - fJetRefEtaArray[iRef]) < 0.015){
-      if(TMath::Abs(fGenJetPhiArray[iJet] - fJetRefPhiArray[iRef]) < 0.015){
+      if(std::abs(std::remainder(static_cast<double>(fGenJetPhiArray[iJet]) - static_cast<double>(fJetRefPhiArray[iRef]), 2.0 * TMath::Pi())) < 0.015){
         if(TMath::Abs(jetPt - fJetRefPtArray[iRef]) < 0.03*jetPt) {
           return true;
         }
@@ -1075,7 +1084,7 @@ Int_t UnfoldingForestReader::GetMatchingRecoIndex(Int_t iJet) const{
   Double_t jetPt = GetGeneratorJetPt(iJet);
   for(Int_t iRef = 0; iRef < fnJets; iRef++){
     if(TMath::Abs(fGenJetEtaArray[iJet] - fJetRefEtaArray[iRef]) < 0.015){
-      if(TMath::Abs(fGenJetPhiArray[iJet] - fJetRefPhiArray[iRef]) < 0.015){
+      if(std::abs(std::remainder(static_cast<double>(fGenJetPhiArray[iJet]) - static_cast<double>(fJetRefPhiArray[iRef]), 2.0 * TMath::Pi())) < 0.015){
         if(TMath::Abs(jetPt - fJetRefPtArray[iRef]) < 0.03*jetPt) {
           return iRef;
         }

@@ -209,6 +209,11 @@ int EECCard::GetJetType() const{
   return (*fCardEntries[kJetType])[1];
 }
 
+int EECCard::GetSkipCovarianceMatrix() const{
+  if(!fCardEntries[kSkipCovarianceMatrix]) return 1;
+  return static_cast<int>((*fCardEntries[kSkipCovarianceMatrix])[1]);
+}
+
 // Getter for the minimum jet pT cut
 double EECCard::GetJetPtCut() const{
   return (*fCardEntries[kMinPtCut])[1];
@@ -509,6 +514,22 @@ int EECCard::GetNWeightExponents() const{
   // The number of the defined exponents is in the number of elements of the vector
   return fCardEntries[kWeightExponent]->GetNoElements();
 
+}
+
+/*
+ * Get explicit unfolding-response subevent cut (-1 when not recorded in JCard)
+ */
+int EECCard::GetUnfoldingResponseSubeventCut() const{
+  if(!fCardEntries[kUnfoldingResponseSubeventCut]) return -1;
+  return static_cast<int>((*fCardEntries[kUnfoldingResponseSubeventCut])[1]);
+}
+
+/*
+ * Get explicit embedded-outlier reco-jet veto flag (-1 when not recorded in JCard)
+ */
+int EECCard::GetRejectEmbeddedOutlierJets() const{
+  if(!fCardEntries[kRejectEmbeddedOutlierJets]) return -1;
+  return static_cast<int>((*fCardEntries[kRejectEmbeddedOutlierJets])[1]);
 }
 
 /*
