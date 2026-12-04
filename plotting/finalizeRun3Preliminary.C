@@ -1,5 +1,6 @@
 #include "EECHistogramManager.h"
 #include "EECCard.h"
+#include "EECPreSubtractionContract.h"
 #include <TFile.h>
 #include <TNamed.h>
 #include <TParameter.h>
@@ -17,9 +18,16 @@ void finalizeRun3Preliminary(TString input,TString output,TString evaluatedScale
  TFile file(input,"READ");if(file.IsZombie())throw std::runtime_error("Missing unfolded input");
  EECCard card(&file);const bool run3=card.GetDataType().Contains("OO")||card.GetDataType().Contains("ppRef");
  if(!run3 || !file.Get("UnfoldedCovarianceUnits"))throw std::runtime_error("Requires Run-3 unfolded density covariance with verified units");
- const TNamed* bgOrderTag=dynamic_cast<const TNamed*>(file.Get("BackgroundSubtractionOrder"));
- const bool preSubtracted=bgOrderTag && TString(bgOrderTag->GetTitle())=="PRE_UNFOLDING_MIXED_CONE";
  if(family<0 || family>4)throw std::invalid_argument("Unknown EEC family");
+ const TNamed* bgOrderTag=dynamic_cast<const TNamed*>(file.Get("BackgroundSubtractionOrder"));
+ const TNamed* famOrderTag=dynamic_cast<const TNamed*>(file.Get(Form("BackgroundSubtractionOrder_family%d",family)));
+ const TParameter<int>* famVerified=dynamic_cast<const TParameter<int>*>(file.Get(Form("PreSubtractionVerified_family%d",family)));
+ const bool preSubtracted=EECPreSubtractionContract::ResolveVerifiedFamilyPreSubtractionFlag(
+  bgOrderTag?bgOrderTag->GetTitle():"",
+  famOrderTag?famOrderTag->GetTitle():"",
+  famVerified!=nullptr,
+  famVerified?famVerified->GetVal():0);
+ if(!preSubtracted && evaluatedScaleFile.IsNull())throw std::runtime_error("POST_UNFOLDING_K_SCALED requires an explicit evaluatedScaleFile");
  if(family){auto* amplitude=dynamic_cast<TVectorT<float>*>(file.Get("JCard/TrackEfficiencyVariation"));if(!amplitude || (*amplitude)[1]==0)throw std::runtime_error("NOT_EVALUATED_MISSING_INPUT: zero tracking/pair data-MC amplitude cannot establish a nuisance result");}
  auto managerOwner=std::make_unique<EECHistogramManager>(&file);auto& manager=*managerOwner;
  manager.SetLoadEnergyEnergyCorrelators(family==0);manager.SetLoadEnergyEnergyCorrelatorsEfficiencyVariationPlus(family==1);manager.SetLoadEnergyEnergyCorrelatorsEfficiencyVariationMinus(family==2);manager.SetLoadEnergyEnergyCorrelatorsPairEfficiencyVariationPlus(family==3);manager.SetLoadEnergyEnergyCorrelatorsPairEfficiencyVariationMinus(family==4);
@@ -37,7 +45,7 @@ void finalizeRun3Preliminary(TString input,TString output,TString evaluatedScale
   TNamed("BackgroundFactorConvention","none_required_pre_subtracted_before_unfolding").Write();
  }
  TParameter<int>("BackgroundSystematic",backgroundSystematic).Write();TParameter<int>("EECHistogramFamily",family).Write();
- TNamed("StatisticalCovarianceStatus","measured per-jet covariance + diagonal mixed-cone background variance propagated through RooUnfold and unit-area normalization").Write();
+ TNamed("StatisticalCovarianceStatus",preSubtracted?"APPROXIMATE_WITHIN_JET_RAW_COVARIANCE_PLUS_DIAGONAL_BMIX_SUMW2; propagated through RooUnfold and unit-area normalization; omits off-diagonal V_B, JM/M cross-terms, C_RB signal-track sharing, and donor-pool reuse":"APPROXIMATE_WITHIN_JET_RAW_COVARIANCE_UNFOLDED_ONLY; post-unfolding background covariance and C_RB omitted").Write();
  TNamed("NormalizationBinConvention","native angular bins selected by centers in [NormalizationLow,NormalizationHigh]; no negative clipping").Write();
  TNamed("PhysicsStatus","PRELIMINARY_CONTROL; independent pair/full-chain qualification must be supplied before claiming validated measurement").Write();
  TParameter<double>("NormalizationLow",normLow).Write();TParameter<double>("NormalizationHigh",normHigh).Write();

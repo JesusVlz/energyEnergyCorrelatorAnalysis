@@ -65,8 +65,10 @@ MultiplicityMixingBins -0.5 1
 HFEnergyShift 0
 DebugLevel 0
 MaxEventsPerFile 0
+# Coarse 40-160 GeV (FirstUnfoldedJetPtBin 4..6) weighted dual-response card; Run3JetPtWeightLogPoly is clamped to [40, 260] GeV.
 ChannelRadiusCode 4
-MinPairTrackPt 0.5
+MinPairTrackPt 2
 FirstUnfoldedJetPtBin 4
 LastUnfoldedJetPtBin 6
 DoublePrecisionCovariance 1
+RejectEmbeddedOutlierJets 0

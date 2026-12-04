@@ -79,6 +79,6 @@ MultiplicityMixingBins -0.5 1
 HFEnergyShift 0
 
 DebugLevel 1
-FirstUnfoldedJetPtBin 2
-LastUnfoldedJetPtBin 9
+FirstUnfoldedJetPtBin 3
+LastUnfoldedJetPtBin 7
 MaxEventsPerFile 0

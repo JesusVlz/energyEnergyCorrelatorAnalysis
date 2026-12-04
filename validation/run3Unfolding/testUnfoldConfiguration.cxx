@@ -136,5 +136,27 @@ int main(int argc, char** argv){
   Reject([&]{ EECUnfoldConfiguration::SelectUnfoldedJetPtBins(oo); }, "Fractional range accepted");
   oo.AddOneDimensionalVector(EECCard::kLastUnfoldedJetPtBin, std::numeric_limits<float>::quiet_NaN());
   Reject([&]{ EECUnfoldConfiguration::SelectUnfoldedJetPtBins(oo); }, "Nonfinite range accepted");
-  std::cout << "PASS: explicit OO/ppRef response selection, metadata rejection, native jet bins and legacy defaults.\n";
+
+  // Signal-response provenance contract checks (Finding #1):
+  // Fixture without SubeventCut or UnfoldingResponseSubeventCut must be rejected:
+  Reject([&]{ EECUnfoldConfiguration::ValidateSignalResponseContract(oo, ooResponse, -1, false, true, true); }, "Missing subevent provenance accepted");
+  {
+    TFile incResp((prefix + "OOinclusiveSub2.root").c_str(), "RECREATE");
+    incResp.mkdir("JCard")->cd();
+    WriteVector("DataType", {10});
+    WriteVector("SubeventCut", {2});
+  }
+  {
+    TFile pureResp((prefix + "OOpureSub0.root").c_str(), "RECREATE");
+    pureResp.mkdir("JCard")->cd();
+    WriteVector("DataType", {10});
+    WriteVector("SubeventCut", {2});
+    WriteVector("UnfoldingResponseSubeventCut", {0});
+  }
+  Reject([&]{ EECUnfoldConfiguration::ValidateSignalResponseContract(oo, (prefix + "OOinclusiveSub2.root").c_str(), 1, false, true, true); }, "Inclusive SubeventCut=2 accepted for PRE");
+  Reject([&]{ EECUnfoldConfiguration::ValidateSignalResponseContract(oo, (prefix + "OOinclusiveSub2.root").c_str(), -1, false, true, true); }, "Inclusive SubeventCut=2 accepted in auto PRE");
+  Require(EECUnfoldConfiguration::ValidateSignalResponseContract(oo, (prefix + "OOinclusiveSub2.root").c_str(), 0, false, true, true) == false, "Explicit POST rejected on inclusive response");
+  Require(EECUnfoldConfiguration::ValidateSignalResponseContract(oo, (prefix + "OOpureSub0.root").c_str(), -1, false, true, true) == true, "Explicit UnfoldingResponseSubeventCut=0 rejected");
+  Reject([&]{ EECUnfoldConfiguration::ValidateSignalResponseContract(oo, (prefix + "OOpureSub0.root").c_str(), 0, false, true, true); }, "Pure-signal OO response accepted for POST");
+  std::cout << "PASS: explicit OO/ppRef response selection, signal-response contract, metadata rejection, native jet bins and legacy defaults.\n";
 }

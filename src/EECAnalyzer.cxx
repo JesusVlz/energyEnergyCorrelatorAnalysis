@@ -1160,9 +1160,13 @@ void EECAnalyzer::ReadConfigurationFromCard(){
         throw std::invalid_argument("Invalid UnfoldingResponseSubeventCut: expected 0 (sube==0), 1 (sube>0), or 2 (any).");
       }
     } else if(!fIsRealData){
-      // Default Run-3 unfolding responses to pure Pythia signal particles (sube == 0),
-      // consistent with Run-2 PbPb SubeventCut=0 and pre-unfolding mixed-cone subtraction.
+      // Default Run-3 MC unfolding responses to pure Pythia signal particles (sube == 0)
+      // to match the pre-unfolding mixed-cone signal-extraction target (R - B_mix).
       fUnfoldingResponseSubeventCut = kSubeventZero;
+    }
+    if(!fIsRealData){
+      fCard->SetScalar("UnfoldingResponseSubeventCut", static_cast<float>(fUnfoldingResponseSubeventCut));
+      fCard->SetScalar("RejectEmbeddedOutlierJets", fRejectEmbeddedOutlierJets ? 1.0f : 0.0f);
     }
     if(fJetUncertaintyMode >= 3){
       throw std::invalid_argument(
@@ -3228,11 +3232,6 @@ void EECAnalyzer::FillUnfoldingResponse(){
       genPt = -1;
     }
 
-    // Record matchedGenIdx BEFORE RejectEmbeddedOutlierJets so vetoed embedded-outlier reco jets
-    // are not re-filled into fhUnfoldingTruth as unmeasured misses (jetPt = -1).
-    if(matchedGenIdx >= 0){
-      mathedGenIndices.push_back(matchedGenIdx);
-    }
     if(fRejectEmbeddedOutlierJets && !fIsRealData){
       const Double_t evPtHat = fJetReader ? fJetReader->GetPtHat() : fUnfoldingForestReader->GetPtHat();
       if(evPtHat > 0 && ((genPt < fGeneratorJetMinimumPtCut && jetPt > 3.5 * evPtHat) || jetPt > 4.0 * evPtHat)){
@@ -3241,6 +3240,13 @@ void EECAnalyzer::FillUnfoldingResponse(){
       if(genPt >= fGeneratorJetMinimumPtCut && jetPt > 2.5 * genPt){
         continue;
       }
+    }
+
+    // Only mark matchedGenIdx as consumed once the reconstructed jet passes all reco-level
+    // acceptance/outlier checks; otherwise the generator loop retains the truth jet once in
+    // fhUnfoldingTruth as an unmeasured miss rather than deleting truth conditional on reco.
+    if(matchedGenIdx >= 0){
+      mathedGenIndices.push_back(matchedGenIdx);
     }
 
     // Calculate the energy-energy correlator within this jet

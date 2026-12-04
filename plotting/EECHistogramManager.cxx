@@ -6,9 +6,11 @@
 // Root includes
 #include <THnSparse.h>
 #include <TPad.h>
+#include <TParameter.h>
 
 // Own includes
 #include "EECHistogramManager.h"
+#include "EECPreSubtractionContract.h"
 
 /*
  * Default constructor
@@ -904,12 +906,12 @@ void EECHistogramManager::SubtractBackgroundFromUnfolded(int iMethod, const int 
   if(iMethod > 2) iMethod = 2;
 
   const TNamed* bgOrderTag = fInputFile ? dynamic_cast<const TNamed*>(fInputFile->Get("BackgroundSubtractionOrder")) : nullptr;
-  const bool alreadyPreSubtracted = bgOrderTag && TString(bgOrderTag->GetTitle()) == "PRE_UNFOLDING_MIXED_CONE";
+  const std::string fileOrderStr = bgOrderTag ? bgOrderTag->GetTitle() : "";
 
   double scalingFactor;
   EECBackgroundScale* scaleProvider = new EECBackgroundScale(true, iSystematic, fCard->GetWeightExponent()); // Always use gen level correction for unfolded histograms
   EECSignalToBackgroundUnfoldingScale* signalToBackgroundScaleProvider = new EECSignalToBackgroundUnfoldingScale(fCard);
-  if(!alreadyPreSubtracted && !run3ScaleFile.IsNull()) signalToBackgroundScaleProvider->LoadRun3Factors(run3ScaleFile.Data());
+  bool run3ScaleLoaded = false;
   bool isPbPb = fSystemAndEnergy.Contains("PbPb");
   
   // Bin borders that are searched from the background scaler
@@ -932,6 +934,18 @@ void EECHistogramManager::SubtractBackgroundFromUnfolded(int iMethod, const int 
     
     // Only subtract background from selected types of histograms
     if(!fLoadEnergyEnergyCorrelatorHistograms[iEnergyEnergyCorrelatorType]) continue;
+
+    const TNamed* famOrderTag = fInputFile ? dynamic_cast<const TNamed*>(fInputFile->Get(Form("BackgroundSubtractionOrder_family%d", iEnergyEnergyCorrelatorType))) : nullptr;
+    const TParameter<int>* famVerified = fInputFile ? dynamic_cast<const TParameter<int>*>(fInputFile->Get(Form("PreSubtractionVerified_family%d", iEnergyEnergyCorrelatorType))) : nullptr;
+    const bool alreadyPreSubtracted = EECPreSubtractionContract::ResolveVerifiedFamilyPreSubtractionFlag(
+      fileOrderStr,
+      famOrderTag ? famOrderTag->GetTitle() : "",
+      famVerified != nullptr,
+      famVerified ? famVerified->GetVal() : 0);
+    if(!alreadyPreSubtracted && !run3ScaleLoaded && !run3ScaleFile.IsNull()){
+      signalToBackgroundScaleProvider->LoadRun3Factors(run3ScaleFile.Data());
+      run3ScaleLoaded = true;
+    }
     
     // Loop over selected bin range
     for(int iCentrality = fFirstLoadedCentralityBin; iCentrality <= fLastLoadedCentralityBin; iCentrality++){

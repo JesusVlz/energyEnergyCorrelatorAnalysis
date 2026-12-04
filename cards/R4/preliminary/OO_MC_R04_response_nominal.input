@@ -50,7 +50,7 @@ MultiplicityMode 0
 
 JetRadius 0.4
 WeightExponent 1 2
-MinPairTrackPt 0.5
+MinPairTrackPt 2
 SmearDeltaR 0
 SmearEnergyWeight 0
 JetPtBinEdgesEEC 5 10 20 30 40 80 120 160 200 300 500 5020
@@ -78,4 +78,4 @@ HFEnergyShift 0
 DebugLevel 1
 FirstUnfoldedJetPtBin 4
 LastUnfoldedJetPtBin 6
-RejectEmbeddedOutlierJets 1
+RejectEmbeddedOutlierJets 0

@@ -1,6 +1,8 @@
 #include "CoherentResponseReplica.h"
+#include "EECPreSubtractionContract.h"
 #include <TNamed.h>
 #include <TParameter.h>
+#include <memory>
 #include "EECHistogramManager.h" R__LOAD_LIBRARY(plotting/DrawingClasses.so)
 #include "EECCard.h"
 #include "EECUnfoldConfiguration.h"
@@ -102,9 +104,10 @@ void randomizeWithinUncertainties(TH2D* randomizedHistogram){
  *                               >0: Use manually defined exponent. Currently 1 and 2 are implemented.
  */
 // responseFile/iterations: explicit independently validated Run-3 inputs; no integrated-specific mode.
-// preSubtractMixedMode: -1 = auto (enabled by default for Run-3 OO and ppRef when SignalMixedConePair exists;
-//                            disabled for Run-2 PbPb/pp), 1 = force pre-unfolding mixed-cone subtraction, 0 = legacy post-unfolding.
-void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int iSplit = 0, const int iSystematic = 0, const int iEnergyEnergyCorrelator = EECHistogramManager::kEnergyEnergyCorrelator, int iWeightExponent = 0, TString responseFile = "", const int iterations = 0, const unsigned int replicaSeed = 12345, const int centralityIndex = -1, const double trackPtThreshold = -1, const int preSubtractMixedMode = -1, const bool handleFakes = false){
+// preSubtractMixedMode: -1 = auto (enabled only when BOTH DATA mixed cones and pure-signal response provenance are verified),
+//                        1 = force pre-unfolding mixed-cone subtraction, 0 = legacy post-unfolding.
+// allowNegativeTailTruncation: false = fail on any negative Raw - B_mix active cell; true = allow documented clipping only outside physical (<300 GeV, deltaR<=R) cone.
+void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int iSplit = 0, const int iSystematic = 0, const int iEnergyEnergyCorrelator = EECHistogramManager::kEnergyEnergyCorrelator, int iWeightExponent = 0, TString responseFile = "", const int iterations = 0, const unsigned int replicaSeed = 12345, const int centralityIndex = -1, const double trackPtThreshold = -1, const int preSubtractMixedMode = -1, const bool handleFakes = false, const bool allowNegativeTailTruncation = false){
 
   // **********************************
   //       Open the input files
@@ -352,33 +355,84 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
   } // Centrality loop
 
 
-  // Determine whether pre-unfolding mixed-cone background subtraction is active.
-  // For Run-3 OO and ppRef, subtracting B_mix prior to Bayesian unfolding removes pure-UE jets
-  // and signal-UE cross pairs in measured jet-pT bins before response inversion (eliminating
-  // post-unfolding K-factor distortion and OO vs pp subtraction asymmetry).
-  const bool isRun3Data = isOOData || collisionSystem.Contains("ppRef");
-  bool hasMixedConeHistograms = false;
-  if(!genJetsInData && nUnfoldedJetPtBins > 0){
-    const int probeJetPtIdx = dataCard->FindBinIndexJetPtEEC(unfoldedJetPtBins.at(0));
-    if(probeJetPtIdx >= 0){
-      TH1D* probeMixed = dataHistograms->GetHistogramEnergyEnergyCorrelator(
-        iEnergyEnergyCorrelator, firstStudiedCentralityBin, probeJetPtIdx,
-        firstStudiedTrackPtBinEEC, EECHistograms::kSignalMixedConePair);
-      hasMixedConeHistograms = (probeMixed != NULL);
+  // Preflight all active reconstructed bins (including migration sidebands) across every requested
+  // centrality and track-pT slice, then validate the DATA + MC response signal-extraction contract.
+  const auto* guardVecPreflight = dynamic_cast<TVectorT<float>*>(responseInputFile->Get("JCard/MinJetPtUnfoldingReco"));
+  const double jetRadius = dataCard->GetJetRadius();
+  bool dataHasAnyMixedCone = false;
+  bool dataHasCompleteMixedCones = (!genJetsInData);
+  bool m22PolicyInitialized = false;
+  bool expectedHasM22 = false;
+
+  if(!genJetsInData){
+    int inspectedActiveBins = 0;
+    for(int iCentrality = firstStudiedCentralityBin; iCentrality <= lastStudiedCentralityBin; iCentrality++){
+      for(int iTrackPt = firstStudiedTrackPtBinEEC; iTrackPt <= lastStudiedTrackPtBinEEC; iTrackPt++){
+        for(int iJetPt = 0; iJetPt < nJetPtBins; iJetPt++){
+          const double jLow = dataCard->GetLowBinBorderJetPtEEC(iJetPt);
+          const bool belowGuard = guardVecPreflight && jLow < (*guardVecPreflight)[1] - 1e-5;
+          if(belowGuard) continue;
+          inspectedActiveBins++;
+
+          TH1D* hRaw = energyEnergyCorrelatorsFromData[iCentrality][iJetPt][iTrackPt];
+          TH1D* hJM1 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kSignalMixedConePair);
+          TH1D* hJM2 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kSignalSecondMixedConePair);
+          TH1D* hM11 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kMixedConePair);
+          TH1D* hM22 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kSecondMixedConePair);
+          TH1D* hM12 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kMixedMixedConePair);
+
+          if(hJM1 || hJM2 || hM11 || hM22 || hM12) dataHasAnyMixedCone = true;
+          if(!hRaw || !hJM1 || !hJM2 || !hM11 || !hM12){
+            dataHasCompleteMixedCones = false;
+            continue;
+          }
+          if(!m22PolicyInitialized){
+            expectedHasM22 = (hM22 != NULL);
+            m22PolicyInitialized = true;
+          } else if((hM22 != NULL) != expectedHasM22){
+            dataHasCompleteMixedCones = false;
+          }
+        }
+      }
     }
-  }
-  const bool usePreSubtractMixed = (!genJetsInData) && (
-    (preSubtractMixedMode > 0) || (preSubtractMixedMode < 0 && isRun3Data && hasMixedConeHistograms)
-  );
-  if(preSubtractMixedMode > 0 && !hasMixedConeHistograms){
-    throw std::runtime_error("unfoldEEChistograms: preSubtractMixedMode=1 requested, but SignalMixedConePair histograms are missing in dataInputFile");
+    if(inspectedActiveBins == 0) dataHasCompleteMixedCones = false;
   }
 
-  // Next, we need to transform the data histograms into a format that can be read by RooUnfold
-  // For this, we will need to combine the jet pT and deltaR axes
+  int effectiveResponseSubeventCut = -1;
+  const bool usePreSubtractMixed = EECUnfoldConfiguration::ValidateSignalResponseContract(
+    *dataCard, unfoldConfigurationProvider->GetResponseFileName(), preSubtractMixedMode,
+    genJetsInData, dataHasAnyMixedCone, dataHasCompleteMixedCones, &effectiveResponseSubeventCut);
+  const std::string desiredOrderTag = usePreSubtractMixed ? "PRE_UNFOLDING_MIXED_CONE" : "POST_UNFOLDING_K_SCALED";
+  const std::string resolvedResponsePath = unfoldConfigurationProvider->GetResponseFileName().Data();
+
+  // Reject partial/in-place updates that would mix PRE and POST or incompatible HandleFakes/response provenance.
+  if(!gSystem->AccessPathName(outputFileName)){
+    std::unique_ptr<TFile> existingOut(TFile::Open(outputFileName, "READ"));
+    if(existingOut && !existingOut->IsZombie()){
+      const auto* exOrder = dynamic_cast<const TNamed*>(existingOut->Get("BackgroundSubtractionOrder"));
+      const auto* exFamOrder = dynamic_cast<const TNamed*>(existingOut->Get(Form("BackgroundSubtractionOrder_family%d", iEnergyEnergyCorrelator)));
+      const auto* exHF = dynamic_cast<const TParameter<bool>*>(existingOut->Get("HandleFakes"));
+      const auto* exResp = dynamic_cast<const TNamed*>(existingOut->Get("UnfoldingResponse"));
+      EECPreSubtractionContract::ValidateOutputFileUpdateContract(
+        exOrder ? exOrder->GetTitle() : "",
+        exFamOrder ? exFamOrder->GetTitle() : "",
+        exHF != nullptr,
+        exHF ? exHF->GetVal() : false,
+        exResp ? exResp->GetTitle() : "",
+        desiredOrderTag,
+        handleFakes,
+        resolvedResponsePath);
+    }
+  }
+
+  // Next, transform the data histograms into RooUnfold's flattened format and run verified pre-subtraction if enabled.
   int nDeltaRBinsData = energyEnergyCorrelatorsFromData[firstStudiedCentralityBin][0][firstStudiedTrackPtBinEEC]->GetNbinsX();
   std::vector<std::vector<std::vector<double>>> preSubtractedBgCountVar(
     nCentralityBins, std::vector<std::vector<double>>(nTrackPtBins));
+  std::vector<std::vector<std::unique_ptr<TH1D>>> preSubtractedSignedHistograms(nCentralityBins);
+  for(int c = 0; c < nCentralityBins; ++c) preSubtractedSignedHistograms[c].resize(nTrackPtBins);
+
+  EECPreSubtractionContract::PreSubtractionAuditSummary preSubAudit;
   double jetPtLowerBound;
   for(int iCentrality = firstStudiedCentralityBin; iCentrality <= lastStudiedCentralityBin; iCentrality++){
     if(genJetsInData) break; // No unfolding for gen jets
@@ -386,63 +440,69 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
       energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt] = (TH1D*) hUnfoldingMeasured[iCentrality][iTrackPt]->Clone(Form("dataCorrelatorForUnfolding%d%d", iCentrality, iTrackPt));
       energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->Reset();
       preSubtractedBgCountVar[iCentrality][iTrackPt].assign(hUnfoldingMeasured[iCentrality][iTrackPt]->GetNbinsX(), 0.0);
+      if(usePreSubtractMixed){
+        TH1D* signedClone = (TH1D*) hUnfoldingMeasured[iCentrality][iTrackPt]->Clone(
+          Form("preSubtractedSignedInput_C%dT%d_family%d", iCentrality, iTrackPt, iEnergyEnergyCorrelator));
+        signedClone->SetDirectory(nullptr);
+        signedClone->Reset();
+        preSubtractedSignedHistograms[iCentrality][iTrackPt].reset(signedClone);
+      }
+
       for(int iJetPt = 0; iJetPt < nJetPtBins; iJetPt++){
         jetPtLowerBound = dataCard->GetLowBinBorderJetPtEEC(iJetPt);
-        const auto* guard=dynamic_cast<TVectorT<float>*>(responseInputFile->Get("JCard/MinJetPtUnfoldingReco"));
-        const bool belowRecoGuard=guard && jetPtLowerBound<(*guard)[1]-1e-5;
-
-        TH1D* hJM1 = NULL;
-        TH1D* hJM2 = NULL;
-        TH1D* hM11 = NULL;
-        TH1D* hM22 = NULL;
-        TH1D* hM12 = NULL;
-        if(usePreSubtractMixed && !belowRecoGuard){
-          hJM1 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kSignalMixedConePair);
-          hJM2 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kSignalSecondMixedConePair);
-          hM11 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kMixedConePair);
-          hM22 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kSecondMixedConePair);
-          hM12 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kMixedMixedConePair);
+        const bool belowRecoGuard = guardVecPreflight && jetPtLowerBound < (*guardVecPreflight)[1] - 1e-5;
+        if(belowRecoGuard){
+          for(int iBin = 1; iBin <= nDeltaRBinsData; iBin++){
+            const int flatBin1b = iBin + nDeltaRBinsData * iJetPt;
+            energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->SetBinContent(flatBin1b, 0.0);
+            energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->SetBinError(flatBin1b, 0.0);
+          }
+          continue;
         }
 
-        for(int iBin = 1; iBin <= nDeltaRBinsData; iBin++){
-          const int flatBin1b = iBin + nDeltaRBinsData*iJetPt;
-          if(belowRecoGuard){
-            energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->SetBinContent(flatBin1b, 0);
-            energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->SetBinError(flatBin1b, 0);
-            continue;
-          }
-          const double binWidth = energyEnergyCorrelatorsFromData[iCentrality][iJetPt][iTrackPt]->GetBinWidth(iBin);
-          double netCount = energyEnergyCorrelatorsFromData[iCentrality][iJetPt][iTrackPt]->GetBinContent(iBin) * binWidth;
-          const double rawErrCount = energyEnergyCorrelatorsFromData[iCentrality][iJetPt][iTrackPt]->GetBinError(iBin) * binWidth;
-          double bgVarCount = 0.0;
+        TH1D* hRaw = energyEnergyCorrelatorsFromData[iCentrality][iJetPt][iTrackPt];
+        if(usePreSubtractMixed){
+          TH1D* hJM1 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kSignalMixedConePair);
+          TH1D* hJM2 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kSignalSecondMixedConePair);
+          TH1D* hM11 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kMixedConePair);
+          TH1D* hM22 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kSecondMixedConePair);
+          TH1D* hM12 = dataHistograms->GetHistogramEnergyEnergyCorrelator(iEnergyEnergyCorrelator, iCentrality, iJetPt, iTrackPt, EECHistograms::kMixedMixedConePair);
 
-          if(usePreSubtractMixed && hJM1 && hJM2 && hM11 && hM12){
-            const double jm1 = hJM1->GetBinContent(iBin), ejm1 = hJM1->GetBinError(iBin);
-            const double jm2 = hJM2->GetBinContent(iBin), ejm2 = hJM2->GetBinError(iBin);
-            const double m11 = hM11->GetBinContent(iBin), em11 = hM11->GetBinError(iBin);
-            const double m12 = hM12->GetBinContent(iBin), em12 = hM12->GetBinError(iBin);
-            double bgDensity = 0.0;
-            double bgDensityVar = 0.0;
-            if(hM22){
-              const double m22 = hM22->GetBinContent(iBin), em22 = hM22->GetBinError(iBin);
-              bgDensity = 0.5 * (jm1 + jm2) + 0.5 * (m11 + m22) - m12;
-              bgDensityVar = 0.25 * (ejm1*ejm1 + ejm2*ejm2 + em11*em11 + em22*em22) + em12*em12;
-            } else {
-              bgDensity = 0.5 * (jm1 + jm2) + m11 - m12;
-              bgDensityVar = 0.25 * (ejm1*ejm1 + ejm2*ejm2) + em11*em11 + em12*em12;
-            }
-            netCount = std::max(0.0, netCount - bgDensity * binWidth);
-            bgVarCount = bgDensityVar * binWidth * binWidth;
+          std::vector<double> netCounts, signedCounts, bgVarCounts, rawErrCounts;
+          EECPreSubtractionContract::PreflightAndSubtractMixedConeBin(
+            hRaw, hJM1, hJM2, hM11, hM22, hM12, expectedHasM22,
+            jetPtLowerBound, jetRadius, allowNegativeTailTruncation,
+            std::string(Form("family=%d C=%d T=%d J=%d", iEnergyEnergyCorrelator, iCentrality, iTrackPt, iJetPt)),
+            netCounts, signedCounts, bgVarCounts, rawErrCounts, preSubAudit);
+
+          for(int iBin = 1; iBin <= nDeltaRBinsData; iBin++){
+            const int flatBin1b = iBin + nDeltaRBinsData * iJetPt;
+            const double bgVarCount = bgVarCounts[iBin - 1];
+            const double rawErrCount = rawErrCounts[iBin - 1];
+            const double combErr = std::sqrt(rawErrCount * rawErrCount + bgVarCount);
             preSubtractedBgCountVar[iCentrality][iTrackPt][flatBin1b - 1] = bgVarCount;
+            energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->SetBinContent(flatBin1b, netCounts[iBin - 1]);
+            energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->SetBinError(flatBin1b, combErr);
+            preSubtractedSignedHistograms[iCentrality][iTrackPt]->SetBinContent(flatBin1b, signedCounts[iBin - 1]);
+            preSubtractedSignedHistograms[iCentrality][iTrackPt]->SetBinError(flatBin1b, combErr);
           }
-
-          energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->SetBinContent(flatBin1b, netCount);
-          energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->SetBinError(flatBin1b, std::sqrt(rawErrCount*rawErrCount + bgVarCount));
-
-        } // DeltaR bin loop
+        } else {
+          EECPreSubtractionContract::ValidateSameAxisAndFinite(
+            hRaw, hRaw, std::string(Form("family=%d C=%d T=%d J=%d [Raw]", iEnergyEnergyCorrelator, iCentrality, iTrackPt, iJetPt)));
+          for(int iBin = 1; iBin <= nDeltaRBinsData; iBin++){
+            const int flatBin1b = iBin + nDeltaRBinsData * iJetPt;
+            const double binWidth = hRaw->GetBinWidth(iBin);
+            energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->SetBinContent(flatBin1b, hRaw->GetBinContent(iBin) * binWidth);
+            energyEnergyCorrelatorForUnfolding[iCentrality][iTrackPt]->SetBinError(flatBin1b, hRaw->GetBinError(iBin) * binWidth);
+          }
+        }
       } // Jet pT loop
     } // Track pT loop
   }  // Centrality loop
+
+  if(usePreSubtractMixed && preSubAudit.verifiedActiveCells <= 0){
+    throw std::runtime_error("unfoldEEChistograms: PRE_UNFOLDING_MIXED_CONE verified zero active cells; refusing to proceed");
+  }
 
   // ********************************************************
   //                     The actual unfolding
@@ -625,13 +685,41 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
   if(includeCovariance) histogramsSavedToFile->WriteCovarianceMatrixAfterUnfolding(outputFileName, "UPDATE");
   {
     TFile metadata(outputFileName,"UPDATE");
-    TNamed("UnfoldedCovarianceStatus",iEnergyEnergyCorrelator==0?"NOMINAL_MEASURED_PER_JET_COVARIANCE":"NOMINAL_COVARIANCE_REFERENCE_FOR_VARIATION_CENTRAL_VALUES; varied measured covariance not saved by producer").Write("UnfoldedCovarianceStatus",TObject::kOverwrite);
+    const char* covStatus = (iEnergyEnergyCorrelator != 0)
+      ? "NOMINAL_COVARIANCE_REFERENCE_FOR_VARIATION_CENTRAL_VALUES; varied measured covariance not saved by producer"
+      : (usePreSubtractMixed
+          ? "APPROXIMATE_WITHIN_JET_RAW_COVARIANCE_PLUS_DIAGONAL_BMIX_SUMW2; omits off-diagonal V_B, JM/M cross-terms, C_RB signal-track sharing, and donor-pool reuse"
+          : "NOMINAL_MEASURED_PER_JET_COVARIANCE");
+    TNamed("UnfoldedCovarianceStatus",covStatus).Write("UnfoldedCovarianceStatus",TObject::kOverwrite);
     TNamed("UnfoldedCovarianceUnits","density_per_delta_r; truth-space covariance divided by both bin widths").Write("UnfoldedCovarianceUnits",TObject::kOverwrite);
-    TNamed("BackgroundSubtractionOrder",usePreSubtractMixed?"PRE_UNFOLDING_MIXED_CONE":"POST_UNFOLDING_K_SCALED").Write("BackgroundSubtractionOrder",TObject::kOverwrite);
+    TNamed("BackgroundSubtractionOrder",desiredOrderTag.c_str()).Write("BackgroundSubtractionOrder",TObject::kOverwrite);
+    TNamed(Form("BackgroundSubtractionOrder_family%d", iEnergyEnergyCorrelator), desiredOrderTag.c_str()).Write(Form("BackgroundSubtractionOrder_family%d", iEnergyEnergyCorrelator), TObject::kOverwrite);
     TParameter<bool>("HandleFakes",handleFakes).Write("HandleFakes",TObject::kOverwrite);
-    TNamed("UnfoldingResponse",unfoldConfigurationProvider->GetResponseFileName().Data()).Write("UnfoldingResponse",TObject::kOverwrite);
+    TParameter<bool>(Form("HandleFakes_family%d", iEnergyEnergyCorrelator), handleFakes).Write(Form("HandleFakes_family%d", iEnergyEnergyCorrelator), TObject::kOverwrite);
+    TNamed("UnfoldingResponse",resolvedResponsePath.c_str()).Write("UnfoldingResponse",TObject::kOverwrite);
+    TNamed(Form("UnfoldingResponse_family%d", iEnergyEnergyCorrelator), resolvedResponsePath.c_str()).Write(Form("UnfoldingResponse_family%d", iEnergyEnergyCorrelator), TObject::kOverwrite);
+    TParameter<int>("EffectiveResponseSubeventCut", effectiveResponseSubeventCut).Write("EffectiveResponseSubeventCut", TObject::kOverwrite);
     TParameter<int>("ExplicitIterations",iterations).Write("ExplicitIterations",TObject::kOverwrite);
     TParameter<Long64_t>("ResponseReplicaSeed",replicaSeed).Write("ResponseReplicaSeed",TObject::kOverwrite);
+    if(usePreSubtractMixed){
+      TParameter<int>(Form("PreSubtractionVerified_family%d", iEnergyEnergyCorrelator), 1).Write(Form("PreSubtractionVerified_family%d", iEnergyEnergyCorrelator), TObject::kOverwrite);
+      TParameter<int>(Form("PreSubtractedVerifiedActiveCells_family%d", iEnergyEnergyCorrelator), preSubAudit.verifiedActiveCells).Write(Form("PreSubtractedVerifiedActiveCells_family%d", iEnergyEnergyCorrelator), TObject::kOverwrite);
+      TParameter<int>(Form("PreSubtractedClippedTailCells_family%d", iEnergyEnergyCorrelator), preSubAudit.clippedTailCells).Write(Form("PreSubtractedClippedTailCells_family%d", iEnergyEnergyCorrelator), TObject::kOverwrite);
+      TParameter<double>(Form("PreSubtractedMinSignedCount_family%d", iEnergyEnergyCorrelator), preSubAudit.minSignedCount).Write(Form("PreSubtractedMinSignedCount_family%d", iEnergyEnergyCorrelator), TObject::kOverwrite);
+      TParameter<bool>(Form("AllowNegativeTailTruncation_family%d", iEnergyEnergyCorrelator), allowNegativeTailTruncation).Write(Form("AllowNegativeTailTruncation_family%d", iEnergyEnergyCorrelator), TObject::kOverwrite);
+      TNamed("PreSubtractionTruncationPolicy", allowNegativeTailTruncation ? "TAIL_ONLY_OUTSIDE_PHYSICAL_CONE_OR_GE300GEV; signed input retained" : "STRICT_FAIL_ON_ANY_NEGATIVE_ACTIVE_CELL; signed input retained").Write("PreSubtractionTruncationPolicy", TObject::kOverwrite);
+      if(!metadata.GetDirectory("preSubtractedSignedInput")) metadata.mkdir("preSubtractedSignedInput");
+      metadata.cd("preSubtractedSignedInput");
+      for(int iCentrality = firstStudiedCentralityBin; iCentrality <= lastStudiedCentralityBin; iCentrality++){
+        for(int iTrackPt = firstStudiedTrackPtBinEEC; iTrackPt <= lastStudiedTrackPtBinEEC; iTrackPt++){
+          if(preSubtractedSignedHistograms[iCentrality][iTrackPt]){
+            preSubtractedSignedHistograms[iCentrality][iTrackPt]->Write(
+              preSubtractedSignedHistograms[iCentrality][iTrackPt]->GetName(), TObject::kOverwrite);
+          }
+        }
+      }
+      metadata.cd();
+    }
     if(iSystematic==10)TNamed("ResponseStatisticsApproximation","AN9.1.6 Gaussian matched/fake/miss Sumw2; totals reconstructed coherently; independent-fill approximation, shared-event correlations omitted; data fixed").Write();
   }
 
