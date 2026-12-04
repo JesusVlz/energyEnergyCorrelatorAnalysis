@@ -94,9 +94,14 @@ inline bool ResolveSubtractionModeAndValidateContract(
     bool genJetsInData,
     bool dataHasAnyMixedCone,
     bool dataHasCompleteMixedCones,
-    bool responseIsPureSignal){
+    bool responseIsPureSignal,
+    int effectiveResponseSubeventCut = -1){
   if(preSubtractMixedMode < -1 || preSubtractMixedMode > 1){
     throw std::invalid_argument("Invalid preSubtractMixedMode: expected -1 (auto), 0 (post), or 1 (pre)");
+  }
+  if(!genJetsInData && effectiveResponseSubeventCut == 1){
+    throw std::invalid_argument(
+      "unfoldEEChistograms: UE-only response selector (subevent cut = 1) cannot be used to unfold either PRE signal or POST inclusive spectra");
   }
   if(genJetsInData){
     if(preSubtractMixedMode > 0){
@@ -114,16 +119,16 @@ inline bool ResolveSubtractionModeAndValidateContract(
     return true;
   }
   if(preSubtractMixedMode == 0){
-    if(isHeavyIonResponse && responseIsPureSignal){
-      throw std::invalid_argument("unfoldEEChistograms: POST_UNFOLDING_K_SCALED unfolds inclusive Raw data and cannot be paired with a heavy-ion pure-signal (subevent 0) response");
+    if(isHeavyIonResponse && (responseIsPureSignal || (effectiveResponseSubeventCut >= 0 && effectiveResponseSubeventCut != 2))){
+      throw std::invalid_argument("unfoldEEChistograms: POST_UNFOLDING_K_SCALED unfolds inclusive Raw data and requires an inclusive heavy-ion response (subevent cut = 2)");
     }
     return false;
   }
 
   // Auto mode (-p -1): never infer response compatibility from DATA background availability alone.
   if(!isRun3Data){
-    if(isHeavyIonResponse && responseIsPureSignal){
-      throw std::invalid_argument("unfoldEEChistograms: pure-signal heavy-ion response requires explicit -p 1 pre-subtraction");
+    if(isHeavyIonResponse && (responseIsPureSignal || (effectiveResponseSubeventCut >= 0 && effectiveResponseSubeventCut != 2))){
+      throw std::invalid_argument("unfoldEEChistograms: non-inclusive heavy-ion response requires explicit Run-3 -p 1 pre-subtraction with subevent cut = 0");
     }
     return false;
   }
@@ -138,7 +143,7 @@ inline bool ResolveSubtractionModeAndValidateContract(
     }
     return true;
   }
-  if(isHeavyIonResponse && responseIsPureSignal){
+  if(isHeavyIonResponse && (responseIsPureSignal || (effectiveResponseSubeventCut >= 0 && effectiveResponseSubeventCut != 2))){
     throw std::invalid_argument("unfoldEEChistograms: pure-signal heavy-ion response requires complete mixed-cone histograms in DATA");
   }
   return false;
@@ -292,7 +297,16 @@ inline void ValidateOutputFileUpdateContract(
     const std::string& existingResponseTag,
     const std::string& newOrderTag,
     bool newHandleFakes,
-    const std::string& newResponseTag){
+    const std::string& newResponseTag,
+    bool existingHasDistinctFamily = false,
+    int existingDistinctFamily = -1,
+    int requestedFamily = 0){
+  if(existingHasDistinctFamily){
+    throw std::runtime_error(
+      "Refusing in-place multi-family update in existing output file (existing family=" +
+      std::to_string(existingDistinctFamily) + ", requested family=" + std::to_string(requestedFamily) +
+      "); write each EEC family to its own unfolded output file.");
+  }
   if(!existingFileOrderTag.empty() && existingFileOrderTag != newOrderTag){
     throw std::runtime_error(
       "Refusing to mix incompatible BackgroundSubtractionOrder in existing output file (existing=" +
@@ -323,13 +337,14 @@ inline bool ResolveVerifiedFamilyPreSubtractionFlag(
       "Corrupted unfolding provenance: file-level BackgroundSubtractionOrder (" + fileOrderTag +
       ") disagrees with family-level tag (" + familyOrderTag + ")");
   }
-  const std::string effective = !familyOrderTag.empty() ? familyOrderTag : fileOrderTag;
-  if(effective == "PRE_UNFOLDING_MIXED_CONE"){
-    if(hasFamilyVerifiedParam && familyVerifiedParam != 1){
-      throw std::runtime_error("PRE_UNFOLDING_MIXED_CONE tag present without verified pre-subtraction completion flag");
+  if(fileOrderTag == "PRE_UNFOLDING_MIXED_CONE" || familyOrderTag == "PRE_UNFOLDING_MIXED_CONE"){
+    if(familyOrderTag != "PRE_UNFOLDING_MIXED_CONE" || !hasFamilyVerifiedParam || familyVerifiedParam != 1){
+      throw std::runtime_error(
+        "PRE_UNFOLDING_MIXED_CONE requires both family-level BackgroundSubtractionOrder_family<N>=PRE_UNFOLDING_MIXED_CONE and explicit PreSubtractionVerified_family<N>=1");
     }
     return true;
   }
+  const std::string effective = !familyOrderTag.empty() ? familyOrderTag : fileOrderTag;
   if(effective.empty() || effective == "POST_UNFOLDING_K_SCALED"){
     return false;
   }

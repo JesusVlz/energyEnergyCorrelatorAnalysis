@@ -4143,10 +4143,19 @@ void EECHistogramManager::WriteProcessedAfterUnfolding(const char* fileName, con
  *  const char* fileName = Name of the file to which the histograms are written
  *  const char* fileOption = Option given to the file when it is loaded
  */
-void EECHistogramManager::WriteCovarianceMatrixAfterUnfolding(const char* fileName, const char* fileOption){
+void EECHistogramManager::WriteCovarianceMatrixAfterUnfolding(const char* fileName, const char* fileOption, const int iEnergyEnergyCorrelatorType){
   
   // Create the output file
   TFile* outputFile = new TFile(fileName,fileOption);
+  bool hasDistinctFamily = false;
+  if(iEnergyEnergyCorrelatorType >= 0){
+    for(int f = 0; f < knEnergyEnergyCorrelatorTypes; ++f){
+      if(f != iEnergyEnergyCorrelatorType && outputFile->Get(Form("BackgroundSubtractionOrder_family%d", f))){
+        hasDistinctFamily = true;
+        break;
+      }
+    }
+  }
   
   // Helper variable for renaming the saved histograms
   TString histogramNamer;
@@ -4163,8 +4172,14 @@ void EECHistogramManager::WriteCovarianceMatrixAfterUnfolding(const char* fileNa
 
       // Only write histograms that are non-NULL
       if(fhJetPtUnfoldingCovariance[kCovarianceMatrixUnfolded][iCentrality][iTrackPt]){
-        histogramNamer = Form("%s_C%dT%d", fJetPtCovarianceMatrixName[kCovarianceMatrixUnfolded], iCentrality, iTrackPt);
-        fhJetPtUnfoldingCovariance[kCovarianceMatrixUnfolded][iCentrality][iTrackPt]->Write(histogramNamer.Data(), TObject::kOverwrite);
+        if(iEnergyEnergyCorrelatorType >= 0){
+          histogramNamer = Form("%s_C%dT%d_family%d", fJetPtCovarianceMatrixName[kCovarianceMatrixUnfolded], iCentrality, iTrackPt, iEnergyEnergyCorrelatorType);
+          fhJetPtUnfoldingCovariance[kCovarianceMatrixUnfolded][iCentrality][iTrackPt]->Write(histogramNamer.Data(), TObject::kOverwrite);
+        }
+        if(iEnergyEnergyCorrelatorType < 0 || (iEnergyEnergyCorrelatorType == 0 && !hasDistinctFamily)){
+          histogramNamer = Form("%s_C%dT%d", fJetPtCovarianceMatrixName[kCovarianceMatrixUnfolded], iCentrality, iTrackPt);
+          fhJetPtUnfoldingCovariance[kCovarianceMatrixUnfolded][iCentrality][iTrackPt]->Write(histogramNamer.Data(), TObject::kOverwrite);
+        }
       }
 
     } // Track pT loop
@@ -5869,10 +5884,22 @@ TH2D* EECHistogramManager::GetHistogramJetPtUnfoldingResponse(const int iCentral
 }
 
 // Getter for jet pT unfolding covariance
-TH2D* EECHistogramManager::GetHistogramJetPtUnfoldingCovariance(const int iCovarianceMatrixType, const int iCentrality, const int iTrackPt){
+TH2D* EECHistogramManager::GetHistogramJetPtUnfoldingCovariance(const int iCovarianceMatrixType, const int iCentrality, const int iTrackPt, const int iEnergyEnergyCorrelatorType){
+
+  if(iCovarianceMatrixType == kCovarianceMatrixUnfolded && iEnergyEnergyCorrelatorType >= 0 && fInputFile != NULL){
+    TH2D* familyCov = (TH2D*) fInputFile->Get(Form("%s/%s_C%dT%d_family%d", fJetPtCovarianceMatrixName[iCovarianceMatrixType], fJetPtCovarianceMatrixName[iCovarianceMatrixType], iCentrality, iTrackPt, iEnergyEnergyCorrelatorType));
+    if(familyCov != NULL) return familyCov;
+    if(iEnergyEnergyCorrelatorType != 0) return NULL;
+    for(int f = 1; f < knEnergyEnergyCorrelatorTypes; ++f){
+      if(fInputFile->Get(Form("BackgroundSubtractionOrder_family%d", f)) ||
+         fInputFile->Get(Form("%s/%s_C%dT%d_family%d", fJetPtCovarianceMatrixName[iCovarianceMatrixType], fJetPtCovarianceMatrixName[iCovarianceMatrixType], iCentrality, iTrackPt, f))){
+        return NULL;
+      }
+    }
+  }
 
   // If the histogram is NULL, try to load it from the input file
-  if(fhJetPtUnfoldingCovariance[iCovarianceMatrixType][iCentrality][iTrackPt] == NULL){
+  if(fhJetPtUnfoldingCovariance[iCovarianceMatrixType][iCentrality][iTrackPt] == NULL && fInputFile != NULL){
     fhJetPtUnfoldingCovariance[iCovarianceMatrixType][iCentrality][iTrackPt] = (TH2D*) fInputFile->Get(Form("%s/%s_C%dT%d", fJetPtCovarianceMatrixName[iCovarianceMatrixType], fJetPtCovarianceMatrixName[iCovarianceMatrixType], iCentrality, iTrackPt));
   }
 

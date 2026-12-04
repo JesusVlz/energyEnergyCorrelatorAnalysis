@@ -50,7 +50,7 @@ TrackPtBinEdgesEEC 0.5 1 1.5 2 2.5 3 3.5 4 300
 SkipCovarianceMatrix 1
 MinJetPtUnfoldingReco 10
 MinJetPtUnfoldingTruth 5
-# Coarse 40-160 GeV (FirstUnfoldedJetPtBin 4..6) weighted dual-response card; Run3JetPtWeightLogPoly is clamped to [40, 260] GeV.
+# Coarse 40-160 GeV (FirstUnfoldedJetPtBin 4..6) weighted dual-response card; Run3JetPtWeightLogPoly is clamped to [40, 200] GeV.
 CentralityBinEdges 0 30 50 90
 TrackPtBinEdges 0.7 1 2 3 4 8 12 300
 PtHatBinEdges 0 30 50 80 120 170 220 280 370 460

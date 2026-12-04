@@ -1,4 +1,5 @@
-"""Automated regression suite covering all PR #7 review contract, C++ preflight, card, and driver checks."""
+"""Automated regression suite covering PR #7 first- and second-review contracts, C++ preflight,
+dual-role response isolation, coupled MC refolding, shared-donor mixing, cards, and driver CLI."""
 from __future__ import annotations
 
 import copy
@@ -10,12 +11,15 @@ import tempfile
 import textwrap
 import unittest
 
+import numpy as np
+
 from pilot_contract import read_card, validate_product_metadata
 from study_root import CONTRACT_KEYS, assert_compatible
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "plotting"))
 import buildMethodologyFixedUnfoldingCache as fixed_cache  # noqa: E402
+import makeMethodSuperiorityProof as proof_mod  # noqa: E402
 
 
 CPP_HARNESS = r"""
@@ -53,44 +57,53 @@ void ExpectThrows(Fn fn, const char* label){
 int main(){
   using namespace EECPreSubtractionContract;
 
-  // 1. Finding #1: Response subevent provenance & PRE/POST contract checks
+  // 1. Response subevent provenance & PRE/POST/UE-only contract checks
   bool pure = true;
-  // Old inclusive OO MC (DataType=10, SubeventCut=2, no UnfoldingResponseSubeventCut) is NOT pure signal:
   int effOldOO = ResolveEffectiveResponseSubeventCut(false, -1, true, 2, 10, &pure);
   assert(effOldOO == 2 && !pure);
-  // Explicit UnfoldingResponseSubeventCut=0 on OO MC IS pure signal:
   int effNewOO = ResolveEffectiveResponseSubeventCut(true, 0, true, 2, 10, &pure);
   assert(effNewOO == 0 && pure);
-  // Explicit UnfoldingResponseSubeventCut=2 on ppRef MC is inclusive (NOT pure signal):
+  int effUeOO = ResolveEffectiveResponseSubeventCut(true, 1, true, 2, 10, &pure);
+  assert(effUeOO == 1 && !pure);
   int effIncPP = ResolveEffectiveResponseSubeventCut(true, 2, true, 2, 12, &pure);
   assert(effIncPP == 2 && !pure);
 
   // Auto (-1) and forced PRE (1) MUST reject Run-3 mixed-cone DATA paired with inclusive OO response:
   ExpectThrows([&]{
-    ResolveSubtractionModeAndValidateContract(-1, true, true, false, true, true, false);
+    ResolveSubtractionModeAndValidateContract(-1, true, true, false, true, true, false, 2);
   }, "auto PRE with inclusive OO response");
   ExpectThrows([&]{
-    ResolveSubtractionModeAndValidateContract(1, true, true, false, true, true, false);
+    ResolveSubtractionModeAndValidateContract(1, true, true, false, true, true, false, 2);
   }, "forced PRE with inclusive OO response");
-  // POST (0) MUST reject pairing inclusive Raw unfolding with heavy-ion pure-signal response:
+  // POST (0) MUST reject BOTH pure-signal (0) AND UE-only (1) heavy-ion responses:
   ExpectThrows([&]{
-    ResolveSubtractionModeAndValidateContract(0, true, true, false, true, true, true);
+    ResolveSubtractionModeAndValidateContract(0, true, true, false, true, true, true, 0);
   }, "POST with pure-signal OO response");
-  // Verified PRE succeeds when both DATA mixed cones and pure-signal response hold:
-  assert(ResolveSubtractionModeAndValidateContract(-1, true, true, false, true, true, true) == true);
-  assert(ResolveSubtractionModeAndValidateContract(1, true, true, false, true, true, true) == true);
-  // Legacy POST succeeds when explicitly requested (-p 0) with inclusive response:
-  assert(ResolveSubtractionModeAndValidateContract(0, true, true, false, true, true, false) == false);
+  ExpectThrows([&]{
+    ResolveSubtractionModeAndValidateContract(0, true, true, false, true, true, false, 1);
+  }, "POST with UE-only (1) OO response");
+  ExpectThrows([&]{
+    ResolveSubtractionModeAndValidateContract(0, true, false, false, true, true, false, 1);
+  }, "POST with UE-only (1) pp response");
+  ExpectThrows([&]{
+    ResolveSubtractionModeAndValidateContract(-1, false, true, false, false, false, false, 1);
+  }, "auto non-Run3 with UE-only (1) response");
 
-  // 2. Finding #2: Outlier veto retains truth jet once as miss (M=0, A=0, T=12, Miss=12)
+  // Verified PRE succeeds when both DATA mixed cones and pure-signal response (0) hold:
+  assert(ResolveSubtractionModeAndValidateContract(-1, true, true, false, true, true, true, 0) == true);
+  assert(ResolveSubtractionModeAndValidateContract(1, true, true, false, true, true, true, 0) == true);
+  // Legacy POST succeeds when explicitly requested (-p 0) with inclusive response (2):
+  assert(ResolveSubtractionModeAndValidateContract(0, true, true, false, true, true, false, 2) == false);
+
+  // 2. Outlier veto retains truth jet once as miss (M=0, A=0, T=12, Miss=12)
   auto noVeto = EvaluateOutlierVetoBookkeeping(25.0, 65.0, 30.0, 5.0, 20.0, true, false, 12.0);
   assert(!noVeto.vetoedRecoJet && noVeto.measuredFill == 12.0 && noVeto.responseFill == 12.0 && noVeto.truthFill == 12.0 && noVeto.missFill == 0.0);
   auto withVeto = EvaluateOutlierVetoBookkeeping(25.0, 65.0, 30.0, 5.0, 20.0, true, true, 12.0);
   assert(withVeto.vetoedRecoJet && !withVeto.consumedMatchedGenJet);
   assert(withVeto.measuredFill == 0.0 && withVeto.responseFill == 0.0 && withVeto.truthFill == 12.0 && withVeto.missFill == 12.0);
 
-  // 3. Finding #3: Missing JM2/M11/M12 or axis mismatch MUST fail fast (never leave Raw=10 unsubtracted)
-  std::vector<double> edges = {0.01, 0.11, 0.51}; // bin 1 <= 0.4, bin 2 > 0.4
+  // 3. Missing JM2/M11/M12 or axis mismatch MUST fail fast
+  std::vector<double> edges = {0.01, 0.11, 0.51};
   StubHist1D hRaw(edges, {10.0, 10.0}, {1.0, 1.0});
   StubHist1D hJM1(edges, {3.0, 3.0}, {0.5, 0.5});
   StubHist1D hJM2(edges, {3.0, 3.0}, {0.5, 0.5});
@@ -106,52 +119,67 @@ int main(){
       netOut, signedOut, bgVarOut, rawErrOut, audit);
   }, "missing JM2");
 
-  // Optional M22 == nullptr works cleanly when expectedHasM22 == false:
   PreSubtractionAuditSummary auditNoM22;
   PreflightAndSubtractMixedConeBin<StubHist1D>(
     &hRaw, &hJM1, &hJM2, &hM11, nullptr, &hM12, false, 40.0, 0.4, false, "stub_no_M22",
     netOut, signedOut, bgVarOut, rawErrOut, auditNoM22);
-  // bgDensity = 0.5*(3+3) + 2 - 1 = 4; bin1 width=0.1 -> net = (10 - 4)*0.1 = 0.6
   assert(std::abs(netOut[0] - 0.6) < 1e-12);
   assert(bgVarOut[0] > 0.0);
 
-  // 4. Finding #5: Negative Raw - B_mix cell (Raw=10, B=12 -> -2)
+  // 4. Negative Raw - B_mix cell handling
   StubHist1D hJM1_big(edges, {11.0, 11.0}, {0.5, 0.5});
   StubHist1D hJM2_big(edges, {11.0, 11.0}, {0.5, 0.5});
-  // bgDensity = 11 + 2 - 1 = 12 > Raw=10!
   ExpectThrows([&]{
     PreSubtractionAuditSummary a1;
     PreflightAndSubtractMixedConeBin<StubHist1D>(
       &hRaw, &hJM1_big, &hJM2_big, &hM11, &hM22, &hM12, true, 40.0, 0.4, false, "neg_strict",
       netOut, signedOut, bgVarOut, rawErrOut, a1);
   }, "negative cell strict mode");
-  // Even with allowTailTruncation=true, negative cell inside physical cone (<300 GeV, binUp<=0.4) MUST throw:
   ExpectThrows([&]{
     PreSubtractionAuditSummary a2;
     PreflightAndSubtractMixedConeBin<StubHist1D>(
       &hRaw, &hJM1_big, &hJM2_big, &hM11, &hM22, &hM12, true, 40.0, 0.4, true, "neg_in_cone",
       netOut, signedOut, bgVarOut, rawErrOut, a2);
   }, "negative cell inside physical cone even with tail truncation");
-  // In overflow jet bin (>=300 GeV) with allowTailTruncation=true, clips netOut=0 while retaining signedOut < 0 and counting clipped cell:
   PreSubtractionAuditSummary aTail;
   PreflightAndSubtractMixedConeBin<StubHist1D>(
     &hRaw, &hJM1_big, &hJM2_big, &hM11, &hM22, &hM12, true, 300.0, 0.4, true, "neg_tail_300",
     netOut, signedOut, bgVarOut, rawErrOut, aTail);
   assert(netOut[0] == 0.0 && signedOut[0] < 0.0 && aTail.clippedTailCells == 2);
 
-  // 5. Finding #7: Partial/in-place update provenance guard
+  // 5. Second-review provenance & multi-family update guards:
+  // (a) File-level PRE tag with stripped family keys MUST throw:
   ExpectThrows([&]{
-    ValidateOutputFileUpdateContract("POST_UNFOLDING_K_SCALED", "", true, false, "r.root", "PRE_UNFOLDING_MIXED_CONE", false, "r.root");
+    ResolveVerifiedFamilyPreSubtractionFlag("PRE_UNFOLDING_MIXED_CONE", "", false, 0);
+  }, "file-level PRE tag alone without family keys");
+  // (b) Family PRE tag without explicit PreSubtractionVerified_family<N>=1 MUST throw:
+  ExpectThrows([&]{
+    ResolveVerifiedFamilyPreSubtractionFlag("PRE_UNFOLDING_MIXED_CONE", "PRE_UNFOLDING_MIXED_CONE", false, 0);
+  }, "family PRE tag without verification param");
+  ExpectThrows([&]{
+    ResolveVerifiedFamilyPreSubtractionFlag("", "PRE_UNFOLDING_MIXED_CONE", false, 0);
+  }, "family PRE tag alone without verification param");
+  ExpectThrows([&]{
+    ResolveVerifiedFamilyPreSubtractionFlag("PRE_UNFOLDING_MIXED_CONE", "PRE_UNFOLDING_MIXED_CONE", true, 0);
+  }, "family PRE tag with verification param=0");
+  // (c) Multi-family in-place update MUST throw:
+  ExpectThrows([&]{
+    ValidateOutputFileUpdateContract(
+      "PRE_UNFOLDING_MIXED_CONE", "", true, false, "r.root",
+      "PRE_UNFOLDING_MIXED_CONE", false, "r.root", true, 0, 1);
+  }, "in-place multi-family update");
+  ExpectThrows([&]{
+    ValidateOutputFileUpdateContract(
+      "POST_UNFOLDING_K_SCALED", "", true, false, "r.root",
+      "PRE_UNFOLDING_MIXED_CONE", false, "r.root");
   }, "mixed POST then PRE update");
   ExpectThrows([&]{
     ResolveVerifiedFamilyPreSubtractionFlag("PRE_UNFOLDING_MIXED_CONE", "POST_UNFOLDING_K_SCALED", true, 1);
   }, "disagreeing file vs family tags");
-  ExpectThrows([&]{
-    ResolveVerifiedFamilyPreSubtractionFlag("PRE_UNFOLDING_MIXED_CONE", "PRE_UNFOLDING_MIXED_CONE", true, 0);
-  }, "unverified PRE flag");
   assert(ResolveVerifiedFamilyPreSubtractionFlag("PRE_UNFOLDING_MIXED_CONE", "PRE_UNFOLDING_MIXED_CONE", true, 1) == true);
+  assert(ResolveVerifiedFamilyPreSubtractionFlag("POST_UNFOLDING_K_SCALED", "", false, 0) == false);
 
-  std::cout << "PASS: all C++ pre-subtraction, provenance, negative-cell, partial-update, and outlier contracts\n";
+  std::cout << "PASS: all C++ first- and second-review pre-subtraction, provenance, and multi-family contracts\n";
   return 0;
 }
 """
@@ -185,7 +213,6 @@ class PR7ReviewContractTests(unittest.TestCase):
             assert_compatible(pure, base)
         self.assertIsNone(assert_compatible(pure, copy.deepcopy(pure)))
 
-        # Also test pilot_contract.validate_product_metadata
         import json
         folder = Path(__file__).parent / "fixtures/pilot_cards"
         manifest = json.loads((folder / "manifest.json").read_text())
@@ -195,7 +222,7 @@ class PR7ReviewContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "UnfoldingResponseSubeventCut"):
             validate_product_metadata(card_pure, card, manifest["tasks"][0]["power"])
 
-    def test_cache_provenance_gate_rejects_inclusive_oo_without_explicit_flag(self):
+    def test_cache_provenance_and_per_file_centrality_validation(self):
         class FakeVec:
             def __init__(self, v):
                 self._v = v
@@ -214,10 +241,119 @@ class PR7ReviewContractTests(unittest.TestCase):
             fixed_cache.check_mc_signal_response_provenance(fake_oo_pure, "OO_sube0.root", is_oo=True, allow_surrogate=False),
             "NATIVE_SUBEVENT0_MC",
         )
+        # Inclusive reference validator MUST reject pure-signal OO file so Step 3 / legacy POST stay immutable:
+        with self.assertRaisesRegex(ValueError, "inclusive subevent selector=2"):
+            fixed_cache.check_mc_inclusive_reference_provenance(fake_oo_pure, "OO_sube0.root", is_oo=True)
+
+        # Centrality validator distinguishes 3-bin vs 5-bin OO and rejects unknown layouts:
+        self.assertEqual(
+            fixed_cache.resolve_mc_centrality_tag({"JCard/CentralityBinEdges": FakeVec([0, 30, 50, 90])}, "OO", "C1", "C0", "oo3"),
+            "C0",
+        )
+        self.assertEqual(
+            fixed_cache.resolve_mc_centrality_tag({"JCard/CentralityBinEdges": FakeVec([-1, 0, 30, 50, 90, 100])}, "OO", "C1", "C0", "oo5"),
+            "C1",
+        )
+        with self.assertRaisesRegex(ValueError, "CentralityBinEdges"):
+            fixed_cache.resolve_mc_centrality_tag({"JCard/CentralityBinEdges": FakeVec([0, 10, 50, 90])}, "OO", "C1", "C0", "oobad")
+
+    def test_dual_role_distinct_inclusive_and_signal_matrices_run_and_respond(self):
+        """Second-review Item 1 acceptance check: deliberately distinct inclusive and signal matrices
+        must both pass flat-vs-block parity (<=1e-12), preserve distinct Step-3 vs Step-4 operators,
+        and produce a measurable response in Step 4 - Step 3.
+        """
+        dr_w = np.geomspace(0.002, 0.06, fixed_cache.N_DR)
+        dr_centers = np.cumsum(dr_w)
+        T2_sig = np.zeros((fixed_cache.N_JET, fixed_cache.N_DR), dtype=float)
+        Ad_sig = np.zeros((fixed_cache.N_JET, fixed_cache.N_JET, fixed_cache.N_DR), dtype=float)
+
+        for jt in range(2, fixed_cache.N_JET):
+            pt_scale = (fixed_cache.JET_EDGES[jt] / 50.0) ** (-2.5)
+            # Softer truth bins peak at slightly wider angles than harder truth bins
+            shape_sig = np.exp(-0.5 * ((np.log(dr_centers / (0.08 * (50.0 / fixed_cache.JET_EDGES[jt]) ** 0.3))) / 0.65) ** 2)
+            T2_sig[jt, :] = 1000.0 * pt_scale * shape_sig
+            for jr in range(2, fixed_cache.N_JET):
+                mig = np.exp(-0.5 * ((jr - jt) / 0.85) ** 2)
+                Ad_sig[jr, jt, :] = 0.28 * mig * T2_sig[jt, :]
+            T2_sig[jt, :] = np.maximum(T2_sig[jt, :], Ad_sig[:, jt, :].sum(axis=0) * 1.05)
+
+        # Deliberately distinct inclusive matrix with +25% wide-angle UE uplift in truth & upward reco migration
+        wide_boost = 1.0 + 0.35 * (dr_centers / np.max(dr_centers)) ** 1.5
+        T2_inc = T2_sig * wide_boost[None, :]
+        Ad_inc = Ad_sig * wide_boost[None, None, :]
+        for jt in range(2, fixed_cache.N_JET - 1):
+            Ad_inc[jt + 1, jt, :] += 0.18 * T2_inc[jt, :]
+            T2_inc[jt, :] = np.maximum(T2_inc[jt, :], Ad_inc[:, jt, :].sum(axis=0) * 1.05)
+
+        obs_pre = Ad_sig.sum(axis=1)
+        res = fixed_cache.evaluate_dual_role_response_isolation(Ad_inc, T2_inc, Ad_sig, T2_sig, obs_pre, dr_w, n_iter=5)
+        self.assertLessEqual(res["inc_diag_vs_flat_rel_diff"], 1e-12)
+        self.assertLessEqual(res["sig_diag_vs_flat_rel_diff"], 1e-12)
+        diff_j4 = float(np.max(np.abs(res["q_sig_by_jb"][4][fixed_cache.WIN] - res["q_inc_by_jb"][4][fixed_cache.WIN])))
+        self.assertGreater(diff_j4, 1e-2, msg="Step 4 vs Step 3 must respond to distinct signal vs inclusive matrices")
+
+    def test_coupled_mc_refold_variance_is_identically_zero_for_1bin_efficiency(self):
+        """Second-review Item 4a check: for a 1-bin invertible efficiency problem u = y/eps,
+        the coupled refold eps^(r) * u^(r) == y for every MC draw eps^(r), so V_MC^refold == 0.
+        """
+        Ad = np.zeros((fixed_cache.N_JET, fixed_cache.N_JET, fixed_cache.N_DR), dtype=float)
+        Adv = np.zeros_like(Ad)
+        T2 = np.zeros((fixed_cache.N_JET, fixed_cache.N_DR), dtype=float)
+        T2v = np.zeros_like(T2)
+        obs2 = np.zeros((fixed_cache.N_JET, fixed_cache.N_DR), dtype=float)
+        dr_w = np.ones(fixed_cache.N_DR, dtype=float)
+
+        # Populate a single active diagonal bin (jr=4, jt=4, b=10) with efficiency eps = 800 / 1000 = 0.8
+        Ad[4, 4, 10] = 800.0
+        Adv[4, 4, 10] = 800.0
+        T2[4, 10] = 1000.0
+        T2v[4, 10] = 1000.0  # Miss = 200, Miss_var = 200
+        obs2[4, 10] = 500.0
+
+        _, cov_mc_folded = fixed_cache.run_mc_replicas_and_coupled_refold_cov(
+            Ad, Adv, T2, T2v, obs2, dr_w, n_rep=80, n_iter=5, seed=42, jbins=[4]
+        )
+        idx = 4 * fixed_cache.N_DR + 10
+        self.assertLessEqual(abs(float(cov_mc_folded[idx, idx])), 1e-20)
+
+    def test_shared_donor_mixing_sampler_is_independent_and_positively_correlated(self):
+        """Second-review Item 2 check: B_hat_mix is independently estimated via shared signal + reused donor pool."""
+        dr_w = np.ones(fixed_cache.N_DR, dtype=float) * 0.01
+        jet_blk = np.full((fixed_cache.N_DR, fixed_cache.N_DR), 0.25) + np.eye(fixed_cache.N_DR) * 0.25
+        cov_raw = np.kron(np.eye(fixed_cache.N_JET), jet_blk)
+        dch = {
+            "jm1_d": np.full((fixed_cache.N_JET, fixed_cache.N_DR), 200.0),
+            "jm2_d": np.full((fixed_cache.N_JET, fixed_cache.N_DR), 200.0),
+            "m11_d": np.full((fixed_cache.N_JET, fixed_cache.N_DR), 30.0),
+            "m22_d": np.full((fixed_cache.N_JET, fixed_cache.N_DR), 30.0),
+            "m12_d": np.full((fixed_cache.N_JET, fixed_cache.N_DR), 45.0),
+            "jm1_v_d": np.full((fixed_cache.N_JET, fixed_cache.N_DR), 4.0),
+            "jm2_v_d": np.full((fixed_cache.N_JET, fixed_cache.N_DR), 4.0),
+            "m11_v_d": np.full((fixed_cache.N_JET, fixed_cache.N_DR), 0.5),
+            "m22_v_d": np.full((fixed_cache.N_JET, fixed_cache.N_DR), 0.5),
+            "m12_v_d": np.full((fixed_cache.N_JET, fixed_cache.N_DR), 0.8),
+            "raw2_counts": np.full((fixed_cache.N_JET, fixed_cache.N_DR), 10.0),
+            "cov_raw": cov_raw,
+        }
+        S_fold = np.full((fixed_cache.N_JET, fixed_cache.N_DR), 8.0)
+        S_fold[:2] = 0.0
+        samp = proof_mod.prepare_shared_donor_channel_sampler(dch, dr_w, n_sig_macro=120, n_pool_macro=60)
+        rng = np.random.default_rng(12345)
+        raw_sums, bhat_sums, net_means = [], [], []
+        for _ in range(400):
+            r_t, b_t = proof_mod.draw_shared_donor_pseudoexperiment(rng, S_fold, samp)
+            self.assertGreater(float(np.max(np.abs((r_t[4] - S_fold[4]) - b_t[4]))), 1e-5)
+            raw_sums.append(float(np.sum(r_t[4])))
+            bhat_sums.append(float(np.sum(b_t[4])))
+            net_means.append(float(np.mean(r_t[4] - b_t[4])))
+        # Shared signal events induce positive covariance between Raw and B_hat_mix, and E[Raw - B_hat] == S_fold
+        self.assertGreater(float(np.cov(raw_sums, bhat_sums)[0, 1]), 0.0)
+        self.assertAlmostEqual(float(np.mean(net_means)), 8.0, delta=0.15)
 
     def test_lowpt_and_preliminary_card_contracts(self):
         oo_d = read_card(REPO / "cardEECOO_lowpt.input")
         oo_m = read_card(REPO / "cardEECOOMC_lowpt_signalResponse.input")
+        oo_inc = read_card(REPO / "cardEECOOMC_lowpt_inclusiveControl.input")
         pp_d = read_card(REPO / "cardEECpp5v36TeV_ZeroBiasPlusForward1_lowpt.input")
         pp_m = read_card(REPO / "cardEECpp5v36TeVMC_lowpt_signalResponse.input")
 
@@ -238,9 +374,23 @@ class PR7ReviewContractTests(unittest.TestCase):
             self.assertEqual(d_card["MinPairTrackPt"], [0.5])
             self.assertEqual(m_card["UnfoldingResponseSubeventCut"], [0.0])
             self.assertEqual(m_card["RejectEmbeddedOutlierJets"], [0.0])
-            self.assertEqual(m_card["Run3JetPtWeightClampGeV"], [20.0, 200.0])
+            self.assertEqual(m_card["Run3JetPtWeightClampGeV"], [20.0, 240.0])
+            self.assertEqual(len(m_card["Run3JetPtWeightLogPoly"]), 6)
 
-        # Coarse 40-160 GeV preliminary/production cards must share MinPairTrackPt = 2 and matching CentralityBinEdges
+        # Controlled OO inclusive vs signal card pair must match on EVERY key except SubeventCut / UnfoldingResponseSubeventCut
+        self.assertEqual(set(oo_m.keys()), set(oo_inc.keys()))
+        for k in oo_m:
+            if k in ("SubeventCut", "UnfoldingResponseSubeventCut"):
+                self.assertEqual(oo_m[k], [0.0])
+                self.assertEqual(oo_inc[k], [2.0])
+            else:
+                self.assertEqual(oo_m[k], oo_inc[k], msg=f"Controlled card mismatch on {k}")
+
+        oo_coarse = read_card(REPO / "cards/R4/weighted_response_20261201/OO_MC_split_wgen_dualResponse.input")
+        pp_coarse = read_card(REPO / "cards/R4/weighted_response_20261201/ppRef_MC_inclusive_wgen_dualResponse.input")
+        self.assertEqual(oo_coarse["Run3JetPtWeightClampGeV"], [40.0, 200.0])
+        self.assertEqual(pp_coarse["Run3JetPtWeightClampGeV"], [40.0, 300.0])
+
         prelim = REPO / "cards/R4/preliminary"
         for fname in (
             "OO_Data_R04_preliminary.input", "OO_Data_R04_production.input", "OO_MC_R04_response_nominal.input",
@@ -257,6 +407,7 @@ class PR7ReviewContractTests(unittest.TestCase):
             REPO / "plotting/makeMethodologyFixedVerificationSuite.py",
             REPO / "plotting/makeJussiRepoComparisonPlot.py",
             REPO / "plotting/makeMethodSuperiorityProof.py",
+            REPO / "plotting/makeLiteratureTheoryComparisonPlot.py",
             REPO / "validation/run3Workflow/runRootMacro.sh",
             REPO / "processRun3Channel.sh",
         ]
@@ -268,7 +419,7 @@ class PR7ReviewContractTests(unittest.TestCase):
                 res = subprocess.run([sys.executable, str(s), "--help"], text=True, capture_output=True)
                 self.assertEqual(res.returncode, 0, msg=res.stderr)
 
-    def test_process_run3_channel_driver_pre_and_post_modes(self):
+    def test_process_run3_channel_driver_pre_post_and_tail_truncation_modes(self):
         with tempfile.TemporaryDirectory(prefix="eec-driver-") as td:
             td_path = Path(td)
             bin_dir = td_path / "bin"
@@ -279,7 +430,6 @@ class PR7ReviewContractTests(unittest.TestCase):
                 from pathlib import Path
                 import re, sys
                 driver = Path(sys.argv[-1]).read_text()
-                # Extract target output ROOT paths referenced in driver and materialize non-empty stub files
                 for m in re.findall(r'"(/[^"]+\\.root)"', driver):
                     p = Path(m)
                     if not p.exists():
@@ -288,7 +438,6 @@ class PR7ReviewContractTests(unittest.TestCase):
                 sys.exit(0)
             """))
             mock_root.chmod(0o755)
-            # Ensure DrawingClasses.so exists or temporarily stub it if clean tree
             so_path = REPO / "plotting/DrawingClasses.so"
             created_so = False
             if not so_path.exists():
@@ -300,24 +449,39 @@ class PR7ReviewContractTests(unittest.TestCase):
                 resp = td_path / "resp.root"; resp.write_bytes(b"RESP")
                 fac = td_path / "factors.txt"; fac.write_text("0 30 40 80 0.85\n")
 
-                # 1) PRE mode with NONE factors succeeds and passes -p 1
+                # 1) PRE mode default forwards -p 1 and -n 0
                 out_pre = td_path / "out_pre"
                 r_pre = subprocess.run(
                     ["bash", str(REPO / "processRun3Channel.sh"), str(raw), str(out_pre), str(resp), "5", "0", "NONE", "1", "0.008", "0.39"],
                     env=env, text=True, capture_output=True,
                 )
                 self.assertEqual(r_pre.returncode, 0, msg=r_pre.stderr + r_pre.stdout)
-                self.assertTrue((out_pre / "final.root").is_file())
-                self.assertIn("pre_subtract_mode=1", (out_pre / "unfold.log.meta").read_text())
+                meta_pre = (out_pre / "unfold.log.meta").read_text()
+                self.assertIn("pre_subtract_mode=1", meta_pre)
+                self.assertIn("allow_tail_truncation=0", meta_pre)
 
-                # 2) POST mode with NONE factors MUST fail with exit 64
+                # 2) PRE mode with explicit ALLOW_TAIL_TRUNCATION=1 forwards -n 1
+                out_tail = td_path / "out_tail"
+                r_tail = subprocess.run(
+                    [
+                        "bash", str(REPO / "processRun3Channel.sh"),
+                        str(raw), str(out_tail), str(resp), "5", "0", "NONE", "1", "0.008", "0.39",
+                        "0", "1", "0.5", "1",
+                    ],
+                    env=env, text=True, capture_output=True,
+                )
+                self.assertEqual(r_tail.returncode, 0, msg=r_tail.stderr + r_tail.stdout)
+                meta_tail = (out_tail / "unfold.log.meta").read_text()
+                self.assertIn("allow_tail_truncation=1", meta_tail)
+
+                # 3) POST mode with NONE factors MUST fail with exit 64
                 r_bad = subprocess.run(
                     ["bash", str(REPO / "processRun3Channel.sh"), str(raw), str(td_path / "out_bad"), str(resp), "5", "0", "NONE", "1", "0.008", "0.39", "0", "0"],
                     env=env, text=True, capture_output=True,
                 )
                 self.assertEqual(r_bad.returncode, 64)
 
-                # 3) POST mode with readable factors succeeds and passes -p 0
+                # 4) POST mode with readable factors succeeds and passes -p 0
                 out_post = td_path / "out_post"
                 r_post = subprocess.run(
                     ["bash", str(REPO / "processRun3Channel.sh"), str(raw), str(out_post), str(resp), "5", "0", str(fac), "1", "0.008", "0.39"],

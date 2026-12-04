@@ -4,25 +4,17 @@
 Estimator:
   q_new = N[ U_signal( Raw - B_mix ) ]   (symmetric across OO and ppRef, fixed independent of output values)
 
-Strict Provenance & Contract Enforcement:
-  - Inspects JCard/UnfoldingResponseSubeventCut and JCard/SubeventCut in every MC response ROOT file.
-  - When native UnfoldingResponseSubeventCut == 0 (or SubeventCut == 0) MC responses are supplied,
-    uses their native (A, T, M) histograms directly (response_mode = NATIVE_SUBEVENT0_MC).
-  - When existing inclusive SubeventCut == 2 MC responses are supplied (e.g. CERNBox archive
-    a6774eb8...), refuses to proceed unless --allow-collinear-anchored-surrogate is explicitly passed,
-    and stamps response_mode = COLLINEAR_ANCHORED_SURROGATE_FROM_INCLUSIVE_SUBEVENT2_MC with full
-    input SHA-256 manifests.
-
-Comprehensive Audits & Diagnostics:
-  1. Full 352-cell (jb=2..10, dr=0..31) signed Raw - B_mix positivity and tail-truncation audit.
-  2. Explicit tabulation of unmatched reco fraction F/M and miss fraction (T - sum_r A)/T, plus
-     HandleFakes=True vs HandleFakes=False sensitivity.
-  3. 7-step factorial isolation separating pp subtraction symmetry, pre- vs post-subtraction,
-     signal vs inclusive response, and low-pT truth-prior weighting (dataMatched vs 1D data fit vs pythiaPrior).
-  4. Correlated refolding chi2_corr/ndf_eff using V_refold = (P J_U - I) V_obs (P J_U - I)^T + V_MC^refold
-     alongside the uncalibrated data-only quadratic form.
-  5. Quantitative Cauchy-Schwarz + empirical-rho bound on omitted mixed-cone covariance terms
-     V_B^(off-diag) - C_RB - C_RB^T.
+Strict Dual-Role Provenance & Contract Enforcement:
+  - Separates two distinct response roles:
+      (1) Immutable inclusive reference (--legacy-inclusive-mc-dir, SubeventCut == 2) used strictly for
+          legacy POST baselines, Step-3 inclusive PRE diagnostics, and legacy RooUnfold parity checks.
+      (2) Active PRE signal response (--signal-mc-dir): uses native UnfoldingResponseSubeventCut == 0
+          histograms when present (response_mode = NATIVE_SUBEVENT0_MC), or requires explicit
+          --allow-collinear-anchored-surrogate when given inclusive SubeventCut == 2 OO inputs
+          (response_mode = COLLINEAR_ANCHORED_SURROGATE_FROM_INCLUSIVE_SUBEVENT2_MC).
+  - Validates every MC file (dataMatched, pythiaPrior, halfA, halfB) independently against its own
+    JCard (DataType, JetPtBinEdgesEEC, TrackPtBinEdgesEEC, WeightExponent, CentralityBinEdges).
+  - Hashes all ROOT, NPZ, and JSON inputs consumed by the cache in input_manifest_sha256.
 """
 from __future__ import annotations
 
@@ -38,6 +30,7 @@ import uproot
 DEFAULT_REPO = Path(__file__).resolve().parent.parent
 
 JET_EDGES = np.array([5., 10., 20., 30., 40., 60., 80., 100., 200., 300., 500., 5020.], dtype=float)
+EXPECTED_TRACK_EDGES = np.array([0.5, 1.0, 1.5, 2.0, 3.0, 300.0], dtype=float)
 N_JET = 11
 N_DR = 32
 N_FLAT = N_JET * N_DR  # 352
@@ -87,17 +80,42 @@ def read_jcard_vector(f_root, key: str) -> list[float] | None:
     return [float(x) for x in arr]
 
 
-def resolve_mc_centrality_tag(f_mc, sys_name: str, ctag_5bin: str, ctag_3bin: str) -> str:
-    if sys_name != "OO":
-        return "C0"
+def resolve_mc_centrality_tag(f_mc, sys_name: str, ctag_5bin: str, ctag_3bin: str, path_label: str = "") -> str:
+    """Resolve and strictly validate CentralityBinEdges on each individual MC response file."""
     cedges = read_jcard_vector(f_mc, "CentralityBinEdges")
-    if cedges is not None and len(cedges) == 4:
+    if cedges is None:
+        raise ValueError(f"MC response {path_label} lacks JCard/CentralityBinEdges")
+    arr = np.asarray(cedges, dtype=float)
+    if sys_name != "OO":
+        if arr.shape == (2,) and np.allclose(arr, [-1.0, 100.0], atol=1e-4):
+            return "C0"
+        raise ValueError(f"ppRef MC response {path_label} has unexpected CentralityBinEdges={cedges}")
+    if arr.shape == (4,) and np.allclose(arr, [0.0, 30.0, 50.0, 90.0], atol=1e-4):
         return ctag_3bin
-    return ctag_5bin
+    if arr.shape == (6,) and np.allclose(arr, [-1.0, 0.0, 30.0, 50.0, 90.0, 100.0], atol=1e-4):
+        return ctag_5bin
+    raise ValueError(f"OO MC response {path_label} has unsupported CentralityBinEdges={cedges}")
+
+
+def validate_mc_jcard_common(f_mc, path_label: str, sys_name: str, power: int) -> None:
+    """Validate DataType, WeightExponent, JetPtBinEdgesEEC, and TrackPtBinEdgesEEC on an MC file."""
+    dtype = read_jcard_vector(f_mc, "DataType")
+    want_dtype = 10 if sys_name == "OO" else 12
+    if dtype is None or int(round(dtype[0])) != want_dtype:
+        raise ValueError(f"MC response {path_label} has DataType={dtype}, expected [{want_dtype}]")
+    wexp = read_jcard_vector(f_mc, "WeightExponent")
+    if wexp is None or not any(abs(x - float(power)) < 1e-4 for x in wexp):
+        raise ValueError(f"MC response {path_label} has WeightExponent={wexp}, incompatible with n={power}")
+    jedges = read_jcard_vector(f_mc, "JetPtBinEdgesEEC")
+    if jedges is None or len(jedges) != len(JET_EDGES) or not np.allclose(jedges, JET_EDGES, atol=1e-4):
+        raise ValueError(f"MC response {path_label} has incompatible JetPtBinEdgesEEC={jedges}")
+    tedges = read_jcard_vector(f_mc, "TrackPtBinEdgesEEC")
+    if tedges is None or len(tedges) != len(EXPECTED_TRACK_EDGES) or not np.allclose(tedges, EXPECTED_TRACK_EDGES, atol=1e-4):
+        raise ValueError(f"MC response {path_label} has incompatible TrackPtBinEdgesEEC={tedges}")
 
 
 def check_mc_signal_response_provenance(f_mc, path_label: str, is_oo: bool, allow_surrogate: bool) -> str:
-    """Verify JCard/UnfoldingResponseSubeventCut (or SubeventCut) provenance on MC response."""
+    """Verify JCard/UnfoldingResponseSubeventCut (or SubeventCut) provenance on a PRE signal response."""
     explicit_sub = read_jcard_vector(f_mc, "UnfoldingResponseSubeventCut")
     global_sub = read_jcard_vector(f_mc, "SubeventCut")
     if explicit_sub is not None:
@@ -110,6 +128,8 @@ def check_mc_signal_response_provenance(f_mc, path_label: str, is_oo: bool, allo
     if global_sub is None:
         raise ValueError(f"MC response {path_label} lacks both UnfoldingResponseSubeventCut and SubeventCut in JCard.")
     gval = int(round(global_sub[0]))
+    if gval == 1:
+        raise ValueError(f"MC response {path_label} has UE-only SubeventCut=1; invalid for signal unfolding.")
     if gval == 0:
         return "NATIVE_SUBEVENT0_MC"
     if not is_oo and gval == 2:
@@ -123,8 +143,31 @@ def check_mc_signal_response_provenance(f_mc, path_label: str, is_oo: bool, allo
     return "COLLINEAR_ANCHORED_SURROGATE_FROM_INCLUSIVE_SUBEVENT2_MC"
 
 
+def check_mc_inclusive_reference_provenance(f_mc, path_label: str, is_oo: bool) -> str:
+    """Verify that the immutable legacy inclusive reference has inclusive subevent provenance (2 for OO)."""
+    explicit_sub = read_jcard_vector(f_mc, "UnfoldingResponseSubeventCut")
+    global_sub = read_jcard_vector(f_mc, "SubeventCut")
+    eff = int(round(explicit_sub[0])) if explicit_sub is not None else (int(round(global_sub[0])) if global_sub is not None else -1)
+    if eff == 1:
+        raise ValueError(f"Inclusive reference {path_label} has UE-only subevent selector=1.")
+    if is_oo and eff != 2:
+        raise ValueError(
+            f"Legacy inclusive OO reference {path_label} must have inclusive subevent selector=2 (got {eff}); "
+            f"keep --legacy-inclusive-mc-dir pointing to the immutable inclusive reference."
+        )
+    return "INCLUSIVE_SUBEVENT2_MC" if is_oo else "VACUUM_PP_MC"
+
+
+def diag_to_flat(Ad: np.ndarray) -> np.ndarray:
+    """Expand block-diagonal (N_JET, N_JET, N_DR) response into flattened (352, 352) matrix."""
+    A = np.zeros((N_FLAT, N_FLAT), dtype=float)
+    for b in range(N_DR):
+        A[b::N_DR, b::N_DR] = Ad[:, :, b]
+    return A
+
+
 def bayes_unfold_flat(A: np.ndarray, T: np.ndarray, obs: np.ndarray, n_iter: int = 5) -> np.ndarray:
-    """Exact 352x352 NumPy mirror of RooUnfoldBayes(niter=n_iter, smoothit=False, handleFakes=False)."""
+    """Exact flattened NumPy mirror of RooUnfoldBayes(niter=n_iter, smoothit=False)."""
     P = np.zeros_like(A, dtype=float)
     pos_T = T > 0.0
     P[:, pos_T] = A[:, pos_T] / T[pos_T]
@@ -144,6 +187,34 @@ def bayes_unfold_flat(A: np.ndarray, T: np.ndarray, obs: np.ndarray, n_iter: int
     return n_hat
 
 
+def bayes_unfold_roounfold_fakes(
+    Ad: np.ndarray,
+    T2: np.ndarray,
+    obs2: np.ndarray,
+    M2: np.ndarray,
+    n_iter: int = 5,
+) -> np.ndarray:
+    """Exact mirror of RooUnfold 3.0.5 RooUnfoldBayes(handleFakes=True):
+    appends a single global (_nt + 1)-th fake cause initialized to F_i = M_i - sum_j A_{ij}
+    whose yield updates iteratively alongside the physical truth causes.
+    """
+    A_flat = diag_to_flat(Ad)
+    T_flat = np.maximum(T2.copy(), Ad.sum(axis=0)).reshape(N_FLAT)
+    M_flat = M2.reshape(N_FLAT)
+    fakes_flat = np.maximum(0.0, M_flat - A_flat.sum(axis=1))
+    f_sum = float(np.sum(fakes_flat))
+    if f_sum <= 0.0:
+        return bayes_unfold_flat(A_flat, T_flat, obs2.reshape(N_FLAT), n_iter=n_iter).reshape(N_JET, N_DR)
+    A_ext = np.zeros((N_FLAT, N_FLAT + 1), dtype=float)
+    A_ext[:, :N_FLAT] = A_flat
+    A_ext[:, N_FLAT] = fakes_flat
+    T_ext = np.zeros(N_FLAT + 1, dtype=float)
+    T_ext[:N_FLAT] = T_flat
+    T_ext[N_FLAT] = f_sum
+    u_ext = bayes_unfold_flat(A_ext, T_ext, obs2.reshape(N_FLAT), n_iter=n_iter)
+    return u_ext[:N_FLAT].reshape(N_JET, N_DR)
+
+
 def bayes_unfold_diag(
     Ad: np.ndarray,
     T2: np.ndarray,
@@ -153,21 +224,21 @@ def bayes_unfold_diag(
 ) -> np.ndarray:
     """Vectorized mirror exploiting exact block-diagonality of A in Delta-r bin b (0..31).
 
-    If M2_for_fakes is supplied (HandleFakes=True), mirrors RooUnfoldBayes fake handling by
-    including fakes F = max(0, M2 - sum_jt Ad) in the forward prediction folded = P @ n_hat + F.
+    When M2_for_fakes is supplied (HandleFakes=True), delegates to bayes_unfold_roounfold_fakes
+    to match RooUnfold 3.0.5's iterative global fake cause identically.
     """
+    if M2_for_fakes is not None:
+        return bayes_unfold_roounfold_fakes(Ad, T2, obs2, M2_for_fakes, n_iter=n_iter)
+
     P = np.zeros_like(Ad, dtype=float)
     pos_T = T2 > 0.0
     P[:, pos_T] = Ad[:, pos_T] / T2[None, pos_T]
     eff = P.sum(axis=0)  # (N_JET, N_DR)
     pos_eff = eff > 0.0
-    fakes = np.maximum(0.0, M2_for_fakes - Ad.sum(axis=1)) if M2_for_fakes is not None else None
 
     n_hat = T2.copy()
     for _ in range(n_iter):
         folded = np.einsum("rjb,jb->rb", P, n_hat)
-        if fakes is not None:
-            folded = folded + fakes
         ratio = np.zeros_like(obs2, dtype=float)
         pos_f = folded > 0.0
         ratio[pos_f] = obs2[pos_f] / folded[pos_f]
@@ -192,6 +263,46 @@ def bayes_unfold_1d(M1d: np.ndarray, T1d: np.ndarray, obs1d: np.ndarray, n_iter:
         upd = P.T @ ratio
         n_hat = np.where(pos_eff, n_hat * upd / np.maximum(eff, 1e-30), 0.0)
     return n_hat
+
+
+def evaluate_dual_role_response_isolation(
+    Ad_inc: np.ndarray,
+    T2_inc: np.ndarray,
+    Ad_sig: np.ndarray,
+    T2_sig: np.ndarray,
+    s_reco2_counts: np.ndarray,
+    dr_w: np.ndarray,
+    n_iter: int = 5,
+) -> dict:
+    """Verify flat-vs-block parity independently on (Ad_inc, T2_inc) and (Ad_sig, T2_sig),
+    and compute both Step-3 (PRE + inclusive response) and Step-4 (PRE + signal response)
+    so replacing the signal response never breaks algorithm parity or alters Step-3.
+    """
+    u_inc_diag = bayes_unfold_diag(Ad_inc, T2_inc, s_reco2_counts, n_iter=n_iter)
+    u_inc_flat = bayes_unfold_flat(diag_to_flat(Ad_inc), T2_inc.reshape(N_FLAT), s_reco2_counts.reshape(N_FLAT), n_iter=n_iter)
+    inc_parity = float(np.max(np.abs(u_inc_diag.reshape(N_FLAT) - u_inc_flat) / np.maximum(u_inc_flat, 1e-30)))
+
+    u_sig_diag = bayes_unfold_diag(Ad_sig, T2_sig, s_reco2_counts, n_iter=n_iter)
+    u_sig_flat = bayes_unfold_flat(diag_to_flat(Ad_sig), T2_sig.reshape(N_FLAT), s_reco2_counts.reshape(N_FLAT), n_iter=n_iter)
+    sig_parity = float(np.max(np.abs(u_sig_diag.reshape(N_FLAT) - u_sig_flat) / np.maximum(u_sig_flat, 1e-30)))
+
+    if inc_parity > 1e-12 or sig_parity > 1e-12:
+        raise RuntimeError(f"Block-vs-flat algorithm parity failure: inc={inc_parity}, sig={sig_parity}")
+
+    q_inc_by_jb = {}
+    q_sig_by_jb = {}
+    for jb in REPORTED_JBINS:
+        q_inc_by_jb[jb], _, _ = normalize_on_win(u_inc_diag[jb] / dr_w, None, dr_w)
+        q_sig_by_jb[jb], _, _ = normalize_on_win(u_sig_diag[jb] / dr_w, None, dr_w)
+
+    return {
+        "inc_diag_vs_flat_rel_diff": inc_parity,
+        "sig_diag_vs_flat_rel_diff": sig_parity,
+        "u2_presub_inc": u_inc_diag,
+        "u2_presub_sig": u_sig_diag,
+        "q_inc_by_jb": q_inc_by_jb,
+        "q_sig_by_jb": q_sig_by_jb,
+    }
 
 
 def compute_unfolded_jacobian_and_cov(
@@ -260,7 +371,6 @@ def extract_diag_mc(f_mc, tag_mc: str) -> tuple[np.ndarray, np.ndarray, np.ndarr
     for b in range(N_DR):
         Ad[:, :, b] = A4[:, b, :, b]
         Adv[:, :, b] = A4v[:, b, :, b]
-    # Enforce >= 20 GeV reco guard (bins 0=[5,10), 1=[10,20) zeroed)
     Ad[:2, :, :] = 0.0
     Adv[:2, :, :] = 0.0
 
@@ -360,12 +470,22 @@ def tabulate_fake_and_miss_fractions(Ad: np.ndarray, T2: np.ndarray, M2: np.ndar
     return out
 
 
-def load_data_channel(f_data, c_idx: int, t_idx: int, dr_w: np.ndarray):
+def load_data_channel(f_data, c_idx: int, t_idx: int, dr_w: np.ndarray, strict_positivity: bool = False):
     """Preflight and extract raw/mixed-cone densities across ALL active reco bins jb=2..10 (20-5020 GeV)."""
     raw2_d = np.zeros((N_JET, N_DR), dtype=float)
     raw2_v_d = np.zeros((N_JET, N_DR), dtype=float)
     bmix2_d = np.zeros((N_JET, N_DR), dtype=float)
     bmix2_v_d = np.zeros((N_JET, N_DR), dtype=float)
+    jm1_d = np.zeros((N_JET, N_DR), dtype=float)
+    jm2_d = np.zeros((N_JET, N_DR), dtype=float)
+    m11_d = np.zeros((N_JET, N_DR), dtype=float)
+    m22_d = np.zeros((N_JET, N_DR), dtype=float)
+    m12_d = np.zeros((N_JET, N_DR), dtype=float)
+    jm1_v_d = np.zeros((N_JET, N_DR), dtype=float)
+    jm2_v_d = np.zeros((N_JET, N_DR), dtype=float)
+    m11_v_d = np.zeros((N_JET, N_DR), dtype=float)
+    m22_v_d = np.zeros((N_JET, N_DR), dtype=float)
+    m12_v_d = np.zeros((N_JET, N_DR), dtype=float)
 
     m22_policy = None
     for jb in range(2, N_JET):
@@ -395,13 +515,19 @@ def load_data_channel(f_data, c_idx: int, t_idx: int, dr_w: np.ndarray):
 
         raw2_d[jb, :] = h_raw.values()
         raw2_v_d[jb, :] = h_raw.variances()
+        jm1_d[jb, :], jm1_v_d[jb, :] = jm1.values(), jm1.variances()
+        jm2_d[jb, :], jm2_v_d[jb, :] = jm2.values(), jm2.variances()
+        m11_d[jb, :], m11_v_d[jb, :] = m11.values(), m11.variances()
+        m12_d[jb, :], m12_v_d[jb, :] = m12.values(), m12.variances()
         if has_m22:
             m22 = f_data[k_m22]
-            bmix2_d[jb, :] = 0.5 * (jm1.values() + jm2.values()) + 0.5 * (m11.values() + m22.values()) - m12.values()
-            bmix2_v_d[jb, :] = 0.25 * (jm1.variances() + jm2.variances() + m11.variances() + m22.variances()) + m12.variances()
+            m22_d[jb, :], m22_v_d[jb, :] = m22.values(), m22.variances()
+            bmix2_d[jb, :] = 0.5 * (jm1_d[jb] + jm2_d[jb]) + 0.5 * (m11_d[jb] + m22_d[jb]) - m12_d[jb]
+            bmix2_v_d[jb, :] = 0.25 * (jm1_v_d[jb] + jm2_v_d[jb] + m11_v_d[jb] + m22_v_d[jb]) + m12_v_d[jb]
         else:
-            bmix2_d[jb, :] = 0.5 * (jm1.values() + jm2.values()) + m11.values() - m12.values()
-            bmix2_v_d[jb, :] = 0.25 * (jm1.variances() + jm2.variances()) + m11.variances() + m12.variances()
+            m22_d[jb, :], m22_v_d[jb, :] = m11_d[jb].copy(), m11_v_d[jb].copy()
+            bmix2_d[jb, :] = 0.5 * (jm1_d[jb] + jm2_d[jb]) + m11_d[jb] - m12_d[jb]
+            bmix2_v_d[jb, :] = 0.25 * (jm1_v_d[jb] + jm2_v_d[jb]) + m11_v_d[jb] + m12_v_d[jb]
 
         if not (np.all(np.isfinite(raw2_d[jb])) and np.all(np.isfinite(bmix2_d[jb])) and np.all(bmix2_v_d[jb] >= 0.0)):
             raise RuntimeError(f"Nonfinite or negative-variance values in {tag}")
@@ -416,12 +542,17 @@ def load_data_channel(f_data, c_idx: int, t_idx: int, dr_w: np.ndarray):
     signed_s_reco2_d = raw2_d - bmix2_d
     signed_s_reco2_counts = signed_s_reco2_d * dr_w[None, :]
 
-    # Detailed signed-cell audit across physical domain vs outer/overflow tail
+    checked_20_300_in_cone = int(signed_s_reco2_counts[2:9, :27].size)
     neg_20_300_in_cone = int(np.sum(signed_s_reco2_counts[2:9, :27] < -1e-15))
     if neg_20_300_in_cone > 0:
         raise RuntimeError(f"Detected {neg_20_300_in_cone} negative pre-subtracted cells inside physical 20-300 GeV, deltaR<=0.4 cone!")
     neg_20_300_outer_dr = int(np.sum(signed_s_reco2_counts[2:9, 27:] < -1e-15))
     neg_300_5020_tail = int(np.sum(signed_s_reco2_counts[9:, :] < -1e-15))
+    if strict_positivity and (neg_20_300_outer_dr + neg_300_5020_tail) > 0:
+        raise RuntimeError(
+            f"Strict positivity failure: {neg_20_300_outer_dr} outer-dr and {neg_300_5020_tail} >=300 GeV negative cells "
+            f"(omit --strict-positivity to match explicit tail truncation -n 1)."
+        )
 
     s_reco2_counts = np.maximum(0.0, signed_s_reco2_counts)
     s_reco2_counts_zero_hi_tail = s_reco2_counts.copy()
@@ -437,6 +568,12 @@ def load_data_channel(f_data, c_idx: int, t_idx: int, dr_w: np.ndarray):
         "raw2_v_d": raw2_v_d,
         "bmix2_d": bmix2_d,
         "bmix2_v_d": bmix2_v_d,
+        "jm1_d": jm1_d, "jm1_v_d": jm1_v_d,
+        "jm2_d": jm2_d, "jm2_v_d": jm2_v_d,
+        "m11_d": m11_d, "m11_v_d": m11_v_d,
+        "m22_d": m22_d, "m22_v_d": m22_v_d,
+        "m12_d": m12_d, "m12_v_d": m12_v_d,
+        "has_m22": bool(m22_policy),
         "signed_s_reco2_d": signed_s_reco2_d,
         "signed_s_reco2_counts": signed_s_reco2_counts,
         "s_reco2_d": np.maximum(0.0, signed_s_reco2_d),
@@ -445,6 +582,7 @@ def load_data_channel(f_data, c_idx: int, t_idx: int, dr_w: np.ndarray):
         "raw2_counts": raw2_counts,
         "cov_raw": cov_raw,
         "cov_pre": cov_pre,
+        "checked_20_300_in_cone": checked_20_300_in_cone,
         "neg_20_300_in_cone": neg_20_300_in_cone,
         "neg_20_300_outer_dr": neg_20_300_outer_dr,
         "neg_300_5020_tail": neg_300_5020_tail,
@@ -459,65 +597,82 @@ def bound_omitted_mixed_cone_covariance(
     bmix2_v_d: np.ndarray,
     dr_w: np.ndarray,
     n_iter: int = 5,
-) -> dict[str, dict[str, float]]:
-    """Bound the impact of omitted off-diagonal V_B and signal-background cross-covariance C_RB
-    in V_{R-B} = V_R + V_B - C_RB - C_RB^T on the normalized unfolded uncertainty sigma(q).
+) -> dict:
+    """Parametric scenario sensitivity bounds on normalized unfolded sigma(q) for omitted
+    off-diagonal V_B, donor-pool reuse inflation (1x vs 2x V_B), and signal-background
+    cross-covariance C_RB (rho_RB in {-0.35, +0.35}).
+
+    NOTE: These are parametric scenario bounds borrowing the empirical within-jet Raw angular
+    correlation matrix rho_R; a measured bound requires joint event/donor mixing ledgers.
     """
     bmix_var_flat = (bmix2_v_d * (dr_w[None, :] ** 2)).reshape(N_FLAT)
     bmix_var_flat[:2 * N_DR] = 0.0
     sig_r = np.sqrt(np.maximum(0.0, np.diag(cov_raw)))
     sig_b = np.sqrt(np.maximum(0.0, bmix_var_flat))
 
-    # Empirical within-jet correlation matrix rho_R extracted from cov_raw
     denom = np.outer(sig_r, sig_r)
     rho_R = np.where(denom > 0.0, cov_raw / np.maximum(denom, 1e-30), 0.0)
     np.fill_diagonal(rho_R, 1.0)
 
-    # Model structured V_B with the same off-diagonal angular correlation pattern as Raw:
-    V_B_corr = rho_R * np.outer(sig_b, sig_b)
-    # Cauchy-Schwarz cross-term envelope for rho_RB in {-0.35, 0.0, +0.35}
-    C_RB_unit = rho_R * np.outer(sig_r, sig_b)
-
     cov_nom = cov_raw + np.diag(bmix_var_flat)
-    cov_hi = cov_raw + V_B_corr + 0.35 * (C_RB_unit + C_RB_unit.T)  # anti-correlated R,B inflates V_{R-B}
-    cov_lo = cov_raw + V_B_corr - 0.35 * (C_RB_unit + C_RB_unit.T)  # positively correlated R,B reduces V_{R-B}
-    # Project cov_lo onto PSD cone
-    vals, vecs = np.linalg.eigh(0.5 * (cov_lo + cov_lo.T))
-    cov_lo = (vecs * np.maximum(vals, 0.0)) @ vecs.T
-
     u2, cov_u_nom, _ = compute_unfolded_jacobian_and_cov(Ad, T2, obs2, cov_nom, dr_w, n_iter=n_iter, jbins=REPORTED_JBINS)
-    _, cov_u_hi, _ = compute_unfolded_jacobian_and_cov(Ad, T2, obs2, cov_hi, dr_w, n_iter=n_iter, jbins=REPORTED_JBINS)
-    _, cov_u_lo, _ = compute_unfolded_jacobian_and_cov(Ad, T2, obs2, cov_lo, dr_w, n_iter=n_iter, jbins=REPORTED_JBINS)
 
-    out = {}
+    def eval_scenario(donor_reuse_mult: float) -> dict[str, dict[str, float]]:
+        sig_b_eff = np.sqrt(donor_reuse_mult) * sig_b
+        V_B_corr = rho_R * np.outer(sig_b_eff, sig_b_eff)
+        C_RB_unit = rho_R * np.outer(sig_r, sig_b_eff)
+        cov_hi = cov_raw + V_B_corr + 0.35 * (C_RB_unit + C_RB_unit.T)
+        cov_lo = cov_raw + V_B_corr - 0.35 * (C_RB_unit + C_RB_unit.T)
+        vals, vecs = np.linalg.eigh(0.5 * (cov_lo + cov_lo.T))
+        cov_lo = (vecs * np.maximum(vals, 0.0)) @ vecs.T
+
+        _, cov_u_hi, _ = compute_unfolded_jacobian_and_cov(Ad, T2, obs2, cov_hi, dr_w, n_iter=n_iter, jbins=REPORTED_JBINS)
+        _, cov_u_lo, _ = compute_unfolded_jacobian_and_cov(Ad, T2, obs2, cov_lo, dr_w, n_iter=n_iter, jbins=REPORTED_JBINS)
+        scen = {}
+        for jb in REPORTED_JBINS:
+            u_d = u2[jb] / dr_w
+            _, cq_nom, _ = normalize_on_win(u_d, cov_u_nom[jb], dr_w)
+            _, cq_hi, _ = normalize_on_win(u_d, cov_u_hi[jb], dr_w)
+            _, cq_lo, _ = normalize_on_win(u_d, cov_u_lo[jb], dr_w)
+            sn = np.sqrt(np.maximum(np.diag(cq_nom)[WIN], 1e-30))
+            sh = np.sqrt(np.maximum(np.diag(cq_hi)[WIN], 0.0))
+            sl = np.sqrt(np.maximum(np.diag(cq_lo)[WIN], 0.0))
+            scen[f"J{jb}"] = {
+                "median_sigma_ratio_hi_rho_minus0p35": round(float(np.median(sh / sn)), 4),
+                "median_sigma_ratio_lo_rho_plus0p35": round(float(np.median(sl / sn)), 4),
+                "max_sigma_inflation_pct": round(float(100.0 * np.max(sh / sn - 1.0)), 2),
+            }
+        return scen
+
+    s1 = eval_scenario(1.0)
+    s2 = eval_scenario(2.0)
+    out: dict = {
+        "bound_type": "PARAMETRIC_SCENARIO_SENSITIVITY_BOUND; borrows Raw rho_R; measured bound requires joint event/donor ledger",
+        "scenario_1x_VB_rho0p35": s1,
+        "scenario_2x_donorReuse_VB_rho0p35": s2,
+    }
     for jb in REPORTED_JBINS:
-        u_d = u2[jb] / dr_w
-        _, cq_nom, _ = normalize_on_win(u_d, cov_u_nom[jb], dr_w)
-        _, cq_hi, _ = normalize_on_win(u_d, cov_u_hi[jb], dr_w)
-        _, cq_lo, _ = normalize_on_win(u_d, cov_u_lo[jb], dr_w)
-        sn = np.sqrt(np.maximum(np.diag(cq_nom)[WIN], 1e-30))
-        sh = np.sqrt(np.maximum(np.diag(cq_hi)[WIN], 0.0))
-        sl = np.sqrt(np.maximum(np.diag(cq_lo)[WIN], 0.0))
-        out[f"J{jb}"] = {
-            "median_sigma_ratio_hi_rho_minus0p35": round(float(np.median(sh / sn)), 4),
-            "median_sigma_ratio_lo_rho_plus0p35": round(float(np.median(sl / sn)), 4),
-            "max_sigma_inflation_pct": round(float(100.0 * np.max(sh / sn - 1.0)), 2),
-        }
+        out[f"J{jb}"] = s2[f"J{jb}"]
     return out
 
 
-def run_mc_replicas(
+def run_mc_replicas_and_coupled_refold_cov(
     Ad: np.ndarray,
     Adv: np.ndarray,
     T2: np.ndarray,
     T2v: np.ndarray,
     obs2: np.ndarray,
     dr_w: np.ndarray,
-    n_rep: int = 200,
+    n_rep: int = 250,
     n_iter: int = 5,
     seed: int = 20261203,
-) -> dict[int, np.ndarray]:
-    """Generate n_rep Gaussian MC statistical replicas of (Ad, Miss) -> normalized unfolded spectra."""
+    jbins: list[int] = ANALYSIS_JBINS,
+) -> tuple[dict[int, np.ndarray], np.ndarray]:
+    """Generate n_rep Gaussian MC statistical replicas of (Ad, Miss), propagating each replica
+    BOTH into normalized unfolded spectra q_reps AND jointly into refolded P^(r) u^(r) so
+    response perturbations vary u(y, P) and P coherently (giving exact zero variance on a
+    1-bin invertible efficiency problem u = y/eps => eps * u == y).
+    """
     rng = np.random.default_rng(seed)
     sig_A = np.sqrt(np.maximum(0.0, Adv))
     miss0 = np.maximum(0.0, T2 - Ad.sum(axis=0))
@@ -527,66 +682,68 @@ def run_mc_replicas(
     w_win = np.zeros_like(dr_w)
     w_win[WIN] = dr_w[WIN]
 
-    q_reps = {jb: np.zeros((n_rep, N_DR), dtype=float) for jb in ANALYSIS_JBINS}
+    q_reps = {jb: np.zeros((n_rep, N_DR), dtype=float) for jb in jbins}
+    folded_reps = np.zeros((n_rep, N_FLAT), dtype=float)
+    active_zero = Ad.shape[0] >= 3 and np.all(Ad[:2] == 0.0)
+
     for r in range(n_rep):
         Ad_r = np.maximum(0.0, Ad + sig_A * rng.standard_normal(Ad.shape))
-        Ad_r[:2, :, :] = 0.0
+        if active_zero:
+            Ad_r[:2, :, :] = 0.0
         miss_r = np.maximum(0.0, miss0 + sig_miss * rng.standard_normal(miss0.shape))
         T2_r = Ad_r.sum(axis=0) + miss_r
         u2_r = bayes_unfold_diag(Ad_r, T2_r, obs2, n_iter=n_iter)
-        for jb in ANALYSIS_JBINS:
+
+        P_r = np.zeros_like(Ad_r, dtype=float)
+        pos_Tr = T2_r > 0.0
+        P_r[:, pos_Tr] = Ad_r[:, pos_Tr] / T2_r[None, pos_Tr]
+        f2_r = np.einsum("rjb,jb->rb", P_r, u2_r)
+        folded_reps[r, :] = f2_r.reshape(-1)
+
+        for jb in jbins:
             u_d = u2_r[jb, :] / dr_w
             area = float(np.sum(u_d * w_win))
-            q_reps[jb][r, :] = u_d / max(area, 1e-30)
-    return q_reps
+            if area > 0.0:
+                q_reps[jb][r, :] = u_d / area
+
+    cov_mc_folded = np.cov(folded_reps, rowvar=False, ddof=1)
+    if cov_mc_folded.ndim == 0:
+        cov_mc_folded = np.array([[float(cov_mc_folded)]], dtype=float)
+    cov_mc_folded = 0.5 * (cov_mc_folded + cov_mc_folded.T)
+    return q_reps, cov_mc_folded
 
 
 def compute_refolding(
     Ad: np.ndarray,
-    Adv: np.ndarray,
     T2: np.ndarray,
-    T2v: np.ndarray,
     u2: np.ndarray,
     dU_counts: np.ndarray | None,
     obs2: np.ndarray,
     cov_obs: np.ndarray,
+    cov_mc_folded: np.ndarray | None = None,
 ):
-    """Refold u2 through P = Ad / T2 and compute BOTH:
-      1) Per-jet-bin fractional RMS residual (%) and uncalibrated data-only quadratic form Q_data/23.
-      2) Correlated residual chi2_corr/ndf_eff accounting for V_res = (P J_U - I) V_obs (P J_U - I)^T + V_MC^refold.
+    """Refold u2 through P = Ad / T2 and compute:
+      1) Per-jet-bin fractional RMS residual (%) and uncalibrated data-only Q_data/23.
+      2) Conditional coupled quadratic form Q_coupled/rank using
+         V_res = (P J_U - I) V_obs (P J_U - I)^T + Cov_MC(P^(r) u^(r)),
+         where P^(r) and u^(r) vary jointly on each MC response draw.
     """
     P = np.zeros_like(Ad, dtype=float)
     pos_T = T2 > 0.0
     P[:, pos_T] = Ad[:, pos_T] / T2[None, pos_T]
     folded2 = np.einsum("rjb,jb->rb", P, u2)
 
-    # First-order MC statistical variance on folded2[jr, b] = sum_jt (Ad[jr,jt,b]/T2[jt,b]) u2[jt,b]
-    # Note T2 = sum_r Ad + Miss => Var(p_rj) approx p_rj(1 - p_rj) * Adv_rj / Ad_rj^2 + ...
-    var_mc_folded = np.zeros((N_JET, N_DR), dtype=float)
-    for jr in range(2, N_JET):
-        for jt in range(N_JET):
-            mask = T2[jt, :] > 0.0
-            if not np.any(mask):
-                continue
-            p = np.where(mask, Ad[jr, jt, :] / np.maximum(T2[jt, :], 1e-30), 0.0)
-            v_other = np.maximum(0.0, T2v[jt, :] - Adv[jr, jt, :])
-            var_p = np.where(
-                mask,
-                ((1.0 - p) ** 2 * Adv[jr, jt, :] + (p ** 2) * v_other) / np.maximum(T2[jt, :] ** 2, 1e-30),
-                0.0,
-            )
-            var_mc_folded[jr, :] += var_p * (u2[jt, :] ** 2)
-
-    # Build full 352x352 (P J_U - I) operator if dU_counts is provided
     V_res_full = None
     if dU_counts is not None:
-        PJ = np.einsum("rkb,kjb->rjb", P, dU_counts)  # d(folded[jr,b]) / d(obs[jj,b])
+        PJ = np.einsum("rkb,kjb->rjb", P, dU_counts)
         M_op = np.zeros((N_FLAT, N_FLAT), dtype=float)
         for b in range(N_DR):
             for jr in range(2, N_JET):
                 for jj in range(2, N_JET):
                     M_op[jr * N_DR + b, jj * N_DR + b] = PJ[jr, jj, b] - (1.0 if jr == jj else 0.0)
-        V_res_full = M_op @ cov_obs @ M_op.T + np.diag(var_mc_folded.reshape(N_FLAT))
+        V_res_full = M_op @ cov_obs @ M_op.T
+        if cov_mc_folded is not None:
+            V_res_full = V_res_full + cov_mc_folded
         V_res_full = 0.5 * (V_res_full + V_res_full.T)
 
     out = {}
@@ -619,8 +776,9 @@ def compute_refolding(
         out[jb] = {
             "ratio_full": np.where(obs2[jb, :] > 0.0, folded2[jb, :] / np.maximum(obs2[jb, :], 1e-30), 1.0),
             "rms_pct": rms_pct,
-            "chi2_ndf": q_naive,  # retained key for backward compatibility with Fig4
+            "chi2_ndf": q_naive,
             "uncalibrated_data_only_q_over_nbins": q_naive,
+            "coupled_conditional_q_over_rank": chi2_corr_ndf,
             "correlated_data_plus_mc_chi2_ndf": chi2_corr_ndf,
             "effective_ndf": ndf_eff,
         }
@@ -635,13 +793,45 @@ def region_means(arr: np.ndarray) -> list[float]:
     ]
 
 
+def resolve_signal_mc_file(signal_mc_dir: Path, legacy_mc_dir: Path, sys_name: str, stem_middle: str, pwr: int) -> Path:
+    """Locate native signal response (<sys>_lowpt_signalResponse_<stem>_n<pwr>.root) if present
+    in signal_mc_dir, otherwise fall back to <sys>_lowpt_wgen_<stem>_n<pwr>.root in signal_mc_dir or legacy_mc_dir.
+    """
+    candidates = [
+        signal_mc_dir / f"{sys_name}_lowpt_signalResponse_{stem_middle}_n{pwr}.root",
+        signal_mc_dir / f"{sys_name}_lowpt_wgen_{stem_middle}_n{pwr}.root",
+        legacy_mc_dir / f"{sys_name}_lowpt_wgen_{stem_middle}_n{pwr}.root",
+    ]
+    for c in candidates:
+        if c.is_file():
+            return c
+    raise FileNotFoundError(f"Could not locate signal MC response for {sys_name} {stem_middle} n={pwr}: tried {candidates}")
+
+
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--repo", type=Path, default=DEFAULT_REPO, help="Workspace root containing projected/ inputs")
     p.add_argument(
+        "--signal-mc-dir",
+        type=Path,
+        default=None,
+        help="Directory containing native PRE signal responses (defaults to <repo>/projected/MC_responses)",
+    )
+    p.add_argument(
+        "--legacy-inclusive-mc-dir",
+        type=Path,
+        default=None,
+        help="Directory containing immutable inclusive SubeventCut=2 reference responses for legacy POST / Step-3 checks",
+    )
+    p.add_argument(
         "--allow-collinear-anchored-surrogate",
         action="store_true",
-        help="Explicitly permit constructing the collinear-anchored signal-response surrogate when MC files have SubeventCut=2",
+        help="Explicitly permit constructing the collinear-anchored signal-response surrogate when signal OO MC has SubeventCut=2",
+    )
+    p.add_argument(
+        "--strict-positivity",
+        action="store_true",
+        help="Fail on any negative outer-dr or >=300 GeV tail cell (matches C++ -n 0 strict default)",
     )
     return p.parse_args()
 
@@ -651,31 +841,52 @@ def main() -> None:
     t0 = time.time()
     repo = args.repo.resolve()
     data_dir = repo / "projected" / "DATA"
-    mc_dir = repo / "projected" / "MC_responses"
+    legacy_mc_dir = (args.legacy_inclusive_mc_dir or (repo / "projected" / "MC_responses")).resolve()
+    signal_mc_dir = (args.signal_mc_dir or legacy_mc_dir).resolve()
     old_unf_dir = repo / "projected" / "unfolded_DATA"
     out_dir = repo / "projected" / "unfolded_DATA_methodology_fixed"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    old_npz = np.load(str(old_unf_dir / "lowpt_data_unfolding_bundle.npz"))
-    old_sum = json.loads((old_unf_dir / "lowpt_data_summary.json").read_text())
+    old_npz_path = old_unf_dir / "lowpt_data_unfolding_bundle.npz"
+    old_sum_path = old_unf_dir / "lowpt_data_summary.json"
+    old_npz = np.load(str(old_npz_path))
+    old_sum = json.loads(old_sum_path.read_text())
     dr_edges = old_npz["dr_edges"].copy()
     dr_w = np.diff(dr_edges)
+    dr_centers = np.sqrt(np.maximum(dr_edges[:-1], 1e-5) * dr_edges[1:])
+    wide_020_040 = (dr_centers >= 0.20) & (dr_centers <= 0.40)
 
-    manifest_paths = {
+    manifest_paths: dict[str, Path] = {
         "OO_DATA_n1": data_dir / "OO_lowpt_DATA_n1_projected.root",
         "OO_DATA_n2": data_dir / "OO_lowpt_DATA_n2_projected.root",
         "pp_DATA_n1": data_dir / "ppZB_lowpt_DATA_n1_projected.root",
         "pp_DATA_n2": data_dir / "ppZB_lowpt_DATA_n2_projected.root",
-        "MC_1D_resp": mc_dir / "MC_1Dresponse_and_inclusiveJet_projections.root",
+        "MC_1D_resp": legacy_mc_dir / "MC_1Dresponse_and_inclusiveJet_projections.root",
+        "LEGACY_UNFOLDED_NPZ": old_npz_path,
+        "LEGACY_UNFOLDED_SUMMARY_JSON": old_sum_path,
     }
+    for fit_sys in ("OO", "pp"):
+        fit_json = legacy_mc_dir / f"jet_pt_weight_fit_{fit_sys}_lowpt.json"
+        if fit_json.is_file():
+            manifest_paths[f"JET_PT_WEIGHT_FIT_{fit_sys}_JSON"] = fit_json
+
     for sys_name in ("OO", "pp"):
         for prior in ("dataMatched", "pythiaPrior"):
             for pwr in (1, 2):
-                manifest_paths[f"{sys_name}_MC_{prior}_n{pwr}"] = mc_dir / f"{sys_name}_lowpt_wgen_{prior}_n{pwr}.root"
+                manifest_paths[f"LEGACY_INC_{sys_name}_MC_{prior}_n{pwr}"] = legacy_mc_dir / f"{sys_name}_lowpt_wgen_{prior}_n{pwr}.root"
+                manifest_paths[f"SIGNAL_{sys_name}_MC_{prior}_n{pwr}"] = resolve_signal_mc_file(signal_mc_dir, legacy_mc_dir, sys_name, prior, pwr)
         for half in ("halfA", "halfB"):
-            manifest_paths[f"{sys_name}_MC_{half}_n1"] = mc_dir / f"{sys_name}_lowpt_wgen_dataMatched_{half}_n1.root"
+            manifest_paths[f"SIGNAL_{sys_name}_MC_{half}_n1"] = resolve_signal_mc_file(
+                signal_mc_dir, legacy_mc_dir, sys_name, f"dataMatched_{half}", 1
+            )
 
-    input_manifest = {k: {"path": str(p.relative_to(repo)), "sha256": sha256_file(p)} for k, p in manifest_paths.items()}
+    def rel_or_abs(p: Path) -> str:
+        try:
+            return str(p.relative_to(repo))
+        except ValueError:
+            return str(p)
+
+    input_manifest = {k: {"path": rel_or_abs(p), "sha256": sha256_file(p)} for k, p in manifest_paths.items()}
 
     data_files = {
         ("OO", 1): uproot.open(str(manifest_paths["OO_DATA_n1"])),
@@ -683,33 +894,57 @@ def main() -> None:
         ("pp", 1): uproot.open(str(manifest_paths["pp_DATA_n1"])),
         ("pp", 2): uproot.open(str(manifest_paths["pp_DATA_n2"])),
     }
-    mc_files = {}
+
+    legacy_inc_files = {}
+    signal_mc_files = {}
     response_modes = {}
     for sys_name in ("OO", "pp"):
         is_oo = sys_name == "OO"
         for prior in ("dataMatched", "pythiaPrior"):
             for pwr in (1, 2):
-                key = f"{sys_name}_MC_{prior}_n{pwr}"
-                mc_files[(sys_name, prior, pwr)] = uproot.open(str(manifest_paths[key]))
-                response_modes[key] = check_mc_signal_response_provenance(
-                    mc_files[(sys_name, prior, pwr)], manifest_paths[key].name, is_oo, args.allow_collinear_anchored_surrogate
+                lkey = f"LEGACY_INC_{sys_name}_MC_{prior}_n{pwr}"
+                f_leg = uproot.open(str(manifest_paths[lkey]))
+                validate_mc_jcard_common(f_leg, manifest_paths[lkey].name, sys_name, pwr)
+                response_modes[lkey] = check_mc_inclusive_reference_provenance(f_leg, manifest_paths[lkey].name, is_oo)
+                legacy_inc_files[(sys_name, prior, pwr)] = f_leg
+
+                skey = f"SIGNAL_{sys_name}_MC_{prior}_n{pwr}"
+                f_sig = uproot.open(str(manifest_paths[skey]))
+                validate_mc_jcard_common(f_sig, manifest_paths[skey].name, sys_name, pwr)
+                response_modes[skey] = check_mc_signal_response_provenance(
+                    f_sig, manifest_paths[skey].name, is_oo, args.allow_collinear_anchored_surrogate
                 )
+                signal_mc_files[(sys_name, prior, pwr)] = f_sig
+
         for half in ("halfA", "halfB"):
-            key = f"{sys_name}_MC_{half}_n1"
-            mc_files[(sys_name, half, 1)] = uproot.open(str(manifest_paths[key]))
-            response_modes[key] = check_mc_signal_response_provenance(
-                mc_files[(sys_name, half, 1)], manifest_paths[key].name, is_oo, args.allow_collinear_anchored_surrogate
+            skey = f"SIGNAL_{sys_name}_MC_{half}_n1"
+            f_sig = uproot.open(str(manifest_paths[skey]))
+            validate_mc_jcard_common(f_sig, manifest_paths[skey].name, sys_name, 1)
+            response_modes[skey] = check_mc_signal_response_provenance(
+                f_sig, manifest_paths[skey].name, is_oo, args.allow_collinear_anchored_surrogate
             )
+            signal_mc_files[(sys_name, half, 1)] = f_sig
+
     f_1d = uproot.open(str(manifest_paths["MC_1D_resp"]))
 
-    overall_oo_mode = response_modes["OO_MC_dataMatched_n1"]
+    overall_oo_mode = response_modes["SIGNAL_OO_MC_dataMatched_n1"]
     pipeline_id = (
-        "PRE_UNFOLDING_MIXED_CONE_NATIVE_SUBEVENT0_V2"
+        "PRE_UNFOLDING_MIXED_CONE_NATIVE_SUBEVENT0_V3"
         if overall_oo_mode == "NATIVE_SUBEVENT0_MC"
-        else "PRE_UNFOLDING_MIXED_CONE_SIGNAL_SURROGATE_V2"
+        else "PRE_UNFOLDING_MIXED_CONE_SIGNAL_SURROGATE_V3"
     )
 
-    # Precompute 1D data-driven truth-prior reweighting factors relative to pythiaPrior across [20, 300) GeV
+    archived_weight_diagnostics = {}
+    if "JET_PT_WEIGHT_FIT_OO_JSON" in manifest_paths:
+        oo_fit_doc = json.loads(manifest_paths["JET_PT_WEIGHT_FIT_OO_JSON"].read_text())
+        archived_weight_diagnostics["OO_archived_producer_fit"] = {
+            "clamp_gev": oo_fit_doc["fit_0_90"]["clamp_gev"],
+            "log_poly_coeffs": oo_fit_doc["fit_0_90"]["log_poly_coeffs"],
+            "f_at_20GeV": oo_fit_doc["fit_0_90"]["f_at_lo"],
+            "note": "Archived OOMC_lowpt_wgen_dataMatched used [20, 240] GeV 6-coeff polynomial + RejectEmbeddedOutlierJets=1",
+        }
+
+    # Precompute 1D data-driven truth-prior variation weights relative to pythiaPrior (matched-matrix sensitivity study)
     truth_1d_weights: dict[tuple[str, str], np.ndarray] = {}
     for sys_name, ctag, _, c_idx, _, _ in CHANNELS:
         h_jdata = data_files[(sys_name, 1)][f"inclusiveJet/inclusiveJetPt_C{c_idx}"] if f"inclusiveJet/inclusiveJetPt_C{c_idx}" in data_files[(sys_name, 1)] else None
@@ -745,11 +980,14 @@ def main() -> None:
         "nominal_pp_subtraction_convention": "SYMMETRIC_PRE_UNFOLDING_MIXED_CONE_FIXED_BY_DEFINITION",
         "input_manifest_sha256": input_manifest,
         "mc_response_provenance_modes": response_modes,
+        "archived_lowpt_weight_fit_diagnostics": archived_weight_diagnostics,
         "parity_checks": {},
         "positivity_and_truncation_audit": {
+            "total_checked_cells_20_300GeV_in_cone": 0,
             "negative_cells_20_300GeV_in_cone": 0,
             "negative_cells_20_300GeV_outer_dr": 0,
             "negative_cells_300_5020GeV_tail": 0,
+            "strict_native_failure_threshold_counts": -1e-15,
             "max_rel_effect_clip_vs_signed_on_WIN_pct": 0.0,
             "max_rel_effect_sub_vs_raw_300_5020_on_WIN_pct": 0.0,
             "max_rel_effect_zeroing_entire_300_5020_signal_pct": 0.0,
@@ -757,8 +995,11 @@ def main() -> None:
         "mc_fake_and_miss_fractions_T2p0_n1": {},
         "handle_fakes_sensitivity_T2p0_n1": {},
         "covariance_approximation_bounds_T2p0_n1": {},
+        "combined_40_80GeV_unfolded_over_reco_T2p0_n1": {},
         "factorial_decomposition_T1p0_n1": {},
-        "refolding_qa": {},
+        "refolding_qa": {
+            "_note": "coupled_conditional_q_over_rank propagates MC perturbations jointly through unfold u(y,P) and refold P u(y,P); conditional diagnostic, not a calibrated coverage p-value."
+        },
         "split_closure_halfA_halfB_n1": {},
         "physics_ratios_summary": {},
     }
@@ -767,41 +1008,74 @@ def main() -> None:
     fact_store: dict[str, np.ndarray] = {}
 
     print(f"[fixed-cache] Running {pipeline_id} ({overall_oo_mode})...", flush=True)
-    pp_mc_cache: dict[tuple[str, int, int], tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = {}
+    pp_sig_cache: dict[tuple[str, int, int], tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = {}
     for prior in ("dataMatched", "pythiaPrior"):
         for power in (1, 2):
+            f_pp_s = signal_mc_files[("pp", prior, power)]
+            resolve_mc_centrality_tag(f_pp_s, "pp", "C0", "C0", f"SIGNAL_pp_{prior}_n{power}")
             for t_idx, _, _ in TRACK_SPECS:
-                pp_mc_cache[(prior, power, t_idx)] = extract_diag_mc(mc_files[("pp", prior, power)], f"C0T{t_idx}")
+                pp_sig_cache[(prior, power, t_idx)] = extract_diag_mc(f_pp_s, f"C0T{t_idx}")
 
     for sys_name, ctag, clbl, c_data_idx, c_mc_5, c_mc_3 in CHANNELS:
         is_oo = sys_name == "OO"
         for power in (1, 2):
             f_data = data_files[(sys_name, power)]
-            f_mc_dm = mc_files[(sys_name, "dataMatched", power)]
-            f_mc_py = mc_files[(sys_name, "pythiaPrior", power)]
-            c_mc_tag_dm = resolve_mc_centrality_tag(f_mc_dm, sys_name, c_mc_5, c_mc_3)
-            c_mc_tag_py = resolve_mc_centrality_tag(f_mc_py, sys_name, c_mc_5, c_mc_3)
-            resp_mode = response_modes[f"{sys_name}_MC_dataMatched_n{power}"]
+            f_leg_dm = legacy_inc_files[(sys_name, "dataMatched", power)]
+            f_sig_dm = signal_mc_files[(sys_name, "dataMatched", power)]
+            f_sig_py = signal_mc_files[(sys_name, "pythiaPrior", power)]
+
+            c_leg_dm = resolve_mc_centrality_tag(f_leg_dm, sys_name, c_mc_5, c_mc_3, f"LEGACY_INC_{sys_name}_dm_n{power}")
+            c_sig_dm = resolve_mc_centrality_tag(f_sig_dm, sys_name, c_mc_5, c_mc_3, f"SIGNAL_{sys_name}_dm_n{power}")
+            c_sig_py = resolve_mc_centrality_tag(f_sig_py, sys_name, c_mc_5, c_mc_3, f"SIGNAL_{sys_name}_py_n{power}")
+
+            resp_mode_dm = response_modes[f"SIGNAL_{sys_name}_MC_dataMatched_n{power}"]
+            resp_mode_py = response_modes[f"SIGNAL_{sys_name}_MC_pythiaPrior_n{power}"]
 
             for t_idx, t_pt, t_tag in TRACK_SPECS:
-                dch = load_data_channel(f_data, c_data_idx, t_idx, dr_w)
+                dch = load_data_channel(f_data, c_data_idx, t_idx, dr_w, strict_positivity=args.strict_positivity)
+                summary["positivity_and_truncation_audit"]["total_checked_cells_20_300GeV_in_cone"] += dch["checked_20_300_in_cone"]
                 summary["positivity_and_truncation_audit"]["negative_cells_20_300GeV_in_cone"] += dch["neg_20_300_in_cone"]
                 summary["positivity_and_truncation_audit"]["negative_cells_20_300GeV_outer_dr"] += dch["neg_20_300_outer_dr"]
                 summary["positivity_and_truncation_audit"]["negative_cells_300_5020GeV_tail"] += dch["neg_300_5020_tail"]
 
+                # Immutable legacy inclusive reference (strictly separated from active PRE signal response)
+                Ad_inc_dm, Adv_inc_dm, T2_inc_dm, T2v_inc_dm, M2_inc_dm = extract_diag_mc(f_leg_dm, f"{c_leg_dm}T{t_idx}")
+                T2_inc_dm_eff = np.maximum(T2_inc_dm, Ad_inc_dm.sum(axis=0))
+
+                # Active PRE signal response inputs
+                Ad_sig_dm_raw, Adv_sig_dm_raw, T2_sig_dm_raw, T2v_sig_dm_raw, M2_sig_dm_raw = extract_diag_mc(f_sig_dm, f"{c_sig_dm}T{t_idx}")
+                Ad_sig_py_raw, Adv_sig_py_raw, T2_sig_py_raw, T2v_sig_py_raw, M2_sig_py_raw = extract_diag_mc(f_sig_py, f"{c_sig_py}T{t_idx}")
+                Ad_pp_dm, Adv_pp_dm, T2_pp_dm, T2v_pp_dm, _ = pp_sig_cache[("dataMatched", power, t_idx)]
+                Ad_pp_py, Adv_pp_py, T2_pp_py, T2v_pp_py, _ = pp_sig_cache[("pythiaPrior", power, t_idx)]
+
+                Ad_dm, Adv_dm, T2_dm, T2v_dm = construct_pure_signal_response(
+                    is_oo, resp_mode_dm, Ad_sig_dm_raw, Adv_sig_dm_raw, T2_sig_dm_raw, T2v_sig_dm_raw, Ad_pp_dm, Adv_pp_dm, T2_pp_dm, T2v_pp_dm
+                )
+                Ad_py, Adv_py, T2_py, T2v_py = construct_pure_signal_response(
+                    is_oo, resp_mode_py, Ad_sig_py_raw, Adv_sig_py_raw, T2_sig_py_raw, T2v_sig_py_raw, Ad_pp_py, Adv_pp_py, T2_pp_py, T2v_pp_py
+                )
+                Ad_t1d, Adv_t1d, T2_t1d, T2v_t1d = reweight_response_truth_prior(
+                    Ad_py, Adv_py, T2_py, T2v_py, truth_1d_weights[(sys_name, ctag)]
+                )
+
+                # Dual-role algorithm parity check: compare flat vs block independently on legacy inclusive AND on active signal response
                 if not parity_checked and is_oo and ctag == "C0-30" and power == 1 and t_tag == "T2p0":
                     raw_diff = float(np.max(np.abs(dch["raw2_d"][4, WIN] - old_npz["raw_d__OO__C0-30__n1__T2p0__J4"][WIN]) / old_npz["raw_d__OO__C0-30__n1__T2p0__J4"][WIN]))
                     bm_diff = float(np.max(np.abs(dch["bmix2_d"][4, WIN] - old_npz["bmix_d__OO__C0-30__n1__T2p0__J4"][WIN]) / old_npz["bmix_d__OO__C0-30__n1__T2p0__J4"][WIN]))
                     A_old_ref = old_npz["mc_A__OO__C0-30__n1__T2p0__dataMatched"]
                     T_old_ref = old_npz["mc_T__OO__C0-30__n1__T2p0__dataMatched"]
                     obs_old_ref = old_npz["obs_counts__OO__C0-30__n1__T2p0"]
-                    u_flat_chk = bayes_unfold_flat(A_old_ref, T_old_ref, obs_old_ref, n_iter=5)
-                    Ad_chk, _, T2_chk, _, _ = extract_diag_mc(f_mc_dm, f"{c_mc_tag_dm}T3")
-                    u_diag_chk = bayes_unfold_diag(Ad_chk, T2_chk, obs_old_ref.reshape(N_JET, N_DR), n_iter=5).reshape(N_FLAT)
-                    diag_vs_flat = float(np.max(np.abs(u_diag_chk - u_flat_chk) / np.maximum(u_flat_chk, 1e-30)))
+
+                    u_flat_leg = bayes_unfold_flat(A_old_ref, T_old_ref, obs_old_ref, n_iter=5)
+                    u_diag_leg = bayes_unfold_diag(Ad_inc_dm, T2_inc_dm_eff, obs_old_ref.reshape(N_JET, N_DR), n_iter=5).reshape(N_FLAT)
+                    leg_diag_vs_flat = float(np.max(np.abs(u_diag_leg - u_flat_leg) / np.maximum(u_flat_leg, 1e-30)))
+
+                    u_flat_sig = bayes_unfold_flat(diag_to_flat(Ad_dm), T2_dm.reshape(N_FLAT), dch["s_reco2_counts"].reshape(N_FLAT), n_iter=5)
+                    u_diag_sig = bayes_unfold_diag(Ad_dm, T2_dm, dch["s_reco2_counts"], n_iter=5).reshape(N_FLAT)
+                    sig_diag_vs_flat = float(np.max(np.abs(u_diag_sig - u_flat_sig) / np.maximum(u_flat_sig, 1e-30)))
 
                     _, cov_chk, _ = compute_unfolded_jacobian_and_cov(
-                        Ad_chk, T2_chk, obs_old_ref.reshape(N_JET, N_DR), dch["cov_raw"], dr_w, n_iter=5, jbins=[4]
+                        Ad_inc_dm, T2_inc_dm_eff, obs_old_ref.reshape(N_JET, N_DR), dch["cov_raw"], dr_w, n_iter=5, jbins=[4]
                     )
                     cov_ref = old_npz["u_cov__OO__C0-30__n1__T2p0__dataMatched__N5__J4"]
                     cov_rel_diff = float(np.max(
@@ -811,10 +1085,11 @@ def main() -> None:
                     summary["parity_checks"] = {
                         "raw_density_rel_diff_vs_old_cache": raw_diff,
                         "bmix_density_rel_diff_vs_old_cache": bm_diff,
-                        "diag_unfold_vs_352x352_rel_diff": diag_vs_flat,
-                        "jacobian_cov_vs_RooUnfold_Eunfold_rel_diff": cov_rel_diff,
+                        "legacy_inclusive_diag_vs_352x352_rel_diff": leg_diag_vs_flat,
+                        "active_signal_diag_vs_352x352_rel_diff": sig_diag_vs_flat,
+                        "legacy_jacobian_cov_vs_RooUnfold_Eunfold_rel_diff": cov_rel_diff,
                     }
-                    if raw_diff > 1e-12 or bm_diff > 1e-12 or diag_vs_flat > 1e-12 or cov_rel_diff > 1e-5:
+                    if raw_diff > 1e-12 or bm_diff > 1e-12 or leg_diag_vs_flat > 1e-12 or sig_diag_vs_flat > 1e-12 or cov_rel_diff > 1e-5:
                         raise RuntimeError(f"Parity check failed: {summary['parity_checks']}")
                     parity_checked = True
 
@@ -844,26 +1119,10 @@ def main() -> None:
                     npz_out[f"q_old__{base}"] = q_old
                     npz_out[f"q_old_err__{base}"] = np.sqrt(np.maximum(0.0, np.diag(cov_q_old)))
 
-                Ad_dm_raw, Adv_dm_raw, T2_dm_raw, T2v_dm_raw, M2_dm_raw = extract_diag_mc(f_mc_dm, f"{c_mc_tag_dm}T{t_idx}")
-                Ad_py_raw, Adv_py_raw, T2_py_raw, T2v_py_raw, M2_py_raw = extract_diag_mc(f_mc_py, f"{c_mc_tag_py}T{t_idx}")
-                Ad_pp_dm, Adv_pp_dm, T2_pp_dm, T2v_pp_dm, _ = pp_mc_cache[("dataMatched", power, t_idx)]
-                Ad_pp_py, Adv_pp_py, T2_pp_py, T2v_pp_py, _ = pp_mc_cache[("pythiaPrior", power, t_idx)]
-
-                Ad_dm, Adv_dm, T2_dm, T2v_dm = construct_pure_signal_response(
-                    is_oo, resp_mode, Ad_dm_raw, Adv_dm_raw, T2_dm_raw, T2v_dm_raw, Ad_pp_dm, Adv_pp_dm, T2_pp_dm, T2v_pp_dm
-                )
-                Ad_py, Adv_py, T2_py, T2v_py = construct_pure_signal_response(
-                    is_oo, resp_mode, Ad_py_raw, Adv_py_raw, T2_py_raw, T2v_py_raw, Ad_pp_py, Adv_pp_py, T2_pp_py, T2v_pp_py
-                )
-                Ad_t1d, Adv_t1d, T2_t1d, T2v_t1d = reweight_response_truth_prior(
-                    Ad_py, Adv_py, T2_py, T2v_py, truth_1d_weights[(sys_name, ctag)]
-                )
-
                 u2_nom, cov_u_nom, dU_counts_nom = compute_unfolded_jacobian_and_cov(
                     Ad_dm, T2_dm, dch["s_reco2_counts"], dch["cov_pre"], dr_w, n_iter=5, jbins=ANALYSIS_JBINS
                 )
 
-                # Quantify (a) max(0, Raw-B) vs signed Raw-B, (b) subtracting vs leaving Raw in 300-5020 GeV, and (c) total 300-5020 GeV feed-down
                 u2_signed = bayes_unfold_diag(Ad_dm, T2_dm, dch["signed_s_reco2_counts"], n_iter=5)
                 s_raw_hi = dch["s_reco2_counts"].copy()
                 s_raw_hi[9:, :] = dch["raw2_counts"][9:, :]
@@ -886,49 +1145,78 @@ def main() -> None:
                         max(pa["max_rel_effect_zeroing_entire_300_5020_signal_pct"], 100.0 * float(np.max(np.abs(q_a[WIN] - q_z[WIN]) / denom))), 4
                     )
 
-                # Tabulate F/M, Miss/T, HandleFakes sensitivity, and covariance bounds on benchmark T2p0 n=1
                 if power == 1 and t_tag == "T2p0":
                     summary["mc_fake_and_miss_fractions_T2p0_n1"][f"{sys_name}_{ctag}"] = {
-                        "inclusive_Subevent2_input": tabulate_fake_and_miss_fractions(Ad_dm_raw, T2_dm_raw, M2_dm_raw, dr_w),
+                        "inclusive_Subevent2_input": tabulate_fake_and_miss_fractions(Ad_inc_dm, T2_inc_dm_eff, M2_inc_dm, dr_w),
                         "signal_response_used": tabulate_fake_and_miss_fractions(
-                            Ad_dm, T2_dm, M2_dm_raw if resp_mode != "COLLINEAR_ANCHORED_SURROGATE_FROM_INCLUSIVE_SUBEVENT2_MC" else None, dr_w
+                            Ad_dm, T2_dm, M2_sig_dm_raw if resp_mode_dm != "COLLINEAR_ANCHORED_SURROGATE_FROM_INCLUSIVE_SUBEVENT2_MC" else None, dr_w
                         ),
                     }
-                    if not is_oo or resp_mode == "NATIVE_SUBEVENT0_MC":
-                        u2_hf_true = bayes_unfold_diag(Ad_dm, T2_dm, dch["s_reco2_counts"], n_iter=5, M2_for_fakes=M2_dm_raw)
-                        hf_rec = {}
+                    if not is_oo or resp_mode_dm == "NATIVE_SUBEVENT0_MC":
+                        u2_hf_true = bayes_unfold_roounfold_fakes(Ad_dm, T2_dm, dch["s_reco2_counts"], M2_sig_dm_raw, n_iter=5)
+                        hf_rec = {"implementation": "ROOUNFOLD_3_0_5_ITERATIVE_GLOBAL_FAKE_CAUSE"}
                         for jb in REPORTED_JBINS:
                             qa, _, _ = normalize_on_win(u2_nom[jb] / dr_w, None, dr_w)
                             qb, _, _ = normalize_on_win(u2_hf_true[jb] / dr_w, None, dr_w)
-                            hf_rec[f"J{jb}_rms_pct"] = round(100.0 * float(np.sqrt(np.mean(((qb[WIN] - qa[WIN]) / qa[WIN]) ** 2))), 4)
+                            hf_rec[f"J{jb}_rms_pct"] = round(100.0 * float(np.sqrt(np.mean(((qb[WIN] - qa[WIN]) / qa[WIN]) ** 2))), 5)
                         summary["handle_fakes_sensitivity_T2p0_n1"][f"{sys_name}_{ctag}"] = hf_rec
                     summary["covariance_approximation_bounds_T2p0_n1"][f"{sys_name}_{ctag}"] = bound_omitted_mixed_cone_covariance(
                         Ad_dm, T2_dm, dch["s_reco2_counts"], dch["cov_raw"], dch["bmix2_v_d"], dr_w, n_iter=5
                     )
 
+                    # Combined 40-80 GeV (J4 + J5 summed before normalization) PRE diagnostic: inclusive vs signal response
+                    u2_pre_inc_t2 = bayes_unfold_diag(Ad_inc_dm, T2_inc_dm_eff, dch["s_reco2_counts"], n_iter=5)
+                    q_reco_40_80, _, _ = normalize_on_win((dch["s_reco2_counts"][4] + dch["s_reco2_counts"][5]) / dr_w, None, dr_w)
+                    q_inc_40_80, _, _ = normalize_on_win((u2_pre_inc_t2[4] + u2_pre_inc_t2[5]) / dr_w, None, dr_w)
+                    q_sig_40_80, _, _ = normalize_on_win((u2_nom[4] + u2_nom[5]) / dr_w, None, dr_w)
+                    r_inc_rec = q_inc_40_80 / np.maximum(q_reco_40_80, 1e-30)
+                    r_sig_rec = q_sig_40_80 / np.maximum(q_reco_40_80, 1e-30)
+                    summary["combined_40_80GeV_unfolded_over_reco_T2p0_n1"][f"{sys_name}_{ctag}"] = {
+                        "at_dr_0p371_bin26": {
+                            "PRE_inclusive_response": round(float(r_inc_rec[26]), 4),
+                            "PRE_signal_response": round(float(r_sig_rec[26]), 4),
+                            "shift_pp": round(100.0 * float(r_sig_rec[26] - r_inc_rec[26]), 2),
+                        },
+                        "width_weighted_mean_0p20_to_0p40": {
+                            "PRE_inclusive_response": round(float(np.sum(r_inc_rec[wide_020_040] * dr_w[wide_020_040]) / np.sum(dr_w[wide_020_040])), 4),
+                            "PRE_signal_response": round(float(np.sum(r_sig_rec[wide_020_040] * dr_w[wide_020_040]) / np.sum(dr_w[wide_020_040])), 4),
+                            "shift_pp": round(
+                                100.0 * float(
+                                    (np.sum((r_sig_rec[wide_020_040] - r_inc_rec[wide_020_040]) * dr_w[wide_020_040]))
+                                    / np.sum(dr_w[wide_020_040])
+                                ),
+                                2,
+                            ),
+                        },
+                    }
+
                 u2_by_iter = {it: bayes_unfold_diag(Ad_dm, T2_dm, dch["s_reco2_counts"], n_iter=it) for it in range(2, 10)}
                 u2_py = bayes_unfold_diag(Ad_py, T2_py, dch["s_reco2_counts"], n_iter=5)
                 u2_t1d = bayes_unfold_diag(Ad_t1d, T2_t1d, dch["s_reco2_counts"], n_iter=5)
                 u2_nosub = bayes_unfold_diag(Ad_dm, T2_dm, dch["raw2_counts"], n_iter=5) if not is_oo else None
-                q_mc_reps = run_mc_replicas(
+                q_mc_reps, cov_mc_folded_fix = run_mc_replicas_and_coupled_refold_cov(
                     Ad_dm, Adv_dm, T2_dm, T2v_dm, dch["s_reco2_counts"], dr_w,
-                    n_rep=200, n_iter=5, seed=10000 + 1000 * power + 100 * t_idx + c_data_idx,
+                    n_rep=250, n_iter=5, seed=10000 + 1000 * power + 100 * t_idx + c_data_idx,
                 )
 
-                # Store factorial intermediates for n=1, T1p0
+                # Store factorial intermediates for n=1, T1p0 using IMMUTABLE inclusive reference for Step 3
                 if power == 1 and t_tag == "T1p0" and ctag in ("C0-30", "C50-90", "C-1-100"):
-                    u2_presub_inc = bayes_unfold_diag(Ad_dm_raw, T2_dm_raw, dch["s_reco2_counts"], n_iter=5)
+                    dual = evaluate_dual_role_response_isolation(Ad_inc_dm, T2_inc_dm_eff, Ad_dm, T2_dm, dch["s_reco2_counts"], dr_w, n_iter=5)
                     for jb in REPORTED_JBINS:
-                        fact_store[f"presub_inc__{sys_name}__{ctag}__J{jb}"] = normalize_on_win(u2_presub_inc[jb] / dr_w, None, dr_w)[0]
-                        fact_store[f"presub_sig_dm__{sys_name}__{ctag}__J{jb}"] = normalize_on_win(u2_nom[jb] / dr_w, None, dr_w)[0]
+                        fact_store[f"presub_inc__{sys_name}__{ctag}__J{jb}"] = dual["q_inc_by_jb"][jb]
+                        fact_store[f"presub_sig_dm__{sys_name}__{ctag}__J{jb}"] = dual["q_sig_by_jb"][jb]
                         fact_store[f"presub_sig_t1d__{sys_name}__{ctag}__J{jb}"] = normalize_on_win(u2_t1d[jb] / dr_w, None, dr_w)[0]
                         fact_store[f"presub_sig_py__{sys_name}__{ctag}__J{jb}"] = normalize_on_win(u2_py[jb] / dr_w, None, dr_w)[0]
 
-                ref_fixed = compute_refolding(Ad_dm, Adv_dm, T2_dm, T2v_dm, u2_nom, dU_counts_nom, dch["s_reco2_counts"], dch["cov_pre"])
-                u2_old_raw, _, dU_old_raw = compute_unfolded_jacobian_and_cov(
-                    Ad_dm_raw, T2_dm_raw, dch["raw2_counts"], dch["cov_raw"], dr_w, n_iter=5, jbins=ANALYSIS_JBINS
+                ref_fixed = compute_refolding(Ad_dm, T2_dm, u2_nom, dU_counts_nom, dch["s_reco2_counts"], dch["cov_pre"], cov_mc_folded_fix)
+                _, cov_mc_folded_old = run_mc_replicas_and_coupled_refold_cov(
+                    Ad_inc_dm, Adv_inc_dm, T2_inc_dm_eff, T2v_inc_dm, dch["raw2_counts"], dr_w,
+                    n_rep=250, n_iter=5, seed=50000 + 1000 * power + 100 * t_idx + c_data_idx,
                 )
-                ref_old = compute_refolding(Ad_dm_raw, Adv_dm_raw, T2_dm_raw, T2v_dm_raw, u2_old_raw, dU_old_raw, dch["raw2_counts"], dch["cov_raw"])
+                u2_old_raw, _, dU_old_raw = compute_unfolded_jacobian_and_cov(
+                    Ad_inc_dm, T2_inc_dm_eff, dch["raw2_counts"], dch["cov_raw"], dr_w, n_iter=5, jbins=ANALYSIS_JBINS
+                )
+                ref_old = compute_refolding(Ad_inc_dm, T2_inc_dm_eff, u2_old_raw, dU_old_raw, dch["raw2_counts"], dch["cov_raw"], cov_mc_folded_old)
 
                 qa_key = f"{sys_name}_{ctag}_n{power}_{t_tag}"
                 summary["refolding_qa"][qa_key] = {}
@@ -975,10 +1263,12 @@ def main() -> None:
                             "fixed_rms_pct": round(ref_fixed[jb]["rms_pct"], 3),
                             "fixed_chi2_ndf": round(ref_fixed[jb]["chi2_ndf"], 3),
                             "fixed_uncalibrated_q_over_nbins": round(ref_fixed[jb]["uncalibrated_data_only_q_over_nbins"], 3),
+                            "fixed_coupled_conditional_q_over_rank": round(ref_fixed[jb]["coupled_conditional_q_over_rank"], 3),
                             "fixed_correlated_data_plus_mc_chi2_ndf": round(ref_fixed[jb]["correlated_data_plus_mc_chi2_ndf"], 3),
                             "fixed_effective_ndf": ref_fixed[jb]["effective_ndf"],
                             "old_rms_pct": round(ref_old[jb]["rms_pct"], 3),
                             "old_chi2_ndf": round(ref_old[jb]["chi2_ndf"], 3),
+                            "old_coupled_conditional_q_over_rank": round(ref_old[jb]["coupled_conditional_q_over_rank"], 3),
                             "old_correlated_data_plus_mc_chi2_ndf": round(ref_old[jb]["correlated_data_plus_mc_chi2_ndf"], 3),
                             "prior_shift_rms_pct": round(100.0 * float(np.sqrt(np.mean(((q_py[WIN] - q_nom[WIN]) / q_nom[WIN]) ** 2))), 3),
                         }
@@ -989,14 +1279,12 @@ def main() -> None:
         c_old = npz_out[f"q_old__OO__C50-90__n1__T1p0__J{jb}"]
         p_old = npz_out[f"q_old__pp__C-1-100__n1__T1p0__J{jb}"]
 
-        # Step 1: Post-Sub with symmetric pp subtraction ON (dataMatched, N=5)
         u_p_dm5 = old_npz[f"u_d__pp__C-1-100__n1__T1p0__dataMatched__N5__J{jb}"]
         r_p_raw = old_npz[f"raw_d__pp__C-1-100__n1__T1p0__J{jb}"]
         b_p_mix = old_npz[f"bmix_d__pp__C-1-100__n1__T1p0__J{jb}"]
         ys_p5 = float(np.sum(u_p_dm5 * dr_w) / max(np.sum(r_p_raw * dr_w), 1e-30))
         p_post_sym, _, _ = normalize_on_win(u_p_dm5 - 1.0 * ys_p5 * b_p_mix, None, dr_w)
 
-        # Step 2: Jussi exact (pythiaPrior, N=4, symmetric pp sub ON, k_lin)
         def jussi_exact_q(sn, ct):
             ud = old_npz[f"u_d__{sn}__{ct}__n1__T1p0__pythiaPrior__N4__J{jb}"]
             rd = old_npz[f"raw_d__{sn}__{ct}__n1__T1p0__J{jb}"]
@@ -1047,23 +1335,31 @@ def main() -> None:
 
     print("[fixed-cache] Step 2/3: Running response-marginal Half-A <-> Half-B split closure (n=1)...", flush=True)
     for t_idx, _, t_tag in TRACK_SPECS:
-        Ad_pp_A, v1, T2_pp_A, v2, _ = extract_diag_mc(mc_files[("pp", "halfA", 1)], f"C0T{t_idx}")
-        Ad_pp_B, v3, T2_pp_B, v4, _ = extract_diag_mc(mc_files[("pp", "halfB", 1)], f"C0T{t_idx}")
-        Ad_pp_Ap, _, T2_pp_Ap, _ = construct_pure_signal_response(False, "NATIVE_VACUUM_PP_MC", Ad_pp_A, v1, T2_pp_A, v2, Ad_pp_A, v1, T2_pp_A, v2)
-        Ad_pp_Bp, _, T2_pp_Bp, _ = construct_pure_signal_response(False, "NATIVE_VACUUM_PP_MC", Ad_pp_B, v3, T2_pp_B, v4, Ad_pp_B, v3, T2_pp_B, v4)
+        f_pp_ha = signal_mc_files[("pp", "halfA", 1)]
+        f_pp_hb = signal_mc_files[("pp", "halfB", 1)]
+        resolve_mc_centrality_tag(f_pp_ha, "pp", "C0", "C0", "SIGNAL_pp_halfA_n1")
+        resolve_mc_centrality_tag(f_pp_hb, "pp", "C0", "C0", "SIGNAL_pp_halfB_n1")
+        rmode_pp_a = response_modes["SIGNAL_pp_MC_halfA_n1"]
+        rmode_pp_b = response_modes["SIGNAL_pp_MC_halfB_n1"]
+
+        Ad_pp_A, v1, T2_pp_A, v2, _ = extract_diag_mc(f_pp_ha, f"C0T{t_idx}")
+        Ad_pp_B, v3, T2_pp_B, v4, _ = extract_diag_mc(f_pp_hb, f"C0T{t_idx}")
+        Ad_pp_Ap, _, T2_pp_Ap, _ = construct_pure_signal_response(False, rmode_pp_a, Ad_pp_A, v1, T2_pp_A, v2, Ad_pp_A, v1, T2_pp_A, v2)
+        Ad_pp_Bp, _, T2_pp_Bp, _ = construct_pure_signal_response(False, rmode_pp_b, Ad_pp_B, v3, T2_pp_B, v4, Ad_pp_B, v3, T2_pp_B, v4)
 
         for sys_name, ctag, _, _, c_mc_5, c_mc_3 in CHANNELS:
             is_oo = sys_name == "OO"
-            f_ha = mc_files[(sys_name, "halfA", 1)]
-            f_hb = mc_files[(sys_name, "halfB", 1)]
-            c_mc_a = resolve_mc_centrality_tag(f_ha, sys_name, c_mc_5, c_mc_3)
-            c_mc_b = resolve_mc_centrality_tag(f_hb, sys_name, c_mc_5, c_mc_3)
-            rmode_h = response_modes[f"{sys_name}_MC_halfA_n1"]
+            f_ha = signal_mc_files[(sys_name, "halfA", 1)]
+            f_hb = signal_mc_files[(sys_name, "halfB", 1)]
+            c_mc_a = resolve_mc_centrality_tag(f_ha, sys_name, c_mc_5, c_mc_3, f"SIGNAL_{sys_name}_halfA_n1")
+            c_mc_b = resolve_mc_centrality_tag(f_hb, sys_name, c_mc_5, c_mc_3, f"SIGNAL_{sys_name}_halfB_n1")
+            rmode_ha = response_modes[f"SIGNAL_{sys_name}_MC_halfA_n1"]
+            rmode_hb = response_modes[f"SIGNAL_{sys_name}_MC_halfB_n1"]
 
             Ad_A_raw, va1, T2_A_raw, va2, _ = extract_diag_mc(f_ha, f"{c_mc_a}T{t_idx}")
             Ad_B_raw, vb1, T2_B_raw, vb2, _ = extract_diag_mc(f_hb, f"{c_mc_b}T{t_idx}")
-            Ad_Ap, _, T2_Ap, T2v_Ap = construct_pure_signal_response(is_oo, rmode_h, Ad_A_raw, va1, T2_A_raw, va2, Ad_pp_Ap, v1, T2_pp_Ap, v2)
-            Ad_Bp, _, T2_Bp, T2v_Bp = construct_pure_signal_response(is_oo, rmode_h, Ad_B_raw, vb1, T2_B_raw, vb2, Ad_pp_Bp, v3, T2_pp_Bp, v4)
+            Ad_Ap, _, T2_Ap, T2v_Ap = construct_pure_signal_response(is_oo, rmode_ha, Ad_A_raw, va1, T2_A_raw, va2, Ad_pp_Ap, v1, T2_pp_Ap, v2)
+            Ad_Bp, _, T2_Bp, T2v_Bp = construct_pure_signal_response(is_oo, rmode_hb, Ad_B_raw, vb1, T2_B_raw, vb2, Ad_pp_Bp, v3, T2_pp_Bp, v4)
 
             obs_A = Ad_Ap.sum(axis=1)
             obs_B = Ad_Bp.sum(axis=1)
@@ -1072,7 +1368,7 @@ def main() -> None:
 
             sc_key = f"{sys_name}_{ctag}_{t_tag}"
             summary["split_closure_halfA_halfB_n1"][sc_key] = {
-                "closure_definition": "RESPONSE_MARGINAL_SPLIT_CLOSURE (obs_A = sum_jt A_halfA, unfolded with Half-B vs T_halfA; see makeMethodSuperiorityProof.py for full signal+B_mix chain closure)"
+                "closure_definition": "RESPONSE_MARGINAL_SPLIT_CLOSURE (obs_A = sum_jt A_halfA, unfolded with Half-B vs T_halfA; tests migration regularization only)"
             }
             for jb in REPORTED_JBINS:
                 q_uAB, _, _ = normalize_on_win(u_AB[jb, :] / dr_w, None, dr_w)

@@ -131,7 +131,7 @@ bool EECUnfoldConfiguration::ValidateSignalResponseContract(
 
   return EECPreSubtractionContract::ResolveSubtractionModeAndValidateContract(
     preSubtractMixedMode, isRun3Data, isHeavyIonResp, genJetsInData,
-    dataHasAnyMixedCone, dataHasCompleteMixedCones, isPureSignal);
+    dataHasAnyMixedCone, dataHasCompleteMixedCones, isPureSignal, effCut);
 }
 
 

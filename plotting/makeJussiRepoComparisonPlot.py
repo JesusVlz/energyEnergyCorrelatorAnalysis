@@ -278,8 +278,25 @@ def main() -> None:
     json_out.write_text(json.dumps(summary, indent=2) + "\n")
     print(f"[jussi-comp] Saved {json_out}", flush=True)
 
-    fig, axes = plt.subplots(3, 5, figsize=(19.0, 10.6), sharex=True)
-    fig.subplots_adjust(wspace=0.14, hspace=0.17, top=0.885, bottom=0.075, left=0.055, right=0.99)
+    fix_sum_path = fix_dir / "methodology_fixed_summary.json"
+    oo_mode = json.loads(fix_sum_path.read_text()).get("oo_response_mode", "") if fix_sum_path.exists() else ""
+    oo_stamp = (
+        "Native OO Subevent=0 MC Response"
+        if oo_mode == "NATIVE_SUBEVENT0_MC"
+        else "OO Signal-Response Surrogate (Pending Native Subevent=0 Condor MC)"
+    )
+
+    th_data = None
+    for cand_th in [
+        Path(__file__).resolve().parent / "literatureTheoryPredictions.json",
+        repo / "plotting" / "literatureTheoryPredictions.json",
+    ]:
+        if cand_th.exists():
+            th_data = json.loads(cand_th.read_text())
+            break
+
+    fig, axes = plt.subplots(3, 5, figsize=(19.0, 10.7), sharex=True)
+    fig.subplots_adjust(wspace=0.14, hspace=0.17, top=0.880, bottom=0.075, left=0.055, right=0.99)
 
     row_specs = [
         ("OO_pp", 1, "T1p0", r"OO 0–30% / ppRef", r"$n=1,\; p_{\mathrm{T}}^{\mathrm{trk}} > 1.0\;\mathrm{GeV}$", (0.86, 1.15)),
@@ -356,36 +373,19 @@ def main() -> None:
 
             lbl_ok = (row_i == 0 and col_i == 0)
 
-            for cand_th in [
-                Path(__file__).resolve().parent / "literatureTheoryPredictions.json",
-                repo / "plotting" / "literatureTheoryPredictions.json",
-            ]:
-                if cand_th.exists():
-                    th_data = json.loads(cand_th.read_text())
-                    break
-            else:
-                th_data = None
-
-            if th_data is not None:
-                if jb in (4, 5):
-                    hy_key = "trk_gt_2p0" if t_tag == "T2p0" else "trk_gt_0p5"
-                    wm = th_data["Hybrid_Model_OO_5p36TeV_R04_40_80GeV"][hy_key]["with_moliere_with_wake"]
-                    ax.fill_between(
-                        wm["rl"], wm["ylo"], wm["yhi"], color="#2ca02c", alpha=0.17, lw=0.7,
-                        label="Hybrid OO MB 40–80 GeV: Wake+Molière (arXiv:2603.23596)" if (row_i == 0 and jb == 4) else None,
-                        zorder=1.5,
-                    )
-                    ax.plot(wm["rl"], wm["ymid"], color="#2ca02c", lw=1.25, zorder=1.6)
-                elif jb in (6, 7):
-                    sc_key = "pt100GeV" if jb == 6 else "pt200GeV"
-                    sc_cent = "20_30" if obs_kind == "OO_pp" else "R_CP_0_30_over_70_80"
-                    sc = th_data["SCETG_OO_5p36TeV_R04"]["centralities"][sc_cent][sc_key]
-                    ax.fill_between(
-                        sc["rl"], sc["ylo"], sc["yhi"], color="#009e73", alpha=0.18, lw=0.7,
-                        label=r"$\mathrm{SCET}_{\mathrm{G}}$ OO 5.36 TeV (Ke et al., JHEP 04 (2026) 155)" if (row_i == 0 and jb == 6) else None,
-                        zorder=1.5,
-                    )
-                    ax.plot(sc["rl"], sc["ymid"], color="#009e73", lw=1.25, zorder=1.6)
+            if th_data is not None and jb in (6, 7):
+                sc_key = "pt100GeV" if jb == 6 else "pt200GeV"
+                sc_cent = "20_30" if obs_kind == "OO_pp" else "R_CP_0_30_over_70_80"
+                sc = th_data["SCETG_OO_5p36TeV_R04"]["centralities"][sc_cent][sc_key]
+                ax.fill_between(
+                    sc["rl"], sc["ylo"], sc["yhi"], color="#009e73", alpha=0.18, lw=0.7,
+                    label=(
+                        r"$\mathrm{SCET}_{\mathrm{G}}$ OO (Row 1: 20–30%/pp; Rows 2–3: $R_{\mathrm{CP}}$ 0–30%/70–80%, incl.; Ke et al.)"
+                        if (row_i == 0 and jb == 6) else None
+                    ),
+                    zorder=1.5,
+                )
+                ax.plot(sc["rl"], sc["ymid"], color="#009e73", lw=1.25, zorder=1.6)
 
             ax.step(
                 edges_w, np.append(r_unc, r_unc[-1]), where="post", color="#666666", lw=1.3, ls=":",
@@ -398,16 +398,16 @@ def main() -> None:
             )
             ax.plot(
                 centers_w, r_jdm, color="#9467bd", ls="-.", lw=1.35, alpha=0.90,
-                label="Jussi Repo + JetPtWeight=1 (dataMatched, N=4, pp sub ON)" if lbl_ok else None, zorder=4
+                label="Post-Sub K + dataMatched (Subevent=2, N=4, pp sub ON)" if lbl_ok else None, zorder=4
             )
             ax.errorbar(
                 centers_w * 1.00, r_jus, yerr=r_jus_st, fmt="s", color="#ff7f0e", ms=4.1, lw=1.05, alpha=0.95,
-                label="Jussi Exact Repo (JetPtWeight=0, Subevent=2, N=4, pp sub ON)" if lbl_ok else None, zorder=5
+                label="Run-2 POST Recipe on Mixed-Cone (pythiaPrior, Subevent=2, N=4, pp sub ON)" if lbl_ok else None, zorder=5
             )
             draw_step_band(ax, edges_w, r_fix, r_fix_sy, "#1f77b4", alpha=0.23)
             ax.errorbar(
                 centers_w * 1.025, r_fix, yerr=r_fix_st, fmt="o", color="#0b4f8a", ms=4.2, lw=1.15,
-                label="Pre-Sub + Signal Response (Symmetric)" if lbl_ok else None, zorder=6
+                label="Pre-Sub + OO Signal Surrogate (Symmetric)" if lbl_ok else None, zorder=6
             )
 
             if jb == 4:
@@ -426,15 +426,14 @@ def main() -> None:
             )
 
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    for extra_col in (1, 3):
-        eh, el = axes[0, extra_col].get_legend_handles_labels()
-        handles.extend(eh)
-        labels.extend(el)
+    eh, el = axes[0, 3].get_legend_handles_labels()
+    handles.extend(eh)
+    labels.extend(el)
     fig.suptitle(
-        "CMS Run-3 OO & ppRef (5.36 TeV): Jussi's Repo (jusaviin) vs. Old Run-3 vs. Pre-Subtracted Signal & Theory",
-        fontsize=12.6, fontweight="bold", y=0.985
+        f"CMS Run-3 OO & ppRef (5.36 TeV): Run-2 POST Recipe vs. Old Run-3 vs. Pre-Subtracted Signal [{oo_stamp}]",
+        fontsize=11.9, fontweight="bold", y=0.985
     )
-    fig.legend(handles, labels, loc="upper center", ncol=4, bbox_to_anchor=(0.51, 0.953), fontsize=8.6)
+    fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.51, 0.952), fontsize=8.3)
 
     out_png = fig_dir / "Fig5_Jussi_Repo_vs_Old_vs_Fixed_Comparison.png"
     fig.savefig(out_png, dpi=200, bbox_inches="tight")

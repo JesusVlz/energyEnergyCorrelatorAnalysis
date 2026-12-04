@@ -50,7 +50,7 @@ def setup_style() -> None:
         "xtick.minor.visible": True,
         "ytick.minor.visible": True,
         "legend.frameon": False,
-        "legend.fontsize": 8.8,
+        "legend.fontsize": 8.6,
     })
 
 
@@ -106,19 +106,26 @@ def load_literature_theory(repo: Path) -> dict | None:
     return None
 
 
-def make_fig1_before_vs_after(npz: dict, theory: dict | None, fig_dir: Path, stage_dir: Path | None) -> None:
+def get_oo_mode_stamp(summary: dict) -> str:
+    mode = summary.get("oo_response_mode", "")
+    if mode == "NATIVE_SUBEVENT0_MC":
+        return "Native OO Subevent=0 MC Response"
+    return "OO Signal-Response Surrogate (Pending Native Subevent=0 Condor MC)"
+
+
+def make_fig1_before_vs_after(npz: dict, summary: dict, theory: dict | None, fig_dir: Path, stage_dir: Path | None) -> None:
     edges = npz["dr_edges"]
     edges_w = edges[WIN.start:WIN.stop + 1]
     centers_w = np.sqrt(edges_w[:-1] * edges_w[1:])
+    oo_stamp = get_oo_mode_stamp(summary)
 
-    fig, axes = plt.subplots(2, 5, figsize=(18.5, 7.9), sharex=True)
-    fig.subplots_adjust(wspace=0.14, hspace=0.18, top=0.845, bottom=0.10, left=0.055, right=0.99)
+    fig, axes = plt.subplots(2, 5, figsize=(18.5, 8.0), sharex=True)
+    fig.subplots_adjust(wspace=0.14, hspace=0.18, top=0.84, bottom=0.10, left=0.055, right=0.99)
 
     extra_handles = []
     extra_labels = []
-    added_hybrid_wm = False
-    added_hybrid_wo = False
-    added_scet = False
+    added_scet_rcp = False
+    added_scet_oopp = False
     added_pbpb = False
 
     for col_i, (jb, jlbl) in enumerate(REPORTED_JBINS):
@@ -142,32 +149,16 @@ def make_fig1_before_vs_after(npz: dict, theory: dict | None, fig_dir: Path, sta
         r_old, r_old_st, _ = ratio_with_unc(c0_old, c0_old_e, None, cp_old, cp_old_e, None)
         r_fix, r_fix_st, r_fix_sy = ratio_with_unc(c0_fix, c0_fix_st, c0_fix_sy, cp_fix, cp_fix_st, cp_fix_sy)
 
-        # Literature theory overlays in matching jet-pT regimes
-        if theory is not None:
-            if jb in (4, 5):
-                hy2 = theory["Hybrid_Model_OO_5p36TeV_R04_40_80GeV"]["trk_gt_2p0"]
-                wm = hy2["with_moliere_with_wake"]
-                wo = hy2["no_moliere_with_wake"]
-                p_band = ax0.fill_between(wm["rl"], wm["ylo"], wm["yhi"], color="#2ca02c", alpha=0.18, lw=0.8, zorder=1.5)
-                ax0.plot(wm["rl"], wm["ymid"], color="#2ca02c", lw=1.35, ls="-", zorder=1.6)
-                p_wo, = ax0.plot(wo["rl"], wo["ymid"], color="#3b5b92", lw=1.2, ls="-.", alpha=0.85, zorder=1.6)
-                if not added_hybrid_wm:
-                    extra_handles.append(p_band)
-                    extra_labels.append("Hybrid OO MB 40–80 GeV: Wake+Molière (arXiv:2603.23596)")
-                    added_hybrid_wm = True
-                if not added_hybrid_wo:
-                    extra_handles.append(p_wo)
-                    extra_labels.append("Hybrid OO MB 40–80 GeV: Wake Only, No Molière")
-                    added_hybrid_wo = True
-            elif jb in (6, 7):
-                sc_key = "pt100GeV" if jb == 6 else "pt200GeV"
-                sc = theory["SCETG_OO_5p36TeV_R04"]["centralities"]["R_CP_0_30_over_70_80"][sc_key]
-                p_sc = ax0.fill_between(sc["rl"], sc["ylo"], sc["yhi"], color="#009e73", alpha=0.19, lw=0.8, zorder=1.5)
-                ax0.plot(sc["rl"], sc["ymid"], color="#009e73", lw=1.3, ls="-", zorder=1.6)
-                if not added_scet:
-                    extra_handles.append(p_sc)
-                    extra_labels.append(r"$\mathrm{SCET}_{\mathrm{G}}$ OO 5.36 TeV (100/200 GeV, JHEP 04 (2026) 155)")
-                    added_scet = True
+        # Only overlay R_CP theory on R_CP panels (with explicit centrality & pT selection in legend)
+        if theory is not None and jb in (6, 7):
+            sc_key = "pt100GeV" if jb == 6 else "pt200GeV"
+            sc = theory["SCETG_OO_5p36TeV_R04"]["centralities"]["R_CP_0_30_over_70_80"][sc_key]
+            p_sc = ax0.fill_between(sc["rl"], sc["ylo"], sc["yhi"], color="#009e73", alpha=0.19, lw=0.8, zorder=1.5)
+            ax0.plot(sc["rl"], sc["ymid"], color="#009e73", lw=1.3, ls="-", zorder=1.6)
+            if not added_scet_rcp:
+                extra_handles.append(p_sc)
+                extra_labels.append(r"$\mathrm{SCET}_{\mathrm{G}}$ OO $R_{\mathrm{CP}}$ 0–30%/70–80% (100/200 GeV, incl.; Ke et al.)")
+                added_scet_rcp = True
 
         ax0.step(edges_w, np.append(r_unc, r_unc[-1]), where="post", color="#666666", lw=1.35, ls=":",
                  label="Uncorrected (Raw − B_mix)" if col_i == 0 else None, zorder=2)
@@ -176,7 +167,7 @@ def make_fig1_before_vs_after(npz: dict, theory: dict | None, fig_dir: Path, sta
                      label="Old Pipeline (Post-Sub OO only, Subevent=2)" if col_i == 0 else None, zorder=3)
         draw_step_band(ax0, edges_w, r_fix, r_fix_sy, "#1f77b4", alpha=0.25)
         ax0.errorbar(centers_w * 1.015, r_fix, yerr=r_fix_st, fmt="o", color="#0b4f8a", ms=4.4, lw=1.15,
-                     label="Pre-Sub + Signal Response (Symmetric)" if col_i == 0 else None, zorder=4)
+                     label="Pre-Sub + OO Signal Surrogate (Symmetric)" if col_i == 0 else None, zorder=4)
 
         format_dr_axis(ax0, show_xlabel=False)
         ax0.set_ylim(0.86, 1.15)
@@ -207,26 +198,22 @@ def make_fig1_before_vs_after(npz: dict, theory: dict | None, fig_dir: Path, sta
         rp_old, rp_old_st, _ = ratio_with_unc(o_old, o_old_e, None, p_old, p_old_e, None)
         rp_fix, rp_fix_st, rp_fix_sy = ratio_with_unc(o_fix, o_fix_st, o_fix_sy, p_fix, p_fix_st, p_fix_sy)
 
-        if theory is not None:
-            if jb in (4, 5):
-                hy05 = theory["Hybrid_Model_OO_5p36TeV_R04_40_80GeV"]["trk_gt_0p5"]
-                wm05 = hy05["with_moliere_with_wake"]
-                wo05 = hy05["no_moliere_with_wake"]
-                ax1.fill_between(wm05["rl"], wm05["ylo"], wm05["yhi"], color="#2ca02c", alpha=0.18, lw=0.8, zorder=1.5)
-                ax1.plot(wm05["rl"], wm05["ymid"], color="#2ca02c", lw=1.35, ls="-", zorder=1.6)
-                ax1.plot(wo05["rl"], wo05["ymid"], color="#3b5b92", lw=1.2, ls="-.", alpha=0.85, zorder=1.6)
-            elif jb in (6, 7):
-                sc_key = "pt100GeV" if jb == 6 else "pt200GeV"
-                sc20 = theory["SCETG_OO_5p36TeV_R04"]["centralities"]["20_30"][sc_key]
-                ax1.fill_between(sc20["rl"], sc20["ylo"], sc20["yhi"], color="#009e73", alpha=0.19, lw=0.8, zorder=1.5)
-                ax1.plot(sc20["rl"], sc20["ymid"], color="#009e73", lw=1.3, ls="-", zorder=1.6)
-                if jb == 7:
-                    pbpb = theory["CMS_HIN_23_004_PbPb_5p02TeV_120_140GeV"]["trk_gt_1p0"]["30_50"]
-                    p_pb, = ax1.plot(pbpb["rl"], pbpb["y"], "D", mfc="none", mec="#c51b8a", ms=4.2, mew=1.1, alpha=0.9, zorder=2.5)
-                    if not added_pbpb:
-                        extra_handles.append(p_pb)
-                        extra_labels.append("CMS PbPb 30–50%/pp 5.02 TeV (120–140 GeV, PLB 866)")
-                        added_pbpb = True
+        if theory is not None and jb in (6, 7):
+            sc_key = "pt100GeV" if jb == 6 else "pt200GeV"
+            sc20 = theory["SCETG_OO_5p36TeV_R04"]["centralities"]["20_30"][sc_key]
+            p_s20, = ax1.plot(sc20["rl"], sc20["ymid"], color="#006d2c", lw=1.35, ls="-.", zorder=1.6)
+            ax1.fill_between(sc20["rl"], sc20["ylo"], sc20["yhi"], color="#009e73", alpha=0.14, lw=0, zorder=1.5)
+            if not added_scet_oopp:
+                extra_handles.append(p_s20)
+                extra_labels.append(r"$\mathrm{SCET}_{\mathrm{G}}$ OO 20–30%/pp (100/200 GeV, incl.; Ke et al.)")
+                added_scet_oopp = True
+            if jb == 7:
+                pbpb = theory["CMS_HIN_23_004_PbPb_5p02TeV_120_140GeV"]["trk_gt_1p0"]["30_50"]
+                p_pb, = ax1.plot(pbpb["rl"], pbpb["y"], "D", mfc="none", mec="#c51b8a", ms=4.2, mew=1.1, alpha=0.9, zorder=2.5)
+                if not added_pbpb:
+                    extra_handles.append(p_pb)
+                    extra_labels.append("CMS PbPb 30–50%/pp 5.02 TeV (120–140 GeV, >1 GeV; PLB 866)")
+                    added_pbpb = True
 
         ax1.step(edges_w, np.append(rp_unc, rp_unc[-1]), where="post", color="#666666", lw=1.35, ls=":", zorder=2)
         ax1.errorbar(centers_w * 0.985, rp_old, yerr=rp_old_st, fmt="o", mfc="white", mec="#d62728",
@@ -244,19 +231,20 @@ def make_fig1_before_vs_after(npz: dict, theory: dict | None, fig_dir: Path, sta
 
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.suptitle(
-        "CMS Run-3 OO & ppRef (5.36 TeV, anti-$k_{\\mathrm{T}}$ $R=0.4$ WTA): Before vs. After Unfolding Updates & Literature Theory",
-        fontsize=12.8, fontweight="bold", y=0.982
+        f"CMS Run-3 OO & ppRef (5.36 TeV, $R=0.4$ WTA): Before vs. After Unfolding Updates [{oo_stamp}]",
+        fontsize=12.1, fontweight="bold", y=0.982
     )
-    fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.51, 0.946), fontsize=9.2)
+    fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.51, 0.946), fontsize=8.9)
     if extra_handles:
-        fig.legend(extra_handles, extra_labels, loc="upper center", ncol=4, bbox_to_anchor=(0.51, 0.903), fontsize=8.4)
+        fig.legend(extra_handles, extra_labels, loc="upper center", ncol=3, bbox_to_anchor=(0.51, 0.903), fontsize=8.2)
     save_and_stage(fig, fig_dir, stage_dir, "Fig1_Before_vs_After_Methodology_Comparison.png")
 
 
-def make_fig2_trackpt_scan(npz: dict, theory: dict | None, fig_dir: Path, stage_dir: Path | None) -> None:
+def make_fig2_trackpt_scan(npz: dict, summary: dict, theory: dict | None, fig_dir: Path, stage_dir: Path | None) -> None:
     edges = npz["dr_edges"]
     edges_w = edges[WIN.start:WIN.stop + 1]
     centers_w = np.sqrt(edges_w[:-1] * edges_w[1:])
+    oo_stamp = get_oo_mode_stamp(summary)
 
     trk_curves = [
         ("T0p5", r"$p_{\mathrm{T}}^{\mathrm{trk}} > 0.5\;\mathrm{GeV}$", "#08519c", "o", 0.97),
@@ -266,8 +254,8 @@ def make_fig2_trackpt_scan(npz: dict, theory: dict | None, fig_dir: Path, stage_
         ("T3p0", r"$p_{\mathrm{T}}^{\mathrm{trk}} > 3.0\;\mathrm{GeV}$", "#a63603", "v", 1.03),
     ]
 
-    fig, axes = plt.subplots(2, 5, figsize=(18.5, 8.0), sharex=True)
-    fig.subplots_adjust(wspace=0.14, hspace=0.18, top=0.84, bottom=0.10, left=0.055, right=0.99)
+    fig, axes = plt.subplots(2, 5, figsize=(18.5, 8.1), sharex=True)
+    fig.subplots_adjust(wspace=0.14, hspace=0.18, top=0.835, bottom=0.10, left=0.055, right=0.99)
 
     th_handles = []
     th_labels = []
@@ -279,24 +267,22 @@ def make_fig2_trackpt_scan(npz: dict, theory: dict | None, fig_dir: Path, stage_
         ax_top = axes[0, col_i]
         ax_bot = axes[1, col_i]
 
+        # Top row is OO 0-30%/ppRef across 0.5..3.0 GeV; bottom row is R_CP (0-30%/50-90%).
+        # Hybrid OO 0-100% MB/pp curves are plotted ONLY on the top OO/pp row with explicit dual selection labels!
         if theory is not None:
             if jb in (4, 5):
                 wm05 = theory["Hybrid_Model_OO_5p36TeV_R04_40_80GeV"]["trk_gt_0p5"]["with_moliere_with_wake"]
                 wo20 = theory["Hybrid_Model_OO_5p36TeV_R04_40_80GeV"]["trk_gt_2p0"]["no_moliere_with_wake"]
-                wm20 = theory["Hybrid_Model_OO_5p36TeV_R04_40_80GeV"]["trk_gt_2p0"]["with_moliere_with_wake"]
                 p1 = ax_top.fill_between(wm05["rl"], wm05["ylo"], wm05["yhi"], color="#2ca02c", alpha=0.17, lw=0.7, zorder=1.4)
                 ax_top.plot(wm05["rl"], wm05["ymid"], color="#2ca02c", lw=1.25, zorder=1.5)
                 p2, = ax_top.plot(wo20["rl"], wo20["ymid"], color="#555555", lw=1.2, ls="-.", zorder=1.5)
-                ax_bot.fill_between(wm20["rl"], wm20["ylo"], wm20["yhi"], color="#2ca02c", alpha=0.17, lw=0.7, zorder=1.4)
-                ax_bot.plot(wm20["rl"], wm20["ymid"], color="#2ca02c", lw=1.25, zorder=1.5)
-                ax_bot.plot(wo20["rl"], wo20["ymid"], color="#555555", lw=1.2, ls="-.", zorder=1.5)
                 if not added_h05:
                     th_handles.append(p1)
-                    th_labels.append("Hybrid OO MB 40–80 GeV: Wake+Molière (>0.5 top / >2 GeV bot)")
+                    th_labels.append("Hybrid OO 0–100% MB/pp (40–80 GeV, >0.5 GeV, Wake+Molière; Kudinoor et al.)")
                     added_h05 = True
                 if not added_h20_wo:
                     th_handles.append(p2)
-                    th_labels.append("Hybrid OO MB (>2 GeV): Wake Only, No Molière")
+                    th_labels.append("Hybrid OO 0–100% MB/pp (40–80 GeV, >2 GeV, Wake Only)")
                     added_h20_wo = True
             elif jb in (6, 7):
                 sc_key = "pt100GeV" if jb == 6 else "pt200GeV"
@@ -308,7 +294,7 @@ def make_fig2_trackpt_scan(npz: dict, theory: dict | None, fig_dir: Path, stage_
                 ax_bot.plot(sc_bot["rl"], sc_bot["ymid"], color="#009e73", lw=1.25, zorder=1.5)
                 if not added_scet:
                     th_handles.append(p3)
-                    th_labels.append(r"$\mathrm{SCET}_{\mathrm{G}}$ OO 5.36 TeV (100/200 GeV, Ke et al. 2026)")
+                    th_labels.append(r"$\mathrm{SCET}_{\mathrm{G}}$ OO (top: 20–30%/pp, bot: $R_{\mathrm{CP}}$ 0–30%/70–80%; Ke et al.)")
                     added_scet = True
 
         o_old05 = npz[f"q_old__OO__C0-30__n1__T0p5__J{jb}"][WIN]
@@ -351,19 +337,20 @@ def make_fig2_trackpt_scan(npz: dict, theory: dict | None, fig_dir: Path, stage_
 
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.suptitle(
-        "Track-$p_{\\mathrm{T}}$ Threshold Scan ($0.5\\text{–}3.0\\;\\mathrm{GeV}$, $n=1$): Medium-Wake Evolution & Literature Theory",
-        fontsize=12.6, fontweight="bold", y=0.982
+        f"Track-$p_{{\\mathrm{{T}}}}$ Threshold Scan ($0.5\\text{{–}}3.0\\;\\mathrm{{GeV}}$, $n=1$): Medium-Wake Evolution [{oo_stamp}]",
+        fontsize=12.0, fontweight="bold", y=0.982
     )
-    fig.legend(handles, labels, loc="upper center", ncol=6, bbox_to_anchor=(0.51, 0.946), fontsize=8.9)
+    fig.legend(handles, labels, loc="upper center", ncol=6, bbox_to_anchor=(0.51, 0.946), fontsize=8.8)
     if th_handles:
-        fig.legend(th_handles, th_labels, loc="upper center", ncol=3, bbox_to_anchor=(0.51, 0.902), fontsize=8.4)
+        fig.legend(th_handles, th_labels, loc="upper center", ncol=3, bbox_to_anchor=(0.51, 0.900), fontsize=7.9)
     save_and_stage(fig, fig_dir, stage_dir, "Fig2_TrackPt_Scan_MediumWake_Evolution.png")
 
 
-def make_fig3_centrality_n1_n2(npz: dict, fig_dir: Path, stage_dir: Path | None) -> None:
+def make_fig3_centrality_n1_n2(npz: dict, summary: dict, fig_dir: Path, stage_dir: Path | None) -> None:
     edges = npz["dr_edges"]
     edges_w = edges[WIN.start:WIN.stop + 1]
     centers_w = np.sqrt(edges_w[:-1] * edges_w[1:])
+    oo_stamp = get_oo_mode_stamp(summary)
 
     cent_specs = [
         ("C0-30", "OO 0–30% / ppRef", "#b30000", "o", 0.985),
@@ -418,11 +405,11 @@ def make_fig3_centrality_n1_n2(npz: dict, fig_dir: Path, stage_dir: Path | None)
 
         draw_step_band(ax1, edges_w, rcpm, rcpm_sy, "#6a51a3", alpha=0.16)
         ax1.errorbar(centers_w * 0.99, rcpm, yerr=rcpm_st, fmt="s", color="#6a51a3", ms=3.9, lw=0.95,
-                     label=r"Fixed $R_{\mathrm{CP}}^{\mathrm{EEC}}$ 30–50%/50–90% ($n=2$)" if col_i == 0 else None, zorder=3)
+                     label=r"Pre-Sub $R_{\mathrm{CP}}^{\mathrm{EEC}}$ 30–50%/50–90% ($n=2$)" if col_i == 0 else None, zorder=3)
 
         draw_step_band(ax1, edges_w, rcp0, rcp0_sy, "#0b4f8a", alpha=0.22)
         ax1.errorbar(centers_w * 1.01, rcp0, yerr=rcp0_st, fmt="o", color="#0b4f8a", ms=4.1, lw=1.05,
-                     label=r"Fixed $R_{\mathrm{CP}}^{\mathrm{EEC}}$ 0–30%/50–90% ($n=2$)" if col_i == 0 else None, zorder=4)
+                     label=r"Pre-Sub $R_{\mathrm{CP}}^{\mathrm{EEC}}$ 0–30%/50–90% ($n=2$)" if col_i == 0 else None, zorder=4)
 
         format_dr_axis(ax1, show_xlabel=True)
         ax1.set_ylim(0.80, 1.24)
@@ -432,10 +419,10 @@ def make_fig3_centrality_n1_n2(npz: dict, fig_dir: Path, stage_dir: Path | None)
     h0, l0 = axes[0, 0].get_legend_handles_labels()
     h1, l1 = axes[1, 0].get_legend_handles_labels()
     fig.suptitle(
-        "Centrality Hierarchy ($n=1$ OO/ppRef) and Quadratic Energy-Weight Correlators ($n=2$ $R_{\\mathrm{CP}}^{\\mathrm{EEC}}$)",
-        fontsize=12.6, fontweight="bold", y=0.975
+        f"Centrality Hierarchy ($n=1$ OO/ppRef) & Quadratic Correlators ($n=2$ $R_{{\\mathrm{{CP}}}}^{{\\mathrm{{EEC}}}}$) [{oo_stamp}]",
+        fontsize=12.0, fontweight="bold", y=0.975
     )
-    fig.legend(h0 + h1, l0 + l1, loc="upper center", ncol=6, bbox_to_anchor=(0.51, 0.935), fontsize=8.7)
+    fig.legend(h0 + h1, l0 + l1, loc="upper center", ncol=6, bbox_to_anchor=(0.51, 0.935), fontsize=8.5)
     save_and_stage(fig, fig_dir, stage_dir, "Fig3_AllCentralities_Physics_Summary_n1_n2.png")
 
 
@@ -443,6 +430,7 @@ def make_fig4_validation_suite(npz: dict, summary: dict, fig_dir: Path, stage_di
     edges = npz["dr_edges"]
     edges_w = edges[WIN.start:WIN.stop + 1]
     centers_w = np.sqrt(edges_w[:-1] * edges_w[1:])
+    oo_stamp = get_oo_mode_stamp(summary)
 
     fig, axes = plt.subplots(3, 5, figsize=(18.5, 10.9), sharex=True)
     fig.subplots_adjust(wspace=0.14, hspace=0.18, top=0.845, bottom=0.070, left=0.058, right=0.99)
@@ -458,18 +446,19 @@ def make_fig4_validation_suite(npz: dict, summary: dict, fig_dir: Path, stage_di
         ax0.plot(centers_w, rf_old_c0, color="#d62728", ls="--", lw=1.5,
                  label="Old OO 0–30% Refold / Raw" if col_i == 0 else None)
         ax0.plot(centers_w, rf_fix_c0, color="#0b4f8a", lw=1.6,
-                 label="Fixed OO 0–30% Refold / Meas" if col_i == 0 else None)
+                 label="Pre-Sub OO 0–30% Refold / Meas" if col_i == 0 else None)
         ax0.plot(centers_w, rf_fix_cp, color="#2b8cbe", lw=1.35, ls="-.",
-                 label="Fixed OO 50–90% Refold / Meas" if col_i == 0 else None)
+                 label="Pre-Sub OO 50–90% Refold / Meas" if col_i == 0 else None)
         ax0.plot(centers_w, rf_fix_pp, color="#2ca02c", lw=1.35, ls=":",
-                 label="Fixed ppRef Refold / Meas" if col_i == 0 else None)
+                 label="Pre-Sub ppRef Refold / Meas" if col_i == 0 else None)
 
         qa_c0 = summary["refolding_qa"]["OO_C0-30_n1_T2p0"][f"J{jb}"]
+        q_cond = qa_c0.get("fixed_coupled_conditional_q_over_rank", qa_c0["fixed_correlated_data_plus_mc_chi2_ndf"])
         ax0.text(
-            0.04, 0.72,
+            0.04, 0.70,
             f"OO 0–30%:\nRMS: {qa_c0['fixed_rms_pct']:.2f}% (old {qa_c0['old_rms_pct']:.2f}%)\n"
-            f"$\\chi^2_{{\\mathrm{{corr}}}}/\\mathrm{{ndf}}_{{\\mathrm{{eff}}}}$: {qa_c0['fixed_correlated_data_plus_mc_chi2_ndf']:.2f}",
-            transform=ax0.transAxes, fontsize=8.0,
+            f"Cond. $Q/\\mathrm{{rank}}$: {q_cond:.2f}",
+            transform=ax0.transAxes, fontsize=7.9,
             bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="#cccccc", alpha=0.88),
         )
         format_dr_axis(ax0, show_xlabel=False)
@@ -526,11 +515,11 @@ def make_fig4_validation_suite(npz: dict, summary: dict, fig_dir: Path, stage_di
     h1, l1 = axes[1, 0].get_legend_handles_labels()
     h2, l2 = axes[2, 0].get_legend_handles_labels()
     fig.suptitle(
-        "Technical Unfolding Diagnostics ($n=1,\\; p_{\\mathrm{T}}^{\\mathrm{trk}} > 2\\;\\mathrm{GeV}$): Correlated Refolding, Response-Marginal Split, and Prior/Iteration Scans",
-        fontsize=12.4, fontweight="bold", y=0.982
+        f"Unfolding Diagnostics ($n=1,\\; p_{{\\mathrm{{T}}}}^{{\\mathrm{{trk}}}} > 2\\;\\mathrm{{GeV}}$): Coupled Refolding, Marginal Split, & Prior/Iteration Scans [{oo_stamp}]",
+        fontsize=11.7, fontweight="bold", y=0.982
     )
-    fig.legend(h0 + h1, l0 + l1, loc="upper center", ncol=7, bbox_to_anchor=(0.51, 0.948), fontsize=8.5)
-    fig.legend(h2, l2, loc="upper center", ncol=6, bbox_to_anchor=(0.51, 0.912), fontsize=8.5)
+    fig.legend(h0 + h1, l0 + l1, loc="upper center", ncol=7, bbox_to_anchor=(0.51, 0.948), fontsize=8.4)
+    fig.legend(h2, l2, loc="upper center", ncol=6, bbox_to_anchor=(0.51, 0.912), fontsize=8.4)
     save_and_stage(fig, fig_dir, stage_dir, "Fig4_Unfolding_Validation_Refolding_SplitClosure_Stability.png")
 
 
@@ -552,9 +541,9 @@ def main() -> None:
     summary = json.loads((cache_dir / "methodology_fixed_summary.json").read_text())
     theory = load_literature_theory(repo)
 
-    make_fig1_before_vs_after(npz, theory, fig_dir, args.stage_dir)
-    make_fig2_trackpt_scan(npz, theory, fig_dir, args.stage_dir)
-    make_fig3_centrality_n1_n2(npz, fig_dir, args.stage_dir)
+    make_fig1_before_vs_after(npz, summary, theory, fig_dir, args.stage_dir)
+    make_fig2_trackpt_scan(npz, summary, theory, fig_dir, args.stage_dir)
+    make_fig3_centrality_n1_n2(npz, summary, fig_dir, args.stage_dir)
     make_fig4_validation_suite(npz, summary, fig_dir, args.stage_dir)
     print("[suite] ALL 4 VERIFICATION FIGURES COMPLETE", flush=True)
 

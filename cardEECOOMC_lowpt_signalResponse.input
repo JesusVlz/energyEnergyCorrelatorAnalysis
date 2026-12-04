@@ -1,5 +1,6 @@
 # OO 2025 low-pT pure-signal MC unfolding response card (paired 1-to-1 with cardEECOO_lowpt.input)
-# Produces dataMatched (JetPtWeight 2, DATA-constrained [20, 200] GeV log-poly) + pythiaPrior companion (WritePythiaPriorCompanion 1)
+# Uses the exact saved [20, 240] GeV 6-coefficient log-polynomial fit from jet_pt_weight_fit_OO_lowpt.json
+# and writes both dataMatched (JetPtWeight 2) and unweighted pythiaPrior companion (WritePythiaPriorCompanion 1).
 DataType 10
 McCorrelationType 1
 MatchJets 0
@@ -40,8 +41,8 @@ RejectEmbeddedOutlierJets 0
 
 TrackEfficiencyVariation 0.0
 JetPtWeight 2
-Run3JetPtWeightLogPoly 0.0134519186 0.2115287986 -0.4369774304 -0.1469071963 0.5387495553
-Run3JetPtWeightClampGeV 20 200
+Run3JetPtWeightLogPoly -0.003877194130592939 0.0542026759884725 0.14356302260973455 0.1497351118799315 0.05803695869247988 -0.1853131789220018
+Run3JetPtWeightClampGeV 20 240
 WritePythiaPriorCompanion 1
 DisableTrackPairEfficiencyCorrection 1
 
@@ -81,4 +82,5 @@ HFEnergyShift 0
 DebugLevel 0
 FirstUnfoldedJetPtBin 3
 LastUnfoldedJetPtBin 7
+DoublePrecisionCovariance 1
 MaxEventsPerFile 0

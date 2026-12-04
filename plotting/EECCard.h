@@ -76,6 +76,9 @@ public:
     kBackgroundSystematic,        // Index for the systematic uncertainty estimation for background subtraction
     kUnfoldingResponseSubeventCut,// Effective particle subevent selection used when filling MC unfolding response
     kRejectEmbeddedOutlierJets,   // Effective reco-level embedded-outlier jet veto flag in MC response production
+    kRun3JetPtWeightLogPoly,      // Log-polynomial coefficients for Run-3 MC generator jet-pT reweighting
+    kRun3JetPtWeightClampGeV,     // [lo, hi] GeV clamp bounds for Run-3 MC generator jet-pT reweighting
+    kWritePythiaPriorCompanion,   // Flag indicating companion unweighted pythiaPrior response output
     knEntries};                   // Number of entries in the card
   
   // Enumeration for input files used in postprocessing
@@ -84,7 +87,7 @@ public:
 private:
   
   // Names for each entry read from the configuration card
-  const char* fCardEntryNames[knEntries] = {"DataType","McCorrelationType","MatchJets","TriggerSelection","JetType","JetAxis","JetEtaCut","MinJetPtCut","MaxJetPtCut","CutBadPhi","MinMaxTrackPtFraction","MaxMaxTrackPtFraction","JetUncertainty","TrackEtaCut","MinTrackPtCut","MaxTrackPtCut","MaxTrackPtRelativeError","VertexMaxDistance","CalorimeterSignalLimitPt","HighPtEtFraction","Chi2QualityCut","MinimumTrackHits","SubeventCut","TrackEfficiencyVariation","JetPtWeight","DisableTrackPairEfficiencyCorrection","ZVertexCut","LowPtHatCut","HighPtHatCut","MultiplicityMode","JetRadius","WeightExponent","JetPtBinEdgesEEC","TrackPtBinEdgesEEC","SkipCovarianceMatrix","MinJetPtUnfoldingReco","MinJetPtUnfoldingTruth","CentralityBinEdges","TrackPtBinEdges","PtHatBinEdges","BackgroundMethods","MegaSkimMixing","AllowJetsInReflectedCone","FirstUnfoldedCentralityBin","LastUnfoldedCentralityBin","FirstUnfoldedTrackPtBin","LastUnfoldedTrackPtBin","FirstUnfoldedJetPtBin","LastUnfoldedJetPtBin","BackgroundSubtractionMethod","BackgroundSubtractionSystematic","UnfoldingResponseSubeventCut","RejectEmbeddedOutlierJets"};
+  const char* fCardEntryNames[knEntries] = {"DataType","McCorrelationType","MatchJets","TriggerSelection","JetType","JetAxis","JetEtaCut","MinJetPtCut","MaxJetPtCut","CutBadPhi","MinMaxTrackPtFraction","MaxMaxTrackPtFraction","JetUncertainty","TrackEtaCut","MinTrackPtCut","MaxTrackPtCut","MaxTrackPtRelativeError","VertexMaxDistance","CalorimeterSignalLimitPt","HighPtEtFraction","Chi2QualityCut","MinimumTrackHits","SubeventCut","TrackEfficiencyVariation","JetPtWeight","DisableTrackPairEfficiencyCorrection","ZVertexCut","LowPtHatCut","HighPtHatCut","MultiplicityMode","JetRadius","WeightExponent","JetPtBinEdgesEEC","TrackPtBinEdgesEEC","SkipCovarianceMatrix","MinJetPtUnfoldingReco","MinJetPtUnfoldingTruth","CentralityBinEdges","TrackPtBinEdges","PtHatBinEdges","BackgroundMethods","MegaSkimMixing","AllowJetsInReflectedCone","FirstUnfoldedCentralityBin","LastUnfoldedCentralityBin","FirstUnfoldedTrackPtBin","LastUnfoldedTrackPtBin","FirstUnfoldedJetPtBin","LastUnfoldedJetPtBin","BackgroundSubtractionMethod","BackgroundSubtractionSystematic","UnfoldingResponseSubeventCut","RejectEmbeddedOutlierJets","Run3JetPtWeightLogPoly","Run3JetPtWeightClampGeV","WritePythiaPriorCompanion"};
   const char* fFileNameType[knFileNames] = {"input", "response matrix"};
   const char* fFileNameSaveName[knFileNames] = {"InputFile", "ResponseMatrixFile"};
   

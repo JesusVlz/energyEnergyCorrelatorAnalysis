@@ -51,7 +51,7 @@ void finalizeRun3Preliminary(TString input,TString output,TString evaluatedScale
  TParameter<double>("NormalizationLow",normLow).Write();TParameter<double>("NormalizationHigh",normHigh).Write();
  TNamed("JERStatus","DEFERRED_BY_OWNER").Write();TNamed("TrackSelectionStatus","DEFERRED_BY_OWNER").Write();
  for(int c=card.GetFirstUnfoldedCentralityBin();c<=card.GetLastUnfoldedCentralityBin();++c)for(int t=card.GetFirstUnfoldedTrackPtBin();t<=card.GetLastUnfoldedTrackPtBin();++t){
-  auto* flat=manager.GetHistogramJetPtUnfoldingCovariance(EECHistogramManager::kCovarianceMatrixUnfolded,c,t);if(!flat)throw std::runtime_error("Missing unfolded covariance");
+  auto* flat=manager.GetHistogramJetPtUnfoldingCovariance(EECHistogramManager::kCovarianceMatrixUnfolded,c,t,family);if(!flat)throw std::runtime_error("Missing family-qualified unfolded covariance");
   for(int j=card.GetFirstUnfoldedJetPtBin();j<=card.GetLastUnfoldedJetPtBin();++j){
    std::pair<double,double> bounds=card.GetBinBordersJetPtEEC(j);
    auto* u=manager.GetHistogramEnergyEnergyCorrelatorProcessed(family,c,j,t,EECHistogramManager::kEnergyEnergyCorrelatorUnfolded);

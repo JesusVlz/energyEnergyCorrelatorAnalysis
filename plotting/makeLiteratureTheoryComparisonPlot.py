@@ -140,12 +140,20 @@ def main() -> None:
     fix_npz = np.load(fix_dir / "methodology_fixed_bundle.npz")
     theory = load_theory(repo)
 
+    fix_sum_path = fix_dir / "methodology_fixed_summary.json"
+    oo_mode = json.loads(fix_sum_path.read_text()).get("oo_response_mode", "") if fix_sum_path.exists() else ""
+    oo_stamp = (
+        "Native OO Subevent=0 MC Response"
+        if oo_mode == "NATIVE_SUBEVENT0_MC"
+        else "OO Signal-Response Surrogate (Pending Native Subevent=0 Condor MC)"
+    )
+
     edges = fix_npz["dr_edges"]
     edges_w = edges[WIN.start:WIN.stop + 1]
     centers_w = np.sqrt(edges_w[:-1] * edges_w[1:])
 
-    fig, axes = plt.subplots(2, 3, figsize=(17.6, 8.8), sharex=True)
-    fig.subplots_adjust(wspace=0.19, hspace=0.17, top=0.90, bottom=0.08, left=0.06, right=0.99)
+    fig, axes = plt.subplots(2, 3, figsize=(17.8, 9.0), sharex=True)
+    fig.subplots_adjust(wspace=0.19, hspace=0.18, top=0.895, bottom=0.08, left=0.06, right=0.99)
 
     # --- Column 0: Soft Wake + Moliere Regime (40-60 & 60-80 GeV, p_T^trk > 0.5 GeV) ---
     hy05 = theory["Hybrid_Model_OO_5p36TeV_R04_40_80GeV"]["trk_gt_0p5"]
@@ -159,32 +167,32 @@ def main() -> None:
         wo = hy05["no_moliere_with_wake"]
         nn = hy05["no_moliere_no_wake"]
         ax.fill_between(nn["rl"], nn["ylo"], nn["yhi"], color="#888888", alpha=0.22,
-                        label="Hybrid OO MB: E-loss bias only" if row_i == 0 else None, zorder=1.3)
+                        label="Hybrid OO 0–100% MB/pp (40–80 GeV): E-loss only" if row_i == 0 else None, zorder=1.3)
         ax.fill_between(wo["rl"], wo["ylo"], wo["yhi"], color="#4c72b0", alpha=0.25,
-                        label="Hybrid OO MB: Wake Only (No Molière)" if row_i == 0 else None, zorder=1.5)
+                        label="Hybrid OO 0–100% MB/pp (40–80 GeV): Wake Only" if row_i == 0 else None, zorder=1.5)
         ax.plot(wo["rl"], wo["ymid"], color="#3b5b92", lw=1.25, ls="-.", zorder=1.6)
         ax.fill_between(wm["rl"], wm["ylo"], wm["yhi"], color="#2ca02c", alpha=0.24,
-                        label="Hybrid OO MB: Wake + Molière (arXiv:2603.23596)" if row_i == 0 else None, zorder=1.7)
+                        label="Hybrid OO 0–100% MB/pp (40–80, >0.5): Wake+Molière (Kudinoor et al.)" if row_i == 0 else None, zorder=1.7)
         ax.plot(wm["rl"], wm["ymid"], color="#1b7837", lw=1.5, zorder=1.8)
 
         ax.errorbar(centers_w * 0.975, r_old, yerr=r_old_st, fmt="o", mfc="white", mec="#d62728",
                     ecolor="#d62728", ms=4.2, lw=0.95, alpha=0.88,
-                    label="Old Run-3 (pp sub OFF, Subevent=2)" if row_i == 0 else None, zorder=3)
+                    label="Old Run-3 OO 0–30%/ppRef (pp sub OFF, Sub=2)" if row_i == 0 else None, zorder=3)
         ax.errorbar(centers_w * 1.00, r_jus, yerr=r_jus_st, fmt="s", color="#ff7f0e", ms=4.1, lw=1.0, alpha=0.92,
-                    label="Jussi Repo (pp sub ON, Subevent=2)" if row_i == 0 else None, zorder=4)
+                    label="Run-2 POST Recipe OO 0–30%/ppRef (Sub=2)" if row_i == 0 else None, zorder=4)
         draw_step_band(ax, edges_w, r_fix, r_fix_sy, "#1f77b4", alpha=0.24)
         ax.errorbar(centers_w * 1.025, r_fix, yerr=r_fix_st, fmt="o", color="#0b4f8a", ms=4.5, lw=1.2,
-                    label="Pre-Sub + Signal Response (OO 0–30%/ppRef)" if row_i == 0 else None, zorder=5)
+                    label="Pre-Sub Surrogate: OO 0–30%/ppRef" if row_i == 0 else None, zorder=5)
 
         format_dr_axis(ax, show_xlabel=(row_i == 1))
         ax.set_ylim(0.86, 1.23 if row_i == 0 else 1.18)
-        ax.set_ylabel(r"OO 0–30% / ppRef ($n=1$)")
+        ax.set_ylabel(r"OO 0–30% / ppRef ($n=1,\; >0.5$ GeV)")
         ax.set_title(
-            rf"({chr(97 + row_i*3)}) Soft Wake + Quasiparticles: $p_{{\mathrm{{T}}}}^{{\mathrm{{jet}}}} \in [{jlbl.replace(' GeV', '')}]$ GeV, $p_{{\mathrm{{T}}}}^{{\mathrm{{trk}}}} > 0.5$ GeV",
-            fontweight="bold"
+            rf"({chr(97 + row_i*3)}) Soft Wake + Quasiparticles: Data $[{jlbl.replace(' GeV', '')}]$ GeV vs. MB $40\text{{–}}80$ GeV ($>0.5$ GeV)",
+            fontweight="bold", fontsize=9.8
         )
         if row_i == 0:
-            ax.legend(loc="upper center", ncol=2, fontsize=6.9, columnspacing=0.8, handlelength=1.5)
+            ax.legend(loc="upper center", ncol=1, fontsize=6.45, handlelength=1.45)
 
     # --- Column 1: Wake-Groomed Quasiparticle Regime (40-60 & 60-80 GeV, p_T^trk > 2.0 GeV) ---
     hy20 = theory["Hybrid_Model_OO_5p36TeV_R04_40_80GeV"]["trk_gt_2p0"]
@@ -200,34 +208,34 @@ def main() -> None:
         wm2 = hy20["with_moliere_with_wake"]
         wo2 = hy20["no_moliere_with_wake"]
         ax.fill_between(wo2["rl"], wo2["ylo"], wo2["yhi"], color="#4c72b0", alpha=0.25,
-                        label="Hybrid (>2 GeV): Wake Only (<1 wide)" if row_i == 0 else None, zorder=1.5)
+                        label="Hybrid OO 0–100% MB/pp (40–80, >2 GeV): Wake Only" if row_i == 0 else None, zorder=1.5)
         ax.plot(wo2["rl"], wo2["ymid"], color="#3b5b92", lw=1.3, ls="-.", zorder=1.6)
         ax.fill_between(wm2["rl"], wm2["ylo"], wm2["yhi"], color="#2ca02c", alpha=0.25,
-                        label="Hybrid (>2 GeV): With Molière (>1 wide)" if row_i == 0 else None, zorder=1.7)
+                        label="Hybrid OO 0–100% MB/pp (40–80, >2 GeV): Wake+Molière" if row_i == 0 else None, zorder=1.7)
         ax.plot(wm2["rl"], wm2["ymid"], color="#1b7837", lw=1.5, zorder=1.8)
 
         ax.errorbar(centers_w * 0.975, r_old, yerr=r_old_st, fmt="o", mfc="white", mec="#d62728",
                     ecolor="#d62728", ms=4.1, lw=0.95, alpha=0.88,
                     label="Old Run-3 OO 0–30%/ppRef" if row_i == 0 else None, zorder=3)
         ax.errorbar(centers_w * 0.995, r_jus, yerr=r_jus_st, fmt="s", color="#ff7f0e", ms=4.0, lw=1.0, alpha=0.92,
-                    label="Jussi Repo OO 0–30%/ppRef" if row_i == 0 else None, zorder=4)
+                    label="Run-2 POST Recipe OO 0–30%/ppRef" if row_i == 0 else None, zorder=4)
         draw_step_band(ax, edges_w, r_fix_pp, r_fix_pp_sy, "#1f77b4", alpha=0.20)
         ax.errorbar(centers_w * 1.015, r_fix_pp, yerr=r_fix_pp_st, fmt="o", color="#0b4f8a", ms=4.3, lw=1.15,
-                    label="Pre-Sub OO 0–30% / ppRef" if row_i == 0 else None, zorder=5)
+                    label="Pre-Sub Surrogate OO 0–30%/ppRef" if row_i == 0 else None, zorder=5)
         ax.errorbar(centers_w * 1.03, r_fix_cp, yerr=r_fix_cp_st, fmt="^", color="#7a0177", ms=4.3, lw=1.1,
-                    label=r"Pre-Sub $R_{\mathrm{CP}}^{\mathrm{EEC}}$ (0–30%/50–90%)" if row_i == 0 else None, zorder=6)
+                    label=r"Data Ref.: Pre-Sub $R_{\mathrm{CP}}^{\mathrm{EEC}}$ (0–30%/50–90%)" if row_i == 0 else None, zorder=6)
 
         format_dr_axis(ax, show_xlabel=(row_i == 1))
-        ax.set_ylim(0.86, 1.23 if row_i == 0 else 1.18)
+        ax.set_ylim(0.86, 1.24 if row_i == 0 else 1.19)
         ax.set_ylabel(r"Ratio ($n=1,\; p_{\mathrm{T}}^{\mathrm{trk}} > 2$ GeV)")
         ax.set_title(
-            rf"({chr(98 + row_i*3)}) Wake-Groomed: $p_{{\mathrm{{T}}}}^{{\mathrm{{jet}}}} \in [{jlbl.replace(' GeV', '')}]$ GeV, $p_{{\mathrm{{T}}}}^{{\mathrm{{trk}}}} > 2.0$ GeV",
-            fontweight="bold"
+            rf"({chr(98 + row_i*3)}) Wake-Groomed: Data $[{jlbl.replace(' GeV', '')}]$ GeV vs. MB $40\text{{–}}80$ GeV ($>2.0$ GeV)",
+            fontweight="bold", fontsize=9.8
         )
         if row_i == 0:
-            ax.legend(loc="upper center", ncol=2, fontsize=6.9, columnspacing=0.8, handlelength=1.5)
+            ax.legend(loc="upper center", ncol=1, fontsize=6.45, handlelength=1.45)
 
-    # --- Column 2: High-pT Perturbative & System-Size Bridge (OO 100-200 GeV vs. CMS Run-2 PbPb & SCET_G / CoLBT) ---
+    # --- Column 2: High-pT Perturbative & Qualitative System-Size Ordering (OO 100-200 GeV vs. CMS Run-2 PbPb & SCET_G / CoLBT) ---
     ax_c0 = axes[0, 2]
     _, (r_jus_hi1, _), (r_fix_hi1, r_fix_hi1_st, r_fix_hi1_sy) = get_ratios(
         old_npz, old_sum, fix_npz, "OO_pp", "T1p0", 7
@@ -240,30 +248,30 @@ def main() -> None:
     pb00_1 = theory["CMS_HIN_23_004_PbPb_5p02TeV_120_140GeV"]["trk_gt_1p0"]["0_10"]
 
     ax_c0.fill_between(colbt1["rl"], colbt1["ylo"], colbt1["yhi"], color="#6baed6", alpha=0.22,
-                       label="CoLBT PbPb 0–10% (PRC 2026)", zorder=1.2)
+                       label="CoLBT PbPb 0–10%/pp (120–140, >1 GeV; Yang et al.)", zorder=1.2)
     ax_c0.plot(holg["rl"], holg["y"], color="#dd3497", lw=1.35, ls="--",
-               label="Holguin pQCD PbPb 0–10%", zorder=1.6)
+               label="pQCD k=0.3 PbPb 0–10%/pp (120–140; Andres et al.)", zorder=1.6)
     ax_c0.plot(pb00_1["rl"], pb00_1["y"], "s", mfc="none", mec="#8856a7", ms=3.9, mew=1.0, alpha=0.85,
-               label="CMS PbPb 0–10%/pp (PLB 866)", zorder=2.2)
+               label="CMS PbPb 0–10%/pp (120–140, >1 GeV; PLB 866)", zorder=2.2)
     ax_c0.plot(pb30_1["rl"], pb30_1["y"], "D", mfc="none", mec="#c51b8a", ms=4.2, mew=1.15, alpha=0.92,
-               label="CMS PbPb 30–50%/pp (PLB 866)", zorder=2.4)
+               label="CMS PbPb 30–50%/pp (120–140, >1 GeV; PLB 866)", zorder=2.4)
     ax_c0.fill_between(sc05["rl"], sc05["ylo"], sc05["yhi"], color="#009e73", alpha=0.22,
-                       label=r"$\mathrm{SCET}_{\mathrm{G}}$ OO 0–5% (100 GeV)", zorder=1.8)
+                       label=r"$\mathrm{SCET}_{\mathrm{G}}$ OO 0–5%/pp (100 GeV, incl.; Ke et al.)", zorder=1.8)
     ax_c0.plot(sc20["rl"], sc20["ymid"], color="#006d2c", lw=1.3, ls="-.",
-               label=r"$\mathrm{SCET}_{\mathrm{G}}$ OO 20–30% (100 GeV)", zorder=1.9)
+               label=r"$\mathrm{SCET}_{\mathrm{G}}$ OO 20–30%/pp (100 GeV, incl.; Ke et al.)", zorder=1.9)
     draw_step_band(ax_c0, edges_w, r_fix_hi1, r_fix_hi1_sy, "#1f77b4", alpha=0.26)
     ax_c0.errorbar(centers_w, r_fix_hi1, yerr=r_fix_hi1_st, fmt="o", color="#0b4f8a", ms=4.5, lw=1.2,
-                   label="Pre-Sub OO 0–30%/ppRef", zorder=5)
+                   label="Pre-Sub Surrogate OO 0–30%/ppRef (100–200, >1 GeV)", zorder=5)
     ax_c0.plot(centers_w, r_jus_hi1, color="#ff7f0e", lw=1.2, ls=":",
-               label="Jussi Repo OO 0–30%/ppRef", zorder=4)
+               label="Run-2 POST Recipe OO 0–30%/ppRef", zorder=4)
 
     format_dr_axis(ax_c0, show_xlabel=False)
-    ax_c0.set_ylim(0.76, 1.66)
+    ax_c0.set_ylim(0.76, 1.68)
     ax_c0.set_ylabel(r"AA / pp Ratio ($n=1,\; p_{\mathrm{T}}^{\mathrm{trk}} > 1$ GeV)")
-    ax_c0.set_title(r"(c) System-Size Bridge: OO vs. PbPb ($100\text{–}200$ GeV, $>1$ GeV)", fontweight="bold")
-    ax_c0.legend(loc="upper center", ncol=2, fontsize=6.75, columnspacing=0.75, handlelength=1.45)
+    ax_c0.set_title(r"(c) Qualitative System-Size Ordering: OO vs. PbPb ($>1$ GeV)", fontweight="bold", fontsize=9.8)
+    ax_c0.legend(loc="upper center", ncol=1, fontsize=6.2, handlelength=1.4)
 
-    # Bottom-right: p_T^trk > 2.0 GeV (OO 0-30%/ppRef & R_CP vs SCET_G OO R_CP, CMS PbPb 30-50%/pp & CoLBT >2 GeV)
+    # Bottom-right: p_T^trk > 2.0 GeV
     ax_c1 = axes[1, 2]
     _, _, (r_fix_hi2_pp, r_fix_hi2_pp_st, r_fix_hi2_pp_sy) = get_ratios(
         old_npz, old_sum, fix_npz, "OO_pp", "T2p0", 7
@@ -277,28 +285,28 @@ def main() -> None:
     pb30_2 = theory["CMS_HIN_23_004_PbPb_5p02TeV_120_140GeV"]["trk_gt_2p0"]["30_50"]
 
     ax_c1.fill_between(colbt2["rl"], colbt2["ylo"], colbt2["yhi"], color="#6baed6", alpha=0.20,
-                       label="CoLBT PbPb 0–10%/pp (>2 GeV)", zorder=1.2)
+                       label="CoLBT PbPb 0–10%/pp (120–140, >2 GeV)", zorder=1.2)
     ax_c1.plot(pb30_2["rl"], pb30_2["y"], "D", mfc="none", mec="#c51b8a", ms=4.2, mew=1.15, alpha=0.92,
-               label="CMS PbPb 30–50%/pp (>2 GeV)", zorder=2.4)
+               label="CMS PbPb 30–50%/pp (120–140, >2 GeV)", zorder=2.4)
     ax_c1.fill_between(sc_rcp100["rl"], sc_rcp100["ylo"], sc_rcp100["yhi"], color="#009e73", alpha=0.22,
-                       label=r"$\mathrm{SCET}_{\mathrm{G}}$ OO $R_{\mathrm{CP}}$ (100 GeV)", zorder=1.8)
+                       label=r"$\mathrm{SCET}_{\mathrm{G}}$ OO $R_{\mathrm{CP}}$ 0–30%/70–80% (100 GeV, incl.)", zorder=1.8)
     ax_c1.plot(sc_rcp200["rl"], sc_rcp200["ymid"], color="#006d2c", lw=1.35, ls="-.",
-               label=r"$\mathrm{SCET}_{\mathrm{G}}$ OO $R_{\mathrm{CP}}$ (200 GeV)", zorder=1.9)
+               label=r"$\mathrm{SCET}_{\mathrm{G}}$ OO $R_{\mathrm{CP}}$ 0–30%/70–80% (200 GeV, incl.)", zorder=1.9)
     draw_step_band(ax_c1, edges_w, r_fix_hi2_pp, r_fix_hi2_pp_sy, "#1f77b4", alpha=0.22)
     ax_c1.errorbar(centers_w * 0.985, r_fix_hi2_pp, yerr=r_fix_hi2_pp_st, fmt="o", color="#0b4f8a", ms=4.3, lw=1.15,
-                   label="Pre-Sub OO 0–30%/ppRef", zorder=5)
+                   label="Pre-Sub Surrogate OO 0–30%/ppRef (100–200, >2 GeV)", zorder=5)
     ax_c1.errorbar(centers_w * 1.02, r_fix_hi2_cp, yerr=r_fix_hi2_cp_st, fmt="^", color="#7a0177", ms=4.3, lw=1.15,
-                   label=r"Pre-Sub OO $R_{\mathrm{CP}}^{\mathrm{EEC}}$ (0–30%/50–90%)", zorder=6)
+                   label=r"Pre-Sub Surrogate OO $R_{\mathrm{CP}}^{\mathrm{EEC}}$ 0–30%/50–90% (>2 GeV)", zorder=6)
 
     format_dr_axis(ax_c1, show_xlabel=True)
-    ax_c1.set_ylim(0.76, 1.44)
+    ax_c1.set_ylim(0.76, 1.48)
     ax_c1.set_ylabel(r"Ratio ($n=1,\; p_{\mathrm{T}}^{\mathrm{trk}} > 2$ GeV)")
-    ax_c1.set_title(r"(f) High-$p_{\mathrm{T}}$ Wake-Groomed ($100\text{–}200$ GeV, $>2$ GeV)", fontweight="bold")
-    ax_c1.legend(loc="upper center", ncol=2, fontsize=6.9, columnspacing=0.8, handlelength=1.5)
+    ax_c1.set_title(r"(f) High-$p_{\mathrm{T}}$ Wake-Groomed ($100\text{–}200$ GeV, $>2$ GeV)", fontweight="bold", fontsize=9.8)
+    ax_c1.legend(loc="upper center", ncol=1, fontsize=6.35, handlelength=1.4)
 
     fig.suptitle(
-        "CMS Run-3 OO & ppRef (5.36 TeV, $R=0.4$) vs. Published Literature Theory (Hybrid Model, $\\mathrm{SCET}_{\\mathrm{G}}$, CoLBT-hydro, pQCD) & Run-2 PbPb/pp",
-        fontsize=12.4, fontweight="bold", y=0.972
+        f"CMS Run-3 OO & ppRef (5.36 TeV) vs. Literature Theory (Hybrid, $\\mathrm{{SCET}}_{{\\mathrm{{G}}}}$, CoLBT, pQCD) & PbPb [{oo_stamp}]",
+        fontsize=11.5, fontweight="bold", y=0.974
     )
 
     out_png = fig_dir / "Fig7_Literature_Theory_and_PbPb_Comparison.png"

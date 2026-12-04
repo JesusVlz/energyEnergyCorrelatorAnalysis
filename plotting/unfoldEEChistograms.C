@@ -405,7 +405,7 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
   const std::string desiredOrderTag = usePreSubtractMixed ? "PRE_UNFOLDING_MIXED_CONE" : "POST_UNFOLDING_K_SCALED";
   const std::string resolvedResponsePath = unfoldConfigurationProvider->GetResponseFileName().Data();
 
-  // Reject partial/in-place updates that would mix PRE and POST or incompatible HandleFakes/response provenance.
+  // Reject partial/in-place updates that would mix families, PRE/POST orders, or incompatible HandleFakes/response provenance.
   if(!gSystem->AccessPathName(outputFileName)){
     std::unique_ptr<TFile> existingOut(TFile::Open(outputFileName, "READ"));
     if(existingOut && !existingOut->IsZombie()){
@@ -413,6 +413,18 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
       const auto* exFamOrder = dynamic_cast<const TNamed*>(existingOut->Get(Form("BackgroundSubtractionOrder_family%d", iEnergyEnergyCorrelator)));
       const auto* exHF = dynamic_cast<const TParameter<bool>*>(existingOut->Get("HandleFakes"));
       const auto* exResp = dynamic_cast<const TNamed*>(existingOut->Get("UnfoldingResponse"));
+      bool hasDistinctFamily = false;
+      int distinctFamily = -1;
+      for(int f = 0; f < EECHistogramManager::knEnergyEnergyCorrelatorTypes; ++f){
+        if(f != iEnergyEnergyCorrelator &&
+           (existingOut->Get(Form("BackgroundSubtractionOrder_family%d", f)) ||
+            existingOut->Get(Form("HandleFakes_family%d", f)) ||
+            existingOut->Get(Form("UnfoldingResponse_family%d", f)))){
+          hasDistinctFamily = true;
+          distinctFamily = f;
+          break;
+        }
+      }
       EECPreSubtractionContract::ValidateOutputFileUpdateContract(
         exOrder ? exOrder->GetTitle() : "",
         exFamOrder ? exFamOrder->GetTitle() : "",
@@ -421,7 +433,10 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
         exResp ? exResp->GetTitle() : "",
         desiredOrderTag,
         handleFakes,
-        resolvedResponsePath);
+        resolvedResponsePath,
+        hasDistinctFamily,
+        distinctFamily,
+        iEnergyEnergyCorrelator);
     }
   }
 
@@ -682,7 +697,7 @@ void unfoldEEChistograms(TString dataFileName, TString outputFileName, const int
     if(gSystem->CopyFile(dataFileName,outputFileName,true)!=0)throw std::runtime_error("Cannot preserve raw/background/covariance objects in unfolding output");
   }
   histogramsSavedToFile->WriteUnfoldedEnergyEnergyCorrelators(outputFileName, "UPDATE");
-  if(includeCovariance) histogramsSavedToFile->WriteCovarianceMatrixAfterUnfolding(outputFileName, "UPDATE");
+  if(includeCovariance) histogramsSavedToFile->WriteCovarianceMatrixAfterUnfolding(outputFileName, "UPDATE", iEnergyEnergyCorrelator);
   {
     TFile metadata(outputFileName,"UPDATE");
     const char* covStatus = (iEnergyEnergyCorrelator != 0)
