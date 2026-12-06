@@ -341,7 +341,7 @@ def run_hadd(target: Path, inputs: list[Path]) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="hadd_ctrl_") as td:
         tmp_out = Path(td) / target.name
-        subprocess.run(["hadd", "-f", "-k", str(tmp_out), *[str(p) for p in inputs]], check=True)
+        subprocess.run(["hadd", "-f", str(tmp_out), *[str(p) for p in inputs]], check=True)
         shutil.copy2(tmp_out, target)
 
 

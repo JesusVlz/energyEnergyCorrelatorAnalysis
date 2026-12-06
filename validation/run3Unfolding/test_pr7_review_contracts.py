@@ -501,6 +501,68 @@ class PR7ReviewContractTests(unittest.TestCase):
                 if created_so:
                     so_path.unlink(missing_ok=True)
 
+    def test_run_hadd_rejects_corrupt_shard_without_writing_target(self):
+        """Verify run_hadd omits -k so any corrupt shard fails before writing target, while valid shards merge."""
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "prepareControlledLowPtSubeventCheck",
+            REPO / "condor/prepareControlledLowPtSubeventCheck.py",
+        )
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        with tempfile.TemporaryDirectory(prefix="eec-hadd-test-") as td:
+            td_path = Path(td)
+            bin_dir = td_path / "bin"
+            bin_dir.mkdir()
+            mock_hadd = bin_dir / "hadd"
+            mock_hadd.write_text(textwrap.dedent("""\
+                #!/usr/bin/env python3
+                from pathlib import Path
+                import sys
+                args = sys.argv[1:]
+                skip_corrupt = "-k" in args
+                positional = [a for a in args if not a.startswith("-")]
+                dst = Path(positional[0])
+                srcs = [Path(p) for p in positional[1:]]
+                good = []
+                for s in srcs:
+                    data = s.read_bytes()
+                    if not data.startswith(b"root"):
+                        if skip_corrupt:
+                            continue
+                        sys.stderr.write(f"Corrupt ROOT shard: {s}\\n")
+                        sys.exit(1)
+                    good.append(data)
+                dst.write_bytes(b"root_merged:" + b"+".join(good))
+                sys.exit(0)
+            """))
+            mock_hadd.chmod(0o755)
+
+            valid1 = td_path / "shard0.root"
+            valid2 = td_path / "shard1.root"
+            corrupt = td_path / "shard_bad.root"
+            valid1.write_bytes(b"root_v1")
+            valid2.write_bytes(b"root_v2")
+            corrupt.write_bytes(b"CORRUPT_TRUNCATED")
+
+            old_path = os.environ.get("PATH", "")
+            os.environ["PATH"] = f"{bin_dir}{os.pathsep}{old_path}"
+            try:
+                bad_target = td_path / "merged" / "partial_should_not_exist.root"
+                with self.assertRaises(subprocess.CalledProcessError):
+                    mod.run_hadd(bad_target, [valid1, corrupt])
+                self.assertFalse(bad_target.exists(), msg="Target must not be written when a shard is corrupt")
+
+                good_target = td_path / "merged" / "valid_merged.root"
+                mod.run_hadd(good_target, [valid1, valid2])
+                self.assertTrue(good_target.is_file())
+                self.assertEqual(good_target.read_bytes(), b"root_merged:root_v1+root_v2")
+            finally:
+                os.environ["PATH"] = old_path
+
 
 if __name__ == "__main__":
     unittest.main()
+
