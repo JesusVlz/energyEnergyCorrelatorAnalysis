@@ -405,9 +405,14 @@ def main() -> None:
                 label="Run-2 POST Recipe on Mixed-Cone (pythiaPrior, Subevent=2, N=4, pp sub ON)" if lbl_ok else None, zorder=5
             )
             draw_step_band(ax, edges_w, r_fix, r_fix_sy, "#1f77b4", alpha=0.23)
+            fix_curve_lbl = (
+                "Pre-Sub + Native OO Subevent=0 (Symmetric)"
+                if oo_mode == "NATIVE_SUBEVENT0_MC"
+                else "Pre-Sub + OO Signal Surrogate (Symmetric)"
+            )
             ax.errorbar(
                 centers_w * 1.025, r_fix, yerr=r_fix_st, fmt="o", color="#0b4f8a", ms=4.2, lw=1.15,
-                label="Pre-Sub + OO Signal Surrogate (Symmetric)" if lbl_ok else None, zorder=6
+                label=fix_curve_lbl if lbl_ok else None, zorder=6
             )
 
             if jb == 4:

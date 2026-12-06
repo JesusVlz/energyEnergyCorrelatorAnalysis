@@ -166,8 +166,13 @@ def make_fig1_before_vs_after(npz: dict, summary: dict, theory: dict | None, fig
                      ecolor="#d62728", ms=4.3, lw=1.0, alpha=0.92,
                      label="Old Pipeline (Post-Sub OO only, Subevent=2)" if col_i == 0 else None, zorder=3)
         draw_step_band(ax0, edges_w, r_fix, r_fix_sy, "#1f77b4", alpha=0.25)
+        fix_curve_lbl = (
+            "Pre-Sub + Native OO Subevent=0 (Symmetric)"
+            if summary.get("oo_response_mode") == "NATIVE_SUBEVENT0_MC"
+            else "Pre-Sub + OO Signal Surrogate (Symmetric)"
+        )
         ax0.errorbar(centers_w * 1.015, r_fix, yerr=r_fix_st, fmt="o", color="#0b4f8a", ms=4.4, lw=1.15,
-                     label="Pre-Sub + OO Signal Surrogate (Symmetric)" if col_i == 0 else None, zorder=4)
+                     label=fix_curve_lbl if col_i == 0 else None, zorder=4)
 
         format_dr_axis(ax0, show_xlabel=False)
         ax0.set_ylim(0.86, 1.15)

@@ -142,11 +142,13 @@ def main() -> None:
 
     fix_sum_path = fix_dir / "methodology_fixed_summary.json"
     oo_mode = json.loads(fix_sum_path.read_text()).get("oo_response_mode", "") if fix_sum_path.exists() else ""
+    is_native_oo = (oo_mode == "NATIVE_SUBEVENT0_MC")
     oo_stamp = (
         "Native OO Subevent=0 MC Response"
-        if oo_mode == "NATIVE_SUBEVENT0_MC"
+        if is_native_oo
         else "OO Signal-Response Surrogate (Pending Native Subevent=0 Condor MC)"
     )
+    fix_prefix = "Pre-Sub Native Subevent=0" if is_native_oo else "Pre-Sub Surrogate"
 
     edges = fix_npz["dr_edges"]
     edges_w = edges[WIN.start:WIN.stop + 1]
@@ -182,7 +184,7 @@ def main() -> None:
                     label="Run-2 POST Recipe OO 0–30%/ppRef (Sub=2)" if row_i == 0 else None, zorder=4)
         draw_step_band(ax, edges_w, r_fix, r_fix_sy, "#1f77b4", alpha=0.24)
         ax.errorbar(centers_w * 1.025, r_fix, yerr=r_fix_st, fmt="o", color="#0b4f8a", ms=4.5, lw=1.2,
-                    label="Pre-Sub Surrogate: OO 0–30%/ppRef" if row_i == 0 else None, zorder=5)
+                    label=f"{fix_prefix}: OO 0–30%/ppRef" if row_i == 0 else None, zorder=5)
 
         format_dr_axis(ax, show_xlabel=(row_i == 1))
         ax.set_ylim(0.86, 1.23 if row_i == 0 else 1.18)
@@ -221,7 +223,7 @@ def main() -> None:
                     label="Run-2 POST Recipe OO 0–30%/ppRef" if row_i == 0 else None, zorder=4)
         draw_step_band(ax, edges_w, r_fix_pp, r_fix_pp_sy, "#1f77b4", alpha=0.20)
         ax.errorbar(centers_w * 1.015, r_fix_pp, yerr=r_fix_pp_st, fmt="o", color="#0b4f8a", ms=4.3, lw=1.15,
-                    label="Pre-Sub Surrogate OO 0–30%/ppRef" if row_i == 0 else None, zorder=5)
+                    label=f"{fix_prefix} OO 0–30%/ppRef" if row_i == 0 else None, zorder=5)
         ax.errorbar(centers_w * 1.03, r_fix_cp, yerr=r_fix_cp_st, fmt="^", color="#7a0177", ms=4.3, lw=1.1,
                     label=r"Data Ref.: Pre-Sub $R_{\mathrm{CP}}^{\mathrm{EEC}}$ (0–30%/50–90%)" if row_i == 0 else None, zorder=6)
 
@@ -261,7 +263,7 @@ def main() -> None:
                label=r"$\mathrm{SCET}_{\mathrm{G}}$ OO 20–30%/pp (100 GeV, incl.; Ke et al.)", zorder=1.9)
     draw_step_band(ax_c0, edges_w, r_fix_hi1, r_fix_hi1_sy, "#1f77b4", alpha=0.26)
     ax_c0.errorbar(centers_w, r_fix_hi1, yerr=r_fix_hi1_st, fmt="o", color="#0b4f8a", ms=4.5, lw=1.2,
-                   label="Pre-Sub Surrogate OO 0–30%/ppRef (100–200, >1 GeV)", zorder=5)
+                   label=f"{fix_prefix} OO 0–30%/ppRef (100–200, >1 GeV)", zorder=5)
     ax_c0.plot(centers_w, r_jus_hi1, color="#ff7f0e", lw=1.2, ls=":",
                label="Run-2 POST Recipe OO 0–30%/ppRef", zorder=4)
 
@@ -294,9 +296,9 @@ def main() -> None:
                label=r"$\mathrm{SCET}_{\mathrm{G}}$ OO $R_{\mathrm{CP}}$ 0–30%/70–80% (200 GeV, incl.)", zorder=1.9)
     draw_step_band(ax_c1, edges_w, r_fix_hi2_pp, r_fix_hi2_pp_sy, "#1f77b4", alpha=0.22)
     ax_c1.errorbar(centers_w * 0.985, r_fix_hi2_pp, yerr=r_fix_hi2_pp_st, fmt="o", color="#0b4f8a", ms=4.3, lw=1.15,
-                   label="Pre-Sub Surrogate OO 0–30%/ppRef (100–200, >2 GeV)", zorder=5)
+                   label=f"{fix_prefix} OO 0–30%/ppRef (100–200, >2 GeV)", zorder=5)
     ax_c1.errorbar(centers_w * 1.02, r_fix_hi2_cp, yerr=r_fix_hi2_cp_st, fmt="^", color="#7a0177", ms=4.3, lw=1.15,
-                   label=r"Pre-Sub Surrogate OO $R_{\mathrm{CP}}^{\mathrm{EEC}}$ 0–30%/50–90% (>2 GeV)", zorder=6)
+                   label=rf"{fix_prefix} OO $R_{{\mathrm{{CP}}}}^{{\mathrm{{EEC}}}}$ 0–30%/50–90% (>2 GeV)", zorder=6)
 
     format_dr_axis(ax_c1, show_xlabel=True)
     ax_c1.set_ylim(0.76, 1.48)
