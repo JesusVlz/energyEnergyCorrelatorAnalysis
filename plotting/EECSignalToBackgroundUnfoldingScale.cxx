@@ -20,6 +20,9 @@ EECSignalToBackgroundUnfoldingScale::EECSignalToBackgroundUnfoldingScale(){
  */
 EECSignalToBackgroundUnfoldingScale::EECSignalToBackgroundUnfoldingScale(EECCard* card){
   TString dataType = card->GetDataType();
+  fIsRun3=dataType.Contains("OO") || dataType.Contains("ppRef");
+  fRun3System=dataType.Contains("OO")?"OO":"pp";
+  fPower=card->GetWeightExponent();
   int iWeightExponent = card->GetWeightExponent();
   InitializeFunctions(iWeightExponent);
 }
@@ -315,6 +318,8 @@ void EECSignalToBackgroundUnfoldingScale::InitializeFunctions(const int iWeightE
  *  return: Scaling factor corresponding to the bin with the given bin borders
  */
 double EECSignalToBackgroundUnfoldingScale::GetEECSignalToBackgroundUnfoldingScale(const std::pair<double,double> centralityBinBorders, const std::pair<double,double> jetPtBinBorders, const double trackPtLowBorder, const bool isPbPbData, int iSystematic) const{
+
+  if(fIsRun3) return fRun3Factors.Get(centralityBinBorders,jetPtBinBorders,trackPtLowBorder,iSystematic);
 
   // No scaling is needed for pp, signal to background ratio is so good that the effect of scaling is negligible
   if(!isPbPbData) return 1;

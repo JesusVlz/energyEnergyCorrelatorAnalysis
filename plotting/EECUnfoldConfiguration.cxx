@@ -4,6 +4,7 @@
 
 // Own includes
 #include "EECUnfoldConfiguration.h"
+#include "EECPreSubtractionContract.h"
 #include <TDirectory.h>
 #include <TFile.h>
 #include <cmath>
@@ -54,6 +55,12 @@ void ValidateResponse(const EECCard& data, const TString& path, int power){
   // Response filling uses generator particles independently of the accompanying
   // EEC correlation mode. Every defined mode is valid metadata; unknown modes fail.
   Integer(responseEntry("McCorrelationType"), "response McCorrelationType", 0, 3);
+  if(const auto* respSubCut = responseEntry("UnfoldingResponseSubeventCut")){
+    Integer(respSubCut, "response UnfoldingResponseSubeventCut", 0, 2);
+  }
+  if(const auto* outlierFlag = responseEntry("RejectEmbeddedOutlierJets")){
+    Integer(outlierFlag, "response RejectEmbeddedOutlierJets", 0, 1);
+  }
   for(const auto& setting : {std::make_pair(EECCard::kJetType, "JetType"),
                             std::make_pair(EECCard::kJetAxis, "JetAxis")}){
     const int maximum = setting.first == EECCard::kJetAxis ? 1 : 3;
@@ -88,6 +95,44 @@ void ValidateResponse(const EECCard& data, const TString& path, int power){
       throw std::invalid_argument(std::string("Explicit unfolding response lacks ")+name);
 }
 } // namespace
+
+bool EECUnfoldConfiguration::ValidateSignalResponseContract(
+    const EECCard& dataCard,
+    const TString& responsePath,
+    int preSubtractMixedMode,
+    bool genJetsInData,
+    bool dataHasAnyMixedCone,
+    bool dataHasCompleteMixedCones,
+    int* effectiveResponseSubeventCutOut){
+  TDirectory::TContext context;
+  std::unique_ptr<TFile> file(TFile::Open(responsePath, "READ"));
+  if(!file || file->IsZombie()){
+    throw std::invalid_argument("Cannot open unfolding response for contract check: " + std::string(responsePath.Data()));
+  }
+  const auto entry = [&](const char* name){
+    return dynamic_cast<TVectorT<float>*>(file->Get((std::string("JCard/")+name).c_str()));
+  };
+  const int responseType = Integer(entry("DataType"), "response DataType", 0, 12);
+  const auto* explicitSub = entry("UnfoldingResponseSubeventCut");
+  const auto* globalSub = entry("SubeventCut");
+  const bool hasExplicit = (explicitSub != nullptr);
+  const int explicitVal = hasExplicit ? Integer(explicitSub, "response UnfoldingResponseSubeventCut", 0, 2) : -1;
+  const bool hasGlobal = (globalSub != nullptr);
+  const int globalVal = hasGlobal ? Integer(globalSub, "response SubeventCut", 0, 2) : -1;
+
+  bool isPureSignal = false;
+  const int effCut = EECPreSubtractionContract::ResolveEffectiveResponseSubeventCut(
+    hasExplicit, explicitVal, hasGlobal, globalVal, responseType, &isPureSignal);
+  if(effectiveResponseSubeventCutOut) *effectiveResponseSubeventCutOut = effCut;
+
+  const TString collisionSystem = dataCard.GetDataType();
+  const bool isRun3Data = collisionSystem.Contains("OO") || collisionSystem.Contains("ppRef");
+  const bool isHeavyIonResp = EECPreSubtractionContract::IsHeavyIonMcDataType(responseType);
+
+  return EECPreSubtractionContract::ResolveSubtractionModeAndValidateContract(
+    preSubtractMixedMode, isRun3Data, isHeavyIonResp, genJetsInData,
+    dataHasAnyMixedCone, dataHasCompleteMixedCones, isPureSignal, effCut);
+}
 
 
 
@@ -148,9 +193,26 @@ EECUnfoldConfiguration::EECUnfoldConfiguration(EECCard* card, const int iSplit, 
     throw std::invalid_argument("iWeightExponent in EECUnfoldConfiguration is out of allowed range!");
   }
 
+  if((collisionSystem.Contains("OO") || collisionSystem.Contains("ppRef")) &&
+     (iSystematic==kJetPtResolutionUncertaintyDown || iSystematic==kJetPtResolutionUncertaintyUp))
+    throw std::invalid_argument("DEFERRED_BY_OWNER: Run-3 JER variations are disabled, including explicit responses");
+  if(iSystematic<0 || iSystematic>=kNParameterSets) throw std::invalid_argument("Invalid unfolding systematic index");
   if(!responseFile.IsNull()){
     if(iterations <= 0) throw std::invalid_argument("Explicit response requires a positive independently validated iteration count");
     ValidateResponse(*card, responseFile, fWeightExponent);
+    if(collisionSystem.Contains("OO") || collisionSystem.Contains("ppRef")){
+      std::unique_ptr<TFile> response(TFile::Open(responseFile,"READ"));
+      auto* uncertainty=dynamic_cast<TVectorT<float>*>(response->Get("JCard/JetUncertainty"));
+      if(iSystematic==kJetEnergyScaleUncertaintyDown || iSystematic==kJetEnergyScaleUncertaintyUp){
+        const int expected=iSystematic==kJetEnergyScaleUncertaintyDown?1:2;
+        if(!uncertainty || (*uncertainty)[1]!=expected)throw std::invalid_argument("NOT_EVALUATED_MISSING_INPUT: JES requires the corresponding Run-3 varied MC response, not a nominal response");
+        const auto* dataUncertainty=card->GetCardEntry(EECCard::kJetUncertaintyMode);
+        if(!dataUncertainty || (*dataUncertainty)[1]!=0)throw std::invalid_argument("Response-based JES requires nominal fixed data");
+      }
+      if(iSystematic==kJetPtPriorUncertainty && !response->Get("Run3PriorPrescription"))
+        throw std::invalid_argument("NOT_EVALUATED_MISSING_INPUT: documented consistent Run-3 prior response prescription required");
+    }
+
     fResponseMatrixFileName = responseFile;
     fExplicitIterations = iterations;
     return;

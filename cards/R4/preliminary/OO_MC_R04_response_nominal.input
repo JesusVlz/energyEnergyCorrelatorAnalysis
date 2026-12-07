@@ -1,0 +1,81 @@
+# Dedicated Nominal OO MC Response Production Card (R=0.4, WTA)
+# Centralities: 0-30, 30-50, 50-90% (90-100% excluded)
+# JER: DEFERRED_BY_OWNER / PENDING_CALIBRATION_INPUT
+
+DataType 10
+McCorrelationType 1
+MatchJets 1
+TriggerSelection 0
+FilledHistograms 144
+
+JetType 1
+JetAxis 1
+JetEtaCut 1.6
+MinJetPtCut 10
+MaxJetPtCut 5020
+CutBadPhi 0
+CutWithEtaCM 0
+MinMaxTrackPtFraction 0.01
+MaxMaxTrackPtFraction 0.98
+JetUncertainty 0
+
+Run3JetID 1
+Run3JetIDTable MiniPOG20261108
+Run3JetQA 0
+Run3JEC 1
+
+ApplyJetVeto 1
+JetVetoMapFile jetVetoMaps/OO2025/Summer24Prompt25_RunCDEFG.root
+JetVetoMapHistogram jetvetomap_all
+JetVetoPtConvention stored
+JetVetoInputMinPt 15
+
+Run3TrackSelection Nominal
+TrackEtaCut 2.4
+MinTrackPtCut 0.5
+MaxTrackPtCut 500
+MaxTrackPtRelativeError 0.1
+VertexMaxDistance 3
+SubeventCut 0
+UnfoldingResponseSubeventCut 0
+
+TrackEfficiencyVariation 0.0
+JetPtWeight 0
+DisableTrackPairEfficiencyCorrection 1
+
+ZVertexCut 15
+LowPtHatCut 15
+HighPtHatCut 5000
+MultiplicityMode 0
+
+JetRadius 0.4
+WeightExponent 1 2
+MinPairTrackPt 2
+SmearDeltaR 0
+SmearEnergyWeight 0
+JetPtBinEdgesEEC 5 10 20 30 40 80 120 160 200 300 500 5020
+TrackPtBinEdgesEEC 0.5 1 1.5 2 2.5 3 3.5 4 300
+
+SkipCovarianceMatrix 0
+MinJetPtUnfoldingReco 10
+MinJetPtUnfoldingTruth 5
+
+CentralityBinEdges 0 30 50 90
+TrackPtBinEdges 0.7 1 2 3 4 8 12 300
+PtHatBinEdges 0 30 50 80 120 170 220 280 370 460
+
+BackgroundMethods 0
+MegaSkimMixing 0
+EventMatchForMixing 0
+BinnedMixing 0
+MixingFileList none
+ChannelRadiusCode 4
+VzMixingBins -0.5 1
+HiBinMixingBins -0.5 1
+HFEnergyMixingBins 0 1
+MultiplicityMixingBins -0.5 1
+HFEnergyShift 0
+DebugLevel 1
+FirstUnfoldedJetPtBin 4
+LastUnfoldedJetPtBin 6
+RejectEmbeddedOutlierJets 0
