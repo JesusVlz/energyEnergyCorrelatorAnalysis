@@ -4,7 +4,7 @@
 in figures/presentation_individual/ following all 6 new guidelines:
   - CMS Internal thin non-bold style (LineWidth=1, font=42, horizontal bin bars)
   - 'pp' everywhere (never 'ppRef')
-  - 0-100% separate (using noPileupFilter for jet-pT data spectrum); centrality evolution excludes 0-100%
+  - 0-100% separate (using consistent nominal withPileupFilter OO selection); centrality evolution excludes 0-100%
   - Each plot in its own individual .pdf file
 """
 from __future__ import annotations
@@ -20,13 +20,13 @@ import numpy as np
 import ROOT
 
 PRES_DIR = Path(__file__).resolve().parent
-SCRATCH = Path(__file__).resolve().parents[2] / "projected" / "final_signoff_eta1p6"
 sys.path.insert(0, str(PRES_DIR))
 import cms_internal_style as cis  # noqa: E402
 
-REPO = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis")
+REPO = cis.resolve_repo_root()
 IND_DIR = REPO / "figures" / "presentation_individual"
 CACHE_DIR = REPO / "projected" / "final_signoff_eta1p6"
+SCRATCH = CACHE_DIR
 
 
 def thin_style(obj, color: int, marker: int, msize: float = 0.80, lstyle: int = 1) -> None:
@@ -111,19 +111,19 @@ def render_s1_event_weights() -> int:
 
 # ==============================================================================
 # STAGE 1B: MC Jet-pT Spectrum Reweighting (w_gen) — 5 Individual PDFs
-# (OO 0-100% NoPileupFilter separate; OO 0-30%, 30-50%, 50-90%; pp)
+# (OO 0-100% separate; OO 0-30%, 30-50%, 50-90%; pp)
 # ==============================================================================
 def render_s1_jetpt_weights() -> int:
     edges = array("d", [20.0, 30.0, 40.0, 60.0, 80.0, 100.0, 140.0, 200.0, 300.0, 500.0])
     nb = len(edges) - 1
 
     specs = [
-        ("oo0100", "OO (5.36 TeV)", "Cent: 0-100% (no pileup filter), |#eta_{jet}| < 1.6",
-         REPO / "projected/DATA/OO_DATA_lowpt05_eta1p6_noPileupFilter_noCentSel_n1_projected.root", "C0",
+        ("oo0100", "OO (5.36 TeV)", "Cent: 0-100%, |#eta_{jet}| < 1.6",
+         REPO / "projected/DATA/OO_DATA_lowpt05_eta1p6_withPileupFilter_noCentSel_n1_projected.root", "C0",
          REPO / "projected/MC_responses_signal_noCentSel/OO_lowpt_wgen_pythiaPrior_n1.root", "C0",
          REPO / "projected/MC_responses_signal_noCentSel/OO_lowpt_wgen_dataMatched_n1.root", "C0",
          "OO Data", "PYTHIA+HIJING (before w_{gen})", "PYTHIA+HIJING (after w_{gen})",
-         "S1_04_MCWeights_JetPt_OO_0to100_noPileupFilter.pdf"),
+         "S1_04_MCWeights_JetPt_OO_0to100.pdf"),
         ("oo030", "OO (5.36 TeV)", "Cent: 0-30%, |#eta_{jet}| < 1.6",
          REPO / "projected/DATA/OO_DATA_lowpt05_eta1p6_withPileupFilter_cent0to100_n1_projected.root", "C0",
          REPO / "projected/MC_responses_signal/OO_lowpt_wgen_pythiaPrior_n1.root", "C0",

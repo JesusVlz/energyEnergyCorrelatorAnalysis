@@ -12,8 +12,27 @@ from __future__ import annotations
 
 from array import array
 import math
+import os
 from pathlib import Path
-import ROOT
+try:
+    import ROOT
+except ImportError:  # pragma: no cover - allows pure-Python contract tests without PyROOT
+    ROOT = None  # type: ignore[assignment]
+
+LOCAL_CODE_ROOT = Path(__file__).resolve().parents[2]
+EOS_DEFAULT_REPO = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis")
+Y_AXIS_EXPONENT_OFFSET = (-0.068, 0.005)
+
+
+def resolve_repo_root() -> Path:
+    """Resolve the active data/figure workspace root consistently across AFS checkouts and EOS."""
+    env_repo = os.environ.get("EEC_REPO_DIR")
+    if env_repo:
+        return Path(env_repo).resolve()
+    if (LOCAL_CODE_ROOT / "projected").is_dir() or not EOS_DEFAULT_REPO.is_dir():
+        return LOCAL_CODE_ROOT
+    return EOS_DEFAULT_REPO
+
 
 DELTA_R_EDGES = [
     0.0, 0.0014720269, 0.0031607401, 0.0050980365, 0.0073205081,
@@ -43,6 +62,9 @@ def init_cms_internal_style() -> None:
     ROOT.gStyle.SetTextFont(42)
     ROOT.gStyle.SetLabelFont(42, "XYZ")
     ROOT.gStyle.SetTitleFont(42, "XYZ")
+    # Place y-axis scientific multipliers (e.g. x10^3 on Backup B3 track eta/phi) left of x0=0.15
+    # above the y-axis tick labels so they never overlap the top-left 'CMS Internal' header.
+    ROOT.TGaxis.SetExponentOffset(Y_AXIS_EXPONENT_OFFSET[0], Y_AXIS_EXPONENT_OFFSET[1], "y")
 
 
 def save_pdf(canvas: ROOT.TCanvas, out_dir: Path, filename: str) -> None:
@@ -173,14 +195,14 @@ def make_syst_swatch() -> ROOT.TH1D:
     return sw
 
 
-def draw_label(x: float, y: float, text: str, size: float = 0.036, color: int = ROOT.kBlack) -> ROOT.TLatex:
+def draw_label(x: float, y: float, text: str, size: float = 0.036, color: int | None = None) -> ROOT.TLatex:
     assert "ppRef" not in text, f"Label must use pp, not ppRef: {text}"
     assert "MixingLookupTable" not in text, f"Do not include MixingLookupTable in labels: {text}"
     lat = ROOT.TLatex()
     lat.SetNDC()
     lat.SetTextFont(42)  # Regular Helvetica, NOT bold!
     lat.SetTextSize(size)
-    lat.SetTextColor(color)
+    lat.SetTextColor(ROOT.kBlack if color is None else color)
     lat.DrawLatex(x, y, text)
     return lat
 

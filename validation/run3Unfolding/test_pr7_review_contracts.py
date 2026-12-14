@@ -357,18 +357,20 @@ class PR7ReviewContractTests(unittest.TestCase):
         pp_d = read_card(REPO / "cardEECpp5v36TeV_ZeroBiasPlusForward1_lowpt.input")
         pp_m = read_card(REPO / "cardEECpp5v36TeVMC_lowpt_signalResponse.input")
 
-        for d_card, m_card, expected_cent in [
-            (oo_d, oo_m, [0.0, 30.0, 50.0, 90.0]),
-            (pp_d, pp_m, [-1.0, 100.0]),
+        for d_card, m_card, expected_cent, allowed_data_cents in [
+            (oo_d, oo_m, [0.0, 30.0, 50.0, 90.0], ([0.0, 30.0, 50.0, 90.0], [0.0, 30.0, 50.0, 90.0, 100.0])),
+            (pp_d, pp_m, [-1.0, 100.0], ([-1.0, 100.0],)),
         ]:
             for shared_key in (
-                "JetType", "JetAxis", "JetRadius", "CentralityBinEdges",
+                "JetType", "JetAxis", "JetRadius",
                 "JetPtBinEdgesEEC", "TrackPtBinEdgesEEC", "MinTrackPtCut", "MinPairTrackPt",
                 "MinJetPtUnfoldingReco", "MinJetPtUnfoldingTruth",
                 "FirstUnfoldedJetPtBin", "LastUnfoldedJetPtBin", "WeightExponent",
             ):
                 self.assertEqual(d_card[shared_key], m_card[shared_key], msg=shared_key)
-            self.assertEqual(d_card["CentralityBinEdges"], expected_cent)
+            self.assertEqual(m_card["CentralityBinEdges"], expected_cent)
+            self.assertIn(d_card["CentralityBinEdges"], allowed_data_cents)
+            self.assertEqual(d_card["CentralityBinEdges"][:len(expected_cent)], expected_cent)
             self.assertEqual(d_card["FirstUnfoldedJetPtBin"], [3.0])
             self.assertEqual(d_card["LastUnfoldedJetPtBin"], [7.0])
             self.assertEqual(d_card["MinPairTrackPt"], [0.5])

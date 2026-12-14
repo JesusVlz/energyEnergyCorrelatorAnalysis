@@ -2,9 +2,9 @@
 """Render ALL individual Stage 5 (Uncertainties) and Stage 6 (Results & Theory)
 figures as standalone single-plot .pdf files in figures/presentation_individual/
 strictly obeying all 6 new guidelines and media_1797102964100_304246aa.png:
-  - Guideline #1: Integrated 0-100% is rendered in SEPARATE plots using noPileupFilter
-    (scratch/noCentSel_noPileupFilter_eta1p6_bundle.npz); centrality evolution plots
-    (0-30%, 30-50%, 50-90%) STRICTLY EXCLUDE 0-100%.
+  - Guideline #1: Integrated 0-100% is rendered in SEPARATE plots using the same
+    nominal withPileupFilter selection (final_signoff_eta1p6_bundle.npz); centrality
+    evolution plots (0-30%, 30-50%, 50-90%) STRICTLY EXCLUDE 0-100%.
   - Guideline #4: 'pp' everywhere (never 'ppRef').
   - Guideline #5: CMS Internal thin non-bold style (LineWidth=1, font=42, horizontal bin-width bars,
     soft translucent systematic boxes with LineWidth=0, gray 'Syst. uncert.' legend swatch).
@@ -23,14 +23,14 @@ import numpy as np
 import ROOT
 
 PRES_DIR = Path(__file__).resolve().parent
-SCRATCH = Path(__file__).resolve().parents[2] / "projected" / "final_signoff_eta1p6"
 sys.path.insert(0, str(PRES_DIR))
 import cms_internal_style as cis  # noqa: E402
 
-REPO = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis")
+REPO = cis.resolve_repo_root()
 PR7_WS = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/pr7_subevent_check_ws")
 IND_DIR = REPO / "figures" / "presentation_individual"
 CACHE_DIR = REPO / "projected" / "final_signoff_eta1p6"
+SCRATCH = CACHE_DIR
 
 JET_BINS_5 = [
     ("J3",  "J30to40",   "30 < p_{T,jet} < 40 GeV"),
@@ -83,7 +83,7 @@ def build_bundle_curve(bundle, kind: str, base_key: str, color: int, marker: int
 # ==============================================================================
 # STAGE 5: Uncertainties (1 plot = 1 individual PDF, thin LineWidth=1 CMS Internal)
 # ==============================================================================
-def render_stage_5(base_npz, nopu_npz) -> int:
+def render_stage_5(base_npz) -> int:
     ROOT.gStyle.SetPalette(ROOT.kLightTemperature)
     edges_w = array("d", cis.DELTA_R_EDGES[cis.WIN.start : cis.WIN.stop + 1])
     nb_w = len(edges_w) - 1
@@ -166,9 +166,9 @@ def render_stage_5(base_npz, nopu_npz) -> int:
     j_cols = [ROOT.kAzure + 2, ROOT.kGreen + 2, ROOT.kOrange + 7, ROOT.kViolet + 1, ROOT.kRed + 1]
     j_mks = [20, 21, 22, 24, 25]
     for bundle, ch_k, sys_txt, sel_txt, ctag in [
-        (nopu_npz, "noCentSelNoPU", "OO (5.36 TeV)", "Cent: 0-100% (no pileup filter), p_{T}^{ch} > 0.5 GeV", "OO_0to100_noPileupFilter"),
-        (base_npz, "C0-30",         "OO (5.36 TeV)", "Cent: 0-30%, p_{T}^{ch} > 0.5 GeV",                     "OO_Cent0to30"),
-        (base_npz, "ppRef",         "pp (5.36 TeV)", "Inclusive, p_{T}^{ch} > 0.5 GeV",                       "pp"),
+        (base_npz, "noCentSel", "OO (5.36 TeV)", "Cent: 0-100%, p_{T}^{ch} > 0.5 GeV", "OO_0to100"),
+        (base_npz, "C0-30",     "OO (5.36 TeV)", "Cent: 0-30%, p_{T}^{ch} > 0.5 GeV",  "OO_Cent0to30"),
+        (base_npz, "ppRef",     "pp (5.36 TeV)", "Inclusive, p_{T}^{ch} > 0.5 GeV",    "pp"),
     ]:
         ci_c = cis.make_single_canvas(f"c_s5inf_{idx}", logx=True, logy=False)
         fri = ROOT.TH1D(f"fr_s5inf_{idx}", "", nb_w, edges_w)
@@ -198,7 +198,7 @@ def render_stage_5(base_npz, nopu_npz) -> int:
         cis.save_pdf(ci_c, IND_DIR, f"S5_{idx:02d}_Uncertainties_StatBlockOverTHnSparse_{ctag}.pdf")
         idx += 1; count += 1
 
-    # --- 5B: Individual 10-Source Relative Uncertainty Breakdown PDFs ---
+    # --- 5B: Individual 9-Source Relative Uncertainty Breakdown PDFs ---
     def render_single_uncertainty_pdf(bundle, kind: str, key_name: str, t_tag: str, t_lbl: str,
                                       jk: str, jtag: str, jlbl: str, sys_txt: str, sel_txt: str,
                                       out_tag: str, ymax_floor: float = 0.058):
@@ -256,18 +256,18 @@ def render_stage_5(base_npz, nopu_npz) -> int:
         idx += 1; count += 1
 
     unc_groups = [
-        (nopu_npz, "q", "noCentSelNoPU",           "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 0-100% (no pileup filter)", "OO_0to100_noPileupFilter", 0.060),
-        (base_npz, "q", "C0-30",                   "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 0-30%",                     "OO_Cent0to30",             0.060),
-        (base_npz, "q", "C30-50",                  "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 30-50%",                    "OO_Cent30to50",            0.060),
-        (base_npz, "q", "C50-90",                  "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 50-90%",                    "OO_Cent50to90",            0.060),
-        (base_npz, "q", "ppRef",                   "T1p0", "p_{T}^{ch} > 1.0 GeV", "pp (5.36 TeV)",      "pp Inclusive",                       "pp",                       0.055),
-        (nopu_npz, "r", "OO_0to100_noPU_over_pp",  "T0p5", "p_{T}^{ch} > 0.5 GeV", "OO & pp (5.36 TeV)", "OO 0-100% (no PU filter) / pp",      "Ratio_OO0to100noPU_over_pp", 0.070),
-        (nopu_npz, "r", "OO_0to100_noPU_over_pp",  "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO & pp (5.36 TeV)", "OO 0-100% (no PU filter) / pp",      "Ratio_OO0to100noPU_over_pp", 0.070),
-        (nopu_npz, "r", "OO_0to100_noPU_over_pp",  "T2p0", "p_{T}^{ch} > 2.0 GeV", "OO & pp (5.36 TeV)", "OO 0-100% (no PU filter) / pp",      "Ratio_OO0to100noPU_over_pp", 0.068),
-        (base_npz, "r", "OO_C0-30_over_ppRef",     "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO & pp (5.36 TeV)", "OO 0-30% / pp",                      "Ratio_OOCent0to30_over_pp",  0.070),
-        (base_npz, "r", "RCP_C0-30_over_C50-90",   "T0p5", "p_{T}^{ch} > 0.5 GeV", "OO (5.36 TeV)",      "OO R_{CP} (0-30% / 50-90%)",         "RCP_0to30_over_50to90",      0.060),
-        (base_npz, "r", "RCP_C0-30_over_C50-90",   "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO R_{CP} (0-30% / 50-90%)",         "RCP_0to30_over_50to90",      0.060),
-        (base_npz, "r", "RCP_C0-30_over_C50-90",   "T2p0", "p_{T}^{ch} > 2.0 GeV", "OO (5.36 TeV)",      "OO R_{CP} (0-30% / 50-90%)",         "RCP_0to30_over_50to90",      0.060),
+        (base_npz, "q", "noCentSel",               "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 0-100%",            "OO_0to100",                 0.060),
+        (base_npz, "q", "C0-30",                   "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 0-30%",             "OO_Cent0to30",              0.060),
+        (base_npz, "q", "C30-50",                  "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 30-50%",            "OO_Cent30to50",             0.060),
+        (base_npz, "q", "C50-90",                  "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 50-90%",            "OO_Cent50to90",             0.060),
+        (base_npz, "q", "ppRef",                   "T1p0", "p_{T}^{ch} > 1.0 GeV", "pp (5.36 TeV)",      "pp Inclusive",               "pp",                        0.055),
+        (base_npz, "r", "OO_noCentSel_over_ppRef", "T0p5", "p_{T}^{ch} > 0.5 GeV", "OO & pp (5.36 TeV)", "OO 0-100% / pp",             "Ratio_OO0to100_over_pp",    0.070),
+        (base_npz, "r", "OO_noCentSel_over_ppRef", "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO & pp (5.36 TeV)", "OO 0-100% / pp",             "Ratio_OO0to100_over_pp",    0.070),
+        (base_npz, "r", "OO_noCentSel_over_ppRef", "T2p0", "p_{T}^{ch} > 2.0 GeV", "OO & pp (5.36 TeV)", "OO 0-100% / pp",             "Ratio_OO0to100_over_pp",    0.068),
+        (base_npz, "r", "OO_C0-30_over_ppRef",     "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO & pp (5.36 TeV)", "OO 0-30% / pp",              "Ratio_OOCent0to30_over_pp", 0.070),
+        (base_npz, "r", "RCP_C0-30_over_C50-90",   "T0p5", "p_{T}^{ch} > 0.5 GeV", "OO (5.36 TeV)",      "OO R_{CP} (0-30% / 50-90%)", "RCP_0to30_over_50to90",     0.060),
+        (base_npz, "r", "RCP_C0-30_over_C50-90",   "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO R_{CP} (0-30% / 50-90%)", "RCP_0to30_over_50to90",     0.060),
+        (base_npz, "r", "RCP_C0-30_over_C50-90",   "T2p0", "p_{T}^{ch} > 2.0 GeV", "OO (5.36 TeV)",      "OO R_{CP} (0-30% / 50-90%)", "RCP_0to30_over_50to90",     0.060),
     ]
     for bnd, knd, knm, ttg, tlb, stx, slx, otg, yfl in unc_groups:
         for jk, jtag, jlbl in JET_BINS_5:
@@ -279,7 +279,7 @@ def render_stage_5(base_npz, nopu_npz) -> int:
 # ==============================================================================
 # STAGE 6: Results & Theory Comparisons (Exact media_1797102964100_304246aa.png Style!)
 # ==============================================================================
-def render_stage_6(base_npz, nopu_npz, summary: dict, nopu_chi2: dict) -> int:
+def render_stage_6(base_npz, summary: dict) -> int:
     edges_all = array("d", cis.DELTA_R_EDGES)
     nb_all = len(edges_all) - 1
     edges_w = cis.DELTA_R_EDGES[cis.WIN.start : cis.WIN.stop + 1]
@@ -332,13 +332,13 @@ def render_stage_6(base_npz, nopu_npz, summary: dict, nopu_chi2: dict) -> int:
         cis.save_pdf(c, IND_DIR, out_name)
         idx += 1; count += 1
 
-    # --- 6A: Separate Integrated OO 0-100% (noPileupFilter) & pp Suite (Guideline #1!) ---
+    # --- 6A: Separate Integrated OO 0-100% & pp Suite (Guideline #1!) ---
     # 1) Jet-pT scaling across all 5 jet bins (exact media_1797102964100_304246aa.png color progression!)
     j_scale_colors = [ROOT.kRed + 1, ROOT.kOrange + 7, ROOT.kGreen + 2, ROOT.kAzure + 2, ROOT.kViolet + 1]
     j_scale_mks = [20, 21, 22, 24, 25]
     for bnd, ch_k, sys_txt, sel_hdr, ftag in [
-        (nopu_npz, "noCentSelNoPU", "OO (5.36 TeV)", "Cent: 0-100% (no pileup filter), |#eta_{jet}| < 1.6", "OO_0to100_noPileupFilter"),
-        (base_npz, "ppRef",         "pp (5.36 TeV)", "Inclusive, |#eta_{jet}| < 1.6",                       "pp"),
+        (base_npz, "noCentSel", "OO (5.36 TeV)", "Cent: 0-100%, |#eta_{jet}| < 1.6", "OO_0to100"),
+        (base_npz, "ppRef",     "pp (5.36 TeV)", "Inclusive, |#eta_{jet}| < 1.6",    "pp"),
     ]:
         draw_multi_curve_plot(
             sys_txt, "EEC", (0.032, 75.0), True,
@@ -349,7 +349,7 @@ def render_stage_6(base_npz, nopu_npz, summary: dict, nopu_chi2: dict) -> int:
             f"S6_{idx:03d}_Results_JetPtScaling_{ftag}_n1_T1p0.pdf",
         )
 
-    # 2) Separate OO 0-100% (noPileupFilter) vs pp Unfolded EEC Spectra
+    # 2) Separate OO 0-100% vs pp Unfolded EEC Spectra
     for pw, ttg, tlb, yrg in [
         ("n1", "T1p0", "p_{T}^{ch} > 1.0 GeV, n = 1", (0.18, 32.0)),
         ("n1", "T2p0", "p_{T}^{ch} > 2.0 GeV, n = 1", (0.18, 35.0)),
@@ -361,14 +361,14 @@ def render_stage_6(base_npz, nopu_npz, summary: dict, nopu_chi2: dict) -> int:
                 "OO & pp (5.36 TeV)", "EEC", yrg, True,
                 [f"{jlbl}, |#eta_{{jet}}| < 1.6", tlb],
                 [
-                    (base_npz, "q", f"ppRef__{pw}__{ttg}__{jk}",         "pp",                           ROOT.kBlack,   24, True),
-                    (nopu_npz, "q", f"noCentSelNoPU__{pw}__{ttg}__{jk}", "OO 0-100% (no pileup filter)", ROOT.kRed + 1, 20, True),
+                    (base_npz, "q", f"ppRef__{pw}__{ttg}__{jk}",     "pp",       ROOT.kBlack,   24, True),
+                    (base_npz, "q", f"noCentSel__{pw}__{ttg}__{jk}", "OO 0-100%", ROOT.kRed + 1, 20, True),
                 ],
                 (0.19, 0.18, 0.78, 0.36),
-                f"S6_{idx:03d}_Results_Spectrum_OO0to100noPU_vs_pp_{jtag}_{pw}_{ttg}.pdf",
+                f"S6_{idx:03d}_Results_Spectrum_OO0to100_vs_pp_{jtag}_{pw}_{ttg}.pdf",
             )
 
-    # 3) Separate OO 0-100% (noPileupFilter) / pp Ratios (Individual per track cut + Track-pT evolution + n=1 vs n=2)
+    # 3) Separate OO 0-100% / pp Ratios (Individual per track cut + Track-pT evolution + n=1 vs n=2)
     for ttg, tlb, col in [
         ("T0p5", "p_{T}^{ch} > 0.5 GeV", ROOT.kRed + 1),
         ("T1p0", "p_{T}^{ch} > 1.0 GeV", ROOT.kOrange + 7),
@@ -377,38 +377,38 @@ def render_stage_6(base_npz, nopu_npz, summary: dict, nopu_chi2: dict) -> int:
         for jk, jtag, jlbl in JET_BINS_6:
             draw_multi_curve_plot(
                 "OO & pp (5.36 TeV)", "OO / pp", (0.82, 1.40), False,
-                [f"{jlbl}, |#eta_{{jet}}| < 1.6", f"Cent: 0-100% (no pileup filter), {tlb}, n = 1"],
-                [(nopu_npz, "r", f"OO_0to100_noPU_over_pp__n1__{ttg}__{jk}", "OO 0-100% (no PU filter) / pp", col, 20, True)],
+                [f"{jlbl}, |#eta_{{jet}}| < 1.6", f"Cent: 0-100%, {tlb}, n = 1"],
+                [(base_npz, "r", f"OO_noCentSel_over_ppRef__n1__{ttg}__{jk}", "OO 0-100% / pp", col, 20, True)],
                 (0.34, 0.62, 0.92, 0.75),
-                f"S6_{idx:03d}_Results_Ratio_OO0to100noPU_over_pp_{jtag}_n1_{ttg}.pdf",
+                f"S6_{idx:03d}_Results_Ratio_OO0to100_over_pp_{jtag}_n1_{ttg}.pdf",
                 draw_unity=True,
             )
 
     for jk, jtag, jlbl in JET_BINS_6:
         draw_multi_curve_plot(
             "OO & pp (5.36 TeV)", "OO / pp", (0.82, 1.44), False,
-            [f"{jlbl}, |#eta_{{jet}}| < 1.6", "OO 0-100% (no pileup filter) / pp, n = 1"],
+            [f"{jlbl}, |#eta_{{jet}}| < 1.6", "OO 0-100% / pp, n = 1"],
             [
-                (nopu_npz, "r", f"OO_0to100_noPU_over_pp__n1__T0p5__{jk}", "p_{T}^{ch} > 0.5 GeV", ROOT.kRed + 1,    20, True),
-                (nopu_npz, "r", f"OO_0to100_noPU_over_pp__n1__T1p0__{jk}", "p_{T}^{ch} > 1.0 GeV", ROOT.kOrange + 7, 21, True),
-                (nopu_npz, "r", f"OO_0to100_noPU_over_pp__n1__T2p0__{jk}", "p_{T}^{ch} > 2.0 GeV", ROOT.kGreen + 2,  22, True),
+                (base_npz, "r", f"OO_noCentSel_over_ppRef__n1__T0p5__{jk}", "p_{T}^{ch} > 0.5 GeV", ROOT.kRed + 1,    20, True),
+                (base_npz, "r", f"OO_noCentSel_over_ppRef__n1__T1p0__{jk}", "p_{T}^{ch} > 1.0 GeV", ROOT.kOrange + 7, 21, True),
+                (base_npz, "r", f"OO_noCentSel_over_ppRef__n1__T2p0__{jk}", "p_{T}^{ch} > 2.0 GeV", ROOT.kGreen + 2,  22, True),
             ],
             (0.36, 0.56, 0.91, 0.76),
-            f"S6_{idx:03d}_Results_Ratio_OO0to100noPU_over_pp_TrackPtEvolution_{jtag}_n1.pdf",
+            f"S6_{idx:03d}_Results_Ratio_OO0to100_over_pp_TrackPtEvolution_{jtag}_n1.pdf",
             draw_unity=True,
         )
 
     for jk, jtag, jlbl in JET_BINS_5:
         draw_multi_curve_plot(
             "OO & pp (5.36 TeV)", "OO / pp", (0.72, 1.56), False,
-            [f"{jlbl}, |#eta_{{jet}}| < 1.6", "OO 0-100% (no pileup filter) / pp"],
+            [f"{jlbl}, |#eta_{{jet}}| < 1.6", "OO 0-100% / pp"],
             [
-                (nopu_npz, "r", f"OO_0to100_noPU_over_pp__n1__T1p0__{jk}", "n = 1, p_{T}^{ch} > 1.0 GeV", ROOT.kRed + 1,   20, True),
-                (nopu_npz, "r", f"OO_0to100_noPU_over_pp__n2__T1p0__{jk}", "n = 2, p_{T}^{ch} > 1.0 GeV", ROOT.kAzure + 2, 21, True),
-                (nopu_npz, "r", f"OO_0to100_noPU_over_pp__n2__T2p0__{jk}", "n = 2, p_{T}^{ch} > 2.0 GeV", ROOT.kGreen + 2, 24, True),
+                (base_npz, "r", f"OO_noCentSel_over_ppRef__n1__T1p0__{jk}", "n = 1, p_{T}^{ch} > 1.0 GeV", ROOT.kRed + 1,   20, True),
+                (base_npz, "r", f"OO_noCentSel_over_ppRef__n2__T1p0__{jk}", "n = 2, p_{T}^{ch} > 1.0 GeV", ROOT.kAzure + 2, 21, True),
+                (base_npz, "r", f"OO_noCentSel_over_ppRef__n2__T2p0__{jk}", "n = 2, p_{T}^{ch} > 2.0 GeV", ROOT.kGreen + 2, 24, True),
             ],
             (0.36, 0.56, 0.92, 0.76),
-            f"S6_{idx:03d}_Results_Ratio_OO0to100noPU_over_pp_EnergyWeight_n1vsn2_{jtag}.pdf",
+            f"S6_{idx:03d}_Results_Ratio_OO0to100_over_pp_EnergyWeight_n1vsn2_{jtag}.pdf",
             draw_unity=True,
         )
 
@@ -563,17 +563,17 @@ def render_stage_6(base_npz, nopu_npz, summary: dict, nopu_chi2: dict) -> int:
     ]
 
     mit_specs = [
-        (nopu_npz, "OO_0to100_noPU_over_pp", "T0p5", hy05, lambda hk: nopu_chi2["T0p5"][hk]["chi2_over_ndof_full_cov"],
-         "OO & pp (5.36 TeV)", "OO / pp", "OO 0-100% (no PU filter) / pp", "p_{T}^{ch} > 0.5 GeV", "OO0to100noPU_over_pp_T0p5"),
-        (nopu_npz, "OO_0to100_noPU_over_pp", "T2p0", hy20, lambda hk: nopu_chi2["T2p0"][hk]["chi2_over_ndof_full_cov"],
-         "OO & pp (5.36 TeV)", "OO / pp", "OO 0-100% (no PU filter) / pp", "p_{T}^{ch} > 2.0 GeV", "OO0to100noPU_over_pp_T2p0"),
-        (base_npz, "OO_C0-30_over_ppRef",    "T0p5", hy05, lambda hk: chi2_base["MIT_Hybrid_40_80GeV__T0p5"]["OO_C0-30_over_ppRef"][hk]["chi2_over_ndof_full_cov"],
-         "OO & pp (5.36 TeV)", "OO / pp", "OO 0-30% / pp",                 "p_{T}^{ch} > 0.5 GeV", "OOCent0to30_over_pp_T0p5"),
-        (base_npz, "OO_C0-30_over_ppRef",    "T2p0", hy20, lambda hk: chi2_base["MIT_Hybrid_40_80GeV__T2p0"]["OO_C0-30_over_ppRef"][hk]["chi2_over_ndof_full_cov"],
-         "OO & pp (5.36 TeV)", "OO / pp", "OO 0-30% / pp",                 "p_{T}^{ch} > 2.0 GeV", "OOCent0to30_over_pp_T2p0"),
-        (base_npz, "RCP_C0-30_over_C50-90",  "T0p5", hy05, lambda hk: chi2_base["MIT_Hybrid_40_80GeV__T0p5"]["RCP_C0-30_over_C50-90"][hk]["chi2_over_ndof_full_cov"],
+        (base_npz, "OO_noCentSel_over_ppRef", "T0p5", hy05, lambda hk: chi2_base["MIT_Hybrid_40_80GeV__T0p5"]["OO_noCentSel_over_ppRef"][hk]["chi2_over_ndof_full_cov"],
+         "OO & pp (5.36 TeV)", "OO / pp", "OO 0-100% / pp",                 "p_{T}^{ch} > 0.5 GeV", "OO0to100_over_pp_T0p5"),
+        (base_npz, "OO_noCentSel_over_ppRef", "T2p0", hy20, lambda hk: chi2_base["MIT_Hybrid_40_80GeV__T2p0"]["OO_noCentSel_over_ppRef"][hk]["chi2_over_ndof_full_cov"],
+         "OO & pp (5.36 TeV)", "OO / pp", "OO 0-100% / pp",                 "p_{T}^{ch} > 2.0 GeV", "OO0to100_over_pp_T2p0"),
+        (base_npz, "OO_C0-30_over_ppRef",     "T0p5", hy05, lambda hk: chi2_base["MIT_Hybrid_40_80GeV__T0p5"]["OO_C0-30_over_ppRef"][hk]["chi2_over_ndof_full_cov"],
+         "OO & pp (5.36 TeV)", "OO / pp", "OO 0-30% / pp",                  "p_{T}^{ch} > 0.5 GeV", "OOCent0to30_over_pp_T0p5"),
+        (base_npz, "OO_C0-30_over_ppRef",     "T2p0", hy20, lambda hk: chi2_base["MIT_Hybrid_40_80GeV__T2p0"]["OO_C0-30_over_ppRef"][hk]["chi2_over_ndof_full_cov"],
+         "OO & pp (5.36 TeV)", "OO / pp", "OO 0-30% / pp",                  "p_{T}^{ch} > 2.0 GeV", "OOCent0to30_over_pp_T2p0"),
+        (base_npz, "RCP_C0-30_over_C50-90",   "T0p5", hy05, lambda hk: chi2_base["MIT_Hybrid_40_80GeV__T0p5"]["RCP_C0-30_over_C50-90"][hk]["chi2_over_ndof_full_cov"],
          "OO (5.36 TeV)",      "R_{CP}^{EEC}", "OO R_{CP} (0-30% / 50-90%)", "p_{T}^{ch} > 0.5 GeV", "RCP_0to30_over_50to90_T0p5"),
-        (base_npz, "RCP_C0-30_over_C50-90",  "T2p0", hy20, lambda hk: chi2_base["MIT_Hybrid_40_80GeV__T2p0"]["RCP_C0-30_over_C50-90"][hk]["chi2_over_ndof_full_cov"],
+        (base_npz, "RCP_C0-30_over_C50-90",   "T2p0", hy20, lambda hk: chi2_base["MIT_Hybrid_40_80GeV__T2p0"]["RCP_C0-30_over_C50-90"][hk]["chi2_over_ndof_full_cov"],
          "OO (5.36 TeV)",      "R_{CP}^{EEC}", "OO R_{CP} (0-30% / 50-90%)", "p_{T}^{ch} > 2.0 GeV", "RCP_0to30_over_50to90_T2p0"),
     ]
 
@@ -625,7 +625,7 @@ def render_stage_6(base_npz, nopu_npz, summary: dict, nopu_chi2: dict) -> int:
         cis.save_pdf(c, IND_DIR, f"S6_{idx:03d}_Results_Theory_MITHybrid_J40to80_{ftag}.pdf")
         idx += 1; count += 1
 
-    n_aapp = render_aapp_system_size(base_npz, nopu_npz, idx)
+    n_aapp = render_aapp_system_size(base_npz, idx)
     idx += n_aapp; count += n_aapp
 
     # Separate R_CP (0-30% / 50-90%, 100-200 GeV, >1.0 GeV) vs LANL SCET_G R_CP
@@ -677,7 +677,7 @@ def render_stage_6(base_npz, nopu_npz, summary: dict, nopu_chi2: dict) -> int:
     return count
 
 
-def render_aapp_system_size(base_npz, nopu_npz, start_idx: int = 130) -> int:
+def render_aapp_system_size(base_npz, start_idx: int = 130) -> int:
     """High-pT 100-200 GeV System-Size AA / pp DATA-ONLY Comparisons (OO / pp vs CMS PbPb / pp):
     NO theory curves, NO 0-10% PbPb, distinct color per curve, and strict 0-100% separation!
     """
@@ -696,14 +696,14 @@ def render_aapp_system_size(base_npz, nopu_npz, start_idx: int = 130) -> int:
     count = 0
     for mode_tag, pb_specs, data_curves_fn, leg_box in [
         (
-            "OO0to100noPU_Separate",
+            "OO0to100_Separate",
             [
                 ("10_30", "PbPb 10-30% / pp (120-140 GeV; PLB 866)", c_purple, 25, 0.82),
                 ("30_50", "PbPb 30-50% / pp (120-140 GeV; PLB 866)", c_blue,   27, 0.98),
                 ("50_90", "PbPb 50-90% / pp (120-140 GeV; PLB 866)", c_green,  26, 0.86),
             ],
             lambda tt: [
-                (nopu_npz, f"OO_0to100_noPU_over_pp__n1__{tt}__J7", "OO 0-100% (no PU filter) / pp (100-200 GeV)", c_red, 20),
+                (base_npz, f"OO_noCentSel_over_ppRef__n1__{tt}__J7", "OO 0-100% / pp (100-200 GeV)", c_red, 20),
             ],
             (0.26, 0.59, 0.83, 0.81),
         ),
@@ -727,7 +727,7 @@ def render_aapp_system_size(base_npz, nopu_npz, start_idx: int = 130) -> int:
             frs = ROOT.TH1D(f"frs_s6ss_{idx}", "", nb_all, edges_all)
             cis.style_frame(frs, "#Deltar", "AA / pp")
             frs.GetXaxis().SetRangeUser(cis.DR_MIN, cis.DR_MAX)
-            ymax_ss = 1.66 if mode_tag == "OO0to100noPU_Separate" else 1.74
+            ymax_ss = 1.66 if mode_tag == "OO0to100_Separate" else 1.74
             frs.SetMinimum(0.80); frs.SetMaximum(ymax_ss); frs.Draw("AXIS")
             uls = cis.draw_unity_and_grid(cis.DR_MIN, cis.DR_MAX, 0.80, ymax_ss, draw_unity=True)
 
@@ -780,22 +780,20 @@ def main() -> None:
     cis.init_cms_internal_style()
     IND_DIR.mkdir(parents=True, exist_ok=True)
     base_npz = np.load(CACHE_DIR / "final_signoff_eta1p6_bundle.npz")
-    nopu_npz = np.load(SCRATCH / "noCentSel_noPileupFilter_eta1p6_bundle.npz")
     if only_aapp:
-        na = render_aapp_system_size(base_npz, nopu_npz, 130)
+        for old_ss in IND_DIR.glob("S6_13[0-3]_Results_SystemSize_*.pdf"):
+            old_ss.unlink()
+        na = render_aapp_system_size(base_npz, 130)
         print(f"[AA/pp individual PDFs complete] count={na}", flush=True)
         return
     preserved = ("S5_69_", "S5_70_", "S6_281_", "_PileupFilterEffect_", "_Backup_")
     for p in list(IND_DIR.glob("S5_*.pdf")) + list(IND_DIR.glob("S6_*.pdf")):
         if not any(tok in p.name for tok in preserved):
             p.unlink()
-    base_npz = np.load(CACHE_DIR / "final_signoff_eta1p6_bundle.npz")
-    nopu_npz = np.load(SCRATCH / "noCentSel_noPileupFilter_eta1p6_bundle.npz")
     summary = json.loads((CACHE_DIR / "final_signoff_eta1p6_summary.json").read_text())
-    nopu_chi2 = json.loads((SCRATCH / "noCentSel_noPileupFilter_eta1p6_chi2.json").read_text())
 
-    n5 = render_stage_5(base_npz, nopu_npz)
-    n6 = render_stage_6(base_npz, nopu_npz, summary, nopu_chi2)
+    n5 = render_stage_5(base_npz)
+    n6 = render_stage_6(base_npz, summary)
     print(f"[Stages 5-6 individual PDFs complete] total={n5+n6} (S5={n5}, S6={n6})", flush=True)
 
 

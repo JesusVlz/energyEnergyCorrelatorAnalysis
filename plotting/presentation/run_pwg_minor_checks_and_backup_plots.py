@@ -6,7 +6,7 @@
        across OO 0-100%, OO 0-30%, pp, and OO/pp (< 0.2% shift across all reporting bins), compared directly
        against kTrackSelection (Loose/Tight) and kTrackPairEfficiency.
   2) Coherent kCentralityShift (+-2%):
-     - Assert kCentralityShift == 0 identically for inclusive OO 0-100% (noCentSel & noCentSelNoPU).
+     - Assert kCentralityShift == 0 identically for inclusive OO 0-100% (noCentSel).
      - Quantify exact 90-100% (C3) MB trigger / HF anchor efficiency perturbation (+-20% on 90-100%, i.e. +-2% anchor shift)
        on unfolded OO 0-100% EEC using measured C3 data (< 0.005% shift).
      - Verify coherent directional (+2%/+2% and -2%/-2%) cancellation in R_CP = OO(0-30%)/OO(50-90%) vs incoherent sum.
@@ -32,22 +32,22 @@ import uproot
 
 ROOT.gROOT.SetBatch(True)
 PRES_DIR = Path(__file__).resolve().parent
-SCRATCH = Path(__file__).resolve().parents[2] / "projected" / "final_signoff_eta1p6"
-REPO = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis")
-PR7_WS = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/pr7_subevent_check_ws")
-
 sys.path.insert(0, str(PRES_DIR))
-sys.path.insert(0, str(REPO / "plotting"))
-if (PR7_WS / "plotting").is_dir():
-    sys.path.append(str(PR7_WS / "plotting"))
-
 import cms_internal_style as cis  # noqa: E402
+
+REPO = cis.resolve_repo_root()
+PR7_WS = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/pr7_subevent_check_ws")
+for _plot_dir in (cis.LOCAL_CODE_ROOT / "plotting", REPO / "plotting", PR7_WS / "plotting"):
+    if _plot_dir.is_dir() and str(_plot_dir) not in sys.path:
+        sys.path.append(str(_plot_dir))
+
 import buildFinalSignOffSystematicsCache as bsc  # noqa: E402
 import buildMethodologyFixedUnfoldingCache as pr7  # noqa: E402
 
 IND_DIR = REPO / "figures" / "presentation_individual"
 UPD_DIR = REPO / "figures" / "presentation_update"
 CACHE_DIR = REPO / "projected" / "final_signoff_eta1p6"
+SCRATCH = CACHE_DIR
 
 
 def step_hist(edges_all, vals, name: str, color: int, lstyle: int = 1, fill_alpha: float = 0.0) -> ROOT.TH1D:
@@ -69,7 +69,6 @@ def step_hist(edges_all, vals, name: str, color: int, lstyle: int = 1, fill_alph
 def main() -> None:
     cis.init_cms_internal_style()
     base_npz = np.load(CACHE_DIR / "final_signoff_eta1p6_bundle.npz")
-    nopu_npz = np.load(SCRATCH / "noCentSel_noPileupFilter_eta1p6_bundle.npz")
     blk_npz = np.load(CACHE_DIR / "block_resampled_eta1p6_DATA_B50.npz")
 
     edges_all = array("d", cis.DELTA_R_EDGES)
@@ -83,7 +82,7 @@ def main() -> None:
     # CHECK 1: kSingleTrackEfficiency uniform cancellation & +-1%/decade slope tilt
     # ==========================================================================
     oo_trk4, oo_pt_e, oo_eta_e, _ = bsc.extract_raw_data_track_and_pair_usage(
-        REPO / "data/OO/OODATA_noPileupFilter_lowpt05_eta1p6_cent100_merged.root", n_cent_expected=4
+        REPO / "data/OO/OODATA_lowpt05_eta1p6_cent100_merged.root", n_cent_expected=4
     )
     pp_trk4, pp_pt_e, pp_eta_e, _ = bsc.extract_raw_data_track_and_pair_usage(
         REPO / "data/pp/ppDATA_ZeroBiasPlusForward0to16_71pct_lowpt05_eta1p6_merged.root", n_cent_expected=1
@@ -112,7 +111,7 @@ def main() -> None:
     r_030_up, r_030_dn, mom_030 = compute_tilt_slice_ratios(oo_trk4[0], oo_pt_e, oo_eta_e, 0.01)
     r_pp_up, r_pp_dn, mom_pp = compute_tilt_slice_ratios(pp_trk4[0], pp_pt_e, pp_eta_e, 0.01)
 
-    f_oo_nc = uproot.open(REPO / "projected/DATA/OO_DATA_lowpt05_eta1p6_noPileupFilter_noCentSel_n1_projected.root")
+    f_oo_nc = uproot.open(REPO / "projected/DATA/OO_DATA_lowpt05_eta1p6_withPileupFilter_noCentSel_n1_projected.root")
     f_oo_4b = uproot.open(REPO / "projected/DATA/OO_DATA_lowpt05_eta1p6_withPileupFilter_cent0to100_n1_projected.root")
     f_pp = uproot.open(REPO / "projected/DATA/pp_DATA_ZeroBias0to16_71pct_lowpt05_eta1p6_n1_projected.root")
     mc_oo_nc = uproot.open(REPO / "projected/MC_responses_signal_noCentSel/OO_lowpt_wgen_dataMatched_n1.root")
@@ -124,9 +123,9 @@ def main() -> None:
     max_uniform_cancel_res = 0.0
 
     for ch_lbl, f_dat, ci, f_mc, mc_c, r_up, r_dn, mom in [
-        ("OO_0to100_noPU", f_oo_nc, 0, mc_oo_nc, "C0", r_oo_up, r_oo_dn, mom_oo),
-        ("OO_C0to30",      f_oo_4b, 0, mc_oo_4b, "C0", r_030_up, r_030_dn, mom_030),
-        ("pp",             f_pp,    0, mc_pp,    "C0", r_pp_up,  r_pp_dn,  mom_pp),
+        ("OO_0to100", f_oo_nc, 0, mc_oo_nc, "C0", r_oo_up, r_oo_dn, mom_oo),
+        ("OO_C0to30", f_oo_4b, 0, mc_oo_4b, "C0", r_030_up, r_030_dn, mom_030),
+        ("pp",        f_pp,    0, mc_pp,    "C0", r_pp_up,  r_pp_dn,  mom_pp),
     ]:
         s_cum = np.stack([pr7.load_data_channel(f_dat, ci, m, bsc.DR_W)["s_reco2_counts"] for m in range(5)], axis=0)
         tilt_results[ch_lbl] = {}
@@ -171,16 +170,10 @@ def main() -> None:
         for tt in ("T0p5", "T1p0", "T2p0")
         for jk in ("J3", "J4", "J5", "J6", "J7", "J45")
     )
-    max_nc_nopu_cs = max(
-        float(np.max(nopu_npz[f"syst_centralityShift__noCentSelNoPU__n1__{tt}__{jk}"]))
-        for tt in ("T0p5", "T1p0", "T2p0")
-        for jk in ("J3", "J4", "J5", "J6", "J7", "J45")
-    )
-    assert max_nc_cs == 0.0 and max_nc_nopu_cs == 0.0, f"Non-zero centralityShift on 0-100%: {max_nc_cs}, {max_nc_nopu_cs}"
+    assert max_nc_cs == 0.0, f"Non-zero centralityShift on 0-100%: {max_nc_cs}"
 
     # Quantify exact +-20% efficiency perturbation on 90-100% (C3, corresponding to +-2% anchor boundary shift at 98-100%)
-    f_oo_4b_npu = uproot.open(REPO / "projected/DATA/OO_DATA_lowpt05_eta1p6_noPileupFilter_cent0to100_n1_projected.root")
-    s_c_list = [pr7.load_data_channel(f_oo_4b_npu, c, 1, bsc.DR_W)["s_reco2_counts"] for c in range(4)]
+    s_c_list = [pr7.load_data_channel(f_oo_4b, c, 1, bsc.DR_W)["s_reco2_counts"] for c in range(4)]
     s_sum_all = sum(s_c_list)
     c3_jet_pair_fraction_J45 = float(np.sum(s_c_list[3][[4, 5], cis.WIN]) / max(float(np.sum(s_sum_all[[4, 5], cis.WIN])), 1e-30))
     Ad_nc1, _, T2_nc1, _, _ = pr7.extract_diag_mc(mc_oo_nc, "C0T1")
@@ -199,7 +192,6 @@ def main() -> None:
 
     report["centrality_shift_audit"] = {
         "OO_0to100_noCentSel_max_centralityShift": max_nc_cs,
-        "OO_0to100_noCentSelNoPU_max_centralityShift": max_nc_nopu_cs,
         "C3_90to100_pair_yield_fraction_40to80_T1p0": round(c3_jet_pair_fraction_J45, 6),
         "OO_0to100_20pct_90to100_anchor_perturbation_rms_pct": round(100.0 * float(np.sqrt(np.mean(rel_anchor_90_100[cis.WIN] ** 2))), 5),
         "OO_0to100_20pct_90to100_anchor_perturbation_max_pct": round(100.0 * float(np.max(rel_anchor_90_100[cis.WIN])), 5),
@@ -286,13 +278,13 @@ def main() -> None:
     fr1.GetXaxis().SetRangeUser(cis.DR_MIN, cis.DR_MAX)
     fr1.SetMinimum(0.0); fr1.SetMaximum(0.026); fr1.Draw("AXIS")
 
-    nom_oo45 = np.maximum(nopu_npz["q__noCentSelNoPU__n1__T1p0__J45"], 1e-30)
+    nom_oo45 = np.maximum(base_npz["q__noCentSel__n1__T1p0__J45"], 1e-30)
     nom_030 = np.maximum(base_npz["q__C0-30__n1__T1p0__J45"], 1e-30)
     nom_pp45 = np.maximum(base_npz["q__ppRef__n1__T1p0__J45"], 1e-30)
 
-    h_ts_oo = step_hist(edges_all, nopu_npz["syst_trackSelection__noCentSelNoPU__n1__T1p0__J45"] / nom_oo45, "h_ts_oo", ROOT.kMagenta + 1, 1)
-    h_pr_oo = step_hist(edges_all, nopu_npz["syst_trackPairEfficiency__noCentSelNoPU__n1__T1p0__J45"] / nom_oo45, "h_pr_oo", ROOT.kCyan + 2, 1)
-    h_tl_oo = step_hist(edges_all, tilt_curves[("OO_0to100_noPU", "T1p0", "J45")], "h_tl_oo", ROOT.kRed + 1, 1)
+    h_ts_oo = step_hist(edges_all, base_npz["syst_trackSelection__noCentSel__n1__T1p0__J45"] / nom_oo45, "h_ts_oo", ROOT.kMagenta + 1, 1)
+    h_pr_oo = step_hist(edges_all, base_npz["syst_trackPairEfficiency__noCentSel__n1__T1p0__J45"] / nom_oo45, "h_pr_oo", ROOT.kCyan + 2, 1)
+    h_tl_oo = step_hist(edges_all, tilt_curves[("OO_0to100", "T1p0", "J45")], "h_tl_oo", ROOT.kRed + 1, 1)
     h_tl_30 = step_hist(edges_all, tilt_curves[("OO_C0to30", "T1p0", "J45")], "h_tl_30", ROOT.kOrange + 7, 2)
     h_tl_pp = step_hist(edges_all, tilt_curves[("pp", "T1p0", "J45")], "h_tl_pp", ROOT.kAzure + 2, 7)
 
@@ -304,7 +296,7 @@ def main() -> None:
     leg1 = cis.make_legend(0.18, 0.53, 0.92, 0.78, tsize=0.030)
     leg1.AddEntry(h_ts_oo, "OO 0-100%: Track selection (Loose / Tight)", "l")
     leg1.AddEntry(h_pr_oo, "OO 0-100%: Track pair efficiency", "l")
-    leg1.AddEntry(h_tl_oo, f"OO 0-100%: w_{{trk}}(p_{{T}}) #pm1%/decade tilt (RMS {tilt_results['OO_0to100_noPU']['T1p0']['J45']['rms_pct']:.2f}%)", "l")
+    leg1.AddEntry(h_tl_oo, f"OO 0-100%: w_{{trk}}(p_{{T}}) #pm1%/decade tilt (RMS {tilt_results['OO_0to100']['T1p0']['J45']['rms_pct']:.2f}%)", "l")
     leg1.AddEntry(h_tl_30, f"OO 0-30%: w_{{trk}}(p_{{T}}) #pm1%/decade tilt (RMS {tilt_results['OO_C0to30']['T1p0']['J45']['rms_pct']:.2f}%)", "l")
     leg1.AddEntry(h_tl_pp, f"pp: w_{{trk}}(p_{{T}}) #pm1%/decade tilt (RMS {tilt_results['pp']['T1p0']['J45']['rms_pct']:.2f}%)", "l")
     leg1.AddEntry(l_ref, "0.2% reference threshold", "l")
@@ -395,7 +387,7 @@ def main() -> None:
             lg0 = cis.make_legend(0.19, 0.51, 0.94, 0.77, tsize=0.031)
             lg0.AddEntry(h_ts_oo, "OO 0-100%: Track selection (L/T)", "l")
             lg0.AddEntry(h_pr_oo, "OO 0-100%: Track pair efficiency", "l")
-            lg0.AddEntry(h_tl_oo, f"OO 0-100%: #pm1%/dec w_{{trk}} tilt ({tilt_results['OO_0to100_noPU']['T1p0']['J45']['rms_pct']:.2f}%)", "l")
+            lg0.AddEntry(h_tl_oo, f"OO 0-100%: #pm1%/dec w_{{trk}} tilt ({tilt_results['OO_0to100']['T1p0']['J45']['rms_pct']:.2f}%)", "l")
             lg0.AddEntry(h_tl_30, f"OO 0-30%: #pm1%/dec w_{{trk}} tilt ({tilt_results['OO_C0to30']['T1p0']['J45']['rms_pct']:.2f}%)", "l")
             lg0.AddEntry(h_tl_pp, f"pp: #pm1%/dec w_{{trk}} tilt ({tilt_results['pp']['T1p0']['J45']['rms_pct']:.2f}%)", "l")
             lg0.Draw()
