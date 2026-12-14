@@ -127,6 +127,19 @@ def assert_compatible(a,b,response_only=False):
     for k in CONTRACT_KEYS+extra:
         if k not in a or k not in b: raise ValueError('Missing compatibility metadata: '+k)
         if not equal(a[k],b[k]): raise ValueError('Incompatible metadata: '+k)
+    if 'UnfoldingResponseSubeventCut' in a or 'UnfoldingResponseSubeventCut' in b:
+        eff_a = a.get('UnfoldingResponseSubeventCut', a.get('SubeventCut'))
+        eff_b = b.get('UnfoldingResponseSubeventCut', b.get('SubeventCut'))
+        if eff_a is None or eff_b is None or not equal(eff_a, eff_b):
+            raise ValueError('Incompatible metadata: UnfoldingResponseSubeventCut')
+    if 'RejectEmbeddedOutlierJets' in a or 'RejectEmbeddedOutlierJets' in b:
+        out_a = a.get('RejectEmbeddedOutlierJets', [0.0])
+        out_b = b.get('RejectEmbeddedOutlierJets', [0.0])
+        if not equal(out_a, out_b):
+            raise ValueError('Incompatible metadata: RejectEmbeddedOutlierJets')
+    if 'BackgroundSubtractionOrder' in a or 'BackgroundSubtractionOrder' in b:
+        if a.get('BackgroundSubtractionOrder') != b.get('BackgroundSubtractionOrder'):
+            raise ValueError('Incompatible metadata: BackgroundSubtractionOrder')
 
 
 class Product:

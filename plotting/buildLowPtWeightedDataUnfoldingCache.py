@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Build the complete low-pT / low-track-pT DATA unfolding & Run-2 PbPb K-fit cache.
+"""LEGACY BASELINE ARCHIVE: Post-unfolding K-scaled subtraction (OO only) with inclusive SubeventCut=2 responses.
+
+IMPORTANT PROVENANCE NOTE:
+  This script preserves the historical pre-PR7 post-unfolding subtraction baseline
+  (pipeline_id = LEGACY_POST_SUBTRACT_INCLUSIVE_SUBEVENT2_BASELINE) for before/after
+  comparison only. Do NOT use its outputs as results of the pre-subtracted pure-signal
+  methodology; use plotting/buildMethodologyFixedUnfoldingCache.py instead.
 
 Strictly read-only with respect to all DATA and MC ROOT files.
 Writes compressed NPZ bundle + JSON summary into:
-  output/AN_lowpt_weighted_DATA_20261202/
+  projected/unfolded_DATA/
 
 Inputs:
   - OO DATA:   /eos/cms/store/group/phys_heavyions/jvelazqu/OODATA/OODATA_lowpt_merged.root
@@ -865,6 +871,7 @@ def main() -> None:
                 print(f"[cache] Done {sys_name} {ctag} n={power} {t_tag} ({time.time() - t0:.1f}s)", flush=True)
 
     print("[cache] Step 3/4: Saving compressed NPZ bundle and JSON summary...", flush=True)
+    summary["pipeline_id"] = "LEGACY_POST_SUBTRACT_INCLUSIVE_SUBEVENT2_BASELINE"
     npz_path = OUT_DIR / "lowpt_data_unfolding_bundle.npz"
     json_path = OUT_DIR / "lowpt_data_summary.json"
     np.savez_compressed(str(npz_path), **npz_data)

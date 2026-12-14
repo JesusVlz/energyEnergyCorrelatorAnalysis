@@ -145,7 +145,7 @@ public:
   void WriteCombinedMixedConeHistograms(const char* fileName, const char* fileOption); // Write the mixed cone histograms after combining them
   void WriteUnfoldedEnergyEnergyCorrelators(const char* fileName, const char* fileOption); // Write the unfolded energy-energy correlators to a file
   void WriteProcessedAfterUnfolding(const char* fileName, const char* fileOption); // Write the processed energy-energy correlators after unfolding into a file
-  void WriteCovarianceMatrixAfterUnfolding(const char* fileName, const char* fileOption); // Write the unfolded covariance matrices into a file
+  void WriteCovarianceMatrixAfterUnfolding(const char* fileName, const char* fileOption, const int iEnergyEnergyCorrelatorType = -1); // Write the unfolded covariance matrices into a file
   void LoadProcessedHistograms(); // Load processed histograms from the inputfile
   
   // Setters for binning information
@@ -333,7 +333,7 @@ public:
   TH1D* GetHistogramJetPtUnfoldingMeasured(const int iCentrality, const int iTrackPt); // Getter for measured jet pT unfolding distribution
   TH1D* GetHistogramJetPtUnfoldingTruth(const int iCentrality, const int iTrackPt);    // Getter for truth jet pT unfolding distribution
   TH2D* GetHistogramJetPtUnfoldingResponse(const int iCentrality, const int iTrackPt); // Getter for jet pT unfolding response
-  TH2D* GetHistogramJetPtUnfoldingCovariance(const int iCovarianceMatrixType, const int iCentrality, const int iTrackPt); // Getter for jet pT unfolding covariance
+  TH2D* GetHistogramJetPtUnfoldingCovariance(const int iCovarianceMatrixType, const int iCentrality, const int iTrackPt, const int iEnergyEnergyCorrelatorType = -1); // Getter for jet pT unfolding covariance
 
   TH1D* GetHistogramJetPtOneDimensionalUnfoldingMeasured(const int iCentrality); // Getter for measured jet pT one dimensional unfolding distribution
   TH1D* GetHistogramJetPtOneDimensionalUnfoldingTruth(const int iCentrality);    // Getter for truth jet pT one dimensional unfolding distribution

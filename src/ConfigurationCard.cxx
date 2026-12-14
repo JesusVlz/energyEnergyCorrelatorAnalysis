@@ -268,6 +268,27 @@ void ConfigurationCard::ReadInputLine( const char *buffer ){
 }
 
 /*
+ *  Insert or overwrite a scalar configuration value so effective runtime defaults
+ *  are persisted in JCard when WriteCard() is called.
+ */
+void ConfigurationCard::SetScalar(TString keyword, float value){
+  TString valueStr = Form("%g", value);
+  if(HasKey(keyword)){
+    int idx = GetTVectorIndex(keyword, 1);
+    if(idx >= 0){
+      fValuesVector[idx].ResizeTo(1, 1);
+      fValuesVector[idx](1) = value;
+      fValueString[idx] = valueStr;
+      return;
+    }
+  }
+  fKeyWordVector.push_back(keyword);
+  fValuesVector.push_back(TVector(1, 1, &value));
+  fValueString.push_back(valueStr);
+  AddToKeyTable(keyword, fValuesVector.size() - 1);
+}
+
+/*
  *  Set a value for the git hash
  */
 void ConfigurationCard::SetGitHash( const char *hash ){

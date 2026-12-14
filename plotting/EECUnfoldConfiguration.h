@@ -30,6 +30,7 @@ public:
   double GetNumberOfIterations(const std::pair<double,double> centralityBinBorders, double trackPtBorderLow) const; // Getter for the number of iterations
   TString GetResponseFileName() const; // Getter for the name of the file containing the response matrices
   static std::vector<std::pair<double,double>> SelectUnfoldedJetPtBins(const EECCard& card); // Explicit card range, native Run-3 fallback, or legacy defaults
+  static bool ValidateSignalResponseContract(const EECCard& dataCard, const TString& responsePath, int preSubtractMixedMode, bool genJetsInData, bool dataHasAnyMixedCone, bool dataHasCompleteMixedCones, int* effectiveResponseSubeventCutOut = nullptr);
   
 private:
   

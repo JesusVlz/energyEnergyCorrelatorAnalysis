@@ -6,6 +6,7 @@
 // Own includes
 #include "GeneratorLevelForestReader.h"
 #include "Run3JetBranchValidation.h"
+#include <cmath>
 #include <stdexcept>
 #include <string>
 
@@ -961,7 +962,7 @@ Bool_t GeneratorLevelForestReader::HasMatchingJet(Int_t iJet) const{
   Double_t jetPt = GetJetPt(iJet);
   for(Int_t iRef = 0; iRef < fnMatchedJets; iRef++){
     if(TMath::Abs(fJetEtaArray[iJet] - fJetRefEtaArray[iRef]) < 0.015){
-      if(TMath::Abs(fJetPhiArray[iJet] - fJetRefPhiArray[iRef]) < 0.015){
+      if(std::abs(std::remainder(static_cast<double>(fJetPhiArray[iJet]) - static_cast<double>(fJetRefPhiArray[iRef]), 2.0 * TMath::Pi())) < 0.015){
         if(TMath::Abs(jetPt - fJetRefPtArray[iRef]) < 0.03*jetPt) {
           return true;
         }
@@ -982,7 +983,7 @@ Int_t GeneratorLevelForestReader::GetMatchingIndex(Int_t iJet) const{
   Int_t matchingIndex = -1;
   for(Int_t iRef = 0; iRef < fnMatchedJets; iRef++){
     if(TMath::Abs(fJetEtaArray[iJet] - fJetRefEtaArray[iRef]) < 0.015){
-      if(TMath::Abs(fJetPhiArray[iJet] - fJetRefPhiArray[iRef]) < 0.015){
+      if(std::abs(std::remainder(static_cast<double>(fJetPhiArray[iJet]) - static_cast<double>(fJetRefPhiArray[iRef]), 2.0 * TMath::Pi())) < 0.015){
         if(TMath::Abs(jetPt - fJetRefPtArray[iRef]) < 0.03*jetPt) {
           matchingIndex = iRef;
           break;

@@ -292,6 +292,7 @@ public:
   Double_t fGeneratorJetMinimumPtCut;      // Minimum jet pT cut for generator level jets for jet pT unfolding
   Bool_t fSkipCovarianceMatrix;            // Do not fill the covariance matrix. Speeds up the code significantly.
   Bool_t fRejectEmbeddedOutlierJets = false; // Reject HIJING-embedded low-pThat outlier reco jets in unfolding response
+  Int_t fUnfoldingResponseSubeventCut = -1;  // Subevent cut for FillUnfoldingResponse (-1 = inherit fSubeventCut; 0 = pure Pythia sube==0)
   
   // Correlation type for Monte Carlo
   Int_t fMcCorrelationType;            // Correlation type for Monte Carlo. See enumeration enumMcCorrelationType

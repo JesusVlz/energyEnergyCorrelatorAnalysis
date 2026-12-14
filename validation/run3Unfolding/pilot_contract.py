@@ -75,4 +75,14 @@ def validate_product_metadata(expected, actual, power):
         indices=edge_indices(expected[key],actual.get(key,[]))
         if indices != list(range(len(actual[key]))):
             raise ValueError('Incompatible full support: '+key)
+    if 'UnfoldingResponseSubeventCut' in expected or 'UnfoldingResponseSubeventCut' in actual:
+        exp_sub = expected.get('UnfoldingResponseSubeventCut', expected.get('SubeventCut'))
+        act_sub = actual.get('UnfoldingResponseSubeventCut', actual.get('SubeventCut'))
+        if exp_sub is None or act_sub is None or [float32(x) for x in exp_sub] != [float32(x) for x in act_sub]:
+            raise ValueError('Missing/incompatible embedded selection: UnfoldingResponseSubeventCut')
+    if 'RejectEmbeddedOutlierJets' in expected or 'RejectEmbeddedOutlierJets' in actual:
+        exp_out = expected.get('RejectEmbeddedOutlierJets', [0.0])
+        act_out = actual.get('RejectEmbeddedOutlierJets', [0.0])
+        if [float32(x) for x in exp_out] != [float32(x) for x in act_out]:
+            raise ValueError('Missing/incompatible embedded selection: RejectEmbeddedOutlierJets')
     return True

@@ -118,6 +118,8 @@ EECAnalyzer::EECAnalyzer() :
   fReconstructedJetMinimumPtCut(0),
   fGeneratorJetMinimumPtCut(0),
   fSkipCovarianceMatrix(false),
+  fRejectEmbeddedOutlierJets(false),
+  fUnfoldingResponseSubeventCut(-1),
   fMcCorrelationType(0),
   fJetRadius(0.4),
   fWeightExponent(0),
@@ -613,6 +615,8 @@ EECAnalyzer::EECAnalyzer(const EECAnalyzer& in) :
   fReconstructedJetMinimumPtCut(in.fReconstructedJetMinimumPtCut),
   fGeneratorJetMinimumPtCut(in.fGeneratorJetMinimumPtCut),
   fSkipCovarianceMatrix(in.fSkipCovarianceMatrix),
+  fRejectEmbeddedOutlierJets(in.fRejectEmbeddedOutlierJets),
+  fUnfoldingResponseSubeventCut(in.fUnfoldingResponseSubeventCut),
   fMcCorrelationType(in.fMcCorrelationType),
   fJetRadius(in.fJetRadius),
   fWeightExponent(in.fWeightExponent),
@@ -744,6 +748,8 @@ EECAnalyzer& EECAnalyzer::operator=(const EECAnalyzer& in){
   fReconstructedJetMinimumPtCut = in.fReconstructedJetMinimumPtCut;
   fGeneratorJetMinimumPtCut = in.fGeneratorJetMinimumPtCut;
   fSkipCovarianceMatrix = in.fSkipCovarianceMatrix;
+  fRejectEmbeddedOutlierJets = in.fRejectEmbeddedOutlierJets;
+  fUnfoldingResponseSubeventCut = in.fUnfoldingResponseSubeventCut;
   fMcCorrelationType = in.fMcCorrelationType;
   fJetRadius = in.fJetRadius;
   fWeightExponent = in.fWeightExponent;
@@ -1148,6 +1154,20 @@ void EECAnalyzer::ReadConfigurationFromCard(){
       }
     }
     fRejectEmbeddedOutlierJets = fCard->HasKey("RejectEmbeddedOutlierJets") && (fCard->Get("RejectEmbeddedOutlierJets") == 1);
+    if(fCard->HasKey("UnfoldingResponseSubeventCut")){
+      fUnfoldingResponseSubeventCut = static_cast<Int_t>(fCard->Get("UnfoldingResponseSubeventCut"));
+      if(fUnfoldingResponseSubeventCut < kSubeventZero || fUnfoldingResponseSubeventCut >= knSubeventCuts){
+        throw std::invalid_argument("Invalid UnfoldingResponseSubeventCut: expected 0 (sube==0), 1 (sube>0), or 2 (any).");
+      }
+    } else if(!fIsRealData){
+      // Default Run-3 MC unfolding responses to pure Pythia signal particles (sube == 0)
+      // to match the pre-unfolding mixed-cone signal-extraction target (R - B_mix).
+      fUnfoldingResponseSubeventCut = kSubeventZero;
+    }
+    if(!fIsRealData){
+      fCard->SetScalar("UnfoldingResponseSubeventCut", static_cast<float>(fUnfoldingResponseSubeventCut));
+      fCard->SetScalar("RejectEmbeddedOutlierJets", fRejectEmbeddedOutlierJets ? 1.0f : 0.0f);
+    }
     if(fJetUncertaintyMode >= 3){
       throw std::invalid_argument(
         "Run-3 OO/ppRef JER scaling/smearing (JetUncertainty 3/4/5) is DEFERRED_BY_OWNER / PENDING_CALIBRATION_INPUT.");
@@ -3119,10 +3139,16 @@ void EECAnalyzer::FillUnfoldingResponse(){
   vector<int> mathedGenIndices;       // Indices of the gen jets that have been matched with reconstructed jets
   Double_t deltaRTrackJet;            // Delta R between reconstructed jet, and generator level particles
 
-  // Pre-filter selected generator particles once per event for unfolding response filling
+  // Pre-filter selected generator particles once per event for unfolding response filling.
+  // When fUnfoldingResponseSubeventCut >= 0 (default kSubeventZero for Run-3 MC), isolate pure Pythia
+  // signal particles (sube == 0) so embedded HIJING UE/minijets do not contaminate the signal response.
   std::vector<std::tuple<Double_t, Double_t, Double_t>> acceptedGenParticles;
   const Int_t nTotalGenParticles = fUnfoldingForestReader->GetNGenParticles();
   acceptedGenParticles.reserve(32);
+  const Int_t savedSubeventCut = fSubeventCut;
+  if(fUnfoldingResponseSubeventCut >= kSubeventZero && fUnfoldingResponseSubeventCut < knSubeventCuts){
+    fSubeventCut = fUnfoldingResponseSubeventCut;
+  }
   for(Int_t iTrack = 0; iTrack < nTotalGenParticles; iTrack++){
     if(!PassGenParticleSelection(fUnfoldingForestReader, iTrack)) continue;
     acceptedGenParticles.emplace_back(
@@ -3130,6 +3156,7 @@ void EECAnalyzer::FillUnfoldingResponse(){
       fUnfoldingForestReader->GetGenParticleEta(iTrack),
       fUnfoldingForestReader->GetGenParticlePhi(iTrack));
   }
+  fSubeventCut = savedSubeventCut;
 
   // Reconstructed jet loop
   nJets = fUnfoldingForestReader->GetNJets();
@@ -3214,6 +3241,10 @@ void EECAnalyzer::FillUnfoldingResponse(){
         continue;
       }
     }
+
+    // Only mark matchedGenIdx as consumed once the reconstructed jet passes all reco-level
+    // acceptance/outlier checks; otherwise the generator loop retains the truth jet once in
+    // fhUnfoldingTruth as an unmeasured miss rather than deleting truth conditional on reco.
     if(matchedGenIdx >= 0){
       mathedGenIndices.push_back(matchedGenIdx);
     }

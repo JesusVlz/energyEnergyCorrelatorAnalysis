@@ -517,6 +517,22 @@ int EECCard::GetNWeightExponents() const{
 }
 
 /*
+ * Get explicit unfolding-response subevent cut (-1 when not recorded in JCard)
+ */
+int EECCard::GetUnfoldingResponseSubeventCut() const{
+  if(!fCardEntries[kUnfoldingResponseSubeventCut]) return -1;
+  return static_cast<int>((*fCardEntries[kUnfoldingResponseSubeventCut])[1]);
+}
+
+/*
+ * Get explicit embedded-outlier reco-jet veto flag (-1 when not recorded in JCard)
+ */
+int EECCard::GetRejectEmbeddedOutlierJets() const{
+  if(!fCardEntries[kRejectEmbeddedOutlierJets]) return -1;
+  return static_cast<int>((*fCardEntries[kRejectEmbeddedOutlierJets])[1]);
+}
+
+/*
  * Add one-dimensional vector to the card
  *
  * Arguments:

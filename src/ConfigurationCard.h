@@ -49,6 +49,7 @@ public:
   void PrintOut();
   void WriteCard(TDirectory *file) const;
   void ReadInputLine( const char* buffer );
+  void SetScalar(TString keyword, float value);
   void SetGitHash(const char* hash);
 
 protected:
