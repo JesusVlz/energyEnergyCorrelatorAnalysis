@@ -5,6 +5,7 @@ import tempfile
 import unittest
 REPO=Path(__file__).resolve().parents[2]
 class Wrapper(unittest.TestCase):
+ @unittest.skipUnless((REPO/'plotting/DrawingClasses.so').is_file(),'requires compiled plotting/DrawingClasses.so')
  def test_forwarding_and_failure(self):
   with tempfile.TemporaryDirectory(prefix='eec-wrapper-') as tmp:
    d=Path(tmp);(d/'input.root').write_text('fixture');(d/'response.root').write_text('fixture')

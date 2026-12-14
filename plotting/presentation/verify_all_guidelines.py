@@ -9,7 +9,11 @@ from pathlib import Path
 import subprocess
 import sys
 
-REPO = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis")
+PRES_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(PRES_DIR))
+import cms_internal_style as cis  # noqa: E402
+
+REPO = cis.resolve_repo_root()
 DIRS = [
     REPO / "figures" / "presentation_individual",
     REPO / "figures" / "presentation_update",
@@ -23,7 +27,20 @@ def check_dir(d: Path) -> None:
     non_pdf = [f.name for f in files if not f.is_file() or f.suffix != ".pdf"]
     assert not non_pdf, f"Non-PDF files found in {d}: {non_pdf}"
 
-    bad_names = [f.name for f in files if "ppRef" in f.name or "MixingLookupTable" in f.name]
+    def is_dedicated_pileup_crosscheck(fname: str) -> bool:
+        return (
+            "PileupFilterEffect" in fname
+            or "ppZeroBias_HighVsLowPileupActivity_NoPileupFilter" in fname
+            or fname == "26_S5_Uncertainties_Backup_PWG_TrackSlopeTilt_CoherentCentShift_and_ppPileupActivity.pdf"
+        )
+
+    bad_names = [
+        f.name
+        for f in files
+        if "ppRef" in f.name
+        or "MixingLookupTable" in f.name
+        or (not is_dedicated_pileup_crosscheck(f.name) and ("noPileupFilter" in f.name or "noPU" in f.name))
+    ]
     assert not bad_names, f"Forbidden string in filenames in {d}: {bad_names}"
 
     small = [f.name for f in files if f.stat().st_size < 3000]
@@ -43,6 +60,10 @@ def check_dir(d: Path) -> None:
                 bad_text.append((f.name, "(0%)"))
             if "Signal-to-bg" in txt:
                 bad_text.append((f.name, "Signal-to-bg"))
+            if not is_dedicated_pileup_crosscheck(f.name):
+                for tok in ("no pileup filter", "no PU filter", "No pileup filter", "No PU filter"):
+                    if tok in txt:
+                        bad_text.append((f.name, tok))
     assert not bad_text, f"Forbidden text inside PDFs in {d}: {bad_text}"
 
     stage_counts = Counter()
