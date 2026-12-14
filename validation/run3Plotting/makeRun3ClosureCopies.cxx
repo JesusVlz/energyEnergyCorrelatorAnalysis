@@ -13,7 +13,7 @@ void replace(std::string&s,const std::string&a,const std::string&b,int expected=
 void block(std::string&s,const std::string&a,const std::string&z,const std::string&b){auto i=s.find(a),j=s.find(z,i);if(i==s.npos||j==s.npos)throw std::runtime_error("Missing block "+a);s.replace(i,j-i,b);}
 int main(int argc,char**argv){try{
  const fs::path base=argc>1?argv[1]:".";const fs::path p=base/"plotting";
- std::string s=read(p/"compareDifferentEECpairings.C");
+ std::string s=read(p/"archive/run2/compareDifferentEECpairings.C");
  replace(s,"#include \"../src/EECHistograms.h\"","#include \"../src/EECHistograms.h\"\n#include \"Run3ClosureTools.h\"");
  replace(s,"void compareDifferentEECpairings(){",R"PATCH(// Copy of compareDifferentEECpairings.C at 792d76c0; original remains unchanged.
 // plotKind: signal, background, signalWithTotal, or methods. The default is
@@ -143,7 +143,7 @@ void compareDifferentEECpairingsRun3(
  write(p/"compareDifferentEECpairingsRun3.C",s);
 
  // The second copy retains its independent shape normalization by default.
- s=read(p/"validateBackgroundSubtraction.C");
+ s=read(p/"archive/run2/validateBackgroundSubtraction.C");
  replace(s,"#include \"JDrawer.h\"","#include \"JDrawer.h\"\n#include \"Run3ClosureTools.h\"");
  replace(s,"void validateBackgroundSubtraction(){",R"PATCH(// Copy of validateBackgroundSubtraction.C at 792d76c0; original untouched.
 // normalizeShapes=true retains the original normalized-shape comparison.

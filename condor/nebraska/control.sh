@@ -13,6 +13,9 @@ job=${4:-}
 cd "$campaign"
 sha256sum -c frozen.sha256 >/dev/null
 mode=$(cat mode.txt)
+# CMS Connect's /usr/local wrapper may ignore -dry-run and submit a real job.
+# Every inert syntax check must use the native executable explicitly.
+native_submit=${EEC_NATIVE_CONDOR_SUBMIT:-/usr/bin/condor_submit}
 [[ $mode == pilot || $mode == probe ]] || fail 'Invalid mode'
 [[ ${campaign##*/} =~ ^[A-Za-z0-9_-]+$ ]] || fail 'Invalid campaign basename'
 render() {
@@ -63,7 +66,7 @@ SUB
 if [[ $action == --validate-offline ]]; then
     render
     # Explicit inert identity; dry-run does not use the default CERN scheduler.
-    timeout -k 5 30 condor_submit -pool offline.invalid -addr '<127.0.0.1:1>' -dry-run offline.ad -maxjobs 1 -single-cluster job.sub
+    timeout -k 5 30 "$native_submit" -pool offline.invalid -addr '<127.0.0.1:1>' -dry-run offline.ad -maxjobs 1 -single-cluster job.sub
     echo 'SYNTAX_ONLY: no scheduler connectivity, authorization or forest read proven'
     exit
 fi
@@ -96,13 +99,13 @@ case "$action" in
   --preflight) preflight ;;
   --dry-run)
     render
-    timeout -k 5 30 condor_submit -pool "$CONDOR_POOL" -name "$CONDOR_SCHEDD" -dry-run route.ad -maxjobs 1 -single-cluster job.sub
+    timeout -k 5 30 "$native_submit" -pool "$CONDOR_POOL" -name "$CONDOR_SCHEDD" -dry-run route.ad -maxjobs 1 -single-cluster job.sub
     echo 'Dry-run does not establish submission authorization.' ;;
   --submit)
     [[ ! -e submission.attempted ]] || fail 'SUBMISSION_ALREADY_ATTEMPTED: inspect the saved receipt and queue; no automatic retry'
     preflight
     render
-    timeout -k 5 30 condor_submit -pool "$CONDOR_POOL" -name "$CONDOR_SCHEDD" -dry-run route.ad -maxjobs 1 -single-cluster job.sub
+    timeout -k 5 30 "$native_submit" -pool "$CONDOR_POOL" -name "$CONDOR_SCHEDD" -dry-run route.ad -maxjobs 1 -single-cluster job.sub
     # Acquire the one-attempt guard atomically before any actual submission.
     (set -o noclobber; date -u +%FT%TZ > submission.attempted) || fail 'Submission attempt already recorded'
     printf '%s\n' "$route" > submission.route

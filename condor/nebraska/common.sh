@@ -5,11 +5,12 @@ normalize_one() {
     awk '
       { sub(/\r$/, ""); sub(/#.*/, ""); gsub(/^[ \t]+|[ \t]+$/, "") }
       !length { next }
-      !/^root:\/\/xrootd-local\.unl\.edu(:1094)?\/\/store\/[A-Za-z0-9_./-]+\/HiForestMiniAOD_[0-9]+\.root$/ { bad=1; next }
+      /^\/store\// { $0="root://xrootd-local.unl.edu:1094/" $0 }
+      !/^root:\/\/xrootd-local\.unl\.edu(:1094)?\/\/store\/[A-Za-z0-9_./-]+\/(HiForestMiniAOD|L1_object_data)_[0-9]+\.root$/ { bad=1; next }
       /\/\.\.?\// { bad=1; next }
       { value=$0; n++ }
       END { if(bad || n != 1) exit 1; print value }
-    ' "$1" || fail 'INPUT_INVALID: provide exactly one complete Nebraska HiForestMiniAOD URL'
+    ' "$1" || fail 'INPUT_INVALID: provide exactly one Nebraska HiForest URL or /store LFN'
 }
 load_config() {
     [[ -f $1 ]] || fail "BLOCKED_SUBMISSION_CONFIGURATION: missing $1"

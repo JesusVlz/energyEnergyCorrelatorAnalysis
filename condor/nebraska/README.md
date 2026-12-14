@@ -1,4 +1,164 @@
-# One-file Nebraska Condor test
+# Nebraska Condor pilots and full-file campaigns
+
+## Full-file signal campaigns
+
+`prepare_campaign.py` prepares a CMS Connect factory from a frozen full-file
+`prepare.sh` seed and an explicit signal manifest. It does not submit. The
+2026-11-26 manifests contain 6,030 IonPhysics0 forests and 7,502
+PPRefHardProbes0 forests. The first forest in each is submitted separately for
+full-file qualification; the remaining factory starts at immutable input index
+1. `MaxEventsPerFile` must be 0. Physics cards, correction masks, and donor
+lookups remain those of the successful refreshed pilots.
+
+```bash
+python3 condor/nebraska/prepare_campaign.py FULL_FILE_SEED SIGNAL_URLS NEW_CAMPAIGN \
+  --start-index 1 --max-active 12
+```
+
+The original submissions used materialization limits of 11 for OO and 12 for pp.
+Together with the two separate first-file jobs, at most 25 jobs were materialized. `max_idle = 2` also limits waiting or held
+jobs; repeated failures can stop further materialization and must be reviewed.
+Failed jobs are held without automatic application retries. Evicted jobs may
+restart under ordinary Condor scheduling, so each immutable input index has
+one output namespace and must be counted only once when collecting results.
+
+The pp validator accepts signal streams `PPRefHardProbes0` through
+`PPRefHardProbes4`; every manifest must contain exactly one stream. The
+`PPRefZeroBiasPlusForward1` mixing donor is rejected as a signal input. For a
+new stream with no separately submitted first file, include index 0:
+
+```bash
+python3 condor/nebraska/prepare_campaign.py FROZEN_PP_FULL_FILE_SEED HARDPROBES1_URLS NEW_CAMPAIGN \
+  --start-index 0 --max-active 120 --max-idle 20 --request-cpus 2
+```
+
+These settings permit 120 materialized jobs with at most 20 waiting or held;
+actual running concurrency depends on Nebraska slots. The two-CPU request
+addresses observed CMS Connect CPU-policy holds on jobs requesting one CPU.
+Reusing the frozen pp seed preserves its executable, cards, corrections and
+donor lookup. The default idle and CPU settings remain 2 and 1 respectively.
+
+Before moving to the next stream, reconcile every frozen input index,
+including the separate first-file job and outputs from removed or held jobs.
+A CPU-policy hold can retain a successful transferred result; validate its
+full-file and mixing checks before retiring the held record. Retry missing or
+failed inputs in a fresh campaign with their original manifest indices, and
+preserve the previous job ads, logs, and accepted outputs.
+
+`run_campaign.py` verifies the frozen bundle, selects one signal forest, and
+changes only `inputs.txt` inside private worker scratch. It records both the
+seed and effective payload hashes, then runs the established `run_eec.sh`.
+Outputs and failure diagnostics return to `results_<input_index>/` inside the
+dataset's campaign directory. `check_full_file.C` additionally requires the
+output's read-event count to equal all signal identities exported by the probe.
+The existing strict signal/mixing activity checks are retained: an otherwise
+empty file is held for review, not silently counted as a successful production
+file. The frozen HardProbes0 pp payload retains fatal rejection of unsupported
+pair-correction cells.
+
+Full-file qualification should finish at Nebraska with exit 0 and pass
+mixing/histogram and full-file event-count checks. For the 2026-11-26 campaigns,
+the user explicitly requested immediate bulk submission while those first-file
+jobs continue independently: OO first job `1449664.0` plus bulk `1449666` (6,029),
+pp first job `1449665.0` plus bulk `1449667` (7,501).
+Check `submission-inputs.sha256` and `bundle.sha256`, run the native
+`/usr/bin/condor_submit -dry-run dry-run.ad -maxjobs N -single-cluster job.sub`,
+and preserve an atomic submission-attempt marker and receipt. Actual submission
+uses `/usr/local/bin/condor_submit submitted.sub` with the proxy exported and
+no unsupported command-line flags. Inspect the resulting factory limits and
+item count. A timeout or ambiguous receipt is not permission to resubmit.
+
+Run `python3 -m unittest discover -s condor/nebraska/tests -p test_campaign.py`
+for isolated input-selection, checksum, coverage, and failure-retention tests.
+Live manifests and operational evidence are kept in
+`/afs/cern.ch/user/j/jvelazqu/EEC_Nebraska_condor/dataset0_20261126_v1/` and
+`cmsconnect:EECFW/dataset0_20261126_v1/`.
+
+
+## Grouped OO verified-empty completion
+
+New grouped OO preparations use `grouped_oo_worker_v2.py` and the matching
+campaign-wrapper SHA. A forest counts as empty only after the required five
+OO trees, synchronized zero entries, complete static schemas and zero exported
+physical identities are verified. Missing, unreadable, corrupt or inconsistent
+inputs still fail with retained diagnostics.
+
+A group containing nonempty forests continues through the existing full analysis,
+mixing and histogram checks. If every forest is verified empty, the worker stops
+before the analyzer and exits zero with status `VERIFIED_EMPTY_INPUT_COVERAGE`.
+It writes `empty-input-coverage.json`, binding every input's probe/identity hashes,
+the input/config/worker/pair hashes, zero event totals and actual Nebraska site.
+`status.json` and the artifact manifest bind this coverage record. The matching
+wrapper accepts this explicit outcome without a physics ROOT file. Preserve the
+coverage sidecar during final input reconciliation; it represents verified input
+coverage rather than an ordinary positive-statistics EEC output.
+
+Canonical source updates apply when preparing a new frozen campaign. Existing
+campaign worker copies retain their recorded hashes and behavior. The strict pp
+full-file policy documented above is unchanged.
+
+Focused synthetic worker checks require no ROOT, forests or scheduler:
+`python3 -m unittest discover -s condor/nebraska/tests -p test_grouped_oo_worker.py`.
+They cover all-empty completion, mixed empty/nonempty analysis and rejection of
+invalid zero proofs, failed probes, inconsistent identities and stray ROOT output.
+
+## Lookup-mixing pilots on CMS Connect (2026-11-26)
+
+Completed: OO job `1449660.0` and pp job `1449661.0`, each reading 1,000 signal
+events on Nebraska. Matching succeeded for 28/28 OO and 748/748 pp requests;
+both ROOT outputs passed structural and mixed-histogram checks and were reopened
+on AFS. Evidence, provenance, first-attempt failures and limitations are recorded
+in `/afs/cern.ch/user/j/jvelazqu/EEC_Nebraska_condor/pilot_check_20261126.JAN7mjcb/REPORT.md`.
+
+The CMS Connect account and Nebraska execution route have been verified by
+Stages 1–3. The older external-client route described below is historical;
+these pilots use native `condor_submit` on `cmsconnect`, with the existing CMS
+proxy and `ProjectName = "cms.org.cern"`. Submission remains one job per campaign.
+
+On CMS Connect, `/usr/local/bin/condor_submit` is a service wrapper that silently
+ignores unsupported options, including `-dry-run`, `-terse`, and `-maxjobs`.
+Use `/usr/bin/condor_submit -dry-run dry-run.ad -maxjobs 1 -single-cluster job.sub`
+for an inert syntax check, then the service wrapper with just `submitted.sub`
+for the real submission. Verify the file contains exactly `queue 1`, save a
+submission-attempt marker first, and reconcile the returned cluster against the
+campaign ClassAd before any retry.
+
+Use `cards/R4/preliminary/OO_Data_R04_preliminary.input` and
+`cards/R4/preliminary/pp_Data_R04_preliminary.input` with the current OO and
+pp HardProbes signal lists. `prepare.sh` accepts one full Nebraska URL or one
+`/store/` LFN, including OO `L1_object_data_<n>.root` filenames. It builds the
+analysis in scratch, audits the selected donor list and its lookup table, and
+pins `MixingLookupTable` explicitly in the packaged card. Incompatible tables
+therefore fail rather than trigger a metadata scan of donor forests.
+
+These two pilots use 1,000 signal events from one forest each, `BackgroundMethods
+6`, the cards' widening bound of 2, and their unchanged physics selections.
+The pp card retains `TriggerSelection 8` (ZeroBias), even for the HardProbes
+signal file. This is an execution test of the current card, not a validation
+of HardProbes trigger efficiency. Setting the preparation event argument to 0
+would process the selected signal forest in full.
+
+The worker must first verify `T2_US_Nebraska` from the matched machine ad. It
+checks the OO/pp input schema, exports bounded physical signal identities,
+runs the analysis, and requires all of the following before publishing output:
+
+- The prebuilt table loaded with zero donor ROOT files opened at startup.
+- At least one successful mixing request, consistent counters, and no widening
+  beyond the configured bound; matching losses are reported without inventing
+  a physics acceptance threshold.
+- A compatible lookup/table audit, including the bounded signal-ID overlap.
+- A structurally readable ROOT output and nonzero signal and mixed EEC contents
+  for both energy weights. Real-data subevent labels intentionally occupy axis-5
+  underflow; other histogram flow bins are excluded.
+
+`check_mixing_pilot.py` produces `results/mixing-qc.json`;
+`check_mixing_output.C` produces `results/mixing-histograms.json`. Passing these
+checks establishes execution and mixing activity. It does not establish closure,
+normalization, production-wide coverage, or independent pair-identity validation.
+Git-less deployment preparation records fresh source hashes and can preserve the
+origin snapshot through `EEC_SOURCE_PROVENANCE`; it does not claim a clean checkout.
+
+## Original Stage 2/3 setup
 
 This is the reduced single-job workflow requested for
 `/afs/cern.ch/user/j/jvelazqu/EEC_Nebraska_condor`. It builds the current EEC
@@ -18,7 +178,7 @@ This was selected explicitly from the existing candidate inventory
 and execution test. It is not approval of an entire production. No inventory
 was regenerated. Different production paths can contain repeated events.
 
-## Current blocker
+## Original external-client configuration blocker
 
 No approved remote pool/scheduler/accounting configuration was supplied. The
 installed defaults are CERN collectors `tweetybird04.cern.ch,tweetybird03.cern.ch`

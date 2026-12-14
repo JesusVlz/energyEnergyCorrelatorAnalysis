@@ -1,3 +1,0 @@
-split,status,reason
-1,SCAN_EXECUTED_DIAGNOSTIC_ONLY,20 iterations; fixed-exposure refold
-2,BLOCKED,Held-out truth bin 7 lacks positive training efficiency

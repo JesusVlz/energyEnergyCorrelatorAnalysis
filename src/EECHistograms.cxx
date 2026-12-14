@@ -183,6 +183,7 @@ EECHistograms::EECHistograms(const EECHistograms& in) :
   fCard(in.fCard)
 {
   // Copy constructor
+  fhRun3PairCorrectionUsage=in.fhRun3PairCorrectionUsage;
   fRun3JetQA=in.fRun3JetQA;
 
 }
@@ -224,6 +225,7 @@ EECHistograms& EECHistograms::operator=(const EECHistograms& in){
   fhParticleMultiplicityInJetUncorrected = in.fhParticleMultiplicityInJetUncorrected;
   fhParticleMultiplicityInReflectedConeUncorrected = in.fhParticleMultiplicityInReflectedConeUncorrected;
   fhMaxPtParticleInJet = in.fhMaxPtParticleInJet;
+  fhRun3PairCorrectionUsage = in.fhRun3PairCorrectionUsage;
   fhEnergyEnergyCorrelator = in.fhEnergyEnergyCorrelator;
   fhEnergyEnergyCorrelatorEfficiencyVariationPlus = in.fhEnergyEnergyCorrelatorEfficiencyVariationPlus;
   fhEnergyEnergyCorrelatorEfficiencyVariationMinus = in.fhEnergyEnergyCorrelatorEfficiencyVariationMinus;
@@ -958,6 +960,8 @@ void EECHistograms::CreateHistograms(){
   
   // Create the histograms for energy-energy correlators with and without track efficiency corrections
   fhEnergyEnergyCorrelator = new THnSparseF("energyEnergyCorrelator", "energyEnergyCorrelator", nAxesEnergyEnergyCorrelator, nBinsEnergyEnergyCorrelator, lowBinBorderEnergyEnergyCorrelator, highBinBorderEnergyEnergyCorrelator); fhEnergyEnergyCorrelator->Sumw2();
+
+
   fhEnergyEnergyCorrelatorEfficiencyVariationPlus = new THnSparseF("energyEnergyCorrelatorEfficiencyVariationPlus", "energyEnergyCorrelatorEfficiencyVariationPlus", nAxesEnergyEnergyCorrelator, nBinsEnergyEnergyCorrelator, lowBinBorderEnergyEnergyCorrelator, highBinBorderEnergyEnergyCorrelator); fhEnergyEnergyCorrelatorEfficiencyVariationPlus->Sumw2();
   fhEnergyEnergyCorrelatorEfficiencyVariationMinus = new THnSparseF("energyEnergyCorrelatorEfficiencyVariationMinus", "energyEnergyCorrelatorEfficiencyVariationMinus", nAxesEnergyEnergyCorrelator, nBinsEnergyEnergyCorrelator, lowBinBorderEnergyEnergyCorrelator, highBinBorderEnergyEnergyCorrelator); fhEnergyEnergyCorrelatorEfficiencyVariationMinus->Sumw2();
   fhEnergyEnergyCorrelatorPairEfficiencyVariationPlus = new THnSparseF("energyEnergyCorrelatorPairEfficiencyVariationPlus", "energyEnergyCorrelatorPairEfficiencyVariationPlus", nAxesEnergyEnergyCorrelator, nBinsEnergyEnergyCorrelator, lowBinBorderEnergyEnergyCorrelator, highBinBorderEnergyEnergyCorrelator); fhEnergyEnergyCorrelatorPairEfficiencyVariationPlus->Sumw2();
@@ -1333,12 +1337,31 @@ void EECHistograms::CreateHistograms(){
   delete[] trackPtBinsEEC;
   delete[] fullUnfoldingBinning;
 
+  if(fCard->Get("DataType")>=9 && fCard->Get("DataType")<=12){
+    int bins[8];double lo[8],hi[8];
+    for(int i=0;i<7;++i){bins[i]=nBinsEnergyEnergyCorrelator[i];lo[i]=lowBinBorderEnergyEnergyCorrelator[i];hi[i]=highBinBorderEnergyEnergyCorrelator[i];}
+    bins[7]=3;lo[7]=-.5;hi[7]=2.5;
+    fhRun3PairCorrectionUsage=new THnSparseD("run3PairCorrectionUsage","EEC-weighted lookup usage; kind 0=jet,1=inclusive fallback,2=explicit inclusive",8,bins,lo,hi);
+    for(int i=0;i<7;++i)if(fhEnergyEnergyCorrelator->GetAxis(i)->GetXbins()->GetSize())fhRun3PairCorrectionUsage->SetBinEdges(i,fhEnergyEnergyCorrelator->GetAxis(i)->GetXbins()->GetArray());
+    fhRun3PairCorrectionUsage->Sumw2();
+  }
 }
 
 /*
  * Write the histograms to file
  */
 void EECHistograms::Write() const{
+  const int dataType=static_cast<int>(fCard->Get("DataType"));
+  if(dataType>=9 && dataType<=12){
+    const bool supplied=fCard->Get("TrackEfficiencyVariation")>0 && fCard->HasKey("Run3TrackEfficiencyUncertaintySource");
+    TNamed("Run3SingleTrackUncertaintyStatus", supplied ? "IMPLEMENTED; NUMERICAL_DATA_EVALUATION_PENDING" : "NOT_EVALUATED_MISSING_INPUT; TrackEfficiencyVariation=0").Write();
+    TNamed("Run3PairDataMCUncertaintyStatus", supplied ? "IMPLEMENTED; residual-inefficiency max(2*a*abs(1-eff),sigma_eff); NUMERICAL_DATA_EVALUATION_PENDING" : "NOT_EVALUATED_MISSING_INPUT; no Run-3 data/MC amplitude").Write();
+    TNamed("Run3PairSupportPolicy", "Stored _valid masks are authoritative; finite mask-zero cells cannot supply corrections; only a supported inclusive map may fall back; maskless first v1 schema uses NaN-only support").Write();
+    TNamed("Run3PairTableStatisticsStatus", "NOT_EVALUATED_MISSING_INPUT; event-level training contributions/replicas required; separate from pair data/MC nuisance").Write();
+    TNamed("Run3JERStatus", "DEFERRED_BY_OWNER").Write();
+    TNamed("Run3TrackSelectionStatus", "DEFERRED_BY_OWNER").Write();
+  }
+
   if(fRun3JetQA) fRun3JetQA->Write();
 
   {
@@ -1389,6 +1412,7 @@ void EECHistograms::Write() const{
   fhParticleMultiplicityInReflectedConeUncorrected->Write();
   fhMaxPtParticleInJet->Write();
   fhEnergyEnergyCorrelator->Write();
+  if(fhRun3PairCorrectionUsage) fhRun3PairCorrectionUsage->Write();
   fhEnergyEnergyCorrelatorEfficiencyVariationPlus->Write();
   fhEnergyEnergyCorrelatorEfficiencyVariationMinus->Write();
   fhEnergyEnergyCorrelatorPairEfficiencyVariationPlus->Write();

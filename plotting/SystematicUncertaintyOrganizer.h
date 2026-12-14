@@ -27,6 +27,7 @@ public:
   
   enum enumUncertaintySources{kJetEnergyResolution, kJetEnergyScale, kUnfoldingTruth, kUnfoldingIterations, kTrackSelection, kSingleTrackEfficiency, kTrackPairEfficiency, kBackgroundSubtraction, kSignalToBackgroundRatio, kCentralityShift, kMonteCarloStatistics, kMonteCarloNonClosure, kAll, knUncertaintySources};
   enum enumGroupFlagExplanation{kCorrelatedInDeltaR, kUncorrelatedInDeltaR, kSkipped, kGroupForAll, knUncertaintyGroups};
+  enum enumUncertaintyStatus{kStatusNotEvaluated, kStatusDeferredByOwner, kStatusReadyImplemented, kStatusValidatedMC, kStatusEvaluatedData};
   
   SystematicUncertaintyOrganizer();                                          // Default constructor
   SystematicUncertaintyOrganizer(TFile* inputFile);                          // Constructor
@@ -46,16 +47,22 @@ public:
   
   int GetNUncertaintySources() const;
   int GetUncertaintyColor(const int iUncertainty) const;
+  int GetSystematicUncertaintyGroup(const int iUncertainty) const;
   bool GetSystematicUncertaintyRelevancy(const int iUncertainty, const bool isPbPb) const;
   bool GetSystematicUncertaintyRelevancyForPp(const int iUncertainty) const;
   bool GetSystematicUncertaintyRelevancyForPbPb(const int iUncertainty) const;
+  void SetPreUnfoldingSubtractionMode(const bool preUnfolding = true);
+  void SetSourceStatus(const int iUncertainty, const enumUncertaintyStatus status);
+  enumUncertaintyStatus GetSourceStatus(const int iUncertainty) const;
+  TString GetSourceStatusString(const int iUncertainty) const;
+  void ConfigureRun3PreliminaryStatus();
   
   
 private:
     
   TString fSystematicUncertaintyName[knUncertaintySources] = {"jetEnergyResolution", "jetEnergyCorrection", "unfoldingTruth", "unfoldingIterations", "trackSelection", "trackEfficiency", "trackPairEfficiency", "backgroundSubtraction", "signalToBackgroundRatio", "centralityShift", "monteCarloStatistics", "monteCarloNonClosure", "all"};
   TString fSystematicUncertaintyLegendName[knUncertaintySources] = {"Jet energy resolution", "Jet energy scale", "Unfolding prior shape", "Unfolding iterations", "Track selection", "Single track efficiency", "Track pair efficiency", "Background subtraction", "Signal-to-bg ratio", "Centrality shift", "MC unfolding stats", "MC non-closure", "all"};
-  TString fUncertaintyAxisName[knUncertaintySources] = {"JER", "JEC", "unfold truth", "unfold iter", "track selection", "track eff", "pair eff", "bg sub", "sig-to-bg ratio" "cent shift", "unfold stats", "MC non-closure", "all"};
+  TString fUncertaintyAxisName[knUncertaintySources] = {"JER", "JEC", "unfold truth", "unfold iter", "track selection", "track eff", "pair eff", "bg sub", "sig-to-bg ratio", "cent shift", "unfold stats", "MC non-closure", "all"};
 
   // Systematic uncertainty for energy-energy correlators
   TH1D* fhEnergyEnergyCorrelatorUncertainty[kMaxCentralityBins][kMaxJetPtBinsEEC][kMaxTrackPtBinsEEC][knUncertaintySources];
@@ -67,6 +74,7 @@ private:
   int fSystematicsGroupFlag[knUncertaintySources];
   int fUncertaintyColor[knUncertaintySources];      // Standardized color scheme for different uncertainty sources
   bool fIsRelevant[2][knUncertaintySources];        // Define if this uncertainty is included in total uncertainty estimate (0 = pp, 1 = PbPb)
+  enumUncertaintyStatus fSourceStatus[knUncertaintySources]; // Explicit status per source (never treat missing/deferred as evaluated zero)
 };
 
 #endif

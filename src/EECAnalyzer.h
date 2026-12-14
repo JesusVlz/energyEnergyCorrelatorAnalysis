@@ -70,6 +70,7 @@ public:
   void RunAnalysis();                     // Run the dijet analysis
   void BuildAndWriteMixingLookupTable(const std::string& mixingListPath, const std::string& outputLookupPath, Int_t maxPoolEvents = 0); // Build and persist a donor lookup table
   EECHistograms* GetHistograms() const;   // Getter for histograms
+  EECHistograms* GetCompanionHistograms() const { return fCompanionHistograms; } // Optional Pythia-prior companion histograms
 
  private:
   
@@ -177,6 +178,7 @@ public:
   Double_t GetTrackEfficiencyCorrection(const Int_t iTrack); // Get the track efficiency correction for a given track
   Double_t  GetTrackEfficiencyCorrection(const Float_t trackPt, const Float_t trackEta, const Int_t hiBin); // Get the track efficiency correction for given track and event information
   void ConfigureJetUncertainty(const Double_t rawPt, const Double_t correctedPt, const Double_t eta, const Double_t phi); // Preserve legacy inputs; future Run-3 JES uses corrected pT
+  Double_t ApplyJetUncertainty(const Double_t jetPt, const Double_t jetEta, const Double_t centrality); // Apply configured JES/JER uncertainty without invoking JER on Run-3
   Double_t GetVzWeight(const Double_t vz) const;  // Get the proper vz weighting depending on analyzed system
   Double_t GetCentralityWeight(const Int_t hiBin) const; // Get the proper centrality weighting depending on analyzed system
   Double_t GetMultiplicityWeight(const Double_t multiplicity) const; // Get the proper multiplicity weight for MC
@@ -206,6 +208,7 @@ public:
   std::vector<TString> fFileNames;               // Vector for all the files to loop over
   ConfigurationCard* fCard;                      // Configuration card for the analysis
   EECHistograms* fHistograms;                    // Filled histograms
+  EECHistograms* fCompanionHistograms = nullptr; // Optional unweighted-jet-pT companion histograms
   TF1* fVzWeightFunction;                        // Weighting function for vz. Needed for MC.
   TF1* fCentralityWeightFunctionCentral;         // Weighting function for central centrality classes. Needed for MC.
   TF1* fCentralityWeightFunctionPeripheral;      // Weighting function for peripheral centrality classes. Needed for MC.
@@ -279,11 +282,16 @@ public:
   Double_t fTrackEfficiencyVariation;   // Relative amount with which the tracking efficiency corrections are varied to estimate systematic uncertainties
   std::string fTrackSelectionVariation; // Automatically determine from track cuts which variation is used, and choose proper efficiency table accordingly
   Int_t fJetPtWeightConfiguration;      // Jet pT weighting configuration in MC
+  Bool_t fUseRun3LogPolyJetWeight = false;       // Use Run-3 log-pT polynomial jet-pT reweighting
+  std::vector<Double_t> fRun3JetWeightLogPoly;   // Coefficients of log(w) = sum_k c_k * (log(pt/80))^k
+  Double_t fRun3JetWeightClampMin = 40.0;        // Lower pT clamp for Run-3 jet-pT reweighting
+  Double_t fRun3JetWeightClampMax = 200.0;       // Upper pT clamp for Run-3 jet-pT reweighting
 
   // Extra jet cuts for jet pT unfolding
   Double_t fReconstructedJetMinimumPtCut;  // Minimum jet pT cut for reconstructed jets for jet pT unfolding
   Double_t fGeneratorJetMinimumPtCut;      // Minimum jet pT cut for generator level jets for jet pT unfolding
   Bool_t fSkipCovarianceMatrix;            // Do not fill the covariance matrix. Speeds up the code significantly.
+  Bool_t fRejectEmbeddedOutlierJets = false; // Reject HIJING-embedded low-pThat outlier reco jets in unfolding response
   
   // Correlation type for Monte Carlo
   Int_t fMcCorrelationType;            // Correlation type for Monte Carlo. See enumeration enumMcCorrelationType
@@ -323,6 +331,9 @@ public:
   Double_t fHFEnergyMatchingShift;      // Shift the matched HF energy value to find a reference value without hard interaction
   Int_t fJobShardId = -1;               // Optional CRAB/batch job index for deterministic donor-file sharding
   Int_t fMixingMaxOpenFiles = 4;        // Max distinct donor files opened per job (0 = unlimited across pool)
+  Int_t fMixingMaxWideningStep = -1;    // Optional cap on matching tolerance widening steps (-1 = legacy unbounded)
+  Bool_t fLastMixingMatchFailed = false;
+  std::size_t fUnmatchedMixingJets = 0;
   std::uint64_t fMixingShardHash = 0;   // Deterministic per-job hash used to shard donor files evenly
   MixingLookupTable fMixingLookupTable; // Indexed donor metadata lookup table
   std::vector<PendingMixedJet> fPendingMixedJets; // Qualifying signal jets awaiting grouped single-open donor track prefetch

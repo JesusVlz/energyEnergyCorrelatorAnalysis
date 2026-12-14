@@ -413,7 +413,10 @@ def _merge_histograms(output, input_list, excluded):
     merger.SetMaxOpenedFiles(20)
     require(merger.OutputFile(output, 'CREATE'), 'Cannot create merge output')
     for name in excluded:
-        merger.AddObjectNames(name)
+        # ROOT matches bare key names, including inside nested directories.
+        # Qualified names leave unmergeable metadata in incremental batches,
+        # where copying the output's own cycles causes exponential growth.
+        merger.AddObjectNames(name.rsplit('/', 1)[-1])
     for path in Path(input_list).read_text().splitlines():
         require(merger.AddFile(path), 'Cannot add merge input: '+path)
     require(merger.PartialMerge(ROOT.TFileMerger.kAll | ROOT.TFileMerger.kSkipListed),

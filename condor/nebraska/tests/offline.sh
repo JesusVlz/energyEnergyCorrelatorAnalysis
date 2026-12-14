@@ -10,6 +10,11 @@ ok() { printf 'PASS %s\n' "$*"; pass=$((pass+1)); }
 url=root://xrootd-local.unl.edu:1094//store/user/test/production/123/0000/HiForestMiniAOD_1.root
 printf '# comment\n\n %s \r\n' "$url" > "$work/one.txt"
 [[ $(normalize_one "$work/one.txt") == "$url" ]]; ok 'exact URL preservation; whitespace/comments'
+oo_url=${url/HiForestMiniAOD_1/L1_object_data_1}
+printf '%s\n' "$oo_url" > "$work/oo.txt"
+[[ $(normalize_one "$work/oo.txt") == "$oo_url" ]]; ok 'OO signal filename accepted'
+printf '%s\n' "${oo_url#root://xrootd-local.unl.edu:1094/}" > "$work/lfn.txt"
+[[ $(normalize_one "$work/lfn.txt") == "$oo_url" ]]; ok 'LFN normalized to fixed Nebraska redirector'
 for variant in empty duplicate wrong-host bare-path malformed; do
     case $variant in
       empty) : > "$work/bad.txt" ;;
@@ -86,6 +91,7 @@ esac
 MOCK
     chmod +x "$work/bin/$tool"
 done
+export EEC_NATIVE_CONDOR_SUBMIT="$work/bin/condor_submit"
 export TEST_COMMAND_LOG="$work/commands.log"
 : > "$TEST_COMMAND_LOG"
 export PATH="$work/bin:$PATH"

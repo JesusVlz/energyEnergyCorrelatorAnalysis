@@ -220,8 +220,32 @@ def finalize_table(cells, controls, min_pairs):
             for name in ('gen', 'single'):
                 if source[name] <= 0:
                     reasons.append(f'{prefix}_{name}_nonpositive')
+            for val_k, sw2_k, label in (('gen', 'gen_sumw2', 'neff_gen'), ('single', 'single_sumw2', 'neff_reco')):
+                if source[val_k] > 0 and source.get(sw2_k, 0.) > 0:
+                    neff = (source[val_k] * source[val_k]) / source[sw2_k]
+                    if neff + 1e-9 < min_pairs:
+                        reasons.append(f'{prefix}_{label}_below_{min_pairs}')
+        if len(key) == 7:
+            _, _, _, j_idx, t_idx, a_idx, dr_idx = key
+            if t_idx < len(PT) and a_idx < len(PT) and (j_idx + 1) < len(JET):
+                if PT[t_idx] + PT[a_idx] >= JET[j_idx + 1]:
+                    reasons.append('cell_kinematic_pair_pt_exceeds_jet_bin_upper_edge')
+        else:
+            dr_idx = key[-1]
         valid = not reasons
         normalized_ratio = cell['single'] / cell['gen'] / alpha if valid else None
+        if valid and (normalized_ratio is None or not math.isfinite(normalized_ratio) or normalized_ratio <= 0):
+            valid = False
+            normalized_ratio = None
+            reasons.append('nonpositive_or_nonfinite_normalized_ratio')
+        elif valid:
+            corr_cand = 1. / normalized_ratio
+            dr_lo = DR[dr_idx] if dr_idx < len(DR) else 0.0
+            lo_b, hi_b = (0.4, 2.5) if dr_lo >= 0.007 else (0.2, 5.0)
+            if not (lo_b <= corr_cand <= hi_b):
+                valid = False
+                normalized_ratio = None
+                reasons.append(f'correction_outside_physical_bounds_{lo_b}_{hi_b}')
         result[key] = dict(cell, single_is_complete=not cell['unsupported_single_pairs'],
                            control=dict(control, single_is_complete=not control['unsupported_single_pairs']), large_angle_single_over_gen=alpha,
                            normalized_reco_over_gen=normalized_ratio,

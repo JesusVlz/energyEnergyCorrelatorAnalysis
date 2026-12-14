@@ -1,0 +1,118 @@
+{
+  "commit": "b3dfa21f67657ea099da9f5b2668a0a562084cd1",
+  "date": "2026-11-26",
+  "submission": "NO_NEW_JOBS; NO_FULL_CAMPAIGN",
+  "owner_decisions": {
+    "pp_signal": "ZeroBias, TriggerSelection 8",
+    "iterations": "independently validated per-channel values remain REQUIRED",
+    "certification": "owner confirmed upstream; exact JSON/provenance path not supplied"
+  },
+  "readiness": {
+    "worker_transfer": "IMPLEMENTED; repaired mask-aware reader, native regressions and worker build pass; replacement bundle receiver checks recorded separately",
+    "nominal_final_measurement": "NOT_EVALUATED_MISSING_INPUT: per-system full-chain qualification, final DATA iterations/common window and evaluated background transfer; pp independent pair qualification remains",
+    "systematic_band": "NOT_EVALUATED_MISSING_INPUT",
+    "OO_pair_corrected_campaign": "Selected nominal OO table VALIDATED_MC by owner and retained; application-support lookup at 332.398 GeV remains unresolved separately from reporting-bin validation; full-chain measurement readiness not established",
+    "pp_pair_corrected_campaign": "NOT_QUALIFIED; three 1000-event common-exposure controls completed, independent JetID-on pair and full-chain qualification still required"
+  },
+  "sources": [
+    {
+      "source": "nominal JES calibration",
+      "status": "IMPLEMENTED",
+      "evidence": "active payload hashes in OO/pp-payload.json; OO L2, pp L2 plus data-only residual; qualified pp L1 off"
+    },
+    {
+      "source": "nominal response",
+      "status": "IMPLEMENTED",
+      "decision": "REUSE; new OO covariance-preserving A/B/all exports reproduce original C1\u2013C3 exactly; old response/marginals remain unchanged; no nominal replay identified",
+      "evidence": "response-audit.csv, input-metadata-audit.json and iteration-study-20261126/report.json (108 exact objects/export including 24 measured covariances)"
+    },
+    {
+      "source": "unfolding iteration selection",
+      "status": "IMPLEMENTED",
+      "numerical_status": "NOT_EVALUATED_MISSING_INPUT: no frozen final DATA per-channel counts",
+      "evidence": "iteration-study-20261126/report.json; figures/unfolding/iterationValidation_20261126",
+      "coverage": "n1, track pT>2, both reciprocal folds, all three reporting jet bins, all OO centralities/pp N1\u201320 and targeted N20\u201340 extensions",
+      "finding": "pp normalized covariance score minimum16; OO50\u201390 minimum5; OO0\u201330/30\u201350 boundary40 with non-improving shape residuals; scores are diagnostics, not frozen choices",
+      "pilot_relation": "offline choice does not block bounded DATA histogram preparation; existing pair/application-support gates still apply"
+    },
+    {
+      "source": "nominal pair correction",
+      "status": "IMPLEMENTED",
+      "qualification": "OO nominal: VALIDATED_MC (OWNER_CONFIRMED), exact figures/pairEfficiency ROOT copy already installed; pp qualification unchanged. OO migration/application support is a separate unresolved question, not an automatic table-rederivation decision.",
+      "evidence": "OO-nominal-owner-update.json and OO-nominal-figure-binding-native.json; prior pair-support-mask-v2 evidence retained",
+      "per_system_validation": {
+        "OO": {
+          "status": "VALIDATED_MC",
+          "authority": "OWNER_CONFIRMED",
+          "payload_identity": "verified against figures/pairEfficiency ROOT; three requested centralities"
+        },
+        "pp": {
+          "status": "NOT_EVALUATED_MISSING_INPUT",
+          "scope": "independent JetID-on pair and full-chain qualification"
+        }
+      }
+    },
+    {
+      "source": "single-track weight",
+      "status": "NOT_EVALUATED_MISSING_INPUT",
+      "missing": "Run-3 numerical amplitude and provenance; both nominal cards use zero",
+      "implementation": "same-event signal/background families and final-processing plumbing; nonzero uniform-scale cancellation tested"
+    },
+    {
+      "source": "pair data/MC",
+      "status": "NOT_EVALUATED_MISSING_INPUT",
+      "missing": "supported per-system Run-3 tracking amplitude/prescription input",
+      "implementation": "residual inefficiency efficiency-unit formula, finite-denominator checks; not replaced by table statistics"
+    },
+    {
+      "source": "pair table statistics",
+      "status": "NOT_EVALUATED_MISSING_INPUT",
+      "missing": "reweightable training/application contributions or suitable replicas sufficient for pair-map statistical propagation; recovered aggregate fixed-map moments do not establish this source; stored correction errors remain zero"
+    },
+    {
+      "source": "JES response variation",
+      "status": "NOT_EVALUATED_MISSING_INPUT",
+      "missing": "qualified numerical JES uncertainty payload and compatible varied MC responses; nominal calibration alone is insufficient",
+      "implementation": "fixed nominal data; matching saved response JetUncertainty mode enforced"
+    },
+    {
+      "source": "prior response variation",
+      "status": "NOT_EVALUATED_MISSING_INPUT",
+      "missing": "documented Run-3 reweight prescription and consistently weighted response/marginals"
+    },
+    {
+      "source": "response statistics",
+      "status": "IMPLEMENTED",
+      "numerical_status": "NOT_EVALUATED_MISSING_INPUT: no ensemble of final processed data distributions with frozen iterations/background",
+      "implementation": "seeded Gaussian matched/fake/miss approximation with coherent totals; same-fill-weight/flow assumptions verified on stored n1 components; not event covariance"
+    },
+    {
+      "source": "post-unfolding background transfer",
+      "status": "NOT_EVALUATED_MISSING_INPUT",
+      "missing": "Run-3 data S+B/B versus mean jet-pT, raw/unfolded peak fits, fitted shift/spread, support and MC check",
+      "implementation": "loadable channel factors/status, nominal/up/down subtraction+normalization; synthetic native integration passed"
+    },
+    {
+      "source": "background estimator comparison",
+      "status": "NOT_EVALUATED_MISSING_INPUT",
+      "missing": "justified validated estimator alternatives; perpendicular failure is not a one-sigma nuisance"
+    },
+    {
+      "source": "data statistics",
+      "status": "IMPLEMENTED",
+      "numerical_status": "bounded unfolding control only",
+      "limitations": "same-jet measured covariance and truth-space density output checked; final covariance uses diagonal background Sumw2 and omits unavailable U/B, donor-reuse and fitted yield correlations"
+    },
+    {
+      "source": "JER scaling/variations",
+      "status": "DEFERRED_BY_OWNER"
+    },
+    {
+      "source": "loose/tight track selection",
+      "status": "DEFERRED_BY_OWNER"
+    }
+  ],
+  "latest_stage": "iteration-study-20261126/report.json",
+  "latest_owner_clarification": "OO-nominal-owner-update.json",
+  "previous_stage": "pair-support-mask-v2/stage-report.json"
+}

@@ -110,6 +110,7 @@ void produceFigure79SplitClosure() {
     std::string tag;
     std::vector<int> jbins;
     std::vector<std::string> jetLabels;
+    int nIter;
   };
 
   std::vector<SystemConfig> configs = {
@@ -119,43 +120,37 @@ void produceFigure79SplitClosure() {
       "projected/ppMC/partial/ppRef_MC_inclusive_truthGuard5/projections/B/n1_processed.root",
       "C0T3",
       {4, 5, 6, 7},
-      {"40 < jet p_{T} < 80 GeV", "80 < jet p_{T} < 120 GeV", "120 < jet p_{T} < 160 GeV", "160 < jet p_{T} < 200 GeV"}
+      {"40 < jet p_{T} < 80 GeV", "80 < jet p_{T} < 120 GeV", "120 < jet p_{T} < 160 GeV", "160 < jet p_{T} < 200 GeV"},
+      16
     },
     {
-      "OO_50_90", "OO MC: 50-90%",
-      "projected/OOMC/partial/OO_MC_split_truthGuard5/projections/A/n1_processed.root",
-      "projected/OOMC/partial/OO_MC_split_truthGuard5/projections/B/n1_processed.root",
+      "OO_50_90", "Pythia+Hijing OO: 50-90%",
+      "projected/OOMC/full_truthGuard5_20261128/complete/OO_MC_split_truthGuard5/projections/A/n1_processed.root",
+      "projected/OOMC/full_truthGuard5_20261128/complete/OO_MC_split_truthGuard5/projections/B/n1_processed.root",
       "C3T3",
       {3, 4, 5, 6},
-      {"40 < jet p_{T} < 80 GeV", "80 < jet p_{T} < 120 GeV", "120 < jet p_{T} < 160 GeV", "160 < jet p_{T} < 200 GeV"}
+      {"40 < jet p_{T} < 80 GeV", "80 < jet p_{T} < 120 GeV", "120 < jet p_{T} < 160 GeV", "160 < jet p_{T} < 200 GeV"},
+      8
     },
     {
-      "OO_30_50", "OO MC: 30-50%",
-      "projected/OOMC/partial/OO_MC_split_truthGuard5/projections/A/n1_processed.root",
-      "projected/OOMC/partial/OO_MC_split_truthGuard5/projections/B/n1_processed.root",
+      "OO_30_50", "Pythia+Hijing OO: 30-50%",
+      "projected/OOMC/full_truthGuard5_20261128/complete/OO_MC_split_truthGuard5/projections/A/n1_processed.root",
+      "projected/OOMC/full_truthGuard5_20261128/complete/OO_MC_split_truthGuard5/projections/B/n1_processed.root",
       "C2T3",
       {3, 4, 5, 6},
-      {"40 < jet p_{T} < 80 GeV", "80 < jet p_{T} < 120 GeV", "120 < jet p_{T} < 160 GeV", "160 < jet p_{T} < 200 GeV"}
+      {"40 < jet p_{T} < 80 GeV", "80 < jet p_{T} < 120 GeV", "120 < jet p_{T} < 160 GeV", "160 < jet p_{T} < 200 GeV"},
+      8
     },
     {
-      "OO_0_30", "OO MC: 0-30%",
-      "projected/OOMC/partial/OO_MC_split_truthGuard5/projections/A/n1_processed.root",
-      "projected/OOMC/partial/OO_MC_split_truthGuard5/projections/B/n1_processed.root",
+      "OO_0_30", "Pythia+Hijing OO: 0-30%",
+      "projected/OOMC/full_truthGuard5_20261128/complete/OO_MC_split_truthGuard5/projections/A/n1_processed.root",
+      "projected/OOMC/full_truthGuard5_20261128/complete/OO_MC_split_truthGuard5/projections/B/n1_processed.root",
       "C1T3",
       {3, 4, 5, 6},
-      {"40 < jet p_{T} < 80 GeV", "80 < jet p_{T} < 120 GeV", "120 < jet p_{T} < 160 GeV", "160 < jet p_{T} < 200 GeV"}
-    },
-    {
-      "OO_integrated", "OO MC: Integrated (0-100%)",
-      "projected/OOMC/complete/OO_MC_integrated_truthGuard5/projections/A/n1_processed.root",
-      "projected/OOMC/complete/OO_MC_integrated_truthGuard5/projections/B/n1_processed.root",
-      "C0T3",
-      {3, 4, 5, 6},
-      {"40 < jet p_{T} < 80 GeV", "80 < jet p_{T} < 120 GeV", "120 < jet p_{T} < 160 GeV", "160 < jet p_{T} < 200 GeV"}
+      {"40 < jet p_{T} < 80 GeV", "80 < jet p_{T} < 120 GeV", "120 < jet p_{T} < 160 GeV", "160 < jet p_{T} < 200 GeV"},
+      8
     }
   };
-
-  const int nIter = 20;
   double drMin = 0.005, drMax = 0.45;
 
   for (const auto& cfg : configs) {
@@ -185,10 +180,11 @@ void produceFigure79SplitClosure() {
 
     // Split 1: Unfold Fold B with Response A (Truth reference is Truth B)
     // Split 2: Unfold Fold A with Response B (Truth reference is Truth A)
+    int nIter = cfg.nIter;
     std::vector<TH1D*> hUnfSplit1(nIter, nullptr);
     std::vector<TH1D*> hUnfSplit2(nIter, nullptr);
 
-    std::cout << "Running RooUnfoldBayes for 20 iterations on Split 1 and Split 2..." << std::endl;
+    std::cout << "Running RooUnfoldBayes for " << nIter << " iterations on Split 1 and Split 2..." << std::endl;
     for (int k = 1; k <= nIter; k++) {
       RooUnfoldBayes bayes1(&rooRespA, hMeasB, k);
       hUnfSplit1[k - 1] = (TH1D*)bayes1.Hunfold(RooUnfolding::kErrors);
@@ -265,16 +261,23 @@ void produceFigure79SplitClosure() {
         grSplit1[k] = new TGraphErrors(vx1.size(), vx1.data(), vy1.data(), vex1.data(), vey1.data());
         grSplit2[k] = new TGraphErrors(vx2.size(), vx2.data(), vy2.data(), vex2.data(), vey2.data());
 
-        int color = gStyle->GetColorPalette((k * (gStyle->GetNumberOfColors() - 1)) / (nIter - 1));
+        int color = gStyle->GetColorPalette((k * (gStyle->GetNumberOfColors() - 1)) / std::max(1, nIter - 1));
+        int markerStyles[8] = {20, 24, 21, 25, 22, 26, 23, 32};
+        int lineStyles[5] = {1, 2, 7, 9, 5};
+        int mStyle = markerStyles[k % 8];
+        int lStyle = lineStyles[k % 5];
+
         grSplit1[k]->SetLineColor(color);
+        grSplit1[k]->SetLineStyle(lStyle);
         grSplit1[k]->SetMarkerColor(color);
-        grSplit1[k]->SetMarkerStyle(20);
-        grSplit1[k]->SetMarkerSize(0.35);
+        grSplit1[k]->SetMarkerStyle(mStyle);
+        grSplit1[k]->SetMarkerSize(0.55);
 
         grSplit2[k]->SetLineColor(color);
+        grSplit2[k]->SetLineStyle(lStyle);
         grSplit2[k]->SetMarkerColor(color);
-        grSplit2[k]->SetMarkerStyle(20);
-        grSplit2[k]->SetMarkerSize(0.35);
+        grSplit2[k]->SetMarkerStyle(mStyle);
+        grSplit2[k]->SetMarkerSize(0.55);
 
         chi2_split1[k] = sumChi1;
         chi2_split2[k] = sumChi2;
@@ -361,7 +364,7 @@ void produceFigure79SplitClosure() {
       }
       maxChi *= 1.25;
 
-      TH1F* fr3 = pad3->DrawFrame(0.5, 0.0, 20.5, maxChi);
+      TH1F* fr3 = pad3->DrawFrame(0.5, 0.0, nIter + 0.5, maxChi);
       fr3->GetXaxis()->SetTitle("Number of iterations");
       fr3->GetYaxis()->SetTitle("#chi^{2}");
       fr3->GetXaxis()->SetTitleSize(0.055); fr3->GetXaxis()->SetLabelSize(0.045);

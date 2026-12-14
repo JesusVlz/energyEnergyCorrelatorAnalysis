@@ -8,6 +8,10 @@ state=STARTING
 finish() {
     code=$?
     trap - EXIT
+    # Retain failed output for diagnosis; only validated output gets the campaign name.
+    if [[ $code != 0 && -s "$scratch/work/histograms.partial.root" ]]; then
+        cp "$scratch/work/histograms.partial.root" "$scratch/results/diagnostic-failed.root" || true
+    fi
     printf 'status=%s\nexit_code=%s\nfinished_utc=%s\n' "$state" "$code" "$(date -u +%FT%TZ)" >> "$report"
     exit "$code"
 }
@@ -38,15 +42,27 @@ timeout -k 10 120 bash runtime.sh bash -c 'set -e; printf "CMSSW=%s\nSCRAM_ARCH=
 if grep -q 'not found' "$scratch/results/runtime.txt"; then exit 70; fi
 state=FOREST_PROBE_FAILED
 export XRD_CONNECTIONWINDOW=30 XRD_REQUESTTIMEOUT=30 XRD_STREAMTIMEOUT=30 XRD_REDIRECTLIMIT=4
-timeout -k 10 180 bash runtime.sh root -l -b -q 'probe_forest.C(false)' > "$scratch/results/probe.txt" 2>&1
+timeout -k 10 600 bash runtime.sh root -l -b -q 'probe_forest.C(false)' > "$scratch/results/probe.txt" 2>&1
 if [[ $mode == pilot ]]; then
     state=ANALYSIS_FAILED
     limit=$(cat timeout-seconds.txt)
     [[ $limit =~ ^[0-9]+$ ]] || exit 64
     printf 'command=./eecAnalysis inputs.txt card.input histograms.partial.root 4 true 1\n' >> "$report"
     timeout -k 30 "$limit" bash runtime.sh ./eecAnalysis inputs.txt card.input histograms.partial.root 4 true 1 > "$scratch/results/analysis.txt" 2>&1
+    state=MIXING_QC_FAILED
+    if [[ -f payload-contract.json ]]; then
+        cp signal_ids.tsv "$scratch/results/" 2>/dev/null || true
+        python3 check_mixing_pilot.py --work "$PWD" --log "$scratch/results/analysis.txt" --report "$scratch/results/mixing-qc.json"
+    fi
     state=OUTPUT_INVALID
     timeout -k 10 120 bash runtime.sh root -l -b -q 'probe_forest.C(true)' > "$scratch/results/output-check.txt" 2>&1
+    if [[ -f payload-contract.json ]] && python3 -c 'import json,sys; sys.exit(json.load(open("payload-contract.json"))["background_methods"] != 6)'; then
+        state=MIXING_HISTOGRAMS_FAILED
+        qc_code=0
+        timeout -k 10 600 bash runtime.sh root -l -b -q 'check_mixing_output.C()' > "$scratch/results/mixing-output-check.txt" 2>&1 || qc_code=$?
+        cp mixing-histograms.json "$scratch/results/" 2>/dev/null || true
+        [[ $qc_code == 0 ]] || exit "$qc_code"
+    fi
     mv histograms.partial.root "$scratch/results/${campaign}_${attempt}.root"
 fi
 state=SUCCESS

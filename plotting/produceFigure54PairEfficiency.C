@@ -145,26 +145,25 @@ void produceFigure54PairEfficiency() {
 
     TLatex tex;
     tex.SetNDC();
-    tex.SetTextFont(42);
-    tex.SetTextSize(0.042);
-    tex.DrawLatex(0.20, 0.86, p.title.c_str());
-    tex.SetTextSize(0.035);
-    tex.DrawLatex(0.20, 0.80, "6.0 < p_{T,t} < 8.0 GeV");
-    tex.DrawLatex(0.20, 0.74, "3.0 < p_{T,a} < 4.0 GeV");
+    tex.SetTextFont(62);
+    tex.SetTextSize(0.038);
+    const char* sysLabel = (p.id == "pp") ? "Pythia pp 5.36 TeV" : "Pythia+Hijing OO 5.36 TeV";
+    tex.DrawLatex(0.20, 0.88, sysLabel);
+    tex.SetTextSize(0.036);
+    if (p.id != "pp") tex.DrawLatex(0.20, 0.82, p.title.c_str());
+    const double ptY1 = (p.id != "pp") ? 0.76 : 0.82;
+    const double ptY2 = (p.id != "pp") ? 0.70 : 0.76;
+    tex.SetTextSize(0.034);
+    tex.DrawLatex(0.20, ptY1, "6.0 < p_{T,t} < 8.0 GeV");
+    tex.DrawLatex(0.20, ptY2, "3.0 < p_{T,a} < 4.0 GeV");
 
-    TLegend leg(0.19, 0.66, 0.45, 0.72);
+    TLegend leg(0.19, ptY2 - 0.08, 0.45, ptY2 - 0.02);
     leg.SetBorderSize(0);
     leg.SetFillStyle(0);
-    leg.SetTextFont(42);
-    leg.SetTextSize(0.035);
+    leg.SetTextFont(62);
+    leg.SetTextSize(0.034);
     leg.AddEntry(p.graph, "Yield ratio", "lp");
     leg.DrawClone();
-
-    TLatex cms;
-    cms.SetNDC();
-    cms.SetTextFont(42);
-    cms.SetTextSize(0.032);
-    cms.DrawLatex(0.15, 0.95, "CMS Simulation Preliminary, #sqrt{s_{NN}} = 5.36 TeV");
 
     std::string outBase = "figures/pairEfficiency/panels/Figure54_panel_" + p.id;
     c.SaveAs((outBase + ".pdf").c_str());
@@ -211,18 +210,22 @@ void produceFigure54PairEfficiency() {
 
     TLatex tex;
     tex.SetNDC();
-    tex.SetTextFont(42);
-    tex.SetTextSize(0.052);
-    tex.DrawLatex(0.22, 0.85, panels[i].title.c_str());
-    tex.SetTextSize(0.042);
-    tex.DrawLatex(0.22, 0.77, "6.0 < p_{T,t} < 8.0 GeV");
-    tex.DrawLatex(0.22, 0.70, "3.0 < p_{T,a} < 4.0 GeV");
+    tex.SetTextFont(62);
+    tex.SetTextSize(0.044);
+    const char* sysLabel = (panels[i].id == "pp") ? "Pythia pp 5.36 TeV" : "Pythia+Hijing OO 5.36 TeV";
+    tex.DrawLatex(0.21, 0.87, sysLabel);
+    if (panels[i].id != "pp") tex.DrawLatex(0.21, 0.80, panels[i].title.c_str());
+    const double ptY1 = (panels[i].id != "pp") ? 0.73 : 0.80;
+    const double ptY2 = (panels[i].id != "pp") ? 0.66 : 0.73;
+    tex.SetTextSize(0.040);
+    tex.DrawLatex(0.21, ptY1, "6.0 < p_{T,t} < 8.0 GeV");
+    tex.DrawLatex(0.21, ptY2, "3.0 < p_{T,a} < 4.0 GeV");
 
-    TLegend leg(0.20, 0.60, 0.55, 0.67);
+    TLegend leg(0.20, ptY2 - 0.09, 0.55, ptY2 - 0.02);
     leg.SetBorderSize(0);
     leg.SetFillStyle(0);
-    leg.SetTextFont(42);
-    leg.SetTextSize(0.042);
+    leg.SetTextFont(62);
+    leg.SetTextSize(0.040);
     leg.AddEntry(panels[i].graph, "Yield ratio", "lp");
     leg.DrawClone();
   }
@@ -230,10 +233,10 @@ void produceFigure54PairEfficiency() {
   cCombo.cd();
   TLatex header;
   header.SetNDC();
-  header.SetTextFont(42);
+  header.SetTextFont(62);
   header.SetTextSize(0.026);
-  header.DrawLatex(0.05, 0.975, "CMS Simulation Preliminary,  #sqrt{s_{NN}} = 5.36 TeV");
-  header.DrawLatex(0.52, 0.975, "Nominal track-pair efficiency correction in example bin (AN Fig. 54)");
+  header.DrawLatex(0.05, 0.975, "Pythia pp 5.36 TeV / Pythia+Hijing OO 5.36 TeV");
+  header.DrawLatex(0.55, 0.975, "Nominal track-pair efficiency correction");
 
   std::string comboBase = "figures/pairEfficiency/Figure54_trackPairEfficiency_Run3";
   cCombo.SaveAs((comboBase + ".pdf").c_str());
@@ -279,9 +282,9 @@ void produceFigure54PairEfficiency() {
 
   TLatex texO;
   texO.SetNDC();
-  texO.SetTextFont(42);
+  texO.SetTextFont(62);
   texO.SetTextSize(0.033);
-  texO.DrawLatex(0.14, 0.945, "CMS Simulation Preliminary,  #sqrt{s_{NN}} = 5.36 TeV");
+  texO.DrawLatex(0.14, 0.945, "Pythia pp 5.36 TeV & Pythia+Hijing OO 5.36 TeV");
 
   std::string overlayBase = "figures/pairEfficiency/Figure54_trackPairEfficiency_Overlay_Run3";
   cOverlay.SaveAs((overlayBase + ".pdf").c_str());

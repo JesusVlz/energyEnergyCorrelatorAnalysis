@@ -1,0 +1,9 @@
+{
+  "upstream": "https://gitlab.cern.ch/RooUnfold/RooUnfold",
+  "tag": "3.0.5",
+  "commit": "e05759ef75a711f253d3491cbfd9119017560a74",
+  "file": "src/RooUnfoldHelpers.tpp",
+  "sha256": "16ea71ed93b90f85f7e5d783dc0dbb89bd0c7ed210d231848818be5e3bceaa0b",
+  "matching_installed_header_sha256": "e1c4570916969f31a2c4876e1c04f2a4babbc79298466d354770f8e958fc44b8",
+  "modifications": "none; omitted template file restored for the matching LCG107 package"
+}

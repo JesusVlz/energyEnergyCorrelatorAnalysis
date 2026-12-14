@@ -29,7 +29,9 @@ SystematicUncertaintyOrganizer::SystematicUncertaintyOrganizer()
   fSystematicsGroupFlag[kTrackSelection] = kUncorrelatedInDeltaR;
   fSystematicsGroupFlag[kSingleTrackEfficiency] = kSkipped;
   fSystematicsGroupFlag[kTrackPairEfficiency] = kUncorrelatedInDeltaR;
-  fSystematicsGroupFlag[kBackgroundSubtraction] = kUncorrelatedInDeltaR;
+  // Pedestal/method shift delta B_mix(Delta r) is smoothly correlated across wide Delta r
+  // and anti-correlated with small Delta r after unit-area normalization.
+  fSystematicsGroupFlag[kBackgroundSubtraction] = kCorrelatedInDeltaR;
   fSystematicsGroupFlag[kSignalToBackgroundRatio] = kCorrelatedInDeltaR;
   fSystematicsGroupFlag[kCentralityShift] = kCorrelatedInDeltaR;
   fSystematicsGroupFlag[kMonteCarloStatistics] = kUncorrelatedInDeltaR;
@@ -75,11 +77,17 @@ SystematicUncertaintyOrganizer::SystematicUncertaintyOrganizer()
   fIsRelevant[1][kSingleTrackEfficiency] = false;
   fIsRelevant[1][kTrackPairEfficiency] = true;
   fIsRelevant[1][kBackgroundSubtraction] = true;
-  fIsRelevant[1][kSignalToBackgroundRatio] = true;
+  // Run-3 PRE mode (pre-unfolding mixed-cone subtraction) eliminates the Run-2 post-unfolding
+  // K(pT^jet) signal-to-background adjustment and its associated kSignalToBackgroundRatio systematic.
+  fIsRelevant[1][kSignalToBackgroundRatio] = false;
   fIsRelevant[1][kCentralityShift] = true;
   fIsRelevant[1][kMonteCarloStatistics] = true;
   fIsRelevant[1][kMonteCarloNonClosure] = false;
   fIsRelevant[1][kAll] = true;
+
+  for(int iUncertainty = 0; iUncertainty < knUncertaintySources; iUncertainty++){
+    fSourceStatus[iUncertainty] = kStatusNotEvaluated;
+  }
 }
 
 /*
@@ -94,7 +102,8 @@ SystematicUncertaintyOrganizer::SystematicUncertaintyOrganizer(TFile* inputFile)
 /*
  * Copy constructor
  */
-SystematicUncertaintyOrganizer::SystematicUncertaintyOrganizer(const SystematicUncertaintyOrganizer& in)
+SystematicUncertaintyOrganizer::SystematicUncertaintyOrganizer(const SystematicUncertaintyOrganizer& in) :
+  SystematicUncertaintyOrganizer()
 {
   // Copy constructor
   for(int iCentrality = 0; iCentrality < kMaxCentralityBins; iCentrality++){
@@ -106,6 +115,13 @@ SystematicUncertaintyOrganizer::SystematicUncertaintyOrganizer(const SystematicU
       } // Track pT loop
     } // Jet pT loop
   } // Centrality loop
+  for(int iUncertainty = 0; iUncertainty < knUncertaintySources; iUncertainty++){
+    fSystematicsGroupFlag[iUncertainty] = in.fSystematicsGroupFlag[iUncertainty];
+    fUncertaintyColor[iUncertainty] = in.fUncertaintyColor[iUncertainty];
+    fIsRelevant[0][iUncertainty] = in.fIsRelevant[0][iUncertainty];
+    fIsRelevant[1][iUncertainty] = in.fIsRelevant[1][iUncertainty];
+    fSourceStatus[iUncertainty] = in.fSourceStatus[iUncertainty];
+  }
 }
 
 // Read the input file containing the uncertainty histograms
@@ -245,6 +261,11 @@ int SystematicUncertaintyOrganizer::GetUncertaintyColor(const int iUncertainty) 
   return fUncertaintyColor[iUncertainty];
 }
 
+// Getter for DeltaR correlation group flag for each systematic uncertainty source
+int SystematicUncertaintyOrganizer::GetSystematicUncertaintyGroup(const int iUncertainty) const{
+  return fSystematicsGroupFlag[iUncertainty];
+}
+
 // Getter for information if a systematic uncertainty is relevant for pp
 bool SystematicUncertaintyOrganizer::GetSystematicUncertaintyRelevancyForPp(const int iUncertainty) const{
   return GetSystematicUncertaintyRelevancy(iUncertainty, false);
@@ -258,4 +279,61 @@ bool SystematicUncertaintyOrganizer::GetSystematicUncertaintyRelevancyForPbPb(co
 // Getter for information if a systematic uncertainty is relevant for a system (pp or PbPb)
 bool SystematicUncertaintyOrganizer::GetSystematicUncertaintyRelevancy(const int iUncertainty, const bool isPbPb) const{
   return fIsRelevant[isPbPb][iUncertainty];
+}
+
+// Toggle PRE (pre-unfolding subtraction, Run-3 default: kSignalToBackgroundRatio disabled) vs POST (legacy Run-2) mode
+void SystematicUncertaintyOrganizer::SetPreUnfoldingSubtractionMode(const bool preUnfolding){
+  fIsRelevant[0][kSignalToBackgroundRatio] = false;
+  fIsRelevant[1][kSignalToBackgroundRatio] = !preUnfolding;
+}
+
+void SystematicUncertaintyOrganizer::SetSourceStatus(const int iUncertainty, const enumUncertaintyStatus status){
+  if(iUncertainty >= 0 && iUncertainty < knUncertaintySources){
+    fSourceStatus[iUncertainty] = status;
+  }
+}
+
+SystematicUncertaintyOrganizer::enumUncertaintyStatus SystematicUncertaintyOrganizer::GetSourceStatus(const int iUncertainty) const{
+  if(iUncertainty < 0 || iUncertainty >= knUncertaintySources) return kStatusNotEvaluated;
+  return fSourceStatus[iUncertainty];
+}
+
+TString SystematicUncertaintyOrganizer::GetSourceStatusString(const int iUncertainty) const{
+  switch(GetSourceStatus(iUncertainty)){
+    case kStatusDeferredByOwner: return "DEFERRED_BY_OWNER / PENDING_CALIBRATION_INPUT";
+    case kStatusReadyImplemented: return "READY_IMPLEMENTED";
+    case kStatusValidatedMC: return "VALIDATED_MC";
+    case kStatusEvaluatedData: return "EVALUATED_DATA";
+    case kStatusNotEvaluated:
+    default: return "NOT_EVALUATED";
+  }
+}
+
+void SystematicUncertaintyOrganizer::ConfigureRun3PreliminaryStatus(){
+  fSourceStatus[kJetEnergyResolution] = kStatusEvaluatedData;
+  fSourceStatus[kJetEnergyScale] = kStatusEvaluatedData;
+  fSourceStatus[kUnfoldingTruth] = kStatusEvaluatedData;
+  fSourceStatus[kUnfoldingIterations] = kStatusEvaluatedData;
+  fSourceStatus[kTrackSelection] = kStatusEvaluatedData;
+  fSourceStatus[kSingleTrackEfficiency] = kStatusValidatedMC;
+  fSourceStatus[kTrackPairEfficiency] = kStatusEvaluatedData;
+  fSourceStatus[kBackgroundSubtraction] = kStatusEvaluatedData;
+  fSourceStatus[kSignalToBackgroundRatio] = kStatusNotEvaluated;
+  fSourceStatus[kCentralityShift] = kStatusEvaluatedData;
+  fSourceStatus[kMonteCarloStatistics] = kStatusEvaluatedData;
+  fSourceStatus[kMonteCarloNonClosure] = kStatusValidatedMC;
+  fSourceStatus[kAll] = kStatusEvaluatedData;
+
+  fIsRelevant[0][kJetEnergyResolution] = true;
+  fIsRelevant[1][kJetEnergyResolution] = true;
+  fIsRelevant[0][kJetEnergyScale] = true;
+  fIsRelevant[1][kJetEnergyScale] = true;
+  fIsRelevant[0][kTrackSelection] = true;
+  fIsRelevant[1][kTrackSelection] = true;
+  fIsRelevant[0][kSingleTrackEfficiency] = false;
+  fIsRelevant[1][kSingleTrackEfficiency] = false;
+  fIsRelevant[0][kSignalToBackgroundRatio] = false;
+  fIsRelevant[1][kSignalToBackgroundRatio] = false;
+  fIsRelevant[0][kMonteCarloNonClosure] = false;
+  fIsRelevant[1][kMonteCarloNonClosure] = false;
 }

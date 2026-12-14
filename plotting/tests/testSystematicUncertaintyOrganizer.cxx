@@ -77,12 +77,92 @@ void CheckPartialInput(){
   }
 }
 
+void CheckRun3PreSubtractionAndBackgroundGroup(){
+  TMemFile file("pre_mode_grouping.root", "RECREATE");
+  WriteSingleBinCard(file);
+
+  const double edges[] = {0.01, 0.05, 0.2, 0.4};
+  TH1D bgHist("systematicUncertainty_backgroundSubtraction_C0J0T0", "", 3, edges);
+  TH1D trkHist("systematicUncertainty_trackPairEfficiency_C0J0T0", "", 3, edges);
+  TH1D allHist("systematicUncertainty_all_C0J0T0", "", 3, edges);
+  bgHist.SetDirectory(nullptr);
+  trkHist.SetDirectory(nullptr);
+  allHist.SetDirectory(nullptr);
+  for(int bin = 1; bin <= 3; ++bin){
+    bgHist.SetBinContent(bin, 1.0);
+    bgHist.SetBinError(bin, 0.3 * bin);
+    trkHist.SetBinContent(bin, 1.0);
+    trkHist.SetBinError(bin, 0.4 * bin);
+    allHist.SetBinContent(bin, 1.0);
+    allHist.SetBinError(bin, 0.5 * bin);
+  }
+  bgHist.Write();
+  trkHist.Write();
+  allHist.Write();
+
+  SystematicUncertaintyOrganizer organizer(&file);
+  Require(!organizer.GetSystematicUncertaintyRelevancyForPp(SystematicUncertaintyOrganizer::kSignalToBackgroundRatio),
+          "kSignalToBackgroundRatio must be disabled for pp");
+  Require(!organizer.GetSystematicUncertaintyRelevancyForPbPb(SystematicUncertaintyOrganizer::kSignalToBackgroundRatio),
+          "kSignalToBackgroundRatio must be disabled by default in Run-3 PRE subtraction mode");
+  Require(organizer.GetSystematicUncertaintyGroup(SystematicUncertaintyOrganizer::kBackgroundSubtraction) ==
+          SystematicUncertaintyOrganizer::kCorrelatedInDeltaR,
+          "kBackgroundSubtraction must be grouped as kCorrelatedInDeltaR");
+
+  TH1D* corr = organizer.GetCorrelatedSystematicUncertainty(0, 0, 0);
+  TH1D* uncorr = organizer.GetUncorrelatedSystematicUncertainty(0, 0, 0);
+  for(int bin = 1; bin <= 3; ++bin){
+    Require(TMath::Abs(corr->GetBinError(bin) - 0.3 * bin) < 1e-12,
+            "kBackgroundSubtraction must enter GetCorrelatedSystematicUncertainty");
+    Require(TMath::Abs(uncorr->GetBinError(bin) - 0.4 * bin) < 1e-12,
+            "kTrackPairEfficiency must remain in GetUncorrelatedSystematicUncertainty");
+  }
+
+  organizer.SetPreUnfoldingSubtractionMode(false);
+  Require(organizer.GetSystematicUncertaintyRelevancyForPbPb(SystematicUncertaintyOrganizer::kSignalToBackgroundRatio),
+          "Legacy POST mode toggle must re-enable kSignalToBackgroundRatio for HI");
+  organizer.SetPreUnfoldingSubtractionMode(true);
+  Require(!organizer.GetSystematicUncertaintyRelevancyForPbPb(SystematicUncertaintyOrganizer::kSignalToBackgroundRatio),
+          "PRE mode toggle must disable kSignalToBackgroundRatio for HI");
+}
+
+void CheckAxisNamesAndRun3StatusSync(){
+  SystematicUncertaintyOrganizer organizer;
+  const char* expectedAxisNames[] = {
+    "JER", "JEC", "unfold truth", "unfold iter", "track selection", "track eff",
+    "pair eff", "bg sub", "sig-to-bg ratio", "cent shift", "unfold stats", "MC non-closure", "all"
+  };
+  Require(organizer.GetNUncertaintySources() == 13, "Expected 13 uncertainty source slots including kAll");
+  for(int i = 0; i < organizer.GetNUncertaintySources(); ++i){
+    Require(std::string(organizer.GetUncertaintyAxisName(i).Data()) == expectedAxisNames[i],
+            "Uncertainty axis name mismatch (check for missing comma in SystematicUncertaintyOrganizer.h)");
+  }
+
+  organizer.ConfigureRun3PreliminaryStatus();
+  Require(organizer.GetSourceStatus(SystematicUncertaintyOrganizer::kJetEnergyResolution) ==
+          SystematicUncertaintyOrganizer::kStatusEvaluatedData,
+          "kJetEnergyResolution must be EVALUATED_DATA in ConfigureRun3PreliminaryStatus");
+  Require(organizer.GetSourceStatus(SystematicUncertaintyOrganizer::kTrackSelection) ==
+          SystematicUncertaintyOrganizer::kStatusEvaluatedData,
+          "kTrackSelection must be EVALUATED_DATA in ConfigureRun3PreliminaryStatus");
+  Require(organizer.GetSystematicUncertaintyRelevancyForPp(SystematicUncertaintyOrganizer::kJetEnergyResolution) &&
+          organizer.GetSystematicUncertaintyRelevancyForPbPb(SystematicUncertaintyOrganizer::kJetEnergyResolution),
+          "kJetEnergyResolution must remain relevant for both pp and HI");
+  Require(organizer.GetSystematicUncertaintyRelevancyForPp(SystematicUncertaintyOrganizer::kTrackSelection) &&
+          organizer.GetSystematicUncertaintyRelevancyForPbPb(SystematicUncertaintyOrganizer::kTrackSelection),
+          "kTrackSelection must remain relevant for both pp and HI");
+  Require(!organizer.GetSystematicUncertaintyRelevancyForPbPb(SystematicUncertaintyOrganizer::kSignalToBackgroundRatio),
+          "kSignalToBackgroundRatio must remain disabled in PRE mode");
+}
+
 } // namespace
 
 int main(){
   try {
     CheckMissingInput();
     CheckPartialInput();
+    CheckRun3PreSubtractionAndBackgroundGroup();
+    CheckAxisNamesAndRun3StatusSync();
   } catch(const std::exception& error){
     std::cerr << error.what() << std::endl;
     return 1;

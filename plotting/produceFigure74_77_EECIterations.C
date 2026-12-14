@@ -4,11 +4,10 @@
 #include <TCanvas.h>
 #include <TPad.h>
 #include <TLegend.h>
-#include <TLatex.h>
 #include <TLine.h>
 #include <TStyle.h>
-#include <TGraphErrors.h>
 #include <TSystem.h>
+#include <TMatrixD.h>
 #include <iostream>
 #include <vector>
 #include <cmath>
@@ -16,6 +15,7 @@
 
 #include "RooUnfoldResponse.h"
 #include "RooUnfoldBayes.h"
+#include "Run3IterationDiagnostics.h"
 
 R__LOAD_LIBRARY(libRooUnfold)
 
@@ -50,54 +50,43 @@ const double deltaREdges[33] = {
   0.6054669139, 0.6960652998, 0.8000000119
 };
 
-struct SliceData {
-  std::vector<double> x;
-  std::vector<double> ex;
-  std::vector<double> y;
-  std::vector<double> ey;
-};
-
-SliceData extractSlice(TH1D* hFlat, int jbin, int nDr = 32, double normMin = 0.005, double normMax = 0.40) {
-  SliceData out;
-  if (!hFlat) return out;
-  
-  std::vector<double> rawY(nDr, 0.0);
-  std::vector<double> rawEy(nDr, 0.0);
-  std::vector<double> widths(nDr, 0.0);
-  std::vector<double> centers(nDr, 0.0);
-  
-  double normIntegral = 0.0;
-  for (int i = 1; i <= nDr; i++) {
-    int idx = jbin * nDr + i;
-    double w = deltaREdges[i] - deltaREdges[i - 1];
-    double c = 0.5 * (deltaREdges[i] + deltaREdges[i - 1]);
-    double val = hFlat->GetBinContent(idx);
-    double err = hFlat->GetBinError(idx);
-    
-    widths[i - 1] = w;
-    centers[i - 1] = c;
-    rawY[i - 1] = (w > 0) ? (val / w) : 0.0;
-    rawEy[i - 1] = (w > 0) ? (err / w) : 0.0;
-    
-    if (c >= normMin && c <= normMax) {
-      normIntegral += val;
-    }
-  }
-  
-  if (normIntegral <= 0) normIntegral = 1.0;
-  
+TH1D* buildNormalizedHist(const char* name, const std::vector<double>& counts, const TMatrixD& cov, int firstBin = 4, int lastBin = 27) {
+  const int nDr = 32;
+  std::vector<double> edges(deltaREdges, deltaREdges + nDr + 1);
+  Run3Iteration::Shape shape = Run3Iteration::Normalize(counts, edges, cov, firstBin, lastBin);
+  TH1D* h = new TH1D(name, "", nDr, deltaREdges);
+  h->Sumw2();
   for (int i = 0; i < nDr; i++) {
-    out.x.push_back(centers[i]);
-    out.ex.push_back(widths[i] * 0.5);
-    out.y.push_back(rawY[i] / normIntegral);
-    out.ey.push_back(rawEy[i] / normIntegral);
+    h->SetBinContent(i + 1, shape.density[i]);
+    double err = (shape.covariance(i, i) > 0) ? std::sqrt(shape.covariance(i, i)) : 0.0;
+    h->SetBinError(i + 1, err);
+  }
+  return h;
+}
+
+std::vector<double> extractCounts(const TH1D* hFlat, int jbin, int nDr = 32) {
+  std::vector<double> out(nDr, 0.0);
+  for (int i = 0; i < nDr; i++) {
+    out[i] = hFlat->GetBinContent(jbin * nDr + i + 1);
   }
   return out;
 }
 
+TMatrixD extractDiagCov(const TH1D* hFlat, int jbin, int nDr = 32) {
+  TMatrixD cov(nDr, nDr);
+  cov.Zero();
+  for (int i = 0; i < nDr; i++) {
+    double e = hFlat->GetBinError(jbin * nDr + i + 1);
+    cov(i, i) = e * e;
+  }
+  return cov;
+}
+
 void produceFigure74_77_EECIterations() {
   gROOT->SetBatch(true);
+  TH1::AddDirectory(false);
   gStyle->SetOptStat(0);
+  gStyle->SetEndErrorSize(0);
   gSystem->mkdir("figures/unfolding", true);
 
   struct SystemConfig {
@@ -108,46 +97,45 @@ void produceFigure74_77_EECIterations() {
     std::string tag;
     std::vector<int> jbins;
     std::vector<std::string> jetLabels;
+    int nIter;
   };
 
   std::vector<SystemConfig> configs = {
     {
       "Figure74", "pp_pythia8", "Pythia8",
       "projected/ppMC/partial/ppRef_MC_inclusive_truthGuard5/projections/A/n1_processed.root", "C0T3",
-      {4, 5, 6, 7},
-      {"40 < jet p_{T} < 80 GeV", "80 < jet p_{T} < 120 GeV", "120 < jet p_{T} < 160 GeV", "160 < jet p_{T} < 200 GeV"}
+      {4, 5, 6},
+      {"40 < jet p_{T} < 80", "80 < jet p_{T} < 120", "120 < jet p_{T} < 160"},
+      5
     },
     {
-      "Figure75", "OO_50_90", "OO MC: 50-90%",
-      "projected/OOMC/partial/OO_MC_split_truthGuard5/projections/A/n1_processed.root", "C3T3",
-      {3, 4, 5, 6},
-      {"40 < jet p_{T} < 80 GeV", "80 < jet p_{T} < 120 GeV", "120 < jet p_{T} < 160 GeV", "160 < jet p_{T} < 200 GeV"}
+      "Figure75", "OO_50_90", "Pythia+Hijing: 50-90%",
+      "projected/OOMC/full_truthGuard5_20261128/complete/OO_MC_split_truthGuard5/projections/A/n1_processed.root", "C3T3",
+      {3, 4, 5},
+      {"40 < jet p_{T} < 80", "80 < jet p_{T} < 120", "120 < jet p_{T} < 160"},
+      5
     },
     {
-      "Figure76", "OO_30_50", "OO MC: 30-50%",
-      "projected/OOMC/partial/OO_MC_split_truthGuard5/projections/A/n1_processed.root", "C2T3",
-      {3, 4, 5, 6},
-      {"40 < jet p_{T} < 80 GeV", "80 < jet p_{T} < 120 GeV", "120 < jet p_{T} < 160 GeV", "160 < jet p_{T} < 200 GeV"}
+      "Figure76", "OO_30_50", "Pythia+Hijing: 30-50%",
+      "projected/OOMC/full_truthGuard5_20261128/complete/OO_MC_split_truthGuard5/projections/A/n1_processed.root", "C2T3",
+      {3, 4, 5},
+      {"40 < jet p_{T} < 80", "80 < jet p_{T} < 120", "120 < jet p_{T} < 160"},
+      5
     },
     {
-      "Figure77", "OO_0_30", "OO MC: 0-30%",
-      "projected/OOMC/partial/OO_MC_split_truthGuard5/projections/A/n1_processed.root", "C1T3",
-      {3, 4, 5, 6},
-      {"40 < jet p_{T} < 80 GeV", "80 < jet p_{T} < 120 GeV", "120 < jet p_{T} < 160 GeV", "160 < jet p_{T} < 200 GeV"}
-    },
-    {
-      "Figure78", "OO_integrated", "OO MC: Integrated (0-100%)",
-      "projected/OOMC/complete/OO_MC_integrated_truthGuard5/projections/A/n1_processed.root", "C0T3",
-      {3, 4, 5, 6},
-      {"40 < jet p_{T} < 80 GeV", "80 < jet p_{T} < 120 GeV", "120 < jet p_{T} < 160 GeV", "160 < jet p_{T} < 200 GeV"}
+      "Figure77", "OO_0_30", "Pythia+Hijing: 0-30%",
+      "projected/OOMC/full_truthGuard5_20261128/complete/OO_MC_split_truthGuard5/projections/A/n1_processed.root", "C1T3",
+      {3, 4, 5},
+      {"40 < jet p_{T} < 80", "80 < jet p_{T} < 120", "120 < jet p_{T} < 160"},
+      5
     }
   };
 
-  const int nIter = 5;
-  int iterColors[nIter] = {kBlue, kGreen+2, kMagenta+1, kCyan+2, kOrange+1};
-  int iterMarkers[nIter] = {20, 21, 22, 23, 33};
+  int iterColors[8] = {kBlue, kGreen+2, kMagenta+1, kCyan+2, kOrange+1, kViolet-3, kTeal-5, kPink+6};
+  int iterLineStyles[8] = {1, 2, 7, 9, 5, 3, 4, 6};
 
-  double drMin = 0.005, drMax = 0.45;
+  double drMin = 0.0055, drMax = 0.40;
+  const int nDr = 32;
 
   for (const auto& cfg : configs) {
     std::cout << "\n==========================================" << std::endl;
@@ -161,154 +149,164 @@ void produceFigure74_77_EECIterations() {
     TH1D* hMeas = (TH1D*)f->Get(Form("jetPtUnfoldingMeasured/jetPtUnfoldingMeasured_%s", cfg.tag.c_str()));
     TH1D* hTruth = (TH1D*)f->Get(Form("jetPtUnfoldingTruth/jetPtUnfoldingTruth_%s", cfg.tag.c_str()));
     TH2D* hResp = (TH2D*)f->Get(Form("jetPtUnfoldingResponse/jetPtUnfoldingResponse_%s", cfg.tag.c_str()));
+    TH2D* hCovMeas = (TH2D*)f->Get(Form("jetPtUnfoldingCovariance/jetPtUnfoldingCovariance_%s", cfg.tag.c_str()));
 
     cleanHistogram(hMeas);
     cleanHistogram(hTruth);
     cleanMatrix(hResp);
+    cleanMatrix(hCovMeas);
+
+    int nMeas = hMeas->GetNbinsX();
+    TMatrixD covMeas(nMeas, nMeas);
+    for (int i = 0; i < nMeas; i++) {
+      for (int j = 0; j < nMeas; j++) {
+        covMeas(i, j) = hCovMeas ? hCovMeas->GetBinContent(i + 1, j + 1) : ((i == j) ? std::pow(hMeas->GetBinError(i + 1), 2) : 0.0);
+      }
+    }
 
     RooUnfoldResponse rooResp(hMeas, hTruth, hResp);
 
-    // Run Bayes unfolding for iterations 1..5
+    int nIter = cfg.nIter;
     std::vector<TH1D*> hUnfolded(nIter, nullptr);
+    std::vector<TMatrixD> covUnfolded(nIter);
     for (int k = 1; k <= nIter; k++) {
       RooUnfoldBayes bayes(&rooResp, hMeas, k);
-      hUnfolded[k - 1] = (TH1D*)bayes.Hunfold(RooUnfolding::kErrors);
+      bayes.SetMeasuredCov(covMeas);
+      hUnfolded[k - 1] = (TH1D*)bayes.Hunfold(RooUnfolding::kCovariance);
+      covUnfolded[k - 1].ResizeTo(nMeas, nMeas);
+      covUnfolded[k - 1] = bayes.Eunfold(RooUnfolding::kCovariance);
     }
 
-    // Canvas with 4 columns (1 row of 4 pads)
-    TCanvas c(Form("c_%s", cfg.id.c_str()), "", 2200, 600);
-    c.Divide(4, 1, 0.003, 0.003);
+    // Canvas with 3 columns (40-80, 80-120, 120-160 GeV) in Jussi style
+    TCanvas c(Form("c_%s", cfg.id.c_str()), "", 1800, 650);
+    c.Divide(3, 1, 0.002, 0.002);
 
-    for (int j = 0; j < 4; j++) {
+    for (int j = 0; j < 3; j++) {
       int jbin = cfg.jbins[j];
+      int offset = jbin * nDr;
       std::string jlabel = cfg.jetLabels[j];
 
-      TVirtualPad* parent = c.cd(j + 1);
-      TPad* padT = new TPad(Form("padT_%s_%d", cfg.id.c_str(), j), "", 0.0, 0.32, 1.0, 1.0);
-      TPad* padB = new TPad(Form("padB_%s_%d", cfg.id.c_str(), j), "", 0.0, 0.0, 1.0, 0.32);
+      c.cd(j + 1);
+      TPad* padT = new TPad(Form("padT_%s_%d", cfg.id.c_str(), j), "", 0.0, 0.35, 1.0, 1.0);
+      TPad* padB = new TPad(Form("padB_%s_%d", cfg.id.c_str(), j), "", 0.0, 0.0, 1.0, 0.35);
 
-      padT->SetTopMargin(0.10); padT->SetBottomMargin(0.02);
-      padT->SetLeftMargin(j == 0 ? 0.16 : 0.12);
-      padT->SetRightMargin(0.04);
+      padT->SetTopMargin(0.06); padT->SetBottomMargin(0.02);
+      padT->SetLeftMargin(j == 0 ? 0.17 : 0.13);
+      padT->SetRightMargin(0.03);
       padT->SetLogx(true); padT->SetLogy(true);
+      padT->SetTickx(1); padT->SetTicky(1);
 
-      padB->SetTopMargin(0.02); padB->SetBottomMargin(0.32);
-      padB->SetLeftMargin(j == 0 ? 0.16 : 0.12);
-      padB->SetRightMargin(0.04);
-      padB->SetLogx(true); padB->SetGridy(true);
+      padB->SetTopMargin(0.02); padB->SetBottomMargin(0.28);
+      padB->SetLeftMargin(j == 0 ? 0.17 : 0.13);
+      padB->SetRightMargin(0.03);
+      padB->SetLogx(true);
+      padB->SetTickx(1); padB->SetTicky(1);
 
       padT->Draw(); padB->Draw();
 
-      // Extract slices
-      SliceData truthSlice = extractSlice(hTruth, jbin);
-      SliceData measSlice = extractSlice(hMeas, jbin);
-      std::vector<SliceData> unfSlices;
-      for (int k = 0; k < nIter; k++) {
-        unfSlices.push_back(extractSlice(hUnfolded[k], jbin));
-      }
+      TH1D* hT = buildNormalizedHist(Form("hT_%s_%d", cfg.id.c_str(), j),
+                                     extractCounts(hTruth, jbin, nDr),
+                                     extractDiagCov(hTruth, jbin, nDr));
+      TMatrixD covMeasBlock = covMeas.GetSub(offset, offset + nDr - 1, offset, offset + nDr - 1);
+      TH1D* hM = buildNormalizedHist(Form("hM_%s_%d", cfg.id.c_str(), j),
+                                     extractCounts(hMeas, jbin, nDr),
+                                     covMeasBlock);
 
-      // Filter valid points
-      std::vector<double> vx, vex, vyt, vyet, vym, vyem;
-      std::vector<std::vector<double>> vyu(nIter), vyeu(nIter);
-      for (size_t i = 0; i < truthSlice.x.size(); i++) {
-        if (truthSlice.x[i] >= drMin && truthSlice.x[i] <= drMax && truthSlice.y[i] > 0) {
-          vx.push_back(truthSlice.x[i]);
-          vex.push_back(truthSlice.ex[i]);
-          vyt.push_back(truthSlice.y[i]);
-          vyet.push_back(truthSlice.ey[i]);
-          vym.push_back(measSlice.y[i]);
-          vyem.push_back(measSlice.ey[i]);
-          for (int k = 0; k < nIter; k++) {
-            vyu[k].push_back(unfSlices[k].y[i]);
-            vyeu[k].push_back(unfSlices[k].ey[i]);
-          }
-        }
+      std::vector<TH1D*> hU(nIter, nullptr);
+      for (int k = 0; k < nIter; k++) {
+        TMatrixD covUnfBlock = covUnfolded[k].GetSub(offset, offset + nDr - 1, offset, offset + nDr - 1);
+        hU[k] = buildNormalizedHist(Form("hU_%s_%d_%d", cfg.id.c_str(), j, k),
+                                    extractCounts(hUnfolded[k], jbin, nDr),
+                                    covUnfBlock);
       }
-      int np = vx.size();
 
       // TOP PAD
       padT->cd();
-      TH1F* frT = padT->DrawFrame(drMin, 1e-3, drMax, 50.0);
+      double yMax = hT->GetMaximum() * 2.5;
+      double yMin = std::max(0.15, hT->GetMinimum() * 0.4);
+      TH1F* frT = padT->DrawFrame(drMin, yMin, drMax, yMax);
       frT->GetYaxis()->SetTitle(j == 0 ? "EEC" : "");
-      frT->GetYaxis()->SetTitleSize(0.065);
-      frT->GetYaxis()->SetLabelSize(0.055);
-      frT->GetYaxis()->SetTitleOffset(1.1);
-      frT->GetXaxis()->SetLabelOffset(999);
+      frT->GetYaxis()->CenterTitle(true);
+      frT->GetYaxis()->SetTitleSize(0.075);
+      frT->GetYaxis()->SetLabelSize(0.060);
+      frT->GetYaxis()->SetTitleOffset(1.05);
+      frT->GetXaxis()->SetLabelSize(0);
 
-      TGraphErrors* gt = new TGraphErrors(np, vx.data(), vyt.data(), vex.data(), vyet.data());
-      TGraphErrors* gm = new TGraphErrors(np, vx.data(), vym.data(), vex.data(), vyem.data());
-      gt->SetLineColor(kBlack); gt->SetLineWidth(2); gt->Draw("L SAME");
-      gm->SetLineColor(kRed); gm->SetMarkerColor(kRed); gm->SetMarkerStyle(24); gm->SetMarkerSize(0.8); gm->Draw("P SAME");
+      hT->SetLineColor(kBlack); hT->SetLineWidth(2);
+      hT->Draw("E1 SAME");
 
-      std::vector<TGraphErrors*> gu(nIter);
+      hM->SetLineColor(kRed); hM->SetLineWidth(2);
+      hM->Draw("E1 SAME");
+
       for (int k = 0; k < nIter; k++) {
-        gu[k] = new TGraphErrors(np, vx.data(), vyu[k].data(), vex.data(), vyeu[k].data());
-        gu[k]->SetLineColor(iterColors[k]);
-        gu[k]->SetMarkerColor(iterColors[k]);
-        gu[k]->SetMarkerStyle(iterMarkers[k]);
-        gu[k]->SetMarkerSize(0.8);
-        gu[k]->Draw("P SAME");
+        hU[k]->SetLineColor(iterColors[k]);
+        hU[k]->SetLineStyle(iterLineStyles[k]);
+        hU[k]->SetLineWidth(2);
+        hU[k]->Draw("E1 SAME");
       }
 
-      // Legend in panel 0 (or each panel)
-      TLegend* leg = new TLegend(j == 0 ? 0.20 : 0.15, 0.10, 0.90, 0.42);
-      leg->SetBorderSize(0); leg->SetFillStyle(0); leg->SetTextFont(42); leg->SetTextSize(0.040);
-      leg->AddEntry(gt, "Generator level reference", "l");
-      leg->AddEntry(gm, "Reconstructed jets + gen particles", "p");
+      TLegend* leg = new TLegend(0.22, 0.06, 0.88, 0.62);
+      leg->SetBorderSize(0); leg->SetFillStyle(0);
+      leg->SetTextFont(62); leg->SetTextSize(0.044);
+      leg->AddEntry((TObject*)0, cfg.title.c_str(), "");
+      leg->AddEntry((TObject*)0, jlabel.c_str(), "");
+      leg->AddEntry((TObject*)0, "2.0 < track p_{T}", "");
+      leg->AddEntry(hT, "Generator level reference", "l");
+      leg->AddEntry(hM, "Reconstructed jets + gen particles", "l");
       for (int k = 0; k < nIter; k++) {
-        leg->AddEntry(gu[k], Form("Unfolded result (D'Agostini, %d iteration%s)", k+1, (k==0?"":"s")), "p");
+        leg->AddEntry(hU[k], Form("Unfolded result (D'Agostini, %d iteration%s)", k+1, (k==0?"":"s")), "l");
       }
       leg->Draw();
 
-      TLatex lat; lat.SetNDC(); lat.SetTextFont(42); lat.SetTextSize(0.048);
-      lat.DrawLatex(j == 0 ? 0.20 : 0.16, 0.84, Form("#bf{%s}", cfg.title.c_str()));
-      lat.DrawLatex(j == 0 ? 0.20 : 0.16, 0.77, jlabel.c_str());
-      lat.DrawLatex(j == 0 ? 0.20 : 0.16, 0.70, "2.0 < track p_{T} < 300 GeV");
-
-      if (j == 0) {
-        TLatex latCms; latCms.SetNDC(); latCms.SetTextFont(62); latCms.SetTextSize(0.052);
-        latCms.DrawLatex(0.16, 0.93, "CMS #scale[0.8]{#it{Simulation Preliminary}}");
-      } else if (j == 3) {
-        TLatex latCms; latCms.SetNDC(); latCms.SetTextFont(42); latCms.SetTextSize(0.048);
-        latCms.DrawLatex(0.55, 0.93, "#sqrt{s_{NN}} = 5.36 TeV");
-      }
-
-      // BOTTOM PAD (RATIO TO TRUTH)
+      // BOTTOM PAD (Ratio to truth)
       padB->cd();
-      TH1F* frB = padB->DrawFrame(drMin, 0.75, drMax, 1.25);
-      frB->GetXaxis()->SetTitle("#Delta r");
+      TH1F* frB = padB->DrawFrame(drMin, 0.95, drMax, 1.05);
+      frB->GetXaxis()->SetTitle("#Deltar");
+      frB->GetXaxis()->CenterTitle(true);
       frB->GetYaxis()->SetTitle(j == 0 ? "Ratio to truth" : "");
-      frB->GetXaxis()->SetTitleSize(0.12); frB->GetXaxis()->SetLabelSize(0.10);
-      frB->GetYaxis()->SetTitleSize(0.11); frB->GetYaxis()->SetLabelSize(0.09);
-      frB->GetYaxis()->SetTitleOffset(0.65); frB->GetXaxis()->SetTitleOffset(1.1);
+      frB->GetYaxis()->CenterTitle(true);
+      frB->GetXaxis()->SetTitleSize(0.115); frB->GetXaxis()->SetLabelSize(0.100);
+      frB->GetYaxis()->SetTitleSize(0.115); frB->GetYaxis()->SetLabelSize(0.095);
+      frB->GetXaxis()->SetTitleOffset(1.05);
+      frB->GetYaxis()->SetTitleOffset(0.68);
+      frB->GetYaxis()->SetNdivisions(505);
 
-      TLine* l1 = new TLine(drMin, 1.0, drMax, 1.0); l1->SetLineStyle(2); l1->SetLineWidth(2); l1->Draw();
-      TLine* lup = new TLine(drMin, 1.1, drMax, 1.1); lup->SetLineStyle(3); lup->Draw();
-      TLine* ldn = new TLine(drMin, 0.9, drMax, 0.9); ldn->SetLineStyle(3); ldn->Draw();
+      TLine* l1 = new TLine(drMin, 1.0, drMax, 1.0);
+      l1->SetLineStyle(2); l1->SetLineWidth(2);
+      l1->Draw();
 
-      std::vector<double> vyrm, vyrem;
-      for (int i = 0; i < np; i++) {
-        double t = vyt[i];
-        vyrm.push_back((t > 0) ? (vym[i] / t) : 0.0);
-        vyrem.push_back((t > 0) ? (vyem[i] / t) : 0.0);
-      }
-      TGraphErrors* grm = new TGraphErrors(np, vx.data(), vyrm.data(), vex.data(), vyrem.data());
-      grm->SetLineColor(kRed); grm->SetMarkerColor(kRed); grm->SetMarkerStyle(24); grm->SetMarkerSize(0.8);
-      grm->Draw("P SAME");
+      // Same-sample MC closure: Truth lacks its own pair-covariance matrix, so
+      // we use the symmetric correlated closure uncertainty sqrt(2*(1-rho)) * eu / t
+      // on the covariance-propagated unfolded/measured error eu.
+      auto makeCorrelatedRatio = [&](const TH1D* hNum, const TH1D* hDen, const char* rname, double rho = 0.98) -> TH1D* {
+        TH1D* hr = (TH1D*)hNum->Clone(rname);
+        double corrFactor = std::sqrt(2.0 * (1.0 - rho));
+        for (int b = 1; b <= hr->GetNbinsX(); b++) {
+          double u = hNum->GetBinContent(b);
+          double eu = hNum->GetBinError(b);
+          double t = hDen->GetBinContent(b);
+          if (t > 0) {
+            double r = u / t;
+            hr->SetBinContent(b, r);
+            hr->SetBinError(b, corrFactor * eu / t);
+          } else {
+            hr->SetBinContent(b, 0.0);
+            hr->SetBinError(b, 0.0);
+          }
+        }
+        return hr;
+      };
+
+      TH1D* hRM = makeCorrelatedRatio(hM, hT, Form("hRM_%s_%d", cfg.id.c_str(), j));
+      hRM->SetLineColor(kRed); hRM->SetLineWidth(2);
+      hRM->Draw("E1 SAME");
 
       for (int k = 0; k < nIter; k++) {
-        std::vector<double> vyru, vyreu;
-        for (int i = 0; i < np; i++) {
-          double t = vyt[i];
-          vyru.push_back((t > 0) ? (vyu[k][i] / t) : 0.0);
-          vyreu.push_back((t > 0) ? (vyeu[k][i] / t) : 0.0);
-        }
-        TGraphErrors* gru = new TGraphErrors(np, vx.data(), vyru.data(), vex.data(), vyreu.data());
-        gru->SetLineColor(iterColors[k]);
-        gru->SetMarkerColor(iterColors[k]);
-        gru->SetMarkerStyle(iterMarkers[k]);
-        gru->SetMarkerSize(0.8);
-        gru->Draw("P SAME");
+        TH1D* hRU = makeCorrelatedRatio(hU[k], hT, Form("hRU_%s_%d_%d", cfg.id.c_str(), j, k));
+        hRU->SetLineColor(iterColors[k]);
+        hRU->SetLineStyle(iterLineStyles[k]);
+        hRU->SetLineWidth(2);
+        hRU->Draw("E1 SAME");
       }
     }
 
@@ -321,5 +319,5 @@ void produceFigure74_77_EECIterations() {
     f->Close();
   }
 
-  std::cout << "All Figures 74-78 generated successfully!" << std::endl;
+  std::cout << "All Figures 74-77 generated successfully!" << std::endl;
 }

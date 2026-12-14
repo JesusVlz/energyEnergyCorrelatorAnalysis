@@ -6,10 +6,12 @@ Produce 1D Jet pT Unfolding Study plots matching Analysis Note Figures 65 and 68
 - Right: Forward folded dN/dpT vs Measured, with Ratio to Measured
 """
 import os, sys
+from array import array
 from pathlib import Path
 import ROOT
 
 ROOT.gROOT.SetBatch(True)
+ROOT.TH1.AddDirectory(False)
 ROOT.gStyle.SetOptStat(0)
 ROOT.gSystem.Load("libRooUnfold")
 
@@ -53,6 +55,20 @@ def forward_fold(unfolded_h, response_matrix):
             folded.SetBinError(i_reco, (cur_err**2 + err_update**2)**0.5)
     return folded
 
+def slice_response_40_500(h_orig):
+    edges = [40.0, 80.0, 120.0, 160.0, 200.0, 300.0, 500.0]
+    arr = array("d", edges)
+    nb = len(edges) - 1
+    h_new = ROOT.TH2D("resp_2d_clone", "", nb, arr, nb, arr)
+    h_new.Sumw2()
+    for ix in range(1, nb + 1):
+        ox = h_orig.GetXaxis().FindBin(0.5 * (edges[ix - 1] + edges[ix]))
+        for iy in range(1, nb + 1):
+            oy = h_orig.GetYaxis().FindBin(0.5 * (edges[iy - 1] + edges[iy]))
+            h_new.SetBinContent(ix, iy, h_orig.GetBinContent(ox, oy))
+            h_new.SetBinError(ix, iy, h_orig.GetBinError(ox, oy))
+    return h_new
+
 def run_1d_unfolding_study(file_path, dir_name, hist_name, sample_title, out_prefix, ratio_min=0.95, ratio_max=1.05):
     f = ROOT.TFile.Open(file_path)
     if not f or f.IsZombie():
@@ -67,7 +83,7 @@ def run_1d_unfolding_study(file_path, dir_name, hist_name, sample_title, out_pre
         print(f"Histogram {hist_name} not found in {dir_name}")
         return
 
-    resp_2d = resp_2d_orig.Clone("resp_2d_clone")
+    resp_2d = slice_response_40_500(resp_2d_orig)
     remove_out_of_range_2d(resp_2d)
 
     h_reco = resp_2d.ProjectionX("h_reco")
@@ -78,6 +94,7 @@ def run_1d_unfolding_study(file_path, dir_name, hist_name, sample_title, out_pre
 
     iterations = [2, 4, 6, 8, 10]
     colors = [ROOT.kBlue, ROOT.kGreen+2, ROOT.kMagenta, ROOT.kCyan+2, ROOT.kOrange+1]
+    line_styles = [1, 2, 7, 9, 5]
 
     unfolded_hists = []
     folded_hists = []
@@ -89,8 +106,8 @@ def run_1d_unfolding_study(file_path, dir_name, hist_name, sample_title, out_pre
         unfolded_hists.append(u_h)
         folded_hists.append(f_h)
 
-    # Normalization to bin width and area in 120-500 GeV
-    norm_low, norm_high = 120.1, 499.9
+    # Normalization to bin width and area in 40-500 GeV
+    norm_low, norm_high = 40.1, 499.9
     def norm_hist(h):
         h.Scale(1.0, "width")
         b1 = h.FindBin(norm_low)
@@ -135,8 +152,8 @@ def run_1d_unfolding_study(file_path, dir_name, hist_name, sample_title, out_pre
     ROOT.gPad.SetLogz(True)
 
     resp_plot = resp_2d.Clone("resp_plot")
-    resp_plot.GetXaxis().SetRangeUser(50, 500)
-    resp_plot.GetYaxis().SetRangeUser(50, 500)
+    resp_plot.GetXaxis().SetRangeUser(40, 500)
+    resp_plot.GetYaxis().SetRangeUser(40, 500)
     resp_plot.GetXaxis().SetTitle("Reco jet p_{T} [GeV]")
     resp_plot.GetYaxis().SetTitle("Gen jet p_{T} [GeV]")
     resp_plot.GetXaxis().SetTitleSize(0.045)
@@ -170,7 +187,7 @@ def run_1d_unfolding_study(file_path, dir_name, hist_name, sample_title, out_pre
     p2_bottom.Draw()
 
     p2_top.cd()
-    frame2 = ROOT.TH1F("frame2", "", 100, 50, 500)
+    frame2 = ROOT.TH1F("frame2", "", 100, 40, 500)
     frame2.SetMinimum(1e-5)
     frame2.SetMaximum(5e-1)
     frame2.GetYaxis().SetTitle("dN/dp_{T}")
@@ -187,8 +204,9 @@ def run_1d_unfolding_study(file_path, dir_name, hist_name, sample_title, out_pre
     h_reco.SetLineWidth(2)
     h_reco.Draw("SAME HIST")
 
-    for u, col in zip(unfolded_hists, colors):
+    for u, col, ls in zip(unfolded_hists, colors, line_styles):
         u.SetLineColor(col)
+        u.SetLineStyle(ls)
         u.SetLineWidth(2)
         u.Draw("SAME HIST")
 
@@ -205,7 +223,7 @@ def run_1d_unfolding_study(file_path, dir_name, hist_name, sample_title, out_pre
     leg2.Draw()
 
     p2_bottom.cd()
-    rframe2 = ROOT.TH1F("rframe2", "", 100, 50, 500)
+    rframe2 = ROOT.TH1F("rframe2", "", 100, 40, 500)
     rframe2.SetMinimum(ratio_min)
     rframe2.SetMaximum(ratio_max)
     rframe2.GetXaxis().SetTitle("Jet p_{T} [GeV]")
@@ -223,12 +241,13 @@ def run_1d_unfolding_study(file_path, dir_name, hist_name, sample_title, out_pre
     r_reco_to_truth.SetLineWidth(2)
     r_reco_to_truth.Draw("SAME HIST")
 
-    for r, col in zip(u_ratios, colors):
+    for r, col, ls in zip(u_ratios, colors, line_styles):
         r.SetLineColor(col)
+        r.SetLineStyle(ls)
         r.SetLineWidth(2)
         r.Draw("SAME HIST")
 
-    line1 = ROOT.TLine(50, 1.0, 500, 1.0)
+    line1 = ROOT.TLine(40, 1.0, 500, 1.0)
     line1.SetLineStyle(2)
     line1.Draw()
 
@@ -250,7 +269,7 @@ def run_1d_unfolding_study(file_path, dir_name, hist_name, sample_title, out_pre
     p3_bottom.Draw()
 
     p3_top.cd()
-    frame3 = ROOT.TH1F("frame3", "", 100, 50, 500)
+    frame3 = ROOT.TH1F("frame3", "", 100, 40, 500)
     frame3.SetMinimum(1e-5)
     frame3.SetMaximum(5e-1)
     frame3.GetYaxis().SetTitle("dN/dp_{T}")
@@ -263,8 +282,9 @@ def run_1d_unfolding_study(file_path, dir_name, hist_name, sample_title, out_pre
     h_reco.SetLineWidth(2)
     h_reco.Draw("SAME HIST")
 
-    for fl, col in zip(folded_hists, colors):
+    for fl, col, ls in zip(folded_hists, colors, line_styles):
         fl.SetLineColor(col)
+        fl.SetLineStyle(ls)
         fl.SetLineWidth(2)
         fl.Draw("SAME HIST")
 
@@ -280,7 +300,7 @@ def run_1d_unfolding_study(file_path, dir_name, hist_name, sample_title, out_pre
     leg3.Draw()
 
     p3_bottom.cd()
-    rframe3 = ROOT.TH1F("rframe3", "", 100, 50, 500)
+    rframe3 = ROOT.TH1F("rframe3", "", 100, 40, 500)
     rframe3.SetMinimum(ratio_min)
     rframe3.SetMaximum(ratio_max)
     rframe3.GetXaxis().SetTitle("Jet p_{T} [GeV]")
@@ -294,8 +314,9 @@ def run_1d_unfolding_study(file_path, dir_name, hist_name, sample_title, out_pre
     rframe3.GetYaxis().SetNdivisions(505)
     rframe3.Draw("AXIS")
 
-    for r, col in zip(f_ratios, colors):
+    for r, col, ls in zip(f_ratios, colors, line_styles):
         r.SetLineColor(col)
+        r.SetLineStyle(ls)
         r.SetLineWidth(2)
         r.Draw("SAME HIST")
 
@@ -312,25 +333,20 @@ def run_1d_unfolding_study(file_path, dir_name, hist_name, sample_title, out_pre
 def main():
     os.makedirs("figures/unfolding", exist_ok=True)
     # 1. Figure 65: pp Pythia8
-    pp_file = "projected/ppMC/partial/ppRef_MC_inclusive_jetResponse_matchedJets/projections/raw/qa_processed.root"
+    pp_file = "projected/ppMC/partial/ppRef_MC_inclusive_truthGuard5/projections/A/n1_processed.root"
     print("Generating Figure 65 (pp Pythia8)...")
-    run_1d_unfolding_study(pp_file, "jetPtResponseMatrix", "jetPtResponseMatrix_C0", "Pythia8 (ppRef 5.36 TeV)", "pp_pythia8", ratio_min=0.96, ratio_max=1.04)
+    run_1d_unfolding_study(pp_file, "oneDimensionalJetPtUnfoldingResponse", "oneDimensionalJetPtUnfoldingResponse_C0", "Pythia8 (ppRef 5.36 TeV)", "pp_pythia8", ratio_min=0.97, ratio_max=1.03)
 
-    # 2. Figure 68: OO Integrated
-    oo_int_file = "projected/OOMC/partial/OO_MC_integrated_jetResponse_matchedJets/projections/raw/response_processed.root"
-    print("Generating Figure 68 (OO Integrated)...")
-    run_1d_unfolding_study(oo_int_file, "jetPtResponseMatrix", "jetPtResponseMatrix_C0", "OO Integrated (0-100%)", "OO_integrated", ratio_min=0.85, ratio_max=1.20)
-
-    # 3. Figure 68: OO Centralities
-    oo_split_file = "projected/OOMC/partial/OO_MC_split_jetResponse_matchedJets/projections/raw/response_processed.root"
+    # 2. Figure 68: OO Centralities (Pythia+Hijing)
+    oo_split_file = "projected/OOMC/full_truthGuard5_20261128/complete/OO_MC_split_truthGuard5/projections/A/n1_processed.root"
     centralities = [
-        ("jetPtResponseMatrix_C3", "OO Pythia+Hydjet: 50-90%", "OO_cent_50_90", 0.85, 1.20),
-        ("jetPtResponseMatrix_C2", "OO Pythia+Hydjet: 30-50%", "OO_cent_30_50", 0.70, 1.40),
-        ("jetPtResponseMatrix_C1", "OO Pythia+Hydjet: 0-30%",  "OO_cent_0_30",  0.50, 1.60),
+        ("oneDimensionalJetPtUnfoldingResponse_C3", "OO Pythia+Hijing: 50-90%", "OO_cent_50_90", 0.97, 1.03),
+        ("oneDimensionalJetPtUnfoldingResponse_C2", "OO Pythia+Hijing: 30-50%", "OO_cent_30_50", 0.97, 1.03),
+        ("oneDimensionalJetPtUnfoldingResponse_C1", "OO Pythia+Hijing: 0-30%",  "OO_cent_0_30",  0.97, 1.03),
     ]
     for hname, title, prefix, rmin, rmax in centralities:
         print(f"Generating Figure 68 ({title})...")
-        run_1d_unfolding_study(oo_split_file, "jetPtResponseMatrix", hname, title, prefix, ratio_min=rmin, ratio_max=rmax)
+        run_1d_unfolding_study(oo_split_file, "oneDimensionalJetPtUnfoldingResponse", hname, title, prefix, ratio_min=rmin, ratio_max=rmax)
 
 if __name__ == "__main__":
     main()

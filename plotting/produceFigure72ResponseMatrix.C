@@ -46,14 +46,12 @@ void produceFigure72ResponseMatrix() {
 
   // Files
   const char* ppFile = "projected/ppMC/partial/ppRef_MC_inclusive_truthGuard5/projections/A/n1_processed.root";
-  const char* ooSplitFile = "projected/OOMC/partial/OO_MC_split_truthGuard5/projections/all/n1_processed.root";
-  const char* ooIntFile = "projected/OOMC/complete/OO_MC_integrated_truthGuard5/projections/all/n1_processed.root";
+  const char* ooSplitFile = "projected/OOMC/full_truthGuard5_20261128/complete/OO_MC_split_truthGuard5/projections/A/n1_processed.root";
 
   TFile* fPP = TFile::Open(ppFile);
   TFile* fOOSplit = TFile::Open(ooSplitFile);
-  TFile* fOOInt = TFile::Open(ooIntFile);
 
-  if (!fPP || !fOOSplit || !fOOInt) {
+  if (!fPP || !fOOSplit) {
     std::cout << "Error opening input files for Figure 72" << std::endl;
     return;
   }
@@ -62,18 +60,16 @@ void produceFigure72ResponseMatrix() {
   TH2D* hOO_50_90 = (TH2D*)fOOSplit->Get("jetPtUnfoldingResponse/jetPtUnfoldingResponse_C3T3");
   TH2D* hOO_30_50 = (TH2D*)fOOSplit->Get("jetPtUnfoldingResponse/jetPtUnfoldingResponse_C2T3");
   TH2D* hOO_0_30 = (TH2D*)fOOSplit->Get("jetPtUnfoldingResponse/jetPtUnfoldingResponse_C1T3");
-  TH2D* hOO_int = (TH2D*)fOOInt->Get("jetPtUnfoldingResponse/jetPtUnfoldingResponse_C0T3");
 
   // Draw individual plots
   drawSingleResponseMatrix(hPP, "Response for Pythia8, 2.0 < track p_{T}", "pp_pythia8");
-  drawSingleResponseMatrix(hOO_50_90, "Response for OO Pythia+Hydjet: 50-90%, 2.0 < track p_{T}", "OO_50_90");
-  drawSingleResponseMatrix(hOO_30_50, "Response for OO Pythia+Hydjet: 30-50%, 2.0 < track p_{T}", "OO_30_50");
-  drawSingleResponseMatrix(hOO_0_30, "Response for OO Pythia+Hydjet: 0-30%, 2.0 < track p_{T}", "OO_0_30");
-  drawSingleResponseMatrix(hOO_int, "Response for OO Integrated (0-100%), 2.0 < track p_{T}", "OO_integrated");
+  drawSingleResponseMatrix(hOO_50_90, "Response for OO Pythia+Hijing: 50-90%, 2.0 < track p_{T}", "OO_50_90");
+  drawSingleResponseMatrix(hOO_30_50, "Response for OO Pythia+Hijing: 30-50%, 2.0 < track p_{T}", "OO_30_50");
+  drawSingleResponseMatrix(hOO_0_30, "Response for OO Pythia+Hijing: 0-30%, 2.0 < track p_{T}", "OO_0_30");
 
-  // Combined 5-panel layout matching Figure 72 (3 top, 2 bottom)
-  TCanvas* cAll = new TCanvas("cFigure72_all", "Figure 72 All Responses", 1800, 1100);
-  cAll->Divide(3, 2, 0.01, 0.01);
+  // Combined 4-panel layout (2x2)
+  TCanvas* cAll = new TCanvas("cFigure72_all", "Figure 72 All Responses", 1200, 1100);
+  cAll->Divide(2, 2, 0.01, 0.01);
 
   struct PanelInfo {
     TH2D* hist;
@@ -82,10 +78,9 @@ void produceFigure72ResponseMatrix() {
   };
   PanelInfo panels[] = {
     {hPP, "Response for Pythia8, 2.0 < track p_{T}", 1},
-    {hOO_50_90, "Response for OO: 50-90%, 2.0 < track p_{T}", 2},
-    {hOO_30_50, "Response for OO: 30-50%, 2.0 < track p_{T}", 3},
-    {hOO_0_30, "Response for OO: 0-30%, 2.0 < track p_{T}", 4},
-    {hOO_int, "Response for OO: Integrated (0-100%), 2.0 < track p_{T}", 5}
+    {hOO_50_90, "Response for OO Pythia+Hijing: 50-90%, 2.0 < track p_{T}", 2},
+    {hOO_30_50, "Response for OO Pythia+Hijing: 30-50%, 2.0 < track p_{T}", 3},
+    {hOO_0_30, "Response for OO Pythia+Hijing: 0-30%, 2.0 < track p_{T}", 4}
   };
 
   TLatex t;

@@ -33,7 +33,13 @@ def main():
         'src/OOMixingPilot.h', 'src/OOEventIdentity.h',
         'src/MixingLookupTable.cxx', 'src/MixingLookupTable.h',
         'jetEnergyCorrections/L2Relative_AK4PF_OO_V1.txt',
+        'jetEnergyCorrections/OO2025/Prompt25HIOO_V1_MC_L2Relative_AK4PF.txt',
+        'jetEnergyCorrections/pp2024/Prompt24HIpp_V2_MC_L2Relative_AK4PF.txt',
+        'jetEnergyCorrections/pp2024/Prompt24HIpp_V1_DATA_L2Residual_AK4PF.txt',
         'jetVetoMaps/OO2025/Summer24Prompt25_RunCDEFG.root',
+        'jetVetoMaps/pp2024/Summer24Prompt24_RunBCDEFGHI.root',
+        'trackCorrectionTables/OO2025/pair/trackPairEfficiencyCorrection_OO_Nominal.root',
+        'trackCorrectionTables/pp2024/pair/trackPairEfficiencyCorrection_pp_Nominal.root',
         'mixingFileList/OO2025_MB_pool_pilot.txt',
     )
     names = {path.relative_to(repository).as_posix() for path in sources}

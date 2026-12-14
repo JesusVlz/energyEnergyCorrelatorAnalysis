@@ -1,0 +1,4 @@
+# Keep the native regression macros reviewable despite the root test*.C scratch rule.
+!test_configuration_gates.C
+!test_finalization.C
+!test_saved_sources.C

@@ -1007,7 +1007,7 @@ void HighForestReader::ReadForestFromFile(TFile* inputFile){
     if(!fTrackTree) throw std::runtime_error(std::string("HighForestReader: missing track tree ") + trackTreeName);
   }
 
-  if(fIsMC && (fReadTrackTree || !fMixingMode)){
+  if(fIsMC && fReadTrackTree){
     fParticleTree = dynamic_cast<TTree*>(inputFile->Get("HiGenParticleAna/hi"));
   }
 

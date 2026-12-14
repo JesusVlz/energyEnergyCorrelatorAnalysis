@@ -1,0 +1,442 @@
+{
+  "generated_at_utc": "2026-12-08T01:01:26.012976+00:00",
+  "elapsed_seconds": 255.88,
+  "xrootd_prefix": "root://xrootd-local.unl.edu:1094/",
+  "total_streams": 17,
+  "total_crab_jobs_0to16": 150453,
+  "total_crab_finished_0to16": 106929,
+  "total_verified_files_0to16": 106927,
+  "total_verified_files_0_2to16": 98113,
+  "total_verified_bytes_0to16": 11987794729770,
+  "total_verified_tb_0to16": 10.9028,
+  "forward1_exact_match_existing_signal_list": true,
+  "outputs": {
+    "signal_0to16_urls": {
+      "path": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/signalFileList/pp_ZeroBiasPlusForward0to16_Nebraska.txt",
+      "lines": 106927,
+      "bytes": 22628239,
+      "sha256": "676d406241e483490f67fd2808cae58e197e744e5ded4f0f768c49c4d6b3f9c4"
+    },
+    "signal_0_2to16_urls": {
+      "path": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/signalFileList/pp_ZeroBiasPlusForward0_2to16_Nebraska.txt",
+      "lines": 98113,
+      "bytes": 20769592,
+      "sha256": "f688ab6aaf00fc6d0bffe0998b586281adeabfcd72c944726ce4e2978b0ee40b"
+    },
+    "crab_0to16_lfns": {
+      "path": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/crab/ppData2024_ZeroBiasPlusForward0to16_ForestFiles.txt",
+      "lines": 106927,
+      "bytes": 19099648,
+      "sha256": "275f0442451dc844a507f4594194d17b30e4517f841d665ae57d37549930725a"
+    },
+    "crab_0_2to16_lfns": {
+      "path": "/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis/crab/ppData2024_ZeroBiasPlusForward0_2to16_ForestFiles.txt",
+      "lines": 98113,
+      "bytes": 17531863,
+      "sha256": "f1d2390dc9bba8924e46731a54020b2f090f4832b4f0c00a3fc9988d383df8c6"
+    },
+    "afs_0to16_urls": {
+      "path": "/afs/cern.ch/user/j/jvelazqu/EEC_Nebraska_condor/DATA/PPRefZeroBiasPlusForward0to16.candidates.txt",
+      "lines": 106927,
+      "bytes": 22628239,
+      "sha256": "676d406241e483490f67fd2808cae58e197e744e5ded4f0f768c49c4d6b3f9c4"
+    },
+    "afs_0_2to16_urls": {
+      "path": "/afs/cern.ch/user/j/jvelazqu/EEC_Nebraska_condor/DATA/PPRefZeroBiasPlusForward0_2to16.candidates.txt",
+      "lines": 98113,
+      "bytes": 20769592,
+      "sha256": "f688ab6aaf00fc6d0bffe0998b586281adeabfcd72c944726ce4e2978b0ee40b"
+    }
+  },
+  "streams": [
+    {
+      "stream": "PPRefZeroBiasPlusForward0",
+      "stream_index": 0,
+      "version": "Nebraska_v4",
+      "task_timestamp": "261205_032610",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward0/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward0_Nebraska_v4/261205_032610",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "RUNNING",
+      "total_jobs": 8844,
+      "crab_state_counts": {
+        "finished": 1782,
+        "idle": 560,
+        "running": 124,
+        "transferring": 8,
+        "unsubmitted": 6370
+      },
+      "crab_finished": 1782,
+      "verified_files": 1782,
+      "excluded_unconfirmed_se_files": 8,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 153029686941
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward1",
+      "stream_index": 1,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261110_170936",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward1/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward1_Nebraska_v2/261110_170936",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "FAILED",
+      "total_jobs": 8847,
+      "crab_state_counts": {
+        "failed": 33,
+        "finished": 8814
+      },
+      "crab_finished": 8814,
+      "verified_files": 8814,
+      "excluded_unconfirmed_se_files": 0,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 1006942068554
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward2",
+      "stream_index": 2,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261205_032058",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward2/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward2_Nebraska_v2/261205_032058",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "FAILED",
+      "total_jobs": 8846,
+      "crab_state_counts": {
+        "failed": 26,
+        "finished": 8820
+      },
+      "crab_finished": 8820,
+      "verified_files": 8820,
+      "excluded_unconfirmed_se_files": 0,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 1009250550056
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward3",
+      "stream_index": 3,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261205_032104",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward3/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward3_Nebraska_v2/261205_032104",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "RUNNING",
+      "total_jobs": 8851,
+      "crab_state_counts": {
+        "cooloff": 4,
+        "failed": 23,
+        "finished": 4547,
+        "idle": 555,
+        "running": 398,
+        "transferring": 53,
+        "unsubmitted": 3271
+      },
+      "crab_finished": 4547,
+      "verified_files": 4547,
+      "excluded_unconfirmed_se_files": 55,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 526138155198
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward4",
+      "stream_index": 4,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261205_032109",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward4/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward4_Nebraska_v2/261205_032109",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "RUNNING",
+      "total_jobs": 8846,
+      "crab_state_counts": {
+        "cooloff": 24,
+        "failed": 13,
+        "finished": 5015,
+        "idle": 597,
+        "running": 100,
+        "transferring": 18,
+        "unsubmitted": 3079
+      },
+      "crab_finished": 5015,
+      "verified_files": 5015,
+      "excluded_unconfirmed_se_files": 29,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 557118229915
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward5",
+      "stream_index": 5,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261205_032115",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward5/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward5_Nebraska_v2/261205_032115",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "RUNNING",
+      "total_jobs": 8847,
+      "crab_state_counts": {
+        "cooloff": 16,
+        "failed": 14,
+        "finished": 5561,
+        "idle": 508,
+        "running": 341,
+        "transferring": 48,
+        "unsubmitted": 2359
+      },
+      "crab_finished": 5561,
+      "verified_files": 5561,
+      "excluded_unconfirmed_se_files": 61,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 612918615172
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward6",
+      "stream_index": 6,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261205_032125",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward6/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward6_Nebraska_v2/261205_032125",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "FAILED",
+      "total_jobs": 8844,
+      "crab_state_counts": {
+        "failed": 7,
+        "finished": 8837
+      },
+      "crab_finished": 8837,
+      "verified_files": 8835,
+      "excluded_unconfirmed_se_files": 0,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [
+        [
+          5233,
+          0
+        ],
+        [
+          5349,
+          0
+        ]
+      ],
+      "verified_bytes": 1010515540117
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward7",
+      "stream_index": 7,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261205_032131",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward7/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward7_Nebraska_v2/261205_032131",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "RUNNING",
+      "total_jobs": 8839,
+      "crab_state_counts": {
+        "cooloff": 31,
+        "failed": 8,
+        "finished": 3384,
+        "idle": 521,
+        "running": 18,
+        "transferring": 1,
+        "unsubmitted": 4876
+      },
+      "crab_finished": 3384,
+      "verified_files": 3384,
+      "excluded_unconfirmed_se_files": 18,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 359406605942
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward8",
+      "stream_index": 8,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261205_032137",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward8/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward8_Nebraska_v2/261205_032137",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "RUNNING",
+      "total_jobs": 8856,
+      "crab_state_counts": {
+        "failed": 38,
+        "finished": 8714,
+        "running": 59,
+        "transferring": 45
+      },
+      "crab_finished": 8714,
+      "verified_files": 8714,
+      "excluded_unconfirmed_se_files": 47,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 993101513345
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward9",
+      "stream_index": 9,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261205_032143",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward9/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward9_Nebraska_v2/261205_032143",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "COMPLETED",
+      "total_jobs": 8851,
+      "crab_state_counts": {
+        "finished": 8851
+      },
+      "crab_finished": 8851,
+      "verified_files": 8851,
+      "excluded_unconfirmed_se_files": 0,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 1011767860799
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward10",
+      "stream_index": 10,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261205_032149",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward10/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward10_Nebraska_v2/261205_032149",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "RUNNING",
+      "total_jobs": 8861,
+      "crab_state_counts": {
+        "cooloff": 19,
+        "failed": 3,
+        "finished": 3095,
+        "idle": 514,
+        "running": 212,
+        "transferring": 13,
+        "unsubmitted": 5005
+      },
+      "crab_finished": 3095,
+      "verified_files": 3095,
+      "excluded_unconfirmed_se_files": 24,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 325333777441
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward11",
+      "stream_index": 11,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261205_032155",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward11/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward11_Nebraska_v2/261205_032155",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "RUNNING",
+      "total_jobs": 8854,
+      "crab_state_counts": {
+        "failed": 49,
+        "finished": 8354,
+        "running": 448,
+        "transferring": 3
+      },
+      "crab_finished": 8354,
+      "verified_files": 8354,
+      "excluded_unconfirmed_se_files": 3,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 957854642714
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward12",
+      "stream_index": 12,
+      "version": "Nebraska_v3",
+      "task_timestamp": "261205_032616",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward12/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward12_Nebraska_v3/261205_032616",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "RUNNING",
+      "total_jobs": 8850,
+      "crab_state_counts": {
+        "finished": 1652,
+        "idle": 533,
+        "running": 194,
+        "transferring": 20,
+        "unsubmitted": 6451
+      },
+      "crab_finished": 1652,
+      "verified_files": 1652,
+      "excluded_unconfirmed_se_files": 22,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 126762095839
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward13",
+      "stream_index": 13,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261205_032207",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward13/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward13_Nebraska_v2/261205_032207",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "FAILED",
+      "total_jobs": 8855,
+      "crab_state_counts": {
+        "failed": 197,
+        "finished": 8658
+      },
+      "crab_finished": 8658,
+      "verified_files": 8658,
+      "excluded_unconfirmed_se_files": 0,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 989836290272
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward14",
+      "stream_index": 14,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261205_032213",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward14/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward14_Nebraska_v2/261205_032213",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "RUNNING",
+      "total_jobs": 8856,
+      "crab_state_counts": {
+        "cooloff": 13,
+        "failed": 3,
+        "finished": 3267,
+        "idle": 507,
+        "running": 114,
+        "transferring": 16,
+        "unsubmitted": 4936
+      },
+      "crab_finished": 3267,
+      "verified_files": 3267,
+      "excluded_unconfirmed_se_files": 22,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 338778847131
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward15",
+      "stream_index": 15,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261205_032219",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward15/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward15_Nebraska_v2/261205_032219",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "FAILED",
+      "total_jobs": 8853,
+      "crab_state_counts": {
+        "failed": 57,
+        "finished": 8796
+      },
+      "crab_finished": 8796,
+      "verified_files": 8796,
+      "excluded_unconfirmed_se_files": 0,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 1006203323243
+    },
+    {
+      "stream": "PPRefZeroBiasPlusForward16",
+      "stream_index": 16,
+      "version": "Nebraska_v2",
+      "task_timestamp": "261205_032225",
+      "base_lfn": "/store/user/jvelazqu/HiForest/ppref2024/DATA/PPRefZeroBiasPlusForward16/HiForest_ppref2024_DATA_PPRefZeroBiasPlusForward16_Nebraska_v2/261205_032225",
+      "server_status": "SUBMITTED",
+      "scheduler_status": "RUNNING",
+      "total_jobs": 8853,
+      "crab_state_counts": {
+        "failed": 70,
+        "finished": 8782,
+        "transferring": 1
+      },
+      "crab_finished": 8782,
+      "verified_files": 8782,
+      "excluded_unconfirmed_se_files": 1,
+      "missing_on_se_ids": [],
+      "zero_or_tiny_on_se": [],
+      "verified_bytes": 1002836927091
+    }
+  ]
+}

@@ -111,10 +111,9 @@ void produceFigure73MatrixInversion() {
 
   std::vector<SystemConfig> configs = {
     {"pp_pythia8", "Pythia8", "projected/ppMC/partial/ppRef_MC_inclusive_truthGuard5/projections/A/n1_processed.root", "C0T3", 6, "120 < jet p_{T} < 160 GeV"},
-    {"OO_50_90", "OO MC: 50-90%", "projected/OOMC/partial/OO_MC_split_truthGuard5/projections/A/n1_processed.root", "C3T3", 5, "120 < jet p_{T} < 160 GeV"},
-    {"OO_30_50", "OO MC: 30-50%", "projected/OOMC/partial/OO_MC_split_truthGuard5/projections/A/n1_processed.root", "C2T3", 5, "120 < jet p_{T} < 160 GeV"},
-    {"OO_0_30", "OO MC: 0-30%", "projected/OOMC/partial/OO_MC_split_truthGuard5/projections/A/n1_processed.root", "C1T3", 5, "120 < jet p_{T} < 160 GeV"},
-    {"OO_integrated", "OO MC: Integrated", "projected/OOMC/complete/OO_MC_integrated_truthGuard5/projections/A/n1_processed.root", "C0T3", 5, "120 < jet p_{T} < 160 GeV"}
+    {"OO_50_90", "Pythia+Hijing OO: 50-90%", "projected/OOMC/full_truthGuard5_20261128/complete/OO_MC_split_truthGuard5/projections/A/n1_processed.root", "C3T3", 5, "120 < jet p_{T} < 160 GeV"},
+    {"OO_30_50", "Pythia+Hijing OO: 30-50%", "projected/OOMC/full_truthGuard5_20261128/complete/OO_MC_split_truthGuard5/projections/A/n1_processed.root", "C2T3", 5, "120 < jet p_{T} < 160 GeV"},
+    {"OO_0_30", "Pythia+Hijing OO: 0-30%", "projected/OOMC/full_truthGuard5_20261128/complete/OO_MC_split_truthGuard5/projections/A/n1_processed.root", "C1T3", 5, "120 < jet p_{T} < 160 GeV"}
   };
 
   std::vector<SliceData> truthSlices;
@@ -244,9 +243,9 @@ void produceFigure73MatrixInversion() {
     c.Print(Form("figures/unfolding/Figure73_matrixInversion_%s.png", cfg.id.c_str()));
   }
 
-  // Draw Combined 5-panel canvas
-  TCanvas cComb("c_inv_comb", "", 1800, 1100);
-  cComb.Divide(3, 2, 0.005, 0.005);
+  // Draw Combined 4-panel canvas (2x2)
+  TCanvas cComb("c_inv_comb", "", 1200, 1100);
+  cComb.Divide(2, 2, 0.005, 0.005);
 
   for (size_t s = 0; s < configs.size(); s++) {
     const auto& cfg = configs[s];

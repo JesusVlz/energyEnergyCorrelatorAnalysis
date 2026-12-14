@@ -654,12 +654,12 @@ void compareDifferentEECpairingsRun3(
         drawer->SetLogY(true);
 
         // Create the legend and add jet and track pT information to it
-        legend = new TLegend(legendX1, legendY1, legendX2, legendY2);
+        legend = new TLegend(0.19, 0.50, 0.68, 0.82);
         legend->SetFillStyle(0);legend->SetBorderSize(0);legend->SetTextSize(0.048);legend->SetTextFont(62);
 
         legend->AddEntry((TObject*)0,systemString.Data(),"");
         if(hasCentrality){
-          legend->AddEntry((TObject*)0,Form("Cent: %.0f-%.0f%%, %s",centralityBin.first,centralityBin.second,Run3Closure::Mode(*card).Data()),"");
+          legend->AddEntry((TObject*)0,Form("Cent: %.0f-%.0f%%",centralityBin.first,centralityBin.second),"");
         }
         legend->AddEntry((TObject*) 0, Form("%.0f < jet p_{T} < %.0f GeV", jetPtBin.first, jetPtBin.second), "");
         legend->AddEntry((TObject*) 0, Form("p_{T}^{ch} > %.1f GeV, %s", trackPtBin, energyWeightString.Data()), "");
@@ -703,7 +703,7 @@ void compareDifferentEECpairingsRun3(
           hEnergyEnergyCorrelator[iCentrality][iJetPt][iTrackPt][pairingType.first][pairingType.second]->GetYaxis()->SetRangeUser(eecZoom.first, eecZoom.second);
 
           if(firstLoop){
-            drawer->DrawHistogramToUpperPad(hEnergyEnergyCorrelator[iCentrality][iJetPt][iTrackPt][pairingType.first][pairingType.second], "#Deltar", "EEC (A.U.)", " ");
+            drawer->DrawHistogramToUpperPad(hEnergyEnergyCorrelator[iCentrality][iJetPt][iTrackPt][pairingType.first][pairingType.second], "#Deltar", "EEC", " ");
             firstLoop = false;
           } else {
             hEnergyEnergyCorrelator[iCentrality][iJetPt][iTrackPt][pairingType.first][pairingType.second]->Draw("same");
@@ -756,7 +756,7 @@ void compareDifferentEECpairingsRun3(
               legendString = Form("#frac{Color}{%s}", histograms->GetPairingTypeSaveName(comparedEnergyEnergyCorrelatorPairings.at(0).first));
             }
 
-            drawer->DrawHistogramToLowerPad(hEnergyEnergyCorrelatorRatio[iCentrality][iJetPt][iTrackPt][pairingType.first][pairingType.second], "#Deltar", legendString.Data(), " ");
+            drawer->DrawHistogramToLowerPad(hEnergyEnergyCorrelatorRatio[iCentrality][iJetPt][iTrackPt][pairingType.first][pairingType.second], "#Deltar", (plotKind == "background") ? "estimated / true" : "extracted / true", " ");
             secondLoop = false;
           } else {
             hEnergyEnergyCorrelatorRatio[iCentrality][iJetPt][iTrackPt][pairingType.first][pairingType.second]->Draw("same");

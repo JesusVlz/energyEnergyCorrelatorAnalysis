@@ -186,8 +186,8 @@ ForestReader::ForestReader(Int_t dataType, Int_t useJetTrigger, Int_t jetType, I
   
   SetDataType(dataType);
 
-  // Regular OO mixing requires the minimum-bias trigger from the HLT tree.
-  if(fMixingMode && (fDataType != kOO || fMegaSkimMode))
+  // Regular OO/ppRef mixing requires the MB/ZeroBias trigger from the HLT tree.
+  if(fMixingMode && ((fDataType != kOO && fDataType != kPpRef5p36TeV) || fMegaSkimMode))
     fUseJetTrigger = false;
   
 }

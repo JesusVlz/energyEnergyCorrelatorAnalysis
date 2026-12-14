@@ -1,0 +1,21 @@
+# Twenty distinct files; signal overlap has not been checked.
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_11.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_12.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_13.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_14.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_17.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_18.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_19.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_20.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_21.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_22.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_23.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_24.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_25.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_26.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_27.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_28.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_29.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_30.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_31.root
+root://xrootd-local.unl.edu//store/user/jvelazqu/HiForest/OO2025/DATA/IonPhysics1/HiForest_OO2025_DATA_IonPhysics1_Nebraska_slim_v1/261112_044458/0000/L1_object_data_32.root

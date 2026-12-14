@@ -236,6 +236,26 @@ int main(int argc, char **argv) {
   histograms->Write();
   configurationCard->WriteCard(outputFile);
   outputFile->Close();
+
+  if(eecAnalysis->GetCompanionHistograms() != nullptr){
+    TString companionFileName = outputFileName;
+    if(companionFileName.EndsWith(".root")){
+      companionFileName.Replace(companionFileName.Length()-5, 5, "_pythiaPrior.root");
+    } else {
+      companionFileName += "_pythiaPrior.root";
+    }
+    TFile* compFile = new TFile(companionFileName, "RECREATE");
+    eecAnalysis->GetCompanionHistograms()->Write();
+    configurationCard->WriteCard(compFile);
+    if(TDirectory* jc = compFile->GetDirectory("JCard")){
+      jc->cd();
+      TVectorF vZero(1, 1);
+      vZero(1) = 0.0f;
+      vZero.Write("JetPtWeight", TObject::kOverwrite);
+    }
+    compFile->Close();
+    delete compFile;
+  }
   
   // After writing to the file, delete all created objects
   delete analysisTimer;

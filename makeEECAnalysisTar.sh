@@ -42,6 +42,23 @@ fi
 # Make sure there are no object files going to the tar
 make clean
 
+# Verify required Run-3 calibration and pair payloads before packaging
+REQUIRED_PAYLOADS=(
+  "jetEnergyCorrections/OO2025/Prompt25HIOO_V1_MC_L2Relative_AK4PF.txt"
+  "jetEnergyCorrections/pp2024/Prompt24HIpp_V2_MC_L2Relative_AK4PF.txt"
+  "jetEnergyCorrections/pp2024/Prompt24HIpp_V1_DATA_L2Residual_AK4PF.txt"
+  "jetVetoMaps/OO2025/Summer24Prompt25_RunCDEFG.root"
+  "jetVetoMaps/pp2024/Summer24Prompt24_RunBCDEFGHI.root"
+  "trackCorrectionTables/OO2025/pair/trackPairEfficiencyCorrection_OO_Nominal.root"
+  "trackCorrectionTables/pp2024/pair/trackPairEfficiencyCorrection_pp_Nominal.root"
+)
+for payload in "${REQUIRED_PAYLOADS[@]}"; do
+  if [ ! -f "$payload" ]; then
+    echo "ERROR: Missing required worker payload: $payload" >&2
+    exit 1
+  fi
+done
+
 # Create the new tar ball
 if $SMEARING; then
   tar -cvzf $OUTPUTTAR Makefile eecAnalysis.cxx buildMixingLookupTable.cxx jetEnergyCorrections jetVetoMaps src trackCorrectionTables smearingFiles mixingFileList

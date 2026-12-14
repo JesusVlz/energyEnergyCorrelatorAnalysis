@@ -23,7 +23,7 @@ FIGURES = {'OO_MC_signal_closure', 'OO_MC_background_closure'}
 SOURCES = ['plotting/plotOOppJussiComparison.C', 'plotting/runOOppJussiComparison.py',
            'plotting/projectOOIntegratedBackground.py',
            'plotting/JDrawer.h', 'plotting/EECCard.h', 'plotting/EECCard.cxx',
-           'plotting/DrawingClasses.so', 'plotting/validateBackgroundSubtraction.C']
+           'plotting/DrawingClasses.so', 'plotting/archive/run2/validateBackgroundSubtraction.C']
 
 
 def centrality_directory(output, low, high):

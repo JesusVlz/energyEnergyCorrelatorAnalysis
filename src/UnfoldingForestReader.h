@@ -131,6 +131,7 @@ public:
   
   // Setter for data type
   void SetDataType(Int_t dataType); // Setter for data type
+  void SetReadTrackTree(Bool_t readTrackTree) { fReadTrackTree = readTrackTree; }
   
 private:
   
@@ -143,6 +144,7 @@ private:
   Int_t fJetType;         // Choose the type of jets usedfor analysis. 0 = Calo jets, 1 = PF jets
   Int_t fJetAxis;         // Jet axis used for the jets. 0 = Anti-kT, 1 = WTA
   Bool_t fIsMiniAOD;      // Flag for type of the forest True = MiniAOD forest, False = AOD forest
+  Bool_t fReadTrackTree = true; // Disable unused trackTree reads when only generator particles are needed
   
   // Trees in the forest
   TTree* fHeavyIonTree;    // Tree for heavy ion event information

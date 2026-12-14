@@ -107,3 +107,176 @@ See [response plotting](README_Run3Response.md),
 [MC weights](README_Run3MCWeights.md) for the existing workflows and input
 contracts. Generated plots, ROOT products, and study artifacts are separate
 from the source files documented here.
+
+## 7D — DATA refolding following the PbPb analysis note
+
+`produceDataRefoldingAN.py` and `drawDataRefoldingAN.C` adapt the paired
+ratio/iteration panels of `drawUnfoldingChi2Test.C` and AN2023_081_v13
+Figures 115–116 (n=1), 123–124 (n=2). Rendering uses `JDrawer.h`.
+The saved November 30 inclusive DATA scans are the inputs; no forest jobs
+or new background-transfer fits are needed.
+
+Current products are in `figures/OO_pp_DATA_refolding_7D_AN2023_081/` and
+`projected/DATA_refolding_7D_20261201/`. There are eight PDFs: pp and three
+OO centralities for each exponent. Each has three pages, for track
+thresholds 2, 2.5, and 3 GeV. Columns show reporting jet-pT bins 40–80,
+80–120, and 120–160 GeV; ratios are above the N=1–20 iteration scans.
+OO overlays the working N=5 with 4/6. pp overlays candidates 5–8, with no
+nominal selected. The 160–200 GeV control is saved in ROOT and CSV.
+`DataRefolding_7D_review.pdf` combines the 24 pages, ordered by exponent,
+then pp and the three OO centralities. Logarithmic chi2 axes resolve the
+candidate region; raw window-yield ratios are printed on the ratio panels.
+
+The forward projection is `P_ij = A_ij / T_j`, followed by `P*u_N` in
+weighted counts, using every retained truth bin before selecting measured
+jet bins. This preserves efficiencies and migration across the OO measured
+40–200 GeV boundary. The matched-column normalization in the old
+`determineNumberOfUnfoldingIterations.C::forwardFold` would remove these
+efficiencies and assumes a common measured/truth layout, so it is not used.
+The explicit `handleFakes=false` check reproduces the saved RooUnfold3.0.5
+algorithm: no separate fake subtraction or additive fake component.
+Agreement here cannot validate that fake-treatment choice.
+
+As in the AN, each angular distribution is normalized separately with
+`FindBin(0.008)..FindBin(0.39)`, inclusive, using count sums (density width
+integrals). Actual native bin edges are recorded in `validation.json`.
+The AN diagnostic chi2 is the fixed-unity ratio score in that angular-center
+range, checked against `TH1::Chisquare`. Its errors use the full fixed-response
+refolded covariance `P*C_unfolded*P^T`, then independent histogram-ratio
+propagation with fixed normalizers. Shared DATA/refolded fluctuations,
+normalization uncertainty, and response-MC statistics are omitted. No p-value
+or fitted degrees of freedom is inferred. Raw refolded/measured ratios and
+window-yield ratios are also retained; this is an inclusive DATA diagnostic,
+not a background-subtracted result or final iteration selection.
+
+The production command, from the repository root, requires a fresh numerical
+output and fresh figure/canvas targets. `inputs.json` records the 24 exact
+scan paths and hashes; eight scans were retained from the removed remake.
+
+```bash
+bash validation/run3Workflow/offline_runtime.sh python3 plotting/produceDataRefoldingAN.py
+```
+
+For a new numerical production, create a new product directory, copy the
+current `inputs.json` into it, and pass `--product NEW_PRODUCT_DIRECTORY
+--figures NEW_FIGURE_DIRECTORY`. To redraw existing validated values:
+
+```bash
+bash validation/run3Workflow/offline_runtime.sh root -l -b -q \
+  'plotting/drawDataRefoldingAN.C("projected/DATA_refolding_7D_20261201/data_refolding.root","NEW_FIGURE_DIRECTORY","NEW_CANVASES.root")'
+```
+
+Validation reproduces N=5 unfolding and covariance in all 24 channels,
+checks the DATA Jacobian, the exact RooUnfold response probabilities and
+vector folding, training projection, measured-total conservation, ROOT's
+constant-one score, fixed scored-bin support, and all eight three-page PDFs.
+`metrics.csv`, `validation.json`, `data_refolding.root`, and `canvases.root`
+provide the numerical and graphical backing. `replacement_receipt.json`
+records removal of the 160 Jussi remake PDFs and their four tools; the
+original 91 November 30 PDFs and native projections were retained.
+
+## AN sections7D–9: background, closure, uncertainties and results
+
+The current section review and exact coverage are documented in
+[the section index](../projected/AN_sections_20261201/README.md).
+The collection is partial physics output, not a final OO/pp measurement.
+The section reports distinguish plotted diagnostics, conditional corrected
+signals, missing MC constituents, and unevaluated DATA systematic sources.
+No unavailable correction is replaced by unity and no missing uncertainty
+is replaced by zero.
+
+The entry points are:
+
+- `produceANBackgroundSignal.py`, `drawANBackgroundSignal.C`:7E measured
+  background-shape tests, total/background fits, peak/shift evidence,
+  conditional scale factors, and supported inclusive/background/signal and
+  mixed/perpendicular signal comparisons. A separate unsplit GenGen
+  subtraction baseline is explicitly not post-unfolding adjustment validation.
+- `produceANFullClosure.py`, `drawANFullClosure.C`:7F audited input contract,
+  corrected/particle-signal panels and OO/pp double closure. Actual full-chain
+  RecoRecoMC and same-validation-fold GenGen signal inputs are required;
+  existing inclusive RecoGen unfolding scans are rejected.
+- `produceANSystematicsResults.py`, `drawANSystematicsResults.C`:8A/8B use
+  the [canonical repository source policy](../projected/AN_sections_20261201/source_review/systematic_source_policy.md)
+  and the [evaluated-input contract](../projected/AN_sections_20261201/source_review/systematic_input_contract.md).
+  8A displays each evaluated source's final varied/nominal result, after all
+  affected unfolding, background subtraction and normalization steps. 8B uses
+  exactly the same evaluated sources and the label "Evaluated systematic
+  uncertainties." Statistical uncertainties stay separate. OO/pp inputs require
+  documented inter-system nuisance correlations, saved final numerator and
+  denominator readbacks, and the same pp realization across OO centralities.
+  Source names/IDs, angular groups and explicitly referenced repository
+  prescriptions are preserved; AN examples do not activate legacy sources.
+  The [supplied DATA inventory](../projected/AN_sections_20261201/source_review/data_outputs_inventory.json)
+  found no evaluated variations in `eec-outputs/OODATA` or `ppDATA`; no source
+  shift or combined systematic band is assigned. Section9 remains conditional.
+  The subsequently supplied [authoritative nominal DATA files](../projected/AN_sections_20261201/source_review/latest_data_inputs.json)
+  exist at the exact group-storage URLs recorded in the November30 projection
+  run; the empty-folder observation applies only to the earlier eec-outputs
+  locations. Their native covariance threshold convention needs producer and
+  projection review, so historical 7D/7E/9 statistical errors remain conditional.
+- `assembleANReview.py`:verify reported PDF hashes/page counts, assemble the
+  available section PDFs with a coverage page, and record the source/report
+  hashes. Existing7D products are reused.
+
+Current7E and conditional9 signal products use track pT>2GeV. The7D review
+also contains2.5/3GeV pages. Final signal normalization for9 uses native
+FindBin(0.008)..FindBin(0.39), bins5..27, with the full normalization
+Jacobian. The7E decomposition preserves its documented common-inclusive
+normalization; it is not mistaken for signal unit-area normalization.
+
+Each consumer has fresh-output checks and section-specific instructions in
+its generated artifact directory. Run ROOT/Python through
+`validation/run3Workflow/offline_runtime.sh`. After all section reports are
+ready, assemble fresh review outputs with:
+
+```bash
+bash validation/run3Workflow/offline_runtime.sh python3 plotting/assembleANReview.py
+```
+
+Missing inputs are listed in the section reports and the master manifest.
+Nominal tracking tables, track selections and pair corrections stay fixed.
+Single-track efficiency, track-selection and residual pair data/MC variations
+remain owner-deferred, alongside the earlier JER deferral. Pair-table statistics
+stays a separate pending component under `trackPairEfficiency`; it is not newly
+relabeled as owner-deferred. Deferred and missing sources contribute no
+zero-valued placeholders. Residual MC nonclosure needs an assessed full-chain
+7F result, an explicit uncertainty assignment and a double-counting review.
+Old planning percentages are not evaluated DATA inputs.
+
+The current 8A/8B status and summary JSON bind the policy and DATA inventory by
+SHA256, with their previous records preserved in
+[`status_before_owner_policy`](../projected/AN_sections_20261201/source_review/status_before_owner_policy).
+[Software validation](../projected/AN_sections_20261201/source_review/systematic_policy_software_checks.json)
+passed 37 checks, including in-memory final-ratio readbacks and shared-pp
+consistency. [The metadata binding proof](../projected/AN_sections_20261201/source_review/systematic_status_binding_validation.json)
+records that six existing physics ROOT products stayed unchanged and no
+systematic source was activated. This proof establishes software behavior
+and metadata consistency, not an evaluated DATA uncertainty band.
+
+
+## Latest merged DATA and explicit threshold covariance
+
+`prepareANLatestData.py` binds the two owner-supplied merged DATA files by SHA256
+and UUID, checks native nominal EECs and jet exposures against the original
+projections, and creates fresh explicit-threshold covariance copies. The latest
+proofs and24 N1–20 scans are in `projected/AN_latest_DATA_20261201/`. Legacy
+covariance matrices and all historical products are retained. DATA producer
+lineage remains unverified; new statistical errors use a documented per-jet
+inclusive covariance convention, not a complete event/background covariance.
+
+`produceANBackgroundSignal.py --input-dir projected/AN_latest_DATA_20261201`
+uses these fresh fits/scans. Factor coverage and panels are derived from actual
+support; undefined inverses produce no correction. Higher-threshold background
+transfer, MC validation and the n1-to-n2 shift assumption remain pending.
+
+`produceANSystematicsResults.py --pp-prescription unsubtracted` preserves the
+repository's nominal pp signal definition. `--pp-prescription mixed-subtracted`
+produces a separately labeled conditional comparison in a different output base.
+Both keep pp N5–8 as candidates. Neither turns missing sources into zero
+uncertainty; 8A/8B share the same evaluated sources and use the canonical policy.
+
+Current merged-DATA/pp-MC reviews and the exact missing full-chain requirements
+are under `projected/AN_sections_20261201/source_review/`. The new MC projector
+and verified unfolding adapter require receipt-bound physical folds and explicit
+covariance semantics. OO and pp particle-level subevent conventions differ.
