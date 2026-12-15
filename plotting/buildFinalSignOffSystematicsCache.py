@@ -1026,20 +1026,34 @@ def build_pair_table_nominal_profiles(
     is_oo: bool,
     trk_spec_cent_eta_pt: np.ndarray,
     pt_edges: np.ndarray,
+    power: int = 1,
+    sanitize: bool = True,
+    pair_root_override: Path | None = None,
 ) -> dict[str, np.ndarray]:
     """Load trackPairEfficiencyCorrection_{OO,pp}_Nominal_lowpt05.root nominal profiles
     c_close[c, jb, m_lo, dr] and c_indep[c, m_lo, dr] for AN-2023/081 Sec. 9.4
     pair-inefficiency variation (2 * single_track_variation * |1 - eff|).
-    """
-    import ROOT
 
-    ROOT.gROOT.SetBatch(True)
-    pair_root = REPO / "projected" / "pairEfficiency" / (
+    CloseToJet (t, a) cells are weighted by the stored per-jet-bin _genPairs * (pT_t * pT_a)^power
+    fragmentation spectrum rather than the event-wide MB single-track spectrum, and sanitized
+    with sanitize_run3_pair_ratio_32 (matching C++ EECRun3Pair::SanitizePairBins32) when sanitize=True.
+    """
+    from sanitizeLowPtWeightedPairTables import sanitize_run3_pair_ratio_32
+
+    fname = (
         "trackPairEfficiencyCorrection_OO_Nominal_lowpt05.root"
         if is_oo
         else "trackPairEfficiencyCorrection_pp_Nominal_lowpt05.root"
     )
+    if pair_root_override is not None:
+        pair_root = Path(pair_root_override)
+    else:
+        cand_proj = REPO / "projected" / "pairEfficiency" / fname
+        cand_inst = REPO / "trackCorrectionTables" / ("OO2025" if is_oo else "pp2024") / "pair" / "lowpt_weighted_20261202" / fname
+        pair_root = cand_proj if cand_proj.is_file() else cand_inst
+
     pair_pt_edges = np.array([0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0, 12.0, 20.0, 50.0, 100.0, 500.0], dtype=float)
+    pt_rep = np.sqrt(pair_pt_edges[:-1] * np.minimum(pair_pt_edges[1:], 160.0))
     n_pair_pt = 12
     n_cent = 4 if is_oo else 1
 
@@ -1050,12 +1064,14 @@ def build_pair_table_nominal_profiles(
         for a in range(n_pair_pt):
             mask = (pt_centers >= pair_pt_edges[a]) & (pt_centers < min(pair_pt_edges[a + 1], 50.0))
             if np.any(mask):
-                w_cent_pt12[c, a] = float(np.sum(spec_1d[mask] * pt_centers[mask]))
+                w_cent_pt12[c, a] = float(np.sum(spec_1d[mask] * (pt_centers[mask] ** power)))
             else:
                 w_cent_pt12[c, a] = max(1e-6, w_cent_pt12[c, max(0, a - 1)] * 0.15)
 
     a_to_m = [0, 1, 2, 3] + [4] * 8
-    f = ROOT.TFile.Open(str(pair_root), "READ")
+    uf = uproot.open(pair_root)
+    dr_edges = np.asarray(uf["trackPairEfficiencyCorrection_C0T0A0"].axis().edges(), dtype=np.float64)
+
     ind_c = np.ones((n_cent, n_pair_pt, n_pair_pt, 32), dtype=float)
     ind_v = np.zeros((n_cent, n_pair_pt, n_pair_pt, 32), dtype=bool)
 
@@ -1063,16 +1079,23 @@ def build_pair_table_nominal_profiles(
         for t in range(n_pair_pt):
             for a in range(t + 1):
                 base = f"trackPairEfficiencyCorrection_C{c}T{t}A{a}"
-                h = f.Get(base)
-                hv = f.Get(base + "_valid")
-                if not h or not hv:
+                if base not in uf or (base + "_valid") not in uf:
                     continue
-                for b in range(32):
-                    if hv.GetBinContent(b + 1) == 1.0:
-                        rat = h.GetBinContent(b + 1)
-                        if rat > 0.0 and 0.2 <= (1.0 / rat) <= 5.0:
-                            ind_c[c, t, a, b] = 1.0 / rat
-                            ind_v[c, t, a, b] = True
+                rat = np.asarray(uf[base].values(), dtype=np.float64)
+                val = np.asarray(uf[base + "_valid"].values(), dtype=np.float64)
+                if sanitize:
+                    gp_i = np.asarray(uf[base + "_genPairs"].values(), dtype=np.float64) if (base + "_genPairs") in uf else None
+                    rp_i = np.asarray(uf[base + "_recoPairs"].values(), dtype=np.float64) if (base + "_recoPairs") in uf else None
+                    rat, val_i = sanitize_run3_pair_ratio_32(rat, val, gp_i, rp_i, dr_edges)
+                    ok = (val_i == 1) & np.isfinite(rat) & (rat > 0.0)
+                    ind_c[c, t, a, ok] = 1.0 / rat[ok]
+                    ind_v[c, t, a, ok] = True
+                else:
+                    ok = (val == 1.0) & np.isfinite(rat) & (rat > 0.0)
+                    corr = np.where(ok, 1.0 / np.where(ok, rat, 1.0), np.nan)
+                    ok = ok & (corr >= 0.2) & (corr <= 5.0)
+                    ind_c[c, t, a, ok] = corr[ok]
+                    ind_v[c, t, a, ok] = True
 
     c_indep_eff = np.ones((n_cent, 5, 32), dtype=float)
     for c in range(n_cent):
@@ -1091,31 +1114,52 @@ def build_pair_table_nominal_profiles(
 
     c_close_eff = np.ones((n_cent, 11, 5, 32), dtype=float)
     for c in range(n_cent):
-        for jb in range(2, 9):
+        for jb in range(2, 10):
             j_up = JET_EDGES[jb + 1]
             for m in range(5):
                 a_list = [a for a in range(n_pair_pt) if a_to_m[a] == m]
                 num = np.zeros(32, dtype=float)
-                den = 0.0
+                den = np.zeros(32, dtype=float)
+                fb_num = np.zeros(32, dtype=float)
+                fb_den = 0.0
                 for a in a_list:
                     for t in range(a, n_pair_pt):
                         if pair_pt_edges[t] + pair_pt_edges[a] >= j_up:
                             continue
-                        w_ta = w_cent_pt12[c, a] * w_cent_pt12[c, t] * (0.5 if t == a else 1.0)
                         base = f"trackPairEfficiencyCorrectionCloseToJet_C{c}T{t}A{a}J{jb}"
-                        h = f.Get(base)
-                        hv = f.Get(base + "_valid")
                         c_vec = np.where(ind_v[c, t, a], ind_c[c, t, a], 1.0).copy()
-                        if h and hv:
-                            for b in range(32):
-                                if hv.GetBinContent(b + 1) == 1.0:
-                                    rat = h.GetBinContent(b + 1)
-                                    if rat > 0.0 and 0.2 <= (1.0 / rat) <= 5.0:
-                                        c_vec[b] = 1.0 / rat
-                        num += w_ta * c_vec
-                        den += w_ta
-                c_close_eff[c, jb, m] = (num / den) if den > 0.0 else c_indep_eff[c, m]
-    f.Close()
+                        gp_c = np.asarray(uf[base + "_genPairs"].values(), dtype=np.float64) if (base + "_genPairs") in uf else None
+                        rp_c = np.asarray(uf[base + "_recoPairs"].values(), dtype=np.float64) if (base + "_recoPairs") in uf else None
+                        if base in uf and (base + "_valid") in uf:
+                            rat_c = np.asarray(uf[base].values(), dtype=np.float64)
+                            val_c = np.asarray(uf[base + "_valid"].values(), dtype=np.float64)
+                            if sanitize:
+                                rat_c, val_ci = sanitize_run3_pair_ratio_32(rat_c, val_c, gp_c, rp_c, dr_edges)
+                                ok_c = (val_ci == 1) & np.isfinite(rat_c) & (rat_c > 0.0)
+                                c_vec[ok_c] = 1.0 / rat_c[ok_c]
+                            else:
+                                ok_c = (val_c == 1.0) & np.isfinite(rat_c) & (rat_c > 0.0)
+                                corr_c = np.where(ok_c, 1.0 / np.where(ok_c, rat_c, 1.0), np.nan)
+                                ok_c = ok_c & (corr_c >= 0.2) & (corr_c <= 5.0)
+                                c_vec[ok_c] = corr_c[ok_c]
+
+                        w_pt_pow = float((pt_rep[t] * pt_rep[a]) ** power)
+                        if gp_c is not None and float(np.sum(gp_c)) > 0.0:
+                            w_vec = gp_c * w_pt_pow
+                            num += w_vec * c_vec
+                            den += w_vec
+                            w_win_scalar = float(np.mean(gp_c[WIN])) * w_pt_pow
+                            if w_win_scalar > 0.0:
+                                fb_num += w_win_scalar * c_vec
+                                fb_den += w_win_scalar
+                        else:
+                            w_mb = w_cent_pt12[c, a] * w_cent_pt12[c, t] * (0.5 if t == a else 1.0)
+                            fb_num += w_mb * c_vec
+                            fb_den += w_mb
+
+                fallback_vec = (fb_num / fb_den) if fb_den > 0.0 else c_indep_eff[c, m]
+                c_close_eff[c, jb, m] = np.where(den > 0.0, num / np.maximum(den, 1e-30), fallback_vec)
+    uf.close()
     return {"c_close": c_close_eff, "c_indep": c_indep_eff}
 
 
@@ -1227,9 +1271,9 @@ def main() -> int:
     )
 
     # 4. Build nominal pair-efficiency profiles for AN Sec. 9.4 close-pair variation
-    print("[pair-eff] Building nominal CloseToJet & jet-independent pair profiles for AN Sec. 9.4...", flush=True)
-    oo_pair_prof = build_pair_table_nominal_profiles(True, oo_trk4, oo_pt_e)
-    pp_pair_prof = build_pair_table_nominal_profiles(False, pp_trk4, pp_pt_e)
+    print("[pair-eff] Building sanitized CloseToJet & jet-independent pair profiles for AN Sec. 9.4...", flush=True)
+    oo_pair_prof_by_pw = {pw: build_pair_table_nominal_profiles(True, oo_trk4, oo_pt_e, power=pw) for pw in (1, 2)}
+    pp_pair_prof_by_pw = {pw: build_pair_table_nominal_profiles(False, pp_trk4, pp_pt_e, power=pw) for pw in (1, 2)}
 
     # 5. Open projected DATA & MC response ROOT files (no noPileupFilter systematic input!)
     data_files = {}
@@ -1393,14 +1437,17 @@ def main() -> int:
             pair_use_ch = oo_pair_use[:, blk_c_sl]
             c_weights = np.array([0.74, 0.18, 0.08, 0.0007])[blk_c_sl]
             c_weights /= np.sum(c_weights)
-            c_close_ch = np.tensordot(c_weights, oo_pair_prof["c_close"][blk_c_sl], axes=(0, 0))
-            c_indep_ch = np.tensordot(c_weights, oo_pair_prof["c_indep"][blk_c_sl], axes=(0, 0))
         else:
             pair_use_ch = pp_pair_use[:, 0:1]
-            c_close_ch = pp_pair_prof["c_close"][0]
-            c_indep_ch = pp_pair_prof["c_indep"][0]
+            c_weights = None
 
         for pw in (1, 2):
+            if is_oo:
+                c_close_ch = np.tensordot(c_weights, oo_pair_prof_by_pw[pw]["c_close"][blk_c_sl], axes=(0, 0))
+                c_indep_ch = np.tensordot(c_weights, oo_pair_prof_by_pw[pw]["c_indep"][blk_c_sl], axes=(0, 0))
+            else:
+                c_close_ch = pp_pair_prof_by_pw[pw]["c_close"][0]
+                c_indep_ch = pp_pair_prof_by_pw[pw]["c_indep"][0]
             f_data_w = data_files[f"{data_prefix}_n{pw}"]
             f_data_npu = data_files[f"{data_prefix}_noPU_n{pw}"] if is_oo else None
             f_mc_dm = mc_files[f"{mc_prefix}_dataMatched_n{pw}"]

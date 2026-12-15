@@ -205,6 +205,119 @@ def fill_count(cell, population, a, b, weight):
             cell['single_sumw2'] += corrected * corrected
 
 
+def _sanitize_32bin_groups_in_place(result, dr_edges):
+    """Apply the shared 32-bin Run-3 weighted-MC spike and AN Sec. 7.5.1 control-plateau sanitizer."""
+    groups = defaultdict(dict)
+    for key, row in result.items():
+        groups[key[:-1]][key[-1]] = row
+
+    dr_lo = [float(dr_edges[b]) for b in range(32)]
+    dr_hi = [float(dr_edges[b + 1]) for b in range(32)]
+    dr_geom = [math.sqrt(lo * hi) if (lo > 0.0 and hi > 0.0) else 0.0 for lo, hi in zip(dr_lo, dr_hi)]
+    is_ctrl = [(0.10 <= g < 0.40) for g in dr_geom]
+    is_plateau = [(g >= 0.10) for g in dr_geom]
+
+    for base_key, by_dr in groups.items():
+        if len(base_key) == 6:
+            _, _, _, j_idx, t_idx, a_idx = base_key
+            if t_idx < len(PT) and a_idx < len(PT) and (j_idx + 1) < len(JET):
+                if PT[t_idx] + PT[a_idx] >= JET[j_idx + 1]:
+                    continue
+
+        corr = [None] * 32
+        gp = [0.0] * 32
+        rp = [0.0] * 32
+        for b in range(32):
+            row = by_dr.get(b)
+            if row is None:
+                continue
+            gp[b] = float(row['gen_pairs'])
+            rp[b] = float(row['reco_pairs'])
+            if row['valid'] and row['correction'] is not None and math.isfinite(row['correction']):
+                c = float(row['correction'])
+                if 0.2 <= c <= 5.0:
+                    corr[b] = c
+
+        ctrl_vals = [corr[b] for b in range(32) if is_ctrl[b]]
+        any_finite_ctrl = any(v is not None for v in ctrl_vals)
+        already_plateau = bool(ctrl_vals) and all(v is not None and abs(v - 1.0) <= 1e-12 for v in ctrl_vals)
+
+        ctrl_gp = sum(gp[b] for b in range(32) if is_ctrl[b])
+        ctrl_rp = sum(rp[b] for b in range(32) if is_ctrl[b])
+        sample_row = next(iter(by_dr.values()))
+        ctrl_obj = sample_row['control']
+        if ctrl_gp == 0.0 and ctrl_obj.get('gen_pairs', 0) > 0 and not ctrl_obj.get('unsupported_single_pairs', 0):
+            ctrl_gp = float(ctrl_obj['gen_pairs'])
+            ctrl_rp = float(ctrl_obj['reco_pairs'])
+
+        ctrl_supported = any_finite_ctrl or (
+            not ctrl_obj.get('unsupported_single_pairs', 0) and ctrl_gp >= 20.0 and ctrl_rp >= 20.0
+        )
+        unw_corr = [None] * 32
+        if ctrl_gp >= 20.0 and ctrl_rp >= 20.0:
+            ctrl_unw = ctrl_rp / ctrl_gp
+            for b in range(32):
+                if gp[b] >= 10.0 and rp[b] >= 1.0:
+                    unw_corr[b] = ctrl_unw / (rp[b] / gp[b])
+
+        if (not already_plateau) and ctrl_gp >= 100.0:
+            ratios = sorted(
+                corr[b] / unw_corr[b]
+                for b in range(32)
+                if is_ctrl[b] and corr[b] is not None and unw_corr[b] is not None and unw_corr[b] > 0.0
+            )
+            if len(ratios) >= 3:
+                mid = len(ratios) // 2
+                alpha_bias = ratios[mid] if (len(ratios) % 2 == 1) else 0.5 * (ratios[mid - 1] + ratios[mid])
+                if math.isfinite(alpha_bias) and alpha_bias > 0.0 and abs(math.log(alpha_bias)) > 0.05:
+                    for b in range(32):
+                        if corr[b] is not None:
+                            corr[b] = corr[b] / alpha_bias
+
+        reject_reasons = [None] * 32
+        for b in range(32):
+            if (not is_plateau[b]) and corr[b] is not None:
+                denom = max(unw_corr[b], 1e-6) if (unw_corr[b] is not None and math.isfinite(unw_corr[b])) else None
+                if denom is None or abs(math.log(corr[b] / denom)) > 0.18:
+                    corr[b] = None
+                    reject_reasons[b] = 'pThat_weighted_vs_unweighted_spike'
+                elif dr_lo[b] >= 0.035 and not (0.85 <= corr[b] <= 1.18):
+                    corr[b] = None
+                    reject_reasons[b] = 'correction_outside_transition_bounds_0.85_1.18'
+                elif dr_lo[b] >= 0.007 and not (0.4 <= corr[b] <= 2.5):
+                    corr[b] = None
+                    reject_reasons[b] = 'correction_outside_physical_bounds_0.4_2.5'
+                elif not (0.2 <= corr[b] <= 5.0):
+                    corr[b] = None
+                    reject_reasons[b] = 'correction_outside_physical_bounds_0.2_5.0'
+
+        for b, row in by_dr.items():
+            if is_plateau[b]:
+                if ctrl_supported and not row['unsupported_single_pairs'] and not ctrl_obj.get('unsupported_single_pairs', 0):
+                    row['valid'] = True
+                    row['normalized_reco_over_gen'] = 1.0
+                    row['correction'] = 1.0
+                    row['mask_reason'] = None
+                else:
+                    row['valid'] = False
+                    row['normalized_reco_over_gen'] = None
+                    row['correction'] = None
+                    if not row['mask_reason']:
+                        row['mask_reason'] = 'control_unsupported_on_plateau'
+            else:
+                if corr[b] is not None and corr[b] > 0.0 and math.isfinite(corr[b]):
+                    row['valid'] = True
+                    row['normalized_reco_over_gen'] = 1.0 / corr[b]
+                    row['correction'] = corr[b]
+                    row['mask_reason'] = None
+                else:
+                    row['valid'] = False
+                    row['normalized_reco_over_gen'] = None
+                    row['correction'] = None
+                    if not row['mask_reason']:
+                        row['mask_reason'] = reject_reasons[b] or 'sanitized_outlier'
+
+
 def finalize_table(cells, controls, min_pairs):
     result = {}
     for key, cell in sorted(cells.items()):
@@ -251,6 +364,8 @@ def finalize_table(cells, controls, min_pairs):
                            normalized_reco_over_gen=normalized_ratio,
                            correction=1. / normalized_ratio if valid else None, valid=valid,
                            mask_reason=None if valid else ';'.join(reasons))
+    if len(DR) - 1 == 32 and min_pairs >= 10:
+        _sanitize_32bin_groups_in_place(result, DR)
     return result
 
 

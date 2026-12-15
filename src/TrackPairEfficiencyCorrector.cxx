@@ -4,6 +4,7 @@
 
 // Own includes
 #include "TrackPairEfficiencyCorrector.h"
+#include "Run3PairTableSanitizer.h"
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -167,6 +168,37 @@ void TrackPairEfficiencyCorrector::ApplyRun3SupportMask(TH1D* table, bool requir
     if(valid==0){table->SetBinContent(bin,std::numeric_limits<double>::quiet_NaN());continue;}
     const double ratio=table->GetBinContent(bin);
     if(!std::isfinite(ratio) || ratio<=0)throw std::runtime_error("Run-3 pair mask claims support for invalid ratio");
+  }
+  SanitizeRun3WeightedTable(table);
+}
+
+void TrackPairEfficiencyCorrector::SanitizeRun3WeightedTable(TH1D* table){
+  if(!table || !fInputFile || table->GetNbinsX()!=32) return;
+  auto* genHist=dynamic_cast<TH1*>(fInputFile->Get(TString(table->GetName())+"_genPairs"));
+  auto* recoHist=dynamic_cast<TH1*>(fInputFile->Get(TString(table->GetName())+"_recoPairs"));
+  if(!genHist || !recoHist || genHist->GetNbinsX()!=32 || recoHist->GetNbinsX()!=32) return;
+
+  double drLo[32], drHi[32], genPairs[32], recoPairs[32], ratio[32];
+  int valid[32];
+  for(int b=0;b<32;++b){
+    const int bin=b+1;
+    drLo[b]=table->GetXaxis()->GetBinLowEdge(bin);
+    drHi[b]=table->GetXaxis()->GetBinUpEdge(bin);
+    genPairs[b]=genHist->GetBinContent(bin);
+    recoPairs[b]=recoHist->GetBinContent(bin);
+    ratio[b]=table->GetBinContent(bin);
+    valid[b]=(std::isfinite(ratio[b]) && ratio[b]>0.0) ? 1 : 0;
+  }
+  EECRun3Pair::SanitizePairBins32(drLo,drHi,genPairs,recoPairs,ratio,valid);
+  const double nan=std::numeric_limits<double>::quiet_NaN();
+  for(int b=0;b<32;++b){
+    const int bin=b+1;
+    if(valid[b]==1 && std::isfinite(ratio[b]) && ratio[b]>0.0){
+      table->SetBinContent(bin,ratio[b]);
+    }else{
+      table->SetBinContent(bin,nan);
+      table->SetBinError(bin,0.0);
+    }
   }
 }
 
