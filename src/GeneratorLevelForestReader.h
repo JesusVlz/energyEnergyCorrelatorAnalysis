@@ -81,6 +81,7 @@ public:
   Float_t GetMatchedEta(Int_t iJet) const;  // Getter for matched reconstructed jet eta
   Float_t GetMatchedPhi(Int_t iJet) const;  // Getter for matched reconstructed jet phi
   Int_t GetPartonFlavor(Int_t iJet) const;  // Get the flavor of the parton initiating the jet
+  void EnablePartonFlavorLookup(Bool_t enabled = true) { fEnablePartonFlavorLookup = enabled; }
   
   Int_t GetMatchedRecoIndex(Int_t iJet) const { return GetMatchingIndex(iJet); }
 
@@ -99,6 +100,7 @@ private:
   TTree* fTrackTree;        // Tree for GenParticles: HiGenParticleAna/hi
   Bool_t fOwnsTrees = false;
   Bool_t fTrackTreeOnlyMode = false;
+  Bool_t fEnablePartonFlavorLookup = false;
   
   // Leaves for jet tree
   Float_t fJetPtArray[fnMaxJet] = {0};         // pT:s of all the jets in an event

@@ -77,6 +77,10 @@ public:
   Float_t GetMatchedGenPt(Int_t iJet) const;  // Getter for matched generator level jet pT
   Float_t GetMatchedGenEta(Int_t iJet) const; // Getter for matched generator level jet eta
   Float_t GetMatchedGenPhi(Int_t iJet) const; // Getter for matched generator level jet phi
+  Int_t GetPartonFlavor(Int_t iJet) const;    // Getter for initiating parton flavor of reconstructed jet
+  Int_t GetGeneratorJetPartonFlavor(Int_t iJet) const; // Getter for initiating parton flavor of generator jet
+  void RequirePartonFlavorBranch(Bool_t required = true) { fRequirePartonFlavor = required; }
+  Bool_t HasPartonFlavorBranch() const { return fJetRefFlavorBranch != nullptr; }
 
   void EnableRun3JetSelection(Bool_t enabled = true);
   EECJetSelection::JetInputs GetJetSelectionInputs(Int_t iJet) const;
@@ -171,6 +175,7 @@ private:
   TBranch* fJetRefPtBranch;      // Branch for reference generator level pT for a reconstructed jet
   TBranch* fJetRefEtaBranch;     // Branch for reference generator level eta for a reconstructed jet
   TBranch* fJetRefPhiBranch;     // Branch for reference generator level phi for a reconstructed jet
+  TBranch* fJetRefFlavorBranch;  // Branch for reference initiating parton flavor for a reconstructed jet
 
   TBranch* fnGenJetsBranch;      // Branch for number of generator level jets
   TBranch* fGenJetPtBranch;      // Branch for generator level jet pT
@@ -212,6 +217,7 @@ private:
   
   Bool_t fRun3JetSelectionEnabled = false;
   Bool_t fRun3JetInputsBound = false;
+  Bool_t fRequirePartonFlavor = false;
   EECJetSelection::Detail::NativePFJetInputs<fnMaxJet> fRun3PFJetInputs;
 
   // Leaves for jet tree
@@ -230,6 +236,7 @@ private:
   Float_t fJetRefPtArray[fnMaxJet] = {0};      // reference generator level pT for a reconstructed jet
   Float_t fJetRefEtaArray[fnMaxJet] = {0};     // reference generator level eta for a reconstructed jet
   Float_t fJetRefPhiArray[fnMaxJet] = {0};     // reference generator level phi for a reconstructed jet
+  Int_t fJetRefFlavorArray[fnMaxJet] = {0};    // initiating parton flavor for reference gen jet
 
   Float_t fGenJetPtArray[fnMaxJet] = {0};       // pT:s of the generator level jets in an event
   Float_t fGenJetPhiArray[fnMaxJet] = {0};      // phis of the generator level jets in an event

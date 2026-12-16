@@ -88,6 +88,7 @@ public:
     Double_t jetPhi = 0.0;
     Double_t centrality = 0.0;
     Double_t totalEventWeight = 1.0;
+    Double_t jetFlavorWeight = 1.0;
     Int_t signalHiBin = 1;
     Int_t ooClosureJetIndex = -1;
     oo_eec::PilotEvent ooClosureSignal;
@@ -101,9 +102,9 @@ public:
   };
 
   // Private methods
-  void CalculateEnergyEnergyCorrelator(const vector<double> selectedTrackPt[EECHistograms::knJetConeTypes], const vector<double> relativeTrackEta[EECHistograms::knJetConeTypes], const vector<double> relativeTrackPhi[EECHistograms::knJetConeTypes], const vector<int> selectedTrackSubevent[EECHistograms::knJetConeTypes], const vector<double> selectedTrackCorrection[EECHistograms::knJetConeTypes], const int coneSourceHiBin[EECHistograms::knJetConeTypes], const double jetPt, const Double_t explicitCentrality = -999.0, const Int_t explicitHiBin = -999);  // Calculate energy-energy correlators
-  void CalculateEnergyEnergyCorrelatorForUnfolding(const vector<double> selectedTrackPt, const vector<double> relativeTrackEta, const vector<double> relativeTrackPhi, const double jetPt, const double genPt); // Calculate energy-energy correlators for unfolding
-  void FillOneDimensionalJetPtUnfoldingHistograms(const double jetPt, const double genPt); // Fill histograms for one dimensional jet pT unfolding
+  void CalculateEnergyEnergyCorrelator(const vector<double> selectedTrackPt[EECHistograms::knJetConeTypes], const vector<double> relativeTrackEta[EECHistograms::knJetConeTypes], const vector<double> relativeTrackPhi[EECHistograms::knJetConeTypes], const vector<int> selectedTrackSubevent[EECHistograms::knJetConeTypes], const vector<double> selectedTrackCorrection[EECHistograms::knJetConeTypes], const int coneSourceHiBin[EECHistograms::knJetConeTypes], const double jetPt, const Double_t explicitCentrality = -999.0, const Int_t explicitHiBin = -999, const Double_t jetFlavorWeight = 1.0);  // Calculate energy-energy correlators
+  void CalculateEnergyEnergyCorrelatorForUnfolding(const vector<double> selectedTrackPt, const vector<double> relativeTrackEta, const vector<double> relativeTrackPhi, const double jetPt, const double genPt, const Double_t jetFlavorWeight = 1.0); // Calculate energy-energy correlators for unfolding
+  void FillOneDimensionalJetPtUnfoldingHistograms(const double jetPt, const double genPt, const Double_t jetFlavorWeight = 1.0); // Fill histograms for one dimensional jet pT unfolding
   void FillJetPtResponseMatrix(const Int_t jetIndex); // Fill jet pT response matrix
   void FillJetPtClosureHistograms(const Int_t jetIndex); // Fill jet pT closure histograms
   void FillUnfoldingResponse(); // Fill the histograms needed for unfolding study
@@ -183,6 +184,7 @@ public:
   Double_t GetCentralityWeight(const Int_t hiBin) const; // Get the proper centrality weighting depending on analyzed system
   Double_t GetMultiplicityWeight(const Double_t multiplicity) const; // Get the proper multiplicity weight for MC
   Double_t GetJetPtWeight(const Double_t jetPt) const; // Get the proper jet pT weighting for 2017 and 2018 MC
+  Double_t GetQuarkGluonJetWeight(const Int_t partonFlavor) const; // Generator-level quark/gluon fraction reweighting for MC jets
   Double_t GetSmearingFactor(Double_t jetPt, Double_t jetEta, const Double_t centrality); // Getter for jet pT smearing factor
   Int_t GetCentralityBin(const Double_t centrality) const; // Getter for centrality bin
   Double_t GetMultiplicity(); // Get the track multiplicity in the current event
@@ -286,6 +288,9 @@ public:
   std::vector<Double_t> fRun3JetWeightLogPoly;   // Coefficients of log(w) = sum_k c_k * (log(pt/80))^k
   Double_t fRun3JetWeightClampMin = 40.0;        // Lower pT clamp for Run-3 jet-pT reweighting
   Double_t fRun3JetWeightClampMax = 200.0;       // Upper pT clamp for Run-3 jet-pT reweighting
+  Double_t fRun3QuarkJetWeight = 1.0;            // Multiplicative generator weight for quark-initiated MC jets
+  Double_t fRun3GluonJetWeight = 1.0;            // Multiplicative generator weight for gluon-initiated MC jets
+  Bool_t fRun3QuarkGluonWeightActive = false;    // True when Run3QuarkJetWeight != 1 or Run3GluonJetWeight != 1
 
   // Extra jet cuts for jet pT unfolding
   Double_t fReconstructedJetMinimumPtCut;  // Minimum jet pT cut for reconstructed jets for jet pT unfolding
@@ -302,6 +307,8 @@ public:
   std::vector<Double_t> fWeightExponent;  // Exponents for the energy weight in energy-energy correlators
   Bool_t fSmearDeltaR;       // Flag for smearing DeltaR in energy-energy correlators
   Bool_t fSmearEnergyWeight; // Flag for smearing energy weight in energy-energy correlators
+  TString fRun3DeltaRSmearingFile;       // Explicit Run-3 track-pair DeltaR response smearing file
+  TString fRun3EnergyWeightSmearingFile; // Explicit Run-3 track-pair energy-weight closure smearing file
   Bool_t fDoReflectedCone;   // Estimate background from eta-reflected cones
   Bool_t fDoMixedCone;       // Estimate background from cones dropped in mixed events
   Bool_t fMegaSkimMode;      // Use mega skimmed mixing files, that contain bare minimum information for mixing

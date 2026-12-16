@@ -16,6 +16,7 @@
 // Own includes
 #include "EECAnalyzer.h"
 #include "Run3JetGeometry.h"
+#include "Run3QuarkGluonWeight.h"
 #include "Run3TrackSelection.h"
 // RUN3_TRACK_PREPARATION_V1
 
@@ -318,11 +319,21 @@ EECAnalyzer::EECAnalyzer(std::vector<TString> fileNameVector, ConfigurationCard 
     fMultiplicityWeightFunction = new TF1("fMultiWeight", totalMultiplicityWeight, 0, 5000, 0);
 
   
-    // Set remaining helpers to NULL to ensure they are skipped
+    // Set remaining helpers to NULL unless explicit Run-3 smearing inputs were configured
     fTrackPairEfficiencyCorrector = NULL;
     fEnergyResolutionSmearingFinder = NULL;
-    fDeltaRSmearer = NULL;
-    fEnergyWeightSmearer = NULL;
+    if(fSmearDeltaR){
+      fDeltaRSmearer = new SmearingProvider(fRun3DeltaRSmearingFile, "particleDeltaRResponseMatrix", false, true);
+      cout << "Smearing Run-3 OO DeltaR in energy-energy correlators using " << fRun3DeltaRSmearingFile.Data() << endl;
+    } else {
+      fDeltaRSmearer = NULL;
+    }
+    if(fSmearEnergyWeight){
+      fEnergyWeightSmearer = new SmearingProvider(fRun3EnergyWeightSmearingFile, "particlePairPtClosure", true, true);
+      cout << "Smearing Run-3 OO energy weights in energy-energy correlators using " << fRun3EnergyWeightSmearingFile.Data() << endl;
+    } else {
+      fEnergyWeightSmearer = NULL;
+    }
 
   }
   else if(fIsPp2024Data) {
@@ -361,9 +372,18 @@ EECAnalyzer::EECAnalyzer(std::vector<TString> fileNameVector, ConfigurationCard 
   // No dedicated Run-3 ppRef JER scale factors are configured yet.
   fEnergyResolutionSmearingFinder = NULL;
 
-  // No Run-3 ppRef response-smearing files are configured yet.
-  fDeltaRSmearer = NULL;
-  fEnergyWeightSmearer = NULL;
+  if(fSmearDeltaR){
+    fDeltaRSmearer = new SmearingProvider(fRun3DeltaRSmearingFile, "particleDeltaRResponseMatrix", false, false);
+    cout << "Smearing Run-3 ppRef DeltaR in energy-energy correlators using " << fRun3DeltaRSmearingFile.Data() << endl;
+  } else {
+    fDeltaRSmearer = NULL;
+  }
+  if(fSmearEnergyWeight){
+    fEnergyWeightSmearer = new SmearingProvider(fRun3EnergyWeightSmearingFile, "particlePairPtClosure", true, false);
+    cout << "Smearing Run-3 ppRef energy weights in energy-energy correlators using " << fRun3EnergyWeightSmearingFile.Data() << endl;
+  } else {
+    fEnergyWeightSmearer = NULL;
+  }
 
   // Unsupported Run-3 variations are rejected when reading the card,
   // before correction files or response helpers are initialized.
@@ -612,6 +632,9 @@ EECAnalyzer::EECAnalyzer(const EECAnalyzer& in) :
   fRun3JetWeightLogPoly(in.fRun3JetWeightLogPoly),
   fRun3JetWeightClampMin(in.fRun3JetWeightClampMin),
   fRun3JetWeightClampMax(in.fRun3JetWeightClampMax),
+  fRun3QuarkJetWeight(in.fRun3QuarkJetWeight),
+  fRun3GluonJetWeight(in.fRun3GluonJetWeight),
+  fRun3QuarkGluonWeightActive(in.fRun3QuarkGluonWeightActive),
   fReconstructedJetMinimumPtCut(in.fReconstructedJetMinimumPtCut),
   fGeneratorJetMinimumPtCut(in.fGeneratorJetMinimumPtCut),
   fSkipCovarianceMatrix(in.fSkipCovarianceMatrix),
@@ -622,6 +645,8 @@ EECAnalyzer::EECAnalyzer(const EECAnalyzer& in) :
   fWeightExponent(in.fWeightExponent),
   fSmearDeltaR(in.fSmearDeltaR),
   fSmearEnergyWeight(in.fSmearEnergyWeight),
+  fRun3DeltaRSmearingFile(in.fRun3DeltaRSmearingFile),
+  fRun3EnergyWeightSmearingFile(in.fRun3EnergyWeightSmearingFile),
   fDoReflectedCone(in.fDoReflectedCone),
   fDoMixedCone(in.fDoMixedCone),
   fMegaSkimMode(in.fMegaSkimMode),
@@ -745,6 +770,9 @@ EECAnalyzer& EECAnalyzer::operator=(const EECAnalyzer& in){
   fRun3JetWeightLogPoly = in.fRun3JetWeightLogPoly;
   fRun3JetWeightClampMin = in.fRun3JetWeightClampMin;
   fRun3JetWeightClampMax = in.fRun3JetWeightClampMax;
+  fRun3QuarkJetWeight = in.fRun3QuarkJetWeight;
+  fRun3GluonJetWeight = in.fRun3GluonJetWeight;
+  fRun3QuarkGluonWeightActive = in.fRun3QuarkGluonWeightActive;
   fReconstructedJetMinimumPtCut = in.fReconstructedJetMinimumPtCut;
   fGeneratorJetMinimumPtCut = in.fGeneratorJetMinimumPtCut;
   fSkipCovarianceMatrix = in.fSkipCovarianceMatrix;
@@ -755,6 +783,8 @@ EECAnalyzer& EECAnalyzer::operator=(const EECAnalyzer& in){
   fWeightExponent = in.fWeightExponent;
   fSmearDeltaR = in.fSmearDeltaR;
   fSmearEnergyWeight = in.fSmearEnergyWeight;
+  fRun3DeltaRSmearingFile = in.fRun3DeltaRSmearingFile;
+  fRun3EnergyWeightSmearingFile = in.fRun3EnergyWeightSmearingFile;
   fDoReflectedCone = in.fDoReflectedCone;
   fDoMixedCone = in.fDoMixedCone;
   fMegaSkimMode = in.fMegaSkimMode;
@@ -1164,13 +1194,33 @@ void EECAnalyzer::ReadConfigurationFromCard(){
       // to match the pre-unfolding mixed-cone signal-extraction target (R - B_mix).
       fUnfoldingResponseSubeventCut = kSubeventZero;
     }
+    fRun3QuarkJetWeight = 1.0;
+    fRun3GluonJetWeight = 1.0;
+    const bool hasExplicitQGKeys = fCard->HasKey("Run3QuarkJetWeight") || fCard->HasKey("Run3GluonJetWeight");
+    if(fCard->HasKey("Run3QuarkJetWeight")){
+      if(fCard->GetN("Run3QuarkJetWeight") != 1){
+        throw std::invalid_argument("Run3QuarkJetWeight expects a single positive scalar.");
+      }
+      fRun3QuarkJetWeight = fCard->Get("Run3QuarkJetWeight");
+    }
+    if(fCard->HasKey("Run3GluonJetWeight")){
+      if(fCard->GetN("Run3GluonJetWeight") != 1){
+        throw std::invalid_argument("Run3GluonJetWeight expects a single positive scalar.");
+      }
+      fRun3GluonJetWeight = fCard->Get("Run3GluonJetWeight");
+    }
+    EECRun3Flavor::ValidateQuarkGluonWeightConfig(
+      fRun3QuarkJetWeight, fRun3GluonJetWeight, fIsRealData, true, hasExplicitQGKeys);
+    fRun3QuarkGluonWeightActive = (std::abs(fRun3QuarkJetWeight - 1.0) > 1e-12) || (std::abs(fRun3GluonJetWeight - 1.0) > 1e-12);
     if(!fIsRealData){
       fCard->SetScalar("UnfoldingResponseSubeventCut", static_cast<float>(fUnfoldingResponseSubeventCut));
       fCard->SetScalar("RejectEmbeddedOutlierJets", fRejectEmbeddedOutlierJets ? 1.0f : 0.0f);
+      fCard->SetScalar("Run3QuarkJetWeight", static_cast<float>(fRun3QuarkJetWeight));
+      fCard->SetScalar("Run3GluonJetWeight", static_cast<float>(fRun3GluonJetWeight));
     }
     if(fJetUncertaintyMode >= 3){
       throw std::invalid_argument(
-        "Run-3 OO/ppRef JER scaling/smearing (JetUncertainty 3/4/5) is DEFERRED_BY_OWNER / PENDING_CALIBRATION_INPUT.");
+        "Run-3 OO/ppRef JER scaling/smearing (JetUncertainty 3/4/5) is DEFERRED_BY_OWNER / PENDING_CALIBRATION_INPUT. Use JetUncertainty 0.");
     }
     if(fJetUncertaintyMode == 1 || fJetUncertaintyMode == 2){
       if(fIsRealData){
@@ -1190,14 +1240,26 @@ void EECAnalyzer::ReadConfigurationFromCard(){
     if(fJetUncertaintyMode < 0 || fJetUncertaintyMode > 5){
       throw std::invalid_argument("Unsupported JetUncertainty mode.");
     }
-    if(fSmearDeltaR || fSmearEnergyWeight){
-      throw std::invalid_argument(
-        "Run-3 OO/ppRef EEC smearing requires dedicated response inputs. Use SmearDeltaR 0 and SmearEnergyWeight 0.");
+    fRun3DeltaRSmearingFile = "";
+    fRun3EnergyWeightSmearingFile = "";
+    if(fSmearDeltaR){
+      const std::string smPath = fCard->HasKey("Run3DeltaRSmearingFile") ? fCard->GetStr("Run3DeltaRSmearingFile").Data() : "";
+      fRun3DeltaRSmearingFile = EECRun3Flavor::ValidateRun3SmearingPath(
+        smPath, fIsRealData, "Run3DeltaRSmearingFile", "SmearDeltaR 0").c_str();
+    }
+    if(fSmearEnergyWeight){
+      const std::string smPath = fCard->HasKey("Run3EnergyWeightSmearingFile") ? fCard->GetStr("Run3EnergyWeightSmearingFile").Data() : "";
+      fRun3EnergyWeightSmearingFile = EECRun3Flavor::ValidateRun3SmearingPath(
+        smPath, fIsRealData, "Run3EnergyWeightSmearingFile", "SmearEnergyWeight 0").c_str();
     }
     if(fIsRealData && (fFillJetPtUnfoldingResponse || fFillTrackParticleMatchingHistograms)){
       throw std::invalid_argument(
         "Run-3 response and track-particle matching histograms require MC (DataType 10 or 12).");
     }
+  }
+  if(!fIsOOData && !fIsPp2024Data){
+    const bool hasExplicitQGKeys = fCard->HasKey("Run3QuarkJetWeight") || fCard->HasKey("Run3GluonJetWeight");
+    EECRun3Flavor::ValidateQuarkGluonWeightConfig(1.0, 1.0, fIsRealData, false, hasExplicitQGKeys);
   }
   
   // Explicit provenance for an unembedded generator mixing pool. The stored
@@ -1938,6 +2000,9 @@ void EECAnalyzer::RunAnalysis(){
       nGoodJets = 0;
       for(Int_t jetIndex = 0; jetIndex < nJets; jetIndex++){
         
+        Double_t jetFlavorWeight = 1.0;
+        partonFlavor = 0;
+
         // Only do actual jet stuff with actual jets
         if(circleJet){
           jetPt = 125;
@@ -2041,7 +2106,15 @@ void EECAnalyzer::RunAnalysis(){
             partonFlavor = fJetReader->GetPartonFlavor(jetIndex);
             if(TMath::Abs(partonFlavor) == 21) jetFlavor = 1; // 1 = Gluon jet
             
+          } else if(!fIsRealData){
+            if(fMcCorrelationType == kGenGen || fMcCorrelationType == kGenReco){
+              if(fRun3QuarkGluonWeightActive) partonFlavor = fJetReader->GetPartonFlavor(jetIndex);
+            } else if(fJetReader->HasMatchingJet(jetIndex)){
+              partonFlavor = fJetReader->GetPartonFlavor(jetIndex);
+            }
+            if(fRun3QuarkGluonWeightActive && TMath::Abs(partonFlavor) == 21) jetFlavor = 1;
           }
+          jetFlavorWeight = GetQuarkGluonJetWeight(partonFlavor);
           
           //  ========================================
           //  ======= Jet quality cuts applied =======
@@ -2125,7 +2198,8 @@ void EECAnalyzer::RunAnalysis(){
           firstExportJet=false;
           pairExport<<"{\"radius\":"<<fJetRadius<<",\"index\":"<<jetIndex<<",\"pt\":"<<jetPt
             <<",\"stored_pt\":"<<fJetReader->GetJetPt(jetIndex)<<",\"raw_pt\":"<<fJetReader->GetJetRawPt(jetIndex)
-            <<",\"eta\":"<<jetEta<<",\"phi\":"<<jetPhi<<",\"jet_weight\":"<<GetJetPtWeight(jetPt)<<",\"tracks\":";
+            <<",\"eta\":"<<jetEta<<",\"phi\":"<<jetPhi<<",\"parton_flavor\":"<<partonFlavor
+            <<",\"jet_weight\":"<<(GetJetPtWeight(jetPt)*jetFlavorWeight)<<",\"tracks\":";
           ExportPairTracks(pairExport,true,jetEta,jetPhi);
           pairExport<<'}';
         }
@@ -2136,7 +2210,7 @@ void EECAnalyzer::RunAnalysis(){
         // We have a good jet!
         nGoodJets++;
         if(fHistograms->fhJetExposure){
-          fHistograms->fhJetExposure->Fill(jetPt, fTotalEventWeight);
+          fHistograms->fhJetExposure->Fill(jetPt, fTotalEventWeight * jetFlavorWeight);
         }
 
         
@@ -2149,8 +2223,8 @@ void EECAnalyzer::RunAnalysis(){
           
           jetPtCorrected = jetPt;
           
-          // Find the pT weight for the jet
-          jetPtWeight = GetJetPtWeight(jetPtCorrected);
+          // Find the pT and flavor weight for the jet
+          jetPtWeight = GetJetPtWeight(jetPtCorrected) * jetFlavorWeight;
           
           // Fill the axes in correct order
           fillerJet[0] = jetPtCorrected;          // Axis 0 = inclusive jet pT
@@ -2161,7 +2235,7 @@ void EECAnalyzer::RunAnalysis(){
           fillerJet[5] = jetFlavor;               // Axis 5 = flavor of the jet
           
           fHistograms->fhInclusiveJet->Fill(fillerJet,fTotalEventWeight*jetPtWeight); // Fill the data point to histogram
-          if(fCompanionHistograms) fCompanionHistograms->fhInclusiveJet->Fill(fillerJet, fTotalEventWeight);
+          if(fCompanionHistograms) fCompanionHistograms->fhInclusiveJet->Fill(fillerJet, fTotalEventWeight * jetFlavorWeight);
           
           
         } // Check if we want to fill any jet histograms
@@ -2488,6 +2562,7 @@ void EECAnalyzer::RunAnalysis(){
               pending.jetPhi = jetPhi;
               pending.centrality = centrality;
               pending.totalEventWeight = fTotalEventWeight;
+              pending.jetFlavorWeight = jetFlavorWeight;
               pending.signalHiBin = hiBin;
               pending.ooClosureJetIndex = fOOClosure->jetIndex;
               if(fOOClosure->enabled) pending.ooClosureSignal = fOOClosure->signal;
@@ -2516,7 +2591,7 @@ void EECAnalyzer::RunAnalysis(){
               }
 
               // Then calculate the energy-energy correlator for this jet
-              CalculateEnergyEnergyCorrelator(selectedTrackPt, relativeTrackEta, relativeTrackPhi, selectedTrackSubevent, selectedTrackCorrection, coneSourceHiBin, jetPt, centrality, hiBin);
+              CalculateEnergyEnergyCorrelator(selectedTrackPt, relativeTrackEta, relativeTrackPhi, selectedTrackSubevent, selectedTrackCorrection, coneSourceHiBin, jetPt, centrality, hiBin, jetFlavorWeight);
 
               // After that is done, add the contents from this event to the total coveriance matrix
               // Covariance matrix calculation only for data, not needed in MC
@@ -2711,7 +2786,7 @@ void EECAnalyzer::RunAnalysis(){
  *  const vector<int> selectedTrackSubevent[EECHistograms::knJetConeTypes] = subevent array for tracks selected for the analysis
  *  const double jetPt = pT of the jet the tracks are close to
  */
-void EECAnalyzer::CalculateEnergyEnergyCorrelator(const vector<double> selectedTrackPt[EECHistograms::knJetConeTypes], const vector<double> relativeTrackEta[EECHistograms::knJetConeTypes], const vector<double> relativeTrackPhi[EECHistograms::knJetConeTypes], const vector<int> selectedTrackSubevent[EECHistograms::knJetConeTypes], const vector<double> selectedTrackCorrection[EECHistograms::knJetConeTypes], const int coneSourceHiBin[EECHistograms::knJetConeTypes], const double jetPt, const Double_t explicitCentrality, const Int_t explicitHiBin){
+void EECAnalyzer::CalculateEnergyEnergyCorrelator(const vector<double> selectedTrackPt[EECHistograms::knJetConeTypes], const vector<double> relativeTrackEta[EECHistograms::knJetConeTypes], const vector<double> relativeTrackPhi[EECHistograms::knJetConeTypes], const vector<int> selectedTrackSubevent[EECHistograms::knJetConeTypes], const vector<double> selectedTrackCorrection[EECHistograms::knJetConeTypes], const int coneSourceHiBin[EECHistograms::knJetConeTypes], const double jetPt, const Double_t explicitCentrality, const Int_t explicitHiBin, const Double_t jetFlavorWeight){
   
   std::map<std::tuple<int,int,int,int,int>,double> pilotContributions;
   // Define a filler for THnSparse
@@ -2787,8 +2862,8 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelator(const vector<double> selectedT
     }
   }
   
-  // For MC: weight according to jet pT
-  Double_t jetPtWeight = GetJetPtWeight(jetPt);
+  // For MC: weight according to jet pT and optional generator quark/gluon fraction
+  Double_t jetPtWeight = GetJetPtWeight(jetPt) * jetFlavorWeight;
   
   // Loop over the pairing types (same jet/reflected cone jet)
   for(int iPairingType = 0; iPairingType < EECHistograms::knPairingTypes; iPairingType++){
@@ -3249,11 +3324,14 @@ void EECAnalyzer::FillUnfoldingResponse(){
       mathedGenIndices.push_back(matchedGenIdx);
     }
 
+    const Int_t recoPartonFlavor = (matchedGenIdx >= 0) ? fUnfoldingForestReader->GetPartonFlavor(jetIndex) : 0;
+    const Double_t recoFlavorWeight = GetQuarkGluonJetWeight(recoPartonFlavor);
+
     // Calculate the energy-energy correlator within this jet
-    CalculateEnergyEnergyCorrelatorForUnfolding(selectedTrackPt, relativeTrackEta, relativeTrackPhi, jetPt, genPt);
+    CalculateEnergyEnergyCorrelatorForUnfolding(selectedTrackPt, relativeTrackEta, relativeTrackPhi, jetPt, genPt, recoFlavorWeight);
 
     // Fill also histograms to do jet pT unfolding in one dimension
-    FillOneDimensionalJetPtUnfoldingHistograms(jetPt, genPt);
+    FillOneDimensionalJetPtUnfoldingHistograms(jetPt, genPt, recoFlavorWeight);
 
   }  // Reconstructed jet loop
 
@@ -3303,11 +3381,14 @@ void EECAnalyzer::FillUnfoldingResponse(){
       } // Track close to jet
     } // Track loop
 
+    const Int_t genPartonFlavor = fUnfoldingForestReader->GetGeneratorJetPartonFlavor(jetIndex);
+    const Double_t genFlavorWeight = GetQuarkGluonJetWeight(genPartonFlavor);
+
     // Calculate the energy-energy correlator within this jet
-    CalculateEnergyEnergyCorrelatorForUnfolding(selectedTrackPt, relativeTrackEta, relativeTrackPhi, -1, genPt);
+    CalculateEnergyEnergyCorrelatorForUnfolding(selectedTrackPt, relativeTrackEta, relativeTrackPhi, -1, genPt, genFlavorWeight);
 
     // Fill also histograms to do jet pT unfolding in one dimension
-    FillOneDimensionalJetPtUnfoldingHistograms(-1, genPt);
+    FillOneDimensionalJetPtUnfoldingHistograms(-1, genPt, genFlavorWeight);
 
   } // Generator level jet loop
 
@@ -3322,7 +3403,7 @@ void EECAnalyzer::FillUnfoldingResponse(){
  *  const double jetPt = pT of the reconstructed jet the tracks are close to
  *  const double genPt = pT of the generator level jet the tracks are close to
  */
-void EECAnalyzer::CalculateEnergyEnergyCorrelatorForUnfolding(const vector<double> selectedTrackPt, const vector<double> relativeTrackEta, const vector<double> relativeTrackPhi, const double jetPt, const double genPt){
+void EECAnalyzer::CalculateEnergyEnergyCorrelatorForUnfolding(const vector<double> selectedTrackPt, const vector<double> relativeTrackEta, const vector<double> relativeTrackPhi, const double jetPt, const double genPt, const Double_t jetFlavorWeight){
   
   // Define fillers for THnSparses
   Double_t fillerDistribution[4]; // Axes: deltaR as a function of reco/gen jet pT, track pT cut, centrality, energy weight
@@ -3349,21 +3430,14 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelatorForUnfolding(const vector<doubl
   Double_t unfoldingDeltaRGeneratorLevel; // DeltaR transformed into generator level unfulding axis
   Double_t unfoldingDeltaRReconstructed;  // DeltaR transformed into reconstructed unfolding axis
 
-  // For MC: reweight jet pT coherently for Run-3 JetPtWeight 2 so M >= sum_j A and T >= sum_i A identically.
+  // For MC: reweight jet pT and optional quark/gluon flavor coherently so M >= sum_j A and T >= sum_i A identically.
   const Bool_t coherentRun3Weight = (fIsOOData || fIsPp2024Data) && (fJetPtWeightConfiguration == 2);
-  Double_t jetPtWeightReco = 1.0;
-  Double_t jetPtWeightGen = 1.0;
-  Double_t jetPtWeightResponse = 1.0;
-  if(coherentRun3Weight){
-    const Double_t wJet = (genPt >= fGeneratorJetMinimumPtCut) ? GetJetPtWeight(genPt) : GetJetPtWeight(jetPt);
-    jetPtWeightReco = wJet;
-    jetPtWeightGen = wJet;
-    jetPtWeightResponse = wJet;
-  } else {
-    jetPtWeightReco = (fJetPtWeightConfiguration == 2) ? 1 : GetJetPtWeight(jetPt);
-    jetPtWeightGen = GetJetPtWeight(genPt);
-    jetPtWeightResponse = jetPtWeightReco * jetPtWeightGen;
-  }
+  const auto coherentWeights = EECRun3Flavor::ComputeCoherentUnfoldingWeights(
+    coherentRun3Weight, fJetPtWeightConfiguration, jetPt, genPt, fGeneratorJetMinimumPtCut,
+    GetJetPtWeight(jetPt), GetJetPtWeight(genPt), jetFlavorWeight);
+  const Double_t jetPtWeightReco = coherentWeights.recoWeight;
+  const Double_t jetPtWeightGen = coherentWeights.genWeight;
+  const Double_t jetPtWeightResponse = coherentWeights.responseWeight;
 
   // Find the numbers of tracks for the track loops
   nTracks = selectedTrackPt.size();
@@ -3428,7 +3502,7 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelatorForUnfolding(const vector<doubl
           fillerResponse[3] = centrality;
           fillerResponse[4] = weightIndex;
           fHistograms->fhUnfoldingResponse->Fill(fillerResponse, fTotalEventWeight * correlatorWeight * jetPtWeightResponse);
-          if(fCompanionHistograms) fCompanionHistograms->fhUnfoldingResponse->Fill(fillerResponse, fTotalEventWeight * correlatorWeight);
+          if(fCompanionHistograms) fCompanionHistograms->fhUnfoldingResponse->Fill(fillerResponse, fTotalEventWeight * correlatorWeight * coherentWeights.companionWeight);
         }
 
         // If the reconstructed jet pT is given, fill the reconstructed distribution for unfolding
@@ -3438,7 +3512,7 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelatorForUnfolding(const vector<doubl
           fillerDistribution[2] = centrality;
           fillerDistribution[3] = weightIndex;
           fHistograms->fhUnfoldingMeasured->Fill(fillerDistribution, fTotalEventWeight * correlatorWeight * jetPtWeightReco);
-          if(fCompanionHistograms) fCompanionHistograms->fhUnfoldingMeasured->Fill(fillerDistribution, fTotalEventWeight * correlatorWeight);
+          if(fCompanionHistograms) fCompanionHistograms->fhUnfoldingMeasured->Fill(fillerDistribution, fTotalEventWeight * correlatorWeight * coherentWeights.companionWeight);
         }
 
         // If the generator level jet pT is given, fill the generator level distribution for unfolding
@@ -3448,7 +3522,7 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelatorForUnfolding(const vector<doubl
           fillerDistribution[2] = centrality;
           fillerDistribution[3] = weightIndex;
           fHistograms->fhUnfoldingTruth->Fill(fillerDistribution, fTotalEventWeight * correlatorWeight * jetPtWeightGen);
-          if(fCompanionHistograms) fCompanionHistograms->fhUnfoldingTruth->Fill(fillerDistribution, fTotalEventWeight * correlatorWeight);
+          if(fCompanionHistograms) fCompanionHistograms->fhUnfoldingTruth->Fill(fillerDistribution, fTotalEventWeight * correlatorWeight * coherentWeights.companionWeight);
         }
 
         weightIndex++;
@@ -3463,7 +3537,7 @@ void EECAnalyzer::CalculateEnergyEnergyCorrelatorForUnfolding(const vector<doubl
  *  const double jetPt = pT of the reconstructed jet 
  *  const double genPt = pT of the generator level jet
  */
-void EECAnalyzer::FillOneDimensionalJetPtUnfoldingHistograms(const double jetPt, const double genPt){
+void EECAnalyzer::FillOneDimensionalJetPtUnfoldingHistograms(const double jetPt, const double genPt, const Double_t jetFlavorWeight){
 
   // Define fillers for THnSparses
   Double_t fillerDistribution[2]; // Axes: deltaR as a function of reco/gen jet pT, centrality
@@ -3473,21 +3547,14 @@ void EECAnalyzer::FillOneDimensionalJetPtUnfoldingHistograms(const double jetPt,
   Double_t centrality = fUnfoldingForestReader->GetCentrality();
   if(fMultiplicityMode) centrality = GetCentralityFromMultiplicity(GetMultiplicity());
 
-  // For MC: reweight jet pT coherently for Run-3 JetPtWeight 2 so M >= sum_j A and T >= sum_i A identically.
+  // For MC: reweight jet pT and optional quark/gluon flavor coherently so M >= sum_j A and T >= sum_i A identically.
   const Bool_t coherentRun3Weight = (fIsOOData || fIsPp2024Data) && (fJetPtWeightConfiguration == 2);
-  Double_t jetPtWeightReco = 1.0;
-  Double_t jetPtWeightGen = 1.0;
-  Double_t jetPtWeightResponse = 1.0;
-  if(coherentRun3Weight){
-    const Double_t wJet = (genPt >= fGeneratorJetMinimumPtCut) ? GetJetPtWeight(genPt) : GetJetPtWeight(jetPt);
-    jetPtWeightReco = wJet;
-    jetPtWeightGen = wJet;
-    jetPtWeightResponse = wJet;
-  } else {
-    jetPtWeightReco = (fJetPtWeightConfiguration == 2) ? 1 : GetJetPtWeight(jetPt);
-    jetPtWeightGen = GetJetPtWeight(genPt);
-    jetPtWeightResponse = jetPtWeightReco * jetPtWeightGen;
-  }
+  const auto coherentWeights = EECRun3Flavor::ComputeCoherentUnfoldingWeights(
+    coherentRun3Weight, fJetPtWeightConfiguration, jetPt, genPt, fGeneratorJetMinimumPtCut,
+    GetJetPtWeight(jetPt), GetJetPtWeight(genPt), jetFlavorWeight);
+  const Double_t jetPtWeightReco = coherentWeights.recoWeight;
+  const Double_t jetPtWeightGen = coherentWeights.genWeight;
+  const Double_t jetPtWeightResponse = coherentWeights.responseWeight;
 
   // If both reconstructed and generator level jet pT are given, fill the response matrix
   if(jetPt >= fReconstructedJetMinimumPtCut && genPt >= fGeneratorJetMinimumPtCut){
@@ -3495,7 +3562,7 @@ void EECAnalyzer::FillOneDimensionalJetPtUnfoldingHistograms(const double jetPt,
     fillerResponse[1] = genPt;
     fillerResponse[2] = centrality;
     fHistograms->fhJetPtUnfoldingResponse->Fill(fillerResponse, fTotalEventWeight * jetPtWeightResponse);
-    if(fCompanionHistograms) fCompanionHistograms->fhJetPtUnfoldingResponse->Fill(fillerResponse, fTotalEventWeight);
+    if(fCompanionHistograms) fCompanionHistograms->fhJetPtUnfoldingResponse->Fill(fillerResponse, fTotalEventWeight * coherentWeights.companionWeight);
   }
 
   // If the reconstructed jet pT is given, fill the reconstructed distribution for unfolding
@@ -3503,7 +3570,7 @@ void EECAnalyzer::FillOneDimensionalJetPtUnfoldingHistograms(const double jetPt,
     fillerDistribution[0] = jetPt;
     fillerDistribution[1] = centrality;
     fHistograms->fhJetPtUnfoldingMeasured->Fill(fillerDistribution, fTotalEventWeight * jetPtWeightReco);
-    if(fCompanionHistograms) fCompanionHistograms->fhJetPtUnfoldingMeasured->Fill(fillerDistribution, fTotalEventWeight);
+    if(fCompanionHistograms) fCompanionHistograms->fhJetPtUnfoldingMeasured->Fill(fillerDistribution, fTotalEventWeight * coherentWeights.companionWeight);
   }
 
   // If the generator level jet pT is given, fill the generator level distribution for unfolding
@@ -3511,7 +3578,7 @@ void EECAnalyzer::FillOneDimensionalJetPtUnfoldingHistograms(const double jetPt,
     fillerDistribution[0] = genPt;
     fillerDistribution[1] = centrality;
     fHistograms->fhJetPtUnfoldingTruth->Fill(fillerDistribution, fTotalEventWeight * jetPtWeightGen);
-    if(fCompanionHistograms) fCompanionHistograms->fhJetPtUnfoldingTruth->Fill(fillerDistribution, fTotalEventWeight);
+    if(fCompanionHistograms) fCompanionHistograms->fhJetPtUnfoldingTruth->Fill(fillerDistribution, fTotalEventWeight * coherentWeights.companionWeight);
   }
 }
 
@@ -3741,23 +3808,27 @@ void EECAnalyzer::ConstructParticleResponses(){
         }
 
         // Fill the matched deltaR values to the response matrix
+        const Int_t recoPartonFlavor = fUnfoldingForestReader->HasMatchingGenJet(jetIndex)
+                                         ? fUnfoldingForestReader->GetPartonFlavor(jetIndex)
+                                         : 0;
+        const Double_t particleResponseFlavorWeight = GetQuarkGluonJetWeight(recoPartonFlavor);
         fillerParticleDeltaRResponseMatrix[0] = deltaRTracks;
         fillerParticleDeltaRResponseMatrix[1] = deltaRParticles;
         fillerParticleDeltaRResponseMatrix[2] = jetPt;
         fillerParticleDeltaRResponseMatrix[3] = std::get<kTrackPt>(selectedTrackInformation.at(jTrack));  // Since the vector is sorted, the smaller pT is at higher index
         fillerParticleDeltaRResponseMatrix[4] = centrality;
-        fHistograms->fhParticleDeltaRResponse->Fill(fillerParticleDeltaRResponseMatrix, fTotalEventWeight * std::get<kTrackEfficiencyCorrection>(selectedTrackInformation.at(iTrack)) * std::get<kTrackEfficiencyCorrection>(selectedTrackInformation.at(jTrack)) * trackPairEfficiencyCorrection);
+        fHistograms->fhParticleDeltaRResponse->Fill(fillerParticleDeltaRResponseMatrix, fTotalEventWeight * particleResponseFlavorWeight * std::get<kTrackEfficiencyCorrection>(selectedTrackInformation.at(iTrack)) * std::get<kTrackEfficiencyCorrection>(selectedTrackInformation.at(jTrack)) * trackPairEfficiencyCorrection);
 
         // Fill the matched pT1*pT2 values to the response matrix
-        trackMomentumProduct = std::get<kTrackPt>(selectedTrackInformation.at(iTrack)) * std::get<kTrackPt>(selectedTrackInformation.at(jTrack));
-        particleMomentumProduct = std::get<kTrackPt>(selectedParticleInformation.at(std::get<kMatchIndex>(selectedTrackInformation.at(iTrack)))) * std::get<kTrackPt>(selectedParticleInformation.at(std::get<kMatchIndex>(selectedTrackInformation.at(jTrack))));
+        const Double_t baseTrackMomentumProduct = std::get<kTrackPt>(selectedTrackInformation.at(iTrack)) * std::get<kTrackPt>(selectedTrackInformation.at(jTrack));
+        const Double_t baseParticleMomentumProduct = std::get<kTrackPt>(selectedParticleInformation.at(std::get<kMatchIndex>(selectedTrackInformation.at(iTrack)))) * std::get<kTrackPt>(selectedParticleInformation.at(std::get<kMatchIndex>(selectedTrackInformation.at(jTrack))));
 
         // Use the defined weight exponents for the track momentum product
         weightIndex = 0;
         for(Double_t currentExponent : fWeightExponent){
 
-          trackMomentumProduct = TMath::Power(trackMomentumProduct, currentExponent);
-          particleMomentumProduct = TMath::Power(particleMomentumProduct, currentExponent);
+          trackMomentumProduct = TMath::Power(baseTrackMomentumProduct, currentExponent);
+          particleMomentumProduct = TMath::Power(baseParticleMomentumProduct, currentExponent);
 
           fillerParticlePtResponseMatrix[0] = trackMomentumProduct;
           fillerParticlePtResponseMatrix[1] = particleMomentumProduct;
@@ -3766,7 +3837,7 @@ void EECAnalyzer::ConstructParticleResponses(){
           fillerParticlePtResponseMatrix[4] = centrality;
           fillerParticlePtResponseMatrix[5] = trackMomentumProduct / particleMomentumProduct;
           fillerParticlePtResponseMatrix[6] = weightIndex;
-          fHistograms->fhParticlePtResponse->Fill(fillerParticlePtResponseMatrix, fTotalEventWeight * std::get<kTrackEfficiencyCorrection>(selectedTrackInformation.at(iTrack)) * std::get<kTrackEfficiencyCorrection>(selectedTrackInformation.at(jTrack)) * trackPairEfficiencyCorrection);
+          fHistograms->fhParticlePtResponse->Fill(fillerParticlePtResponseMatrix, fTotalEventWeight * particleResponseFlavorWeight * std::get<kTrackEfficiencyCorrection>(selectedTrackInformation.at(iTrack)) * std::get<kTrackEfficiencyCorrection>(selectedTrackInformation.at(jTrack)) * trackPairEfficiencyCorrection);
 
           weightIndex++;
         } // Loop over defined weight exponents
@@ -3887,6 +3958,17 @@ Double_t EECAnalyzer::GetJetPtWeight(const Double_t jetPt) const{
   }
 
   return fPtWeightFunction->Eval(jetPt);
+}
+
+/*
+ * Get generator-level quark/gluon fraction reweighting factor for MC jets:
+ *   |partonFlavor| in [1, 6] -> fRun3QuarkJetWeight
+ *   |partonFlavor| == 21     -> fRun3GluonJetWeight
+ *   otherwise (unmatched/0)  -> 1.0
+ */
+Double_t EECAnalyzer::GetQuarkGluonJetWeight(const Int_t partonFlavor) const{
+  return EECRun3Flavor::EvaluateQuarkGluonWeight(
+    partonFlavor, fRun3QuarkJetWeight, fRun3GluonJetWeight, fRun3QuarkGluonWeightActive, fIsRealData);
 }
 
 /*
@@ -6085,7 +6167,9 @@ void EECAnalyzer::InitializeJetCalibrationAndReaders(Bool_t readTrackTree){
   }
 
   if(fMcCorrelationType == kGenReco || fMcCorrelationType == kGenGen){
-    fJetReader = new GeneratorLevelForestReader(fDataType,fTriggerSelection,fJetType,fJetAxis,fMatchJets,readTrackTree);
+    auto* genReader = new GeneratorLevelForestReader(fDataType,fTriggerSelection,fJetType,fJetAxis,fMatchJets,readTrackTree);
+    if(fRun3QuarkGluonWeightActive) genReader->EnablePartonFlavorLookup(true);
+    fJetReader = genReader;
   } else {
     fJetReader = new HighForestReader(fDataType,fTriggerSelection,fJetType,fJetAxis,fMatchJets,readTrackTree);
   }
@@ -6115,6 +6199,7 @@ void EECAnalyzer::InitializeJetCalibrationAndReaders(Bool_t readTrackTree){
   if(fFillJetPtUnfoldingResponse || fFillTrackParticleMatchingHistograms){
     fUnfoldingForestReader = new UnfoldingForestReader(fDataType,fJetType,fJetAxis);
     fUnfoldingForestReader->SetReadTrackTree(fFillTrackParticleMatchingHistograms);
+    if(fRun3QuarkGluonWeightActive) fUnfoldingForestReader->RequirePartonFlavorBranch(true);
     fOwnsUnfoldingReader = true;
   }
 
@@ -6689,7 +6774,7 @@ void EECAnalyzer::FlushPendingMixedJets(const std::vector<TString>& mixingFiles)
     CalculateEnergyEnergyCorrelator(
       pending.selectedTrackPt, pending.relativeTrackEta, pending.relativeTrackPhi,
       pending.selectedTrackSubevent, pending.selectedTrackCorrection, pending.coneSourceHiBin,
-      pending.jetPt, pending.centrality, pending.signalHiBin);
+      pending.jetPt, pending.centrality, pending.signalHiBin, pending.jetFlavorWeight);
 
     if(!fSkipCovarianceMatrix){
       fillerUnfoldingCovariance[3] = pending.centrality;

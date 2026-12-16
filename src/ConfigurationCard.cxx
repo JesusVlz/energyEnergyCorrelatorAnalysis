@@ -333,7 +333,9 @@ void ConfigurationCard::WriteCard(TDirectory *file) const{
        fKeyWordVector[i] == "MixingLookupTable" ||
        fKeyWordVector[i] == "OOClosureOutputPrefix" ||
        fKeyWordVector[i] == "Run3JetUncertaintyFile" ||
-       fKeyWordVector[i] == "Run3TrackEfficiencyUncertaintySource")
+       fKeyWordVector[i] == "Run3TrackEfficiencyUncertaintySource" ||
+       fKeyWordVector[i] == "Run3DeltaRSmearingFile" ||
+       fKeyWordVector[i] == "Run3EnergyWeightSmearingFile")
       TObjString(fValueString[i]).Write(fKeyWordVector[i]+"String");
   }
 }

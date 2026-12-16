@@ -64,6 +64,7 @@ private:
   
   // Methods
   void ApplyRun3SupportMask(TH1D* table, bool requireMask); // Stored validity is authoritative, including finite masked cells
+  void SanitizeRun3WeightedTable(TH1D* table); // Idempotent pThat-spike and AN Sec. 7.5.1 control-plateau sanitizer on 32-bin Run-3 tables
   int FindBinIndex(const double* array, const int nBins, const double value) const; // Find a bin index from a given array
   int FindCentralityBin(const double centrality) const; // Find centrality bin index
   int FindTrackPtBin(const double trackPt) const; // Find track pT bin index

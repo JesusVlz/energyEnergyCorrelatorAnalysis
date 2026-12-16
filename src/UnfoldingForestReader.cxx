@@ -74,6 +74,7 @@ UnfoldingForestReader::UnfoldingForestReader() :
   fJetRefPtBranch(0),
   fJetRefEtaBranch(0),
   fJetRefPhiBranch(0),
+  fJetRefFlavorBranch(0),
   fnGenJetsBranch(0),
   fGenJetPtBranch(0),
   fGenJetPhiBranch(0),
@@ -117,6 +118,7 @@ UnfoldingForestReader::UnfoldingForestReader() :
   fJetRefPtArray(),
   fJetRefEtaArray(),
   fJetRefPhiArray(),
+  fJetRefFlavorArray(),
   fGenJetPtArray(),
   fGenJetPhiArray(),
   fGenJetWTAPhiArray(),
@@ -202,6 +204,7 @@ UnfoldingForestReader::UnfoldingForestReader(Int_t dataType, Int_t jetType, Int_
   fJetRefPtBranch(0),
   fJetRefEtaBranch(0),
   fJetRefPhiBranch(0),
+  fJetRefFlavorBranch(0),
   fnGenJetsBranch(0),
   fGenJetPtBranch(0),
   fGenJetPhiBranch(0),
@@ -245,6 +248,7 @@ UnfoldingForestReader::UnfoldingForestReader(Int_t dataType, Int_t jetType, Int_
   fJetRefPtArray(),
   fJetRefEtaArray(),
   fJetRefPhiArray(),
+  fJetRefFlavorArray(),
   fGenJetPtArray(),
   fGenJetPhiArray(),
   fGenJetWTAPhiArray(),
@@ -328,6 +332,7 @@ UnfoldingForestReader::UnfoldingForestReader(const UnfoldingForestReader& in) :
   fJetRefPtBranch(in.fJetRefPtBranch),
   fJetRefEtaBranch(in.fJetRefEtaBranch),
   fJetRefPhiBranch(in.fJetRefPhiBranch),
+  fJetRefFlavorBranch(in.fJetRefFlavorBranch),
   fnGenJetsBranch(in.fnGenJetsBranch),
   fGenJetPtBranch(in.fGenJetPtBranch),
   fGenJetPhiBranch(in.fGenJetPhiBranch),
@@ -389,6 +394,7 @@ UnfoldingForestReader::UnfoldingForestReader(const UnfoldingForestReader& in) :
   fReadTrackTree = in.fReadTrackTree;
   fRun3JetSelectionEnabled = in.fRun3JetSelectionEnabled;
   fRun3JetInputsBound = in.fRun3JetInputsBound;
+  fRequirePartonFlavor = in.fRequirePartonFlavor;
   fRun3PFJetInputs = in.fRun3PFJetInputs;
   
   for(Int_t i = 0; i < fnMaxJet; i++){
@@ -402,6 +408,7 @@ UnfoldingForestReader::UnfoldingForestReader(const UnfoldingForestReader& in) :
     fJetRefPtArray[i] = in.fJetRefPtArray[i];
     fJetRefEtaArray[i] = in.fJetRefEtaArray[i];
     fJetRefPhiArray[i] = in.fJetRefPhiArray[i];
+    fJetRefFlavorArray[i] = in.fJetRefFlavorArray[i];
     fGenJetPtArray[i] = in.fGenJetPtArray[i];
     fGenJetPhiArray[i] = in.fGenJetPhiArray[i];
     fGenJetWTAPhiArray[i] = in.fGenJetWTAPhiArray[i];
@@ -441,6 +448,7 @@ UnfoldingForestReader& UnfoldingForestReader::operator=(const UnfoldingForestRea
   fReadTrackTree = in.fReadTrackTree;
   fRun3JetSelectionEnabled = in.fRun3JetSelectionEnabled;
   fRun3JetInputsBound = in.fRun3JetInputsBound;
+  fRequirePartonFlavor = in.fRequirePartonFlavor;
   fRun3PFJetInputs = in.fRun3PFJetInputs;
   fDataType = in.fDataType;
   fJetType = in.fJetType;
@@ -466,6 +474,7 @@ UnfoldingForestReader& UnfoldingForestReader::operator=(const UnfoldingForestRea
   fJetRefPtBranch = in.fJetRefPtBranch;
   fJetRefEtaBranch = in.fJetRefEtaBranch;
   fJetRefPhiBranch = in.fJetRefPhiBranch;
+  fJetRefFlavorBranch = in.fJetRefFlavorBranch;
   fnGenJetsBranch = in.fnGenJetsBranch;
   fGenJetPtBranch = in.fGenJetPtBranch;
   fGenJetPhiBranch = in.fGenJetPhiBranch;
@@ -513,6 +522,7 @@ UnfoldingForestReader& UnfoldingForestReader::operator=(const UnfoldingForestRea
     fJetRefPtArray[i] = in.fJetRefPtArray[i];
     fJetRefEtaArray[i] = in.fJetRefEtaArray[i];
     fJetRefPhiArray[i] = in.fJetRefPhiArray[i];
+    fJetRefFlavorArray[i] = in.fJetRefFlavorArray[i];
     fGenJetPtArray[i] = in.fGenJetPtArray[i];
     fGenJetPhiArray[i] = in.fGenJetPhiArray[i];
     fGenJetWTAPhiArray[i] = in.fGenJetWTAPhiArray[i];
@@ -635,11 +645,19 @@ void UnfoldingForestReader::Initialize(){
 
 
   // If we are looking at Monte Carlo, connect the reference jet and gen jet arrays
+  fJetRefFlavorBranch = nullptr;
+  for(Int_t i = 0; i < fnMaxJet; i++) fJetRefFlavorArray[i] = 0;
   if(IsMC()){
 
     BindForestBranch(fJetTree, "refpt", &fJetRefPtArray, &fJetRefPtBranch, IsRun3());
     BindForestBranch(fJetTree, "refeta", &fJetRefEtaArray, &fJetRefEtaBranch, IsRun3());
     BindForestBranch(fJetTree, "refphi", &fJetRefPhiArray, &fJetRefPhiBranch, IsRun3());
+    if(fRequirePartonFlavor || fJetTree->GetBranch("refparton_flavorForB")){
+      if(fRun3JetSelectionEnabled || IsRun3()){
+        EECJetSelection::Detail::RequireJetLeaf(fJetTree, "refparton_flavorForB", "Int_t", "nref");
+      }
+      BindForestBranch(fJetTree, "refparton_flavorForB", &fJetRefFlavorArray, &fJetRefFlavorBranch, fRequirePartonFlavor);
+    }
 
     BindForestBranch(fJetTree, "genpt", &fGenJetPtArray, &fGenJetPtBranch, IsRun3());
     
@@ -1032,6 +1050,20 @@ Float_t UnfoldingForestReader::GetMatchedGenPhi(Int_t iJet) const{
   if(fJetAxis == 0) return fGenJetPhiArray[matchedIndex];
   return fGenJetWTAPhiArray[matchedIndex];
   
+}
+
+// Getter for initiating parton flavor of reconstructed jet
+Int_t UnfoldingForestReader::GetPartonFlavor(Int_t iJet) const{
+  if(!IsMC() || !fJetRefFlavorBranch || iJet < 0 || iJet >= fnJets) return 0;
+  return fJetRefFlavorArray[iJet];
+}
+
+// Getter for initiating parton flavor of generator level jet via reference jet match
+Int_t UnfoldingForestReader::GetGeneratorJetPartonFlavor(Int_t iJet) const{
+  if(!IsMC() || !fJetRefFlavorBranch || iJet < 0 || iJet >= fnGenJets) return 0;
+  const Int_t matchingRecoIndex = GetMatchingRecoIndex(iJet);
+  if(matchingRecoIndex < 0) return 0;
+  return fJetRefFlavorArray[matchingRecoIndex];
 }
 
 // Getter for generator level jet pT
