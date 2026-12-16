@@ -3,7 +3,11 @@
 from pathlib import Path
 
 
-STRING_KEYS = {"MixingFileList", "MixingLookupTable", "JetVetoMapFile", "JetVetoMapHistogram", "JetVetoPtConvention", "Run3JetIDTable", "Run3TrackSelection", "Run3TrackPairCorrectionFile"}
+STRING_KEYS = {
+    "MixingFileList", "MixingLookupTable", "JetVetoMapFile", "JetVetoMapHistogram",
+    "JetVetoPtConvention", "Run3JetIDTable", "Run3TrackSelection",
+    "Run3TrackPairCorrectionFile", "Run3DeltaRSmearingFile", "Run3EnergyWeightSmearingFile",
+}
 
 
 def parse(path):

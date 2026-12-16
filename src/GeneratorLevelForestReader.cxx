@@ -103,6 +103,7 @@ GeneratorLevelForestReader::GeneratorLevelForestReader(const GeneratorLevelFores
   fTrackStatusArray(in.fTrackStatusArray)
 {
   // Copy constructor
+  fEnablePartonFlavorLookup = in.fEnablePartonFlavorLookup;
   for(Int_t i = 0; i < fnMaxJet; i++){
     fJetPtArray[i] = in.fJetPtArray[i];
     fJetPhiArray[i] = in.fJetPhiArray[i];
@@ -149,6 +150,7 @@ GeneratorLevelForestReader& GeneratorLevelForestReader::operator=(const Generato
   }
   fOwnsTrees = false;
   fTrackTreeOnlyMode = in.fTrackTreeOnlyMode;
+  fEnablePartonFlavorLookup = in.fEnablePartonFlavorLookup;
   
   return *this;
 }
@@ -247,8 +249,13 @@ void GeneratorLevelForestReader::Initialize(){
     fJetTree->SetBranchStatus("ngen",1);
     fJetTree->SetBranchAddress("ngen",&fnJets,&fJetRawPtBranch); // Reuse a branch from ForestReader that is not otherwise needed here
   
-    // If we are matching jets, connect the ref pT array
-    if(fMatchJets){
+    // If we are matching jets or looking up initiating parton flavor, connect the ref arrays
+    if(fMatchJets || fEnablePartonFlavorLookup){
+      for(const char* reqName : {"nref", "refpt", "refeta", "refphi", "refparton_flavorForB"}){
+        if(!fJetTree->GetBranch(reqName)){
+          throw std::runtime_error(std::string("GeneratorLevelForestReader: missing required branch ") + reqName);
+        }
+      }
       fJetTree->SetBranchStatus("refpt",1);
       fJetTree->SetBranchAddress("refpt",&fJetRefPtArray,&fJetRefPtBranch);
       fJetTree->SetBranchStatus("refeta",1);
@@ -257,21 +264,22 @@ void GeneratorLevelForestReader::Initialize(){
       fJetTree->SetBranchAddress("refphi",&fJetRefPhiArray,&fJetRefPhiBranch);
       fJetTree->SetBranchStatus("refparton_flavorForB",1);
       fJetTree->SetBranchAddress("refparton_flavorForB",&fJetRefFlavorArray,&fJetRefFlavorBranch);
-      fJetTree->SetBranchStatus("jtpt",1);
-      fJetTree->SetBranchAddress("jtpt",&fRecoJetPtArray,&fJetMatchedPtBranch);
-      fJetTree->SetBranchStatus("rawpt",1);
-      fJetTree->SetBranchAddress("rawpt",&fRecoJetRawPtArray,&fHighPurityTrackBranch); // Reuse a branch from ForestReader that is not otherwise needed here
-    
-      // If specified, select WTA axis for jet phi
-      branchName = Form("%sphi",jetAxis[fJetAxis]);
-      fJetTree->SetBranchStatus(branchName,1);
-      fJetTree->SetBranchAddress(branchName,&fRecoJetPhiArray,&fJetMatchedPhiBranch);
-    
-      // If specified, select WTA axis for jet eta
-      branchName = Form("%seta",jetAxis[fJetAxis]);
-      fJetTree->SetBranchStatus(branchName,1);
-      fJetTree->SetBranchAddress(branchName,&fRecoJetEtaArray,&fJetMatchedEtaBranch);
-    
+      if(fMatchJets){
+        fJetTree->SetBranchStatus("jtpt",1);
+        fJetTree->SetBranchAddress("jtpt",&fRecoJetPtArray,&fJetMatchedPtBranch);
+        fJetTree->SetBranchStatus("rawpt",1);
+        fJetTree->SetBranchAddress("rawpt",&fRecoJetRawPtArray,&fHighPurityTrackBranch); // Reuse a branch from ForestReader that is not otherwise needed here
+      
+        // If specified, select WTA axis for jet phi
+        branchName = Form("%sphi",jetAxis[fJetAxis]);
+        fJetTree->SetBranchStatus(branchName,1);
+        fJetTree->SetBranchAddress(branchName,&fRecoJetPhiArray,&fJetMatchedPhiBranch);
+      
+        // If specified, select WTA axis for jet eta
+        branchName = Form("%seta",jetAxis[fJetAxis]);
+        fJetTree->SetBranchStatus(branchName,1);
+        fJetTree->SetBranchAddress(branchName,&fRecoJetEtaArray,&fJetMatchedEtaBranch);
+      }
       fJetTree->SetBranchStatus("nref",1);
       fJetTree->SetBranchAddress("nref",&fnMatchedJets,&fnTrackDegreesOfFreedomBranch); // Reuse a branch from ForestReader that is not otherwise needed here
     }
@@ -1048,13 +1056,13 @@ Float_t GeneratorLevelForestReader::GetMatchedEta(Int_t iJet) const{
 // Check if generator level jet has a matching reconstructed jet
 Int_t GeneratorLevelForestReader::GetPartonFlavor(Int_t iJet) const{
   
-  // If not matching jets, just return 0 as this value has no meaning
-  if(!fMatchJets) return 0;
+  // If not matching jets and flavor lookup is disabled, just return 0
+  if(!fMatchJets && !fEnablePartonFlavorLookup) return 0;
   
   // Find the index of the matching reconstructed jet
   Int_t matchingIndex = GetMatchingIndex(iJet);
   
-  // If we did not find macth, something went wrong. Return -999
+  // If we did not find match, return -999
   if(matchingIndex == -1) return -999;
   
   // Return the matching parton flavor

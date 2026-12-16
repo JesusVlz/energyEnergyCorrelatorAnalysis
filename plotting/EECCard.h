@@ -79,6 +79,8 @@ public:
     kRun3JetPtWeightLogPoly,      // Log-polynomial coefficients for Run-3 MC generator jet-pT reweighting
     kRun3JetPtWeightClampGeV,     // [lo, hi] GeV clamp bounds for Run-3 MC generator jet-pT reweighting
     kWritePythiaPriorCompanion,   // Flag indicating companion unweighted pythiaPrior response output
+    kRun3QuarkJetWeight,          // Optional multiplicative generator weight for quark-initiated jets (|flavor| in [1,6])
+    kRun3GluonJetWeight,          // Optional multiplicative generator weight for gluon-initiated jets (|flavor| == 21)
     knEntries};                   // Number of entries in the card
   
   // Enumeration for input files used in postprocessing
@@ -87,7 +89,7 @@ public:
 private:
   
   // Names for each entry read from the configuration card
-  const char* fCardEntryNames[knEntries] = {"DataType","McCorrelationType","MatchJets","TriggerSelection","JetType","JetAxis","JetEtaCut","MinJetPtCut","MaxJetPtCut","CutBadPhi","MinMaxTrackPtFraction","MaxMaxTrackPtFraction","JetUncertainty","TrackEtaCut","MinTrackPtCut","MaxTrackPtCut","MaxTrackPtRelativeError","VertexMaxDistance","CalorimeterSignalLimitPt","HighPtEtFraction","Chi2QualityCut","MinimumTrackHits","SubeventCut","TrackEfficiencyVariation","JetPtWeight","DisableTrackPairEfficiencyCorrection","ZVertexCut","LowPtHatCut","HighPtHatCut","MultiplicityMode","JetRadius","WeightExponent","JetPtBinEdgesEEC","TrackPtBinEdgesEEC","SkipCovarianceMatrix","MinJetPtUnfoldingReco","MinJetPtUnfoldingTruth","CentralityBinEdges","TrackPtBinEdges","PtHatBinEdges","BackgroundMethods","MegaSkimMixing","AllowJetsInReflectedCone","FirstUnfoldedCentralityBin","LastUnfoldedCentralityBin","FirstUnfoldedTrackPtBin","LastUnfoldedTrackPtBin","FirstUnfoldedJetPtBin","LastUnfoldedJetPtBin","BackgroundSubtractionMethod","BackgroundSubtractionSystematic","UnfoldingResponseSubeventCut","RejectEmbeddedOutlierJets","Run3JetPtWeightLogPoly","Run3JetPtWeightClampGeV","WritePythiaPriorCompanion"};
+  const char* fCardEntryNames[knEntries] = {"DataType","McCorrelationType","MatchJets","TriggerSelection","JetType","JetAxis","JetEtaCut","MinJetPtCut","MaxJetPtCut","CutBadPhi","MinMaxTrackPtFraction","MaxMaxTrackPtFraction","JetUncertainty","TrackEtaCut","MinTrackPtCut","MaxTrackPtCut","MaxTrackPtRelativeError","VertexMaxDistance","CalorimeterSignalLimitPt","HighPtEtFraction","Chi2QualityCut","MinimumTrackHits","SubeventCut","TrackEfficiencyVariation","JetPtWeight","DisableTrackPairEfficiencyCorrection","ZVertexCut","LowPtHatCut","HighPtHatCut","MultiplicityMode","JetRadius","WeightExponent","JetPtBinEdgesEEC","TrackPtBinEdgesEEC","SkipCovarianceMatrix","MinJetPtUnfoldingReco","MinJetPtUnfoldingTruth","CentralityBinEdges","TrackPtBinEdges","PtHatBinEdges","BackgroundMethods","MegaSkimMixing","AllowJetsInReflectedCone","FirstUnfoldedCentralityBin","LastUnfoldedCentralityBin","FirstUnfoldedTrackPtBin","LastUnfoldedTrackPtBin","FirstUnfoldedJetPtBin","LastUnfoldedJetPtBin","BackgroundSubtractionMethod","BackgroundSubtractionSystematic","UnfoldingResponseSubeventCut","RejectEmbeddedOutlierJets","Run3JetPtWeightLogPoly","Run3JetPtWeightClampGeV","WritePythiaPriorCompanion","Run3QuarkJetWeight","Run3GluonJetWeight"};
   const char* fFileNameType[knFileNames] = {"input", "response matrix"};
   const char* fFileNameSaveName[knFileNames] = {"InputFile", "ResponseMatrixFile"};
   
@@ -171,6 +173,8 @@ public:
   int GetSubeventCut() const;       // Get the index for used subevent cut
   int GetUnfoldingResponseSubeventCut() const; // Get explicit response subevent cut (-1 if absent)
   int GetRejectEmbeddedOutlierJets() const;    // Get explicit embedded-outlier jet veto flag (-1 if absent)
+  double GetRun3QuarkJetWeight() const;        // Get Run-3 MC quark jet weight (1.0 if absent)
+  double GetRun3GluonJetWeight() const;        // Get Run-3 MC gluon jet weight (1.0 if absent)
   int GetJetType() const;           // Get the jet type index
   int GetSkipCovarianceMatrix() const; // Get SkipCovarianceMatrix flag (0 = fill covariance, 1 = skip)
   double GetJetPtCut() const;       // Get the minimum jet pT cut

@@ -4,6 +4,9 @@
 
 // Own includes
 #include "SmearingProvider.h"
+#include <memory>
+#include <stdexcept>
+#include <string>
 
 /*
  * Contructor
@@ -41,6 +44,9 @@ SmearingProvider::SmearingProvider(TString inputFileName, TString histogramName,
   fIsPbPbData(isPbPbData)
 {
   fInputFile = TFile::Open(inputFileName);
+  if(!fInputFile || fInputFile->IsZombie()){
+    throw std::runtime_error(std::string("SmearingProvider: cannot open smearing file ") + inputFileName.Data());
+  }
 
   // Initialize the random number generator with a random seed
   fRng = new TRandom3();
@@ -63,14 +69,24 @@ SmearingProvider::SmearingProvider(TString inputFileName, TString histogramName,
  * Read the smearing tables from the file
  */
 void SmearingProvider::ReadSmearingTables(){
+  if(!fInputFile || fInputFile->IsZombie()){
+    throw std::runtime_error("SmearingProvider: input file is not open");
+  }
   
   // Read card from inputfile
   fCard = new BinningCard(fInputFile);
   
-  // Read the dimensions of the arrays from the card
+  // Read the dimensions of the arrays from the card.
+  // EECHistogramManager::WriteTrackParticleMatchingHistograms projects T%d over TrackPtBinEdgesEEC.
+  const bool useEECTrackBins = (fCard->GetNTrackPtBinsEEC() > 0);
   fnCentralityBins = fCard->GetNCentralityBins();
-  fnTrackPtBins = fCard->GetNTrackPtBins();
+  fnTrackPtBins = useEECTrackBins ? fCard->GetNTrackPtBinsEEC() : fCard->GetNTrackPtBins();
   fnJetPtBins = fCard->GetNJetPtBins();
+  if(fnCentralityBins <= 0 || fnCentralityBins > kMaxCentralityBins ||
+     fnTrackPtBins <= 0 || fnTrackPtBins > kMaxTrackPtBins ||
+     fnJetPtBins <= 0 || fnJetPtBins > kMaxJetPtBins){
+    throw std::runtime_error("SmearingProvider: invalid binning dimensions in smearing file");
+  }
   
   // Read the centrality bin borders from the card
   for(int iCentrality = 0; iCentrality < fnCentralityBins; iCentrality++){
@@ -80,9 +96,13 @@ void SmearingProvider::ReadSmearingTables(){
   
   // Read the track pT bin borders from the card
   for(int iTrackPt = 0; iTrackPt < fnTrackPtBins; iTrackPt++){
-    fTrackPtBinBorders[iTrackPt] = fCard->GetLowBinBorderTrackPt(iTrackPt);
+    fTrackPtBinBorders[iTrackPt] = useEECTrackBins
+      ? fCard->GetLowBinBorderTrackPtEEC(iTrackPt)
+      : fCard->GetLowBinBorderTrackPt(iTrackPt);
   }
-  fTrackPtBinBorders[fnTrackPtBins] = fCard->GetHighBinBorderTrackPt(fnTrackPtBins-1);
+  fTrackPtBinBorders[fnTrackPtBins] = useEECTrackBins
+    ? fCard->GetHighBinBorderTrackPtEEC(fnTrackPtBins-1)
+    : fCard->GetHighBinBorderTrackPt(fnTrackPtBins-1);
 
   // Read the jet pT bin borders from the card
   for(int iJetPt = 0; iJetPt < fnJetPtBins; iJetPt++){
@@ -90,20 +110,30 @@ void SmearingProvider::ReadSmearingTables(){
   }
   fJetPtBinBorders[fnJetPtBins] = fCard->GetHighBinBorderJetPt(fnJetPtBins-1);
 
+  const int nRequiredCentralityBins = fIsPbPbData ? fnCentralityBins : 1;
+
   // Read all the smearing factors or response matrices from the file
   if(fUseSmearingFactors){
-    for(int iCentrality = 0; iCentrality < fnCentralityBins; iCentrality++){
+    for(int iCentrality = 0; iCentrality < nRequiredCentralityBins; iCentrality++){
       for(int iJetPt = 0; iJetPt < fnJetPtBins; iJetPt++){
         for(int iTrackPt = 0; iTrackPt < fnTrackPtBins; iTrackPt++){
-          fSmearingFactors[iCentrality][iJetPt][iTrackPt] = (TH1D*) fInputFile->Get(Form("%s/%s_C%dJ%dT%d", fHistogramName.Data(), fHistogramName.Data(), iCentrality, iJetPt, iTrackPt));
+          const TString objPath = Form("%s/%s_C%dJ%dT%d", fHistogramName.Data(), fHistogramName.Data(), iCentrality, iJetPt, iTrackPt);
+          fSmearingFactors[iCentrality][iJetPt][iTrackPt] = dynamic_cast<TH1D*>(fInputFile->Get(objPath));
+          if(!fSmearingFactors[iCentrality][iJetPt][iTrackPt]){
+            throw std::runtime_error(std::string("SmearingProvider: missing TH1D ") + objPath.Data());
+          }
         }
       }
     }
   } else {
-    for(int iCentrality = 0; iCentrality < fnCentralityBins; iCentrality++){
+    for(int iCentrality = 0; iCentrality < nRequiredCentralityBins; iCentrality++){
       for(int iJetPt = 0; iJetPt < fnJetPtBins; iJetPt++){
         for(int iTrackPt = 0; iTrackPt < fnTrackPtBins; iTrackPt++){
-          fResponseMatrix[iCentrality][iJetPt][iTrackPt] = (TH2D*) fInputFile->Get(Form("%s/%s_C%dJ%dT%d", fHistogramName.Data(), fHistogramName.Data(), iCentrality, iJetPt, iTrackPt));
+          const TString objPath = Form("%s/%s_C%dJ%dT%d", fHistogramName.Data(), fHistogramName.Data(), iCentrality, iJetPt, iTrackPt);
+          fResponseMatrix[iCentrality][iJetPt][iTrackPt] = dynamic_cast<TH2D*>(fInputFile->Get(objPath));
+          if(!fResponseMatrix[iCentrality][iJetPt][iTrackPt]){
+            throw std::runtime_error(std::string("SmearingProvider: missing TH2D ") + objPath.Data());
+          }
         }
       }
     }
@@ -162,7 +192,6 @@ int SmearingProvider::FindJetPtBin(const double jetPt) const{
  */
 double SmearingProvider::GetSmearedValue(const double valueInNeedOfSmearing, const double centrality, const double jetPt, const double trackPt) const{
   
-  // 
   if(fDisableSmearing) return valueInNeedOfSmearing;
 
   // Determine the correct bin from the centrality and track pT values
@@ -172,15 +201,21 @@ double SmearingProvider::GetSmearedValue(const double valueInNeedOfSmearing, con
 
   // Smearing using smearing factors
   if(fUseSmearingFactors){
-    double smearingFactor = fSmearingFactors[iCentrality][iJetPt][iTrackPt]->GetRandom(fRng);
+    TH1D* factors = fSmearingFactors[iCentrality][iJetPt][iTrackPt];
+    if(!factors || factors->Integral() <= 0.0) return valueInNeedOfSmearing;
+    double smearingFactor = factors->GetRandom(fRng);
     return smearingFactor*valueInNeedOfSmearing;
   }
 
-  // Smearing using response matrix
-  int yBin = fResponseMatrix[iCentrality][iJetPt][iTrackPt]->GetYaxis()->FindBin(valueInNeedOfSmearing);
-  return fResponseMatrix[iCentrality][iJetPt][iTrackPt]->ProjectionX("dummy",yBin,yBin)->GetRandom(fRng);
-
- 
+  // Smearing using response matrix (avoid heap leak per pair and guard unpopulated slices)
+  TH2D* matrix = fResponseMatrix[iCentrality][iJetPt][iTrackPt];
+  if(!matrix) return valueInNeedOfSmearing;
+  int yBin = matrix->GetYaxis()->FindBin(valueInNeedOfSmearing);
+  std::unique_ptr<TH1D> proj(matrix->ProjectionX("smear_proj_tmp", yBin, yBin));
+  if(!proj) return valueInNeedOfSmearing;
+  proj->SetDirectory(nullptr);
+  if(proj->Integral() <= 0.0) return valueInNeedOfSmearing;
+  return proj->GetRandom(fRng);
 }
 
 // Setter for disabling the smearing
