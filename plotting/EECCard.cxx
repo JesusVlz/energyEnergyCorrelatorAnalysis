@@ -532,6 +532,16 @@ int EECCard::GetRejectEmbeddedOutlierJets() const{
   return static_cast<int>((*fCardEntries[kRejectEmbeddedOutlierJets])[1]);
 }
 
+double EECCard::GetRun3QuarkJetWeight() const{
+  if(!fCardEntries[kRun3QuarkJetWeight]) return 1.0;
+  return static_cast<double>((*fCardEntries[kRun3QuarkJetWeight])[1]);
+}
+
+double EECCard::GetRun3GluonJetWeight() const{
+  if(!fCardEntries[kRun3GluonJetWeight]) return 1.0;
+  return static_cast<double>((*fCardEntries[kRun3GluonJetWeight])[1]);
+}
+
 /*
  * Add one-dimensional vector to the card
  *

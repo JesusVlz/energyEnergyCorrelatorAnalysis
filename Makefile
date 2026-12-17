@@ -24,7 +24,7 @@ OBJS = $(HDRS:.h=.o)
 
 all:            $(PROGRAM) $(if $(wildcard $(LOOKUP_PROGRAM).cxx),$(LOOKUP_PROGRAM))
 
-src/EECAnalyzer.o: src/OOMixingPilot.h src/OOEventIdentity.h src/Run3JetGeometry.h src/Run3JetSelection.h src/Run3JetSelectionInputs.h src/MixingLookupTable.h
+src/EECAnalyzer.o: src/OOMixingPilot.h src/OOEventIdentity.h src/Run3JetGeometry.h src/Run3JetSelection.h src/Run3JetSelectionInputs.h src/MixingLookupTable.h src/Run3QuarkGluonWeight.h
 src/MixingLookupTable.o: src/MixingLookupTable.h src/OOEventIdentity.h
 src/Run3JetSelection.o: src/Run3JetSelectionInputs.h
 src/ForestReader.o src/HighForestReader.o src/UnfoldingForestReader.o src/GeneratorLevelForestReader.o: src/ForestReader.h src/Run3JetSelectionInputs.h
