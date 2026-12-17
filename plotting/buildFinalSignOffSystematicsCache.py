@@ -52,14 +52,31 @@ import numpy as np
 from scipy.special import ndtr
 import uproot
 
-REPO = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis")
+LOCAL_CODE_ROOT = Path(__file__).resolve().parents[1]
+EOS_DEFAULT_REPO = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis")
+
+
+def resolve_repo_root() -> Path:
+    env_repo = os.environ.get("EEC_REPO_DIR")
+    if env_repo:
+        return Path(env_repo).resolve()
+    if (LOCAL_CODE_ROOT / "projected").is_dir() or not EOS_DEFAULT_REPO.is_dir():
+        return LOCAL_CODE_ROOT
+    return EOS_DEFAULT_REPO
+
+
+REPO = resolve_repo_root()
 PR7_WS = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/pr7_subevent_check_ws")
 OUT_DIR = REPO / "projected" / "final_signoff_eta1p6"
-OO_JEC_L2REL_PATH = REPO / "jetEnergyCorrections" / "L2Relative_AK4PF_OO_V1.txt"
+OO_JEC_L2REL_PATH = (
+    LOCAL_CODE_ROOT / "jetEnergyCorrections" / "L2Relative_AK4PF_OO_V1.txt"
+    if (LOCAL_CODE_ROOT / "jetEnergyCorrections" / "L2Relative_AK4PF_OO_V1.txt").is_file()
+    else REPO / "jetEnergyCorrections" / "L2Relative_AK4PF_OO_V1.txt"
+)
 
-sys.path.insert(0, str(REPO / "plotting"))
-if (PR7_WS / "plotting").is_dir():
-    sys.path.append(str(PR7_WS / "plotting"))
+for _plot_dir in (LOCAL_CODE_ROOT / "plotting", REPO / "plotting", PR7_WS / "plotting"):
+    if _plot_dir.is_dir() and str(_plot_dir) not in sys.path:
+        sys.path.append(str(_plot_dir))
 import buildMethodologyFixedUnfoldingCache as pr7  # noqa: E402
 
 DELTA_R_EDGES = np.array([
@@ -98,7 +115,7 @@ TRACK_REPORTED = [
 ]
 
 # (sys_name, ch_key, label, is_noCentSel, data_c_idx, mc_c_tag, blk_c_slice, hibin_slice, clos_tag)
-# Evaluate ppRef first so smooth data OO/pp ratios are immediately available for the in-jet Delta-r prior check
+# Evaluate ppRef first so smooth data OO/pp ratios are immediately available for the in-jet Delta-r prior check.
 CHANNEL_SPECS = [
     ("pp", "ppRef", "pp", False, 0, "C0", slice(0, 1), slice(0, 1), None),
     ("OO", "noCentSel", "OO 0–100% (NoCentSel)", True, 0, "C0", slice(0, 4), slice(0, 10), "C0-90_incl"),
@@ -249,24 +266,29 @@ def compute_jetmet_jer_rel_variation(is_oo: bool, eta_max: float = 1.6) -> tuple
 
 def load_saved_l2relative_closure_points() -> dict[str, dict[str, list[float]]]:
     """Read saved OOMC & ppMC after-L2Relative Gaussian response closure fits (mu, mu_err, sigma)
-    covering 20..250 GeV from scratch/jetQA_20to500_summary.json when available, falling back
-    to figures/jetQA/L2RelativeResponse_20261127_v1/fits.csv for QA display in Fig. 3a.
+    covering 20..250 GeV from tracked plotting/JetL2Response/jetQA_20to500_summary.json when available,
+    falling back to figures/jetQA/L2RelativeResponse_20261127_v1/fits.csv for QA display in Fig. 3a.
     """
-    ext_json = Path("/afs/cern.ch/user/j/jvelazqu/.gemini/antigravity/brain/302b69d3-f1c3-4496-9226-02c0d3f785db/scratch/jetQA_20to500_summary.json")
-    if ext_json.is_file():
-        jdata = json.loads(ext_json.read_text())
-        out_ext: dict[str, dict[str, list[float]]] = {}
-        for ch, rec in jdata.get("channels", {}).items():
-            pts, mus, mues, sigs = [], [], [], []
-            for x, hi, m, me, s in zip(rec["pt"], rec["high"], rec["mu"], rec["mu_err"], rec["sigma"]):
-                if hi <= 250.0:
-                    pts.append(float(x))
-                    mus.append(float(m))
-                    mues.append(float(me))
-                    sigs.append(float(s))
-            out_ext[ch] = {"pt": pts, "mu": mus, "mu_err": mues, "sigma": sigs}
-        if out_ext:
-            return out_ext
+    json_candidates = [
+        LOCAL_CODE_ROOT / "plotting" / "JetL2Response" / "jetQA_20to500_summary.json",
+        REPO / "plotting" / "JetL2Response" / "jetQA_20to500_summary.json",
+        OUT_DIR / "jetQA_20to500_summary.json",
+    ]
+    for ext_json in json_candidates:
+        if ext_json.is_file():
+            jdata = json.loads(ext_json.read_text())
+            out_ext: dict[str, dict[str, list[float]]] = {}
+            for ch, rec in jdata.get("channels", {}).items():
+                pts, mus, mues, sigs = [], [], [], []
+                for x, hi, m, me, s in zip(rec["pt"], rec["high"], rec["mu"], rec["mu_err"], rec["sigma"]):
+                    if hi <= 250.0:
+                        pts.append(float(x))
+                        mus.append(float(m))
+                        mues.append(float(me))
+                        sigs.append(float(s))
+                out_ext[ch] = {"pt": pts, "mu": mus, "mu_err": mues, "sigma": sigs}
+            if out_ext:
+                return out_ext
 
     fits_csv = REPO / "figures/jetQA/L2RelativeResponse_20261127_v1/fits.csv"
     out: dict[str, dict[str, list[float]]] = {}
@@ -585,9 +607,12 @@ def build_mixed_cone_varied_counts(
     mc_shape_rel: np.ndarray | None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Construct the two orthogonal 5-term Mixed-Cone background-subtracted count variations:
-      1) s_bkg_mc: Embedded-MC 5-term Mixed-Cone closure variation (Backup B5 |B_mix - B_true| shape + 5% HF-shift level).
-      2) s_bkg_donor: Data mixed-event donor-pool (No-PU vs With-PU MB donor pool per-jet B_mix shift)
+      1) s_bkg_mc: Mixed-Cone normalization / MC closure variation
+         (OO: Backup B5 |B_mix - B_true| shape + 5% HF-shift level; pp: +15% mixed-cone normalization).
+      2) s_bkg_donor: OO data mixed-event donor-pool (No-PU vs With-PU MB donor pool per-jet B_mix shift)
          combined with (v_z, hiBin) donor-matching tolerance variation (+/-1 hiBin, +/-1 cm v_z -> 2.5% on B_mix).
+         For pp (no HI centrality or event-level pileup filter; ZeroBias High/Low-<mu> invariance verified),
+         db_donor = 0 so the +15% pp mixed-cone normalization shift is not double-counted in quadrature.
     """
     raw2_d = ch_d_nom["raw2_d"]
     bmix2_d = ch_d_nom["bmix2_d"]
@@ -597,6 +622,8 @@ def build_mixed_cone_varied_counts(
     for jb in range(2, 11):
         if is_oo and mc_shape_rel is not None:
             db_mc = bmix2_d[jb] * mc_shape_rel[jb]
+        elif is_oo:
+            db_mc = 0.05 * bmix2_d[jb]
         else:
             db_mc = 0.15 * bmix2_d[jb]
         s_bkg_mc[jb] = np.maximum(0.0, (raw2_d[jb] - (bmix2_d[jb] + db_mc)) * DR_W)
@@ -609,8 +636,10 @@ def build_mixed_cone_varied_counts(
             db_tol = 0.025 * bmix2_d[jb]
             sgn = np.where(np.abs(db_pool) > 1e-15, np.sign(db_pool), 1.0)
             db_donor = sgn * np.hypot(db_pool, db_tol)
+        elif is_oo:
+            db_donor = 0.025 * bmix2_d[jb]
         else:
-            db_donor = 0.15 * bmix2_d[jb]
+            db_donor = np.zeros_like(bmix2_d[jb])
         s_bkg_donor[jb] = np.maximum(0.0, (raw2_d[jb] - (bmix2_d[jb] + db_donor)) * DR_W)
 
     return s_bkg_mc, s_bkg_donor
@@ -2002,7 +2031,7 @@ def main() -> int:
     # ==========================================================================
     # 8. Quantitative Selection-Matched Theory Chi^2 Comparisons
     # ==========================================================================
-    theory_path = PR7_WS / "plotting" / "literatureTheoryPredictions.json"
+    theory_path = resolve_literature_theory_path()
     theory = json.loads(theory_path.read_text())
     hyb = theory["Hybrid_Model_OO_5p36TeV_R04_40_80GeV"]
 
@@ -2067,8 +2096,23 @@ def main() -> int:
         tmp_npz.unlink(missing_ok=True)
     json_dst.write_text(json.dumps(summary, indent=2) + "\n")
 
-    print(f"[DONE in {time.monotonic()-t0:.1f}s] Built AN-2023/081 v13 aligned sign-off cache -> {npz_dst} ({npz_dst.stat().st_size:,} bytes) & {json_dst}", flush=True)
+    print(
+        f"[DONE in {time.monotonic()-t0:.1f}s] Built AN-2023/081 v13 aligned sign-off cache -> "
+        f"{npz_dst} ({npz_dst.stat().st_size:,} bytes) & {json_dst}",
+        flush=True,
+    )
     return 0
+
+
+def resolve_literature_theory_path() -> Path:
+    for cand in (
+        LOCAL_CODE_ROOT / "plotting" / "literatureTheoryPredictions.json",
+        REPO / "plotting" / "literatureTheoryPredictions.json",
+        PR7_WS / "plotting" / "literatureTheoryPredictions.json",
+    ):
+        if cand.is_file():
+            return cand
+    raise FileNotFoundError("Missing plotting/literatureTheoryPredictions.json in LOCAL_CODE_ROOT, REPO, and PR7_WS")
 
 
 if __name__ == "__main__":

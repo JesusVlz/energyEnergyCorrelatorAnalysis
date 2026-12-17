@@ -2,7 +2,7 @@
 """Render ALL individual Stage 3 (Background estimation & MC closure) and Stage 4
 (Unfolding & validation) figures as standalone single-plot .pdf files in
 figures/presentation_individual/ strictly obeying all 6 new guidelines:
-  - Guideline #1: 0-100% separate (using noPileupFilter in data); centrality evolution excludes 0-100%.
+  - Guideline #1: 0-100% separate (using consistent nominal withPileupFilter OO selection); centrality evolution excludes 0-100%.
   - Guideline #2: MC background closure includes ONLY True background, Mixed cone, and Perp. cone
     (NO subcomponents) with lower pad Estimated / True; MC signal closure includes ONLY True signal
     and Extracted signal (NO raw S+B curve) with lower pad Extracted / True; NO 'HiForest MixingLookupTable'
@@ -25,11 +25,11 @@ import sys
 import ROOT
 
 PRES_DIR = Path(__file__).resolve().parent
-SCRATCH = Path(__file__).resolve().parents[2] / "projected" / "final_signoff_eta1p6"
 sys.path.insert(0, str(PRES_DIR))
 import cms_internal_style as cis  # noqa: E402
 
-REPO = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis")
+REPO = cis.resolve_repo_root()
+SCRATCH = REPO / "projected" / "final_signoff_eta1p6"
 IND_DIR = REPO / "figures" / "presentation_individual"
 SIG_DIR = REPO / "projected" / "MC_responses_signal"
 SIG_NC_DIR = REPO / "projected" / "MC_responses_signal_noCentSel"
@@ -312,7 +312,7 @@ def render_stage_3() -> int:
 
     # --- 3C: Run-3 Data Raw vs Mixed-Cone Subtracted EEC & (S+B)/B ---
     f_oo_cent = ROOT.TFile.Open(str(REPO / "projected/DATA/OO_DATA_lowpt05_eta1p6_withPileupFilter_cent0to100_n1_projected.root"), "READ")
-    f_oo_nopu = ROOT.TFile.Open(str(REPO / "projected/DATA/OO_DATA_lowpt05_eta1p6_noPileupFilter_noCentSel_n1_projected.root"), "READ")
+    f_oo_nc = ROOT.TFile.Open(str(REPO / "projected/DATA/OO_DATA_lowpt05_eta1p6_withPileupFilter_noCentSel_n1_projected.root"), "READ")
     f_pp = ROOT.TFile.Open(str(REPO / "projected/DATA/pp_DATA_ZeroBias0to16_71pct_lowpt05_eta1p6_n1_projected.root"), "READ")
 
     def extract_data_raw_bkg_sig(fp: ROOT.TFile, c_idx: int, t_idx: int, j_indices: list[int], tag: str):
@@ -335,11 +335,11 @@ def render_stage_3() -> int:
         return hT, hB, hS
 
     data_specs = [
-        (f_oo_cent, 0, "OO (5.36 TeV)", "Cent: 0-30%, |#eta_{jet}| < 1.6",                   "OO_Cent0to30"),
-        (f_oo_cent, 1, "OO (5.36 TeV)", "Cent: 30-50%, |#eta_{jet}| < 1.6",                  "OO_Cent30to50"),
-        (f_oo_cent, 2, "OO (5.36 TeV)", "Cent: 50-90%, |#eta_{jet}| < 1.6",                  "OO_Cent50to90"),
-        (f_oo_nopu, 0, "OO (5.36 TeV)", "Cent: 0-100% (no pileup filter), |#eta_{jet}| < 1.6", "OO_0to100_noPileupFilter"),
-        (f_pp,      0, "pp (5.36 TeV)", "Inclusive, |#eta_{jet}| < 1.6",                     "pp"),
+        (f_oo_cent, 0, "OO (5.36 TeV)", "Cent: 0-30%, |#eta_{jet}| < 1.6",  "OO_Cent0to30"),
+        (f_oo_cent, 1, "OO (5.36 TeV)", "Cent: 30-50%, |#eta_{jet}| < 1.6", "OO_Cent30to50"),
+        (f_oo_cent, 2, "OO (5.36 TeV)", "Cent: 50-90%, |#eta_{jet}| < 1.6", "OO_Cent50to90"),
+        (f_oo_nc,   0, "OO (5.36 TeV)", "Cent: 0-100%, |#eta_{jet}| < 1.6", "OO_0to100"),
+        (f_pp,      0, "pp (5.36 TeV)", "Inclusive, |#eta_{jet}| < 1.6",    "pp"),
     ]
     for fp, ci, sys_txt, sel_txt, ctag in data_specs:
         hT, hB, hS = extract_data_raw_bkg_sig(fp, ci, 1, [4, 5], f"dat_{idx}")
@@ -388,7 +388,7 @@ def render_stage_3() -> int:
 
     # (Signal + BG) / BG vs pT,jet:
     # 1) Centrality evolution (0-30%, 30-50%, 50-90%, pp — EXCLUDES 0-100% per Guideline #1!)
-    # 2) Separate 0-100% (noPileupFilter) vs pp!
+    # 2) Separate 0-100% vs pp!
     j_edges = [30.0, 40.0, 60.0, 80.0, 100.0, 200.0]
     j_bins = [3, 4, 5, 6, 7]
 
@@ -417,10 +417,10 @@ def render_stage_3() -> int:
             (f_oo_cent, 0, 1, "OO 0-30% (p_{T}^{ch} > 1.0 GeV)",  ROOT.kRed + 1,    20, 1),
             (f_oo_cent, 0, 0, "OO 0-30% (p_{T}^{ch} > 0.5 GeV)",  ROOT.kRed + 1,    24, 2),
         ]),
-        ("OO_0to100_noPileupFilter_Separate", "OO & pp (5.36 TeV)", [
-            (f_pp,      0, 1, "pp (p_{T}^{ch} > 1.0 GeV)",                       ROOT.kBlack,     20, 1),
-            (f_oo_nopu, 0, 1, "OO 0-100% no PU filter (p_{T}^{ch} > 1.0 GeV)",   ROOT.kAzure + 2, 21, 1),
-            (f_oo_nopu, 0, 0, "OO 0-100% no PU filter (p_{T}^{ch} > 0.5 GeV)",   ROOT.kRed + 1,   24, 1),
+        ("OO_0to100_Separate", "OO & pp (5.36 TeV)", [
+            (f_pp,    0, 1, "pp (p_{T}^{ch} > 1.0 GeV)",        ROOT.kBlack,     20, 1),
+            (f_oo_nc, 0, 1, "OO 0-100% (p_{T}^{ch} > 1.0 GeV)", ROOT.kAzure + 2, 21, 1),
+            (f_oo_nc, 0, 0, "OO 0-100% (p_{T}^{ch} > 0.5 GeV)", ROOT.kRed + 1,   24, 1),
         ]),
     ]:
         csb = cis.make_single_canvas(f"c_sb_{idx}", logx=False, logy=True)
@@ -441,7 +441,7 @@ def render_stage_3() -> int:
         cis.save_pdf(csb, IND_DIR, f"S3_{idx:02d}_DataBkg_SBRatio_vs_JetPt_{out_sfx}.pdf")
         idx += 1; count += 1
 
-    f_oo_cent.Close(); f_oo_nopu.Close(); f_pp.Close()
+    f_oo_cent.Close(); f_oo_nc.Close(); f_pp.Close()
     return count
 
 
@@ -464,10 +464,10 @@ def render_stage_4() -> int:
          SIG_DIR / "OO_lowpt_wgen_dataMatched_n1.root", SIG_DIR / "OO_lowpt_wgen_pythiaPrior_n1.root",
          SIG_DIR / "OO_lowpt_wgen_dataMatched_halfA_n1.root", SIG_DIR / "OO_lowpt_wgen_dataMatched_halfB_n1.root",
          REPO / "projected/DATA/OO_DATA_lowpt05_eta1p6_withPileupFilter_cent0to100_n1_projected.root", "C2", 2),
-        ("OO_0to100_Separate", "OO Simulation (5.36 TeV)", "OO (5.36 TeV)", "PYTHIA+HIJING, Cent: 0-100%", "Cent: 0-100% (no pileup filter)",
+        ("OO_0to100_Separate", "OO Simulation (5.36 TeV)", "OO (5.36 TeV)", "PYTHIA+HIJING, Cent: 0-100%", "Cent: 0-100%",
          SIG_NC_DIR / "OO_lowpt_wgen_dataMatched_n1.root", SIG_NC_DIR / "OO_lowpt_wgen_pythiaPrior_n1.root",
          SIG_NC_DIR / "OO_lowpt_wgen_dataMatched_halfA_n1.root", SIG_NC_DIR / "OO_lowpt_wgen_dataMatched_halfB_n1.root",
-         REPO / "projected/DATA/OO_DATA_lowpt05_eta1p6_noPileupFilter_noCentSel_n1_projected.root", "C0", 0),
+         REPO / "projected/DATA/OO_DATA_lowpt05_eta1p6_withPileupFilter_noCentSel_n1_projected.root", "C0", 0),
         ("pp",                 "pp Simulation (5.36 TeV)", "pp (5.36 TeV)", "PYTHIA8, Inclusive",          "Inclusive",
          SIG_DIR / "pp_lowpt_wgen_dataMatched_n1.root", SIG_DIR / "pp_lowpt_wgen_pythiaPrior_n1.root",
          SIG_DIR / "pp_lowpt_wgen_dataMatched_halfA_n1.root", SIG_DIR / "pp_lowpt_wgen_dataMatched_halfB_n1.root",

@@ -23,20 +23,19 @@ import numpy as np
 import ROOT
 
 PRES_DIR = Path(__file__).resolve().parent
-SCRATCH = Path(__file__).resolve().parents[2] / "projected" / "final_signoff_eta1p6"
-REPO = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/energyEnergyCorrelatorAnalysis")
-PR7_WS = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/pr7_subevent_check_ws")
-
 sys.path.insert(0, str(PRES_DIR))
-sys.path.insert(0, str(REPO / "plotting"))
-if (PR7_WS / "plotting").is_dir():
-    sys.path.append(str(PR7_WS / "plotting"))
-
 import cms_internal_style as cis  # noqa: E402
+
+REPO = cis.resolve_repo_root()
+PR7_WS = Path("/eos/user/j/jvelazqu/HIN/CMSSW_15_0_11/src/pr7_subevent_check_ws")
+for _plot_dir in (cis.LOCAL_CODE_ROOT / "plotting", REPO / "plotting", PR7_WS / "plotting"):
+    if _plot_dir.is_dir() and str(_plot_dir) not in sys.path:
+        sys.path.append(str(_plot_dir))
 
 IND_DIR = REPO / "figures" / "presentation_individual"
 UPD_DIR = REPO / "figures" / "presentation_update"
 CACHE_DIR = REPO / "projected" / "final_signoff_eta1p6"
+SCRATCH = CACHE_DIR
 
 JET_BINS_5 = [
     ("J3",  [3],    "J30to40",   "30 < p_{T,jet} < 40 GeV"),
