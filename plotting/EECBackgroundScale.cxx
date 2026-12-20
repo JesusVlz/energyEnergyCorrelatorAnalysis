@@ -5,6 +5,8 @@
 // Own includes
 #include "EECBackgroundScale.h"
 
+#include <stdexcept>
+
 
 /*
  * Contructor
@@ -24,6 +26,9 @@ EECBackgroundScale::EECBackgroundScale(){
  */
 EECBackgroundScale::EECBackgroundScale(EECCard* card, const int iSystematic){
   TString dataType = card->GetDataType();
+  TString altDataType = card->GetAlternativeDataType(false);
+  fIsRun3 = dataType.Contains("OO") || dataType.Contains("ppRef") || altDataType.Contains("OO") || altDataType.Contains("ppRef");
+  if(fIsRun3) return;
   bool useGenJets = (dataType.Contains("GenReco") || dataType.Contains("GenGen"));
   int iWeightExponent = card->GetWeightExponent();
   InitializeArrays(useGenJets, iSystematic, iWeightExponent);
@@ -1525,6 +1530,9 @@ void EECBackgroundScale::InitializeArrays(const bool useGenJets, int iSystematic
  *  return: pp scaling factor corresponding to the bin with the given bin borders
  */
 double EECBackgroundScale::GetEECBackgroundScalePp(const std::pair<double,double> jetPtBinBorders, const double trackPtLowBorder) const{
+  if(fIsRun3){
+    throw std::runtime_error("EECBackgroundScale: 2018 PbPb/2017 pp reflected-cone scale factors are forbidden in Run-3 OO/ppRef mode");
+  }
   
   // Small number
   const double epsilon = 0.0001;
@@ -1582,6 +1590,9 @@ double EECBackgroundScale::GetEECBackgroundScalePp(const std::pair<double,double
  *  return: Scaling factor corresponding to the bin with the given bin borders
  */
 double EECBackgroundScale::GetEECBackgroundScale(const std::pair<double,double> centralityBinBorders, const std::pair<double,double> jetPtBinBorders, const double trackPtLowBorder, const bool isPbPbData) const{
+  if(fIsRun3){
+    throw std::runtime_error("EECBackgroundScale: 2018 PbPb/2017 pp reflected-cone scale factors are forbidden in Run-3 OO/ppRef mode");
+  }
 
   // Use different numbers for pp
   if(!isPbPbData) return GetEECBackgroundScalePp(jetPtBinBorders, trackPtLowBorder);

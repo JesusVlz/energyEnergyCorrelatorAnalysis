@@ -343,6 +343,7 @@ def compute_no_cent_sel_yield_weighted_multipliers(
     raw_den = np.zeros((5, 11, 32), dtype=np.float64)
     ind_num = np.zeros((5, 32), dtype=np.float64)
     ind_den = np.zeros((5, 32), dtype=np.float64)
+    c_tot_4 = np.zeros(4, dtype=np.float64)
 
     for c in range(4):
         raw_cum = np.zeros((5, 11, 32), dtype=np.float64)
@@ -362,14 +363,14 @@ def compute_no_cent_sel_yield_weighted_multipliers(
         mm_exc = np.array([mm_cum[m] - (mm_cum[m + 1] if m < 4 else 0.0) for m in range(5)], dtype=np.float64)
         raw_w = np.maximum(0.0, raw_exc)
         mm_w = np.sum(np.maximum(0.0, mm_exc[:, 2:9, :]), axis=1)  # (5, 32)
+        c_tot_4[c] = float(np.sum(raw_w[:, 2:9, :]))
         raw_num += raw_w * r_raw_exc_4c[c]
         raw_den += raw_w
         ind_num += mm_w * r_ind_exc_4c[c]
         ind_den += mm_w
     f4.close()
 
-    c_w = np.array([0.74, 0.18, 0.08, 0.0007], dtype=np.float64)
-    c_w /= np.sum(c_w)
+    c_w = c_tot_4 / max(float(np.sum(c_tot_4)), 1e-30)
     r_raw_fb = np.tensordot(c_w, r_raw_exc_4c, axes=(0, 0))
     r_ind_fb = np.tensordot(c_w, r_ind_exc_4c, axes=(0, 0))
 

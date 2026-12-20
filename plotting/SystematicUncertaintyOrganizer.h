@@ -5,6 +5,7 @@
 #include <iostream>
 
 // Root includes
+#include <TNamed.h>
 #include <TFile.h>
 #include <TH1.h>
 #include <TMath.h>
@@ -27,7 +28,7 @@ public:
   
   enum enumUncertaintySources{kJetEnergyResolution, kJetEnergyScale, kUnfoldingTruth, kUnfoldingIterations, kTrackSelection, kSingleTrackEfficiency, kTrackPairEfficiency, kBackgroundSubtraction, kSignalToBackgroundRatio, kCentralityShift, kMonteCarloStatistics, kMonteCarloNonClosure, kAll, knUncertaintySources};
   enum enumGroupFlagExplanation{kCorrelatedInDeltaR, kUncorrelatedInDeltaR, kSkipped, kGroupForAll, knUncertaintyGroups};
-  enum enumUncertaintyStatus{kStatusNotEvaluated, kStatusDeferredByOwner, kStatusReadyImplemented, kStatusValidatedMC, kStatusEvaluatedData};
+  enum enumUncertaintyStatus{kStatusNotEvaluated, kStatusDeferredByOwner, kStatusPlaceholderPendingRun3, kStatusReadyImplemented, kStatusValidatedMC, kStatusEvaluatedData};
   
   SystematicUncertaintyOrganizer();                                          // Default constructor
   SystematicUncertaintyOrganizer(TFile* inputFile);                          // Constructor
@@ -44,6 +45,7 @@ public:
   TH1D* GetSystematicUncertainty(const int iCentrality, const int iJetPt, const int iTrackPt, const int iUncertainty = kAll) const;
   TH1D* GetCorrelatedSystematicUncertainty(const int iCentrality, const int iJetPt, const int iTrackPt) const;
   TH1D* GetUncorrelatedSystematicUncertainty(const int iCentrality, const int iJetPt, const int iTrackPt) const;
+  TH1D* GetTotalCombinedSystematicUncertainty(const int iCentrality, const int iJetPt, const int iTrackPt) const;
   
   int GetNUncertaintySources() const;
   int GetUncertaintyColor(const int iUncertainty) const;
@@ -51,6 +53,8 @@ public:
   bool GetSystematicUncertaintyRelevancy(const int iUncertainty, const bool isPbPb) const;
   bool GetSystematicUncertaintyRelevancyForPp(const int iUncertainty) const;
   bool GetSystematicUncertaintyRelevancyForPbPb(const int iUncertainty) const;
+  void SetIsHeavyIonSystem(const bool isHeavyIon);
+  bool GetIsHeavyIonSystem() const;
   void SetPreUnfoldingSubtractionMode(const bool preUnfolding = true);
   void SetSourceStatus(const int iUncertainty, const enumUncertaintyStatus status);
   enumUncertaintyStatus GetSourceStatus(const int iUncertainty) const;
@@ -73,7 +77,8 @@ private:
   // Systematic uncertainty group flag
   int fSystematicsGroupFlag[knUncertaintySources];
   int fUncertaintyColor[knUncertaintySources];      // Standardized color scheme for different uncertainty sources
-  bool fIsRelevant[2][knUncertaintySources];        // Define if this uncertainty is included in total uncertainty estimate (0 = pp, 1 = PbPb)
+  bool fIsRelevant[2][knUncertaintySources];        // Define if this uncertainty is included in total uncertainty estimate (0 = pp, 1 = PbPb/OO)
+  bool fIsHeavyIonSystem = true;                    // Active system index for CombineUncertaintySources (false = pp/ppRef, true = PbPb/OO)
   enumUncertaintyStatus fSourceStatus[knUncertaintySources]; // Explicit status per source (never treat missing/deferred as evaluated zero)
 };
 

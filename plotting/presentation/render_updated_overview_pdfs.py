@@ -468,20 +468,23 @@ def render_stage5_6_overviews(base_npz) -> int:
     edges_all = array("d", cis.DELTA_R_EDGES)
     nb_all = len(edges_all) - 1
 
-    def render_5col_unc_overview(rows, sys_hdr: str, out_name: str):
+    def render_5col_unc_overview(rows, sys_hdr: str, out_name: str, pending_note: str, header_sources=None):
         nonlocal count
         nr = len(rows)
-        c = ROOT.TCanvas(f"covu_{out_name}", "", 2250, 420 * nr + 110); c.SetFillColor(0)
+        hdr_srcs = s56.TIER_A_OO_CENT_SOURCES if header_sources is None else header_sources
+        c = ROOT.TCanvas(f"covu_{out_name}", "", 2250, 420 * nr + 135); c.SetFillColor(0)
         keep = []
-        top_b = 0.86 if nr == 2 else (0.89 if nr == 3 else 0.90)
-        lat = ROOT.TLatex(); lat.SetNDC(); lat.SetTextFont(42); lat.SetTextSize(0.025 if nr <= 2 else 0.020)
-        lat.DrawLatex(0.02, 0.962, f"#scale[1.15]{{#font[62]{{CMS}}}}  #font[52]{{Internal}}  {sys_hdr}")
-        leg = cis.make_legend(0.02, top_b + 0.005, 0.98, 0.948, tsize=0.019 if nr <= 2 else 0.0155, ncols=6)
+        top_b = 0.845 if nr == 2 else (0.865 if nr == 3 else 0.875)
+        lat = ROOT.TLatex(); lat.SetNDC(); lat.SetTextFont(42); lat.SetTextSize(0.024 if nr <= 2 else 0.0195)
+        lat.DrawLatex(0.02, 0.968, f"#scale[1.15]{{#font[62]{{CMS}}}}  #font[52]{{Internal}}  {sys_hdr}")
+        lat_p = ROOT.TLatex(); lat_p.SetNDC(); lat_p.SetTextFont(42); lat_p.SetTextSize(0.017 if nr <= 3 else 0.0152)
+        lat_p.DrawLatex(0.02, top_b + 0.006, f"#color[922]{{{pending_note}}}")
+        leg = cis.make_legend(0.02, top_b + 0.028, 0.98, 0.955, tsize=0.0175 if nr <= 3 else 0.0155, ncols=5)
         ptot = ROOT.TGraph(); ptot.SetLineColor(ROOT.kBlack); ptot.SetLineWidth(1)
         psta = ROOT.TGraph(); psta.SetLineColor(ROOT.kBlack); psta.SetLineWidth(1); psta.SetLineStyle(2)
-        leg.AddEntry(ptot, "Total systematic", "l"); leg.AddEntry(psta, "Block stat. (B = 50)", "l")
-        keep.extend([lat, ptot, psta])
-        for _, slbl, scol, sls in s56.AN_SYST_SOURCES:
+        leg.AddEntry(ptot, "Total syst. (evaluated Run-3)", "l"); leg.AddEntry(psta, "Block stat. (B = 50)", "l")
+        keep.extend([lat, lat_p, ptot, psta])
+        for _, slbl, scol, sls in hdr_srcs:
             pr = ROOT.TGraph(); pr.SetLineColor(scol); pr.SetLineStyle(sls); pr.SetLineWidth(1)
             leg.AddEntry(pr, slbl, "l"); keep.append(pr)
         leg.Draw(); keep.append(leg)
@@ -490,6 +493,12 @@ def render_stage5_6_overviews(base_npz) -> int:
             y2 = top_b - ri * rh
             y1 = 0.0 if ri == nr - 1 else max(0.0, top_b - (ri + 1) * rh)
             is_b = (ri == nr - 1)
+            if knm == "ppRef":
+                active_list = s56.TIER_A_PP_SOURCES
+            elif knm in ("noCentSel", "OO_noCentSel_over_ppRef"):
+                active_list = s56.TIER_A_OO_0TO100_SOURCES
+            else:
+                active_list = s56.TIER_A_OO_CENT_SOURCES
             for ci, (jk, _, jlbl) in enumerate(s56.JET_BINS_5):
                 c.cd()
                 pad = ROOT.TPad(f"pu_{out_name}_{ri}_{ci}", "", ci * 0.20, y1, (ci + 1) * 0.20, y2)
@@ -498,7 +507,7 @@ def render_stage5_6_overviews(base_npz) -> int:
                 base = f"{knm}__n1__{ttg}__{jk}"; pp = "r_" if knd == "r" else ""
                 nom = np.maximum(bnd[f"{knd}__{base}"], 1e-30)
                 rt = bnd[f"{pp}syst_tot__{base}"] / nom; rs = bnd[f"{pp}stat_blk__{base}"] / nom
-                ym = max(yfl, min(0.25, float(np.max(np.maximum(rt[cis.WIN], rs[cis.WIN]))) * 1.38))
+                ym = max(yfl, min(0.25, float(np.max(np.maximum(rt[cis.WIN], rs[cis.WIN]))) * 1.42))
                 fr = ROOT.TH1D(f"fru_{out_name}_{ri}_{ci}", "", nb_all, edges_all)
                 cis.style_frame(fr, "#Deltar" if is_b else "", "Relative uncertainty" if ci == 0 else "")
                 if not is_b: fr.GetXaxis().SetLabelSize(0.0)
@@ -510,7 +519,7 @@ def render_stage5_6_overviews(base_npz) -> int:
                     if fa > 0: h.SetFillColorAlpha(col, fa); h.SetLineWidth(0)
                     return h
                 htf = sh(rt, f"htf_{out_name}_{ri}_{ci}", ROOT.kGray+2, 1, 0.18); htf.Draw("HIST SAME"); keep.append(htf)
-                for sk, _, scol, sls in s56.AN_SYST_SOURCES:
+                for sk, _, scol, sls in active_list:
                     hs = sh(bnd[f"{pp}syst_{sk}__{base}"]/nom, f"hs_{sk}_{out_name}_{ri}_{ci}", scol, sls); hs.Draw("HIST SAME"); keep.append(hs)
                 ht = sh(rt, f"ht_{out_name}_{ri}_{ci}", ROOT.kBlack, 1); hst = sh(rs, f"hst_{out_name}_{ri}_{ci}", ROOT.kBlack, 2)
                 ht.Draw("HIST SAME"); hst.Draw("HIST SAME")
@@ -520,24 +529,30 @@ def render_stage5_6_overviews(base_npz) -> int:
         cis.save_pdf(c, UPD_DIR, out_name); count += 1
 
     render_5col_unc_overview([
-        (base_npz, "q", "C0-30",  "T1p0", "OO 0-30% (n = 1, p_{T}^{ch} > 1.0 GeV)",  0.060),
-        (base_npz, "q", "C30-50", "T1p0", "OO 30-50% (n = 1, p_{T}^{ch} > 1.0 GeV)", 0.060),
-        (base_npz, "q", "C50-90", "T1p0", "OO 50-90% (n = 1, p_{T}^{ch} > 1.0 GeV)", 0.060),
-        (base_npz, "q", "ppRef",  "T1p0", "pp (n = 1, p_{T}^{ch} > 1.0 GeV)",        0.055),
-    ], "OO & pp (5.36 TeV), |#eta_{jet}| < 1.6", "16a_S5_Uncertainties_RelBreakdown_OO_Centralities_and_pp.pdf")
+        (base_npz, "q", "C0-30",  "T1p0", "OO 0-30% (n = 1, p_{T}^{ch} > 1.0 GeV)",  0.042),
+        (base_npz, "q", "C30-50", "T1p0", "OO 30-50% (n = 1, p_{T}^{ch} > 1.0 GeV)", 0.038),
+        (base_npz, "q", "C50-90", "T1p0", "OO 50-90% (n = 1, p_{T}^{ch} > 1.0 GeV)", 0.036),
+        (base_npz, "q", "ppRef",  "T1p0", "pp (n = 1, p_{T}^{ch} > 1.0 GeV)",        0.034),
+    ], "OO & pp (5.36 TeV), |#eta_{jet}| < 1.6", "16a_S5_Uncertainties_RelBreakdown_OO_Centralities_and_pp.pdf",
+    "Pending Run-3 POG / pass (excluded from band) - OO: JES, JER, track sel.  |  pp: + pair eff., bkg. sub.",
+    header_sources=s56.TIER_A_OO_CENT_SOURCES)
 
     render_5col_unc_overview([
-        (base_npz, "q", "noCentSel",               "T1p0", "OO 0-100% (n = 1, >1.0 GeV)",      0.060),
-        (base_npz, "r", "OO_noCentSel_over_ppRef", "T0p5", "OO 0-100% / pp (n = 1, >0.5 GeV)", 0.070),
-        (base_npz, "r", "OO_noCentSel_over_ppRef", "T1p0", "OO 0-100% / pp (n = 1, >1.0 GeV)", 0.070),
-        (base_npz, "r", "OO_noCentSel_over_ppRef", "T2p0", "OO 0-100% / pp (n = 1, >2.0 GeV)", 0.068),
-    ], "OO 0-100% & pp (5.36 TeV), |#eta_{jet}| < 1.6", "16b_S5_Uncertainties_RelBreakdown_OO_0to100_Separate.pdf")
+        (base_npz, "q", "noCentSel",               "T1p0", "OO 0-100% (n = 1, >1.0 GeV)",      0.038),
+        (base_npz, "r", "OO_noCentSel_over_ppRef", "T0p5", "OO 0-100% / pp (n = 1, >0.5 GeV)", 0.045),
+        (base_npz, "r", "OO_noCentSel_over_ppRef", "T1p0", "OO 0-100% / pp (n = 1, >1.0 GeV)", 0.042),
+        (base_npz, "r", "OO_noCentSel_over_ppRef", "T2p0", "OO 0-100% / pp (n = 1, >2.0 GeV)", 0.042),
+    ], "OO 0-100% & pp (5.36 TeV), |#eta_{jet}| < 1.6", "16b_S5_Uncertainties_RelBreakdown_OO_0to100_Separate.pdf",
+    "Centrality shift = 0 identically on OO 0-100%  |  Pending Run-3 POG / pass - OO: JES, JER, track sel. (in pp: + pair eff., bkg. sub.)",
+    header_sources=s56.TIER_A_OO_0TO100_SOURCES)
 
     render_5col_unc_overview([
-        (base_npz, "r", "RCP_C0-30_over_C50-90", "T0p5", "R_{CP} 0-30% / 50-90% (n = 1, >0.5 GeV)", 0.060),
-        (base_npz, "r", "RCP_C0-30_over_C50-90", "T1p0", "R_{CP} 0-30% / 50-90% (n = 1, >1.0 GeV)", 0.060),
-        (base_npz, "r", "RCP_C0-30_over_C50-90", "T2p0", "R_{CP} 0-30% / 50-90% (n = 1, >2.0 GeV)", 0.060),
-    ], "OO R_{CP}^{EEC} (0-30% / 50-90%, 5.36 TeV), |#eta_{jet}| < 1.6", "16c_S5_Uncertainties_RelBreakdown_RCP_SameDatasetCancellation.pdf")
+        (base_npz, "r", "RCP_C0-30_over_C50-90", "T0p5", "R_{CP} 0-30% / 50-90% (n = 1, >0.5 GeV)", 0.045),
+        (base_npz, "r", "RCP_C0-30_over_C50-90", "T1p0", "R_{CP} 0-30% / 50-90% (n = 1, >1.0 GeV)", 0.042),
+        (base_npz, "r", "RCP_C0-30_over_C50-90", "T2p0", "R_{CP} 0-30% / 50-90% (n = 1, >2.0 GeV)", 0.042),
+    ], "OO R_{CP}^{EEC} (0-30% / 50-90%, 5.36 TeV), |#eta_{jet}| < 1.6", "16c_S5_Uncertainties_RelBreakdown_RCP_SameDatasetCancellation.pdf",
+    "Pending Run-3 POG / pass (excluded from band): JES, JER, track selection",
+    header_sources=s56.TIER_A_OO_CENT_SOURCES)
 
     # Stage 6 Multi-Row x 5-Jet-Bin Results Overviews (thin LineWidth=1 CMS Internal style!)
     def render_5col_results_overview(rows, ytitle: str, logy: bool, sys_hdr: str, leg_defs, out_name: str, draw_u: bool = False):

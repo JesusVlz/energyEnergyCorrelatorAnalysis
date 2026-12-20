@@ -224,8 +224,8 @@ def sanitize_one_system(
     v_pt = f_probe.Get("JCard/TrackPairPtBinEdges")
     v_jet = f_probe.Get("JCard/JetPtBinEdgesEEC")
     h_ref = f_probe.Get("trackPairEfficiencyCorrection_C0T0A0")
-    pt_edges = [float(v_pt[i]) for i in range(v_pt.GetLwb(), v_pt.GetUpb() + 1)]
-    jet_edges = [float(v_jet[i]) for i in range(v_jet.GetLwb(), v_jet.GetUpb() + 1)]
+    pt_edges = [float(v_pt.GetMatrixArray()[k]) for k in range(v_pt.GetNrows())]
+    jet_edges = [float(v_jet.GetMatrixArray()[k]) for k in range(v_jet.GetNrows())]
     dr_edges = np.array([float(h_ref.GetXaxis().GetBinLowEdge(i)) for i in range(1, h_ref.GetNbinsX() + 2)], dtype=np.float64)
     f_probe.Close()
 

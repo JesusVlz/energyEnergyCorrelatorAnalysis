@@ -56,9 +56,22 @@ def _read_tnamed_or_objstring(directory: Any, key: str) -> str | None:
             return members["fTitle"]
         if "fString" in members and isinstance(members["fString"], str):
             return members["fString"]
+    if hasattr(obj, "member"):
+        for mname in ("fTitle", "fString"):
+            try:
+                val = obj.member(mname)
+                if isinstance(val, str) and val:
+                    return val
+            except Exception:
+                pass
     if isinstance(obj, str):
         return obj
-    return str(obj)
+    s_repr = str(obj)
+    if s_repr.startswith("<TObjString ") and "'" in s_repr:
+        parts = s_repr.split("'")
+        if len(parts) >= 2:
+            return parts[1]
+    return s_repr
 
 
 def _binomial_rate_and_err(k: float, n: float) -> tuple[float, float]:
@@ -73,20 +86,28 @@ def extract_veto_qa_from_root(root_path: Path) -> dict[str, Any]:
     """Extract all event-veto and Run3JetQA histograms/metadata from an eecAnalysis ROOT file."""
     with uproot.open(root_path) as f:
         top_keys = {k.split(";")[0]: k for k in f.keys(recursive=False)}
-        if "jetVetoEventCounts" not in top_keys:
+        veto_dir: Any = f
+        veto_keys = top_keys
+        if "jetVetoEventCounts" not in veto_keys and "eventQA" in top_keys:
+            ev_qa = f[top_keys["eventQA"]]
+            ev_qa_keys = {k.split(";")[0]: k for k in ev_qa.keys(recursive=False)}
+            if "jetVetoEventCounts" in ev_qa_keys:
+                veto_dir = ev_qa
+                veto_keys = ev_qa_keys
+        if "jetVetoEventCounts" not in veto_keys:
             raise ValueError(
                 f"{root_path} does not contain 'jetVetoEventCounts' (was ApplyJetVeto 1 enabled?)"
             )
 
-        ev_vals, _ = f[top_keys["jetVetoEventCounts"]].to_numpy()
+        ev_vals, _ = veto_dir[veto_keys["jetVetoEventCounts"]].to_numpy()
         ev_vals = np.asarray(ev_vals, dtype=float)
         if ev_vals.shape != (6,):
             raise ValueError(f"Expected 6 bins in jetVetoEventCounts, got {ev_vals.shape}")
 
-        sig_before, eta_edges, phi_edges = f[top_keys["signalEligibleJetEtaPhiBeforeVeto"]].to_numpy()
-        sig_after, _, _ = f[top_keys["signalEligibleJetEtaPhiAfterVeto"]].to_numpy()
-        mix_before, _, _ = f[top_keys["mixingEligibleJetEtaPhiBeforeVeto"]].to_numpy()
-        mix_after, _, _ = f[top_keys["mixingEligibleJetEtaPhiAfterVeto"]].to_numpy()
+        sig_before, eta_edges, phi_edges = veto_dir[veto_keys["signalEligibleJetEtaPhiBeforeVeto"]].to_numpy()
+        sig_after, _, _ = veto_dir[veto_keys["signalEligibleJetEtaPhiAfterVeto"]].to_numpy()
+        mix_before, _, _ = veto_dir[veto_keys["mixingEligibleJetEtaPhiBeforeVeto"]].to_numpy()
+        mix_after, _, _ = veto_dir[veto_keys["mixingEligibleJetEtaPhiAfterVeto"]].to_numpy()
 
         metadata: dict[str, str | None] = {
             "JetVetoPtConvention": None,

@@ -41,19 +41,33 @@ JET_BINS_5 = [
 ]
 JET_BINS_6 = JET_BINS_5 + [("J45", "J40to80", "40 < p_{T,jet} < 80 GeV")]
 
-# Canonical 9 active Run-3 PRE-mode AN systematic sources in thin non-bold LineWidth=1 style
-# (kSignalToBackgroundRatio disabled in PRE mode; kJetEnergyScale evaluated from split Run-3 L2Rel+L2Res)
-AN_SYST_SOURCES = [
-    ("jetEnergyResolution",   "Jet energy resolution",      ROOT.kAzure + 2,   1),
-    ("jetEnergyCorrection",   "Jet energy scale",           ROOT.kRed + 1,     1),
-    ("unfoldingTruth",        "Unfolding prior shape",      ROOT.kGreen + 2,   1),
-    ("unfoldingIterations",   "Unfolding iterations",       ROOT.kGray + 2,    7),
-    ("centralityShift",       "Centrality shift (#pm2%)",   ROOT.kSpring - 6,  2),
-    ("backgroundSubtraction", "Background subtraction",     ROOT.kViolet - 6,  1),
-    ("trackSelection",        "Track selection",            ROOT.kMagenta + 1, 1),
-    ("trackPairEfficiency",   "Track pair efficiency",      ROOT.kCyan + 2,    1),
-    ("monteCarloStatistics",  "MC unfolding statistics",    ROOT.kAzure - 7,   9),
+# Active pure Run-3 Tier-A PRE-mode systematic sources in thin non-bold LineWidth=1 style.
+# Only 3 pending Tier-B holders remain in OO (JES, JER, track selection); single-track efficiency is explicitly included.
+TIER_A_OO_CENT_SOURCES = [
+    ("unfoldingTruth",        "Unfolding prior shape",   ROOT.kGreen + 2,   1),
+    ("backgroundSubtraction", "Background subtraction",  ROOT.kViolet - 6,  1),
+    ("trackPairEfficiency",   "Track-pair efficiency",   ROOT.kCyan + 2,    2),
+    ("monteCarloStatistics",  "MC unfolding statistics", ROOT.kAzure - 7,   9),
+    ("unfoldingIterations",   "Unfolding iterations",    ROOT.kOrange + 7,  7),
+    ("centralityShift",       "Centrality shift",        ROOT.kRed + 1,     3),
+    ("trackEfficiency",       "Single-track efficiency", ROOT.kMagenta + 2, 5),
 ]
+TIER_A_OO_0TO100_SOURCES = [
+    ("unfoldingTruth",        "Unfolding prior shape",   ROOT.kGreen + 2,   1),
+    ("backgroundSubtraction", "Background subtraction",  ROOT.kViolet - 6,  1),
+    ("trackPairEfficiency",   "Track-pair efficiency",   ROOT.kCyan + 2,    2),
+    ("monteCarloStatistics",  "MC unfolding statistics", ROOT.kAzure - 7,   9),
+    ("unfoldingIterations",   "Unfolding iterations",    ROOT.kOrange + 7,  7),
+    ("trackEfficiency",       "Single-track efficiency", ROOT.kMagenta + 2, 5),
+]
+TIER_A_PP_SOURCES = [
+    ("unfoldingTruth",        "Unfolding prior shape",   ROOT.kGreen + 2,   1),
+    ("monteCarloStatistics",  "MC unfolding statistics", ROOT.kAzure - 7,   9),
+    ("unfoldingIterations",   "Unfolding iterations",    ROOT.kOrange + 7,  7),
+    ("trackEfficiency",       "Single-track efficiency", ROOT.kMagenta + 2, 5),
+]
+TIER_A_OO_SOURCES = TIER_A_OO_CENT_SOURCES
+AN_SYST_SOURCES = TIER_A_OO_CENT_SOURCES
 
 
 def thin_style(obj, color: int, marker: int, msize: float = 0.80, lstyle: int = 1) -> None:
@@ -198,10 +212,10 @@ def render_stage_5(base_npz) -> int:
         cis.save_pdf(ci_c, IND_DIR, f"S5_{idx:02d}_Uncertainties_StatBlockOverTHnSparse_{ctag}.pdf")
         idx += 1; count += 1
 
-    # --- 5B: Individual 9-Source Relative Uncertainty Breakdown PDFs ---
+    # --- 5B: Individual Pure Run-3 Tier-A Relative Uncertainty Breakdown PDFs (MIT R_g Holder Convention) ---
     def render_single_uncertainty_pdf(bundle, kind: str, key_name: str, t_tag: str, t_lbl: str,
                                       jk: str, jtag: str, jlbl: str, sys_txt: str, sel_txt: str,
-                                      out_tag: str, ymax_floor: float = 0.058):
+                                      out_tag: str, ymax_floor: float = 0.036):
         nonlocal idx, count
         base = f"{key_name}__n1__{t_tag}__{jk}"
         p_pref = "r_" if kind == "r" else ""
@@ -210,7 +224,7 @@ def render_stage_5(base_npz) -> int:
         rel_sta = bundle[f"{p_pref}stat_blk__{base}"] / nom
 
         peak = float(np.max(np.maximum(rel_tot[cis.WIN], rel_sta[cis.WIN])))
-        ymax = max(ymax_floor, min(0.30, peak * 1.90))
+        ymax = max(ymax_floor, min(0.28, peak * 1.95))
 
         cu = cis.make_single_canvas(f"c_s5u_{idx}", logx=True, logy=False)
         fru = ROOT.TH1D(f"fr_s5u_{idx}", "", nb_all, edges_all)
@@ -231,14 +245,24 @@ def render_stage_5(base_npz) -> int:
         h_tf = step_h(rel_tot, f"htf_{idx}", ROOT.kGray + 2, 1, fill_a=0.18)
         h_tf.SetLineWidth(0); h_tf.Draw("HIST SAME")
 
-        leg = cis.make_legend(0.18, 0.54, 0.93, 0.78, tsize=0.027, ncols=2)
+        leg = cis.make_legend(0.18, 0.515, 0.94, 0.745, tsize=0.025, ncols=2)
         h_tot = step_h(rel_tot, f"ht_{idx}", ROOT.kBlack, 1)
         h_sta = step_h(rel_sta, f"hst_{idx}", ROOT.kBlack, 2)
-        leg.AddEntry(h_tot, "Total systematic", "l")
+        leg.AddEntry(h_tot, "Total syst. (evaluated Run-3)", "l")
         leg.AddEntry(h_sta, "Block stat. (B = 50)", "l")
 
+        if key_name == "ppRef":
+            active_sources = TIER_A_PP_SOURCES
+            pending_txt = "Pending in pp (excluded): JES, JER, trk. sel., pair eff., bkg. sub."
+        elif key_name in ("noCentSel", "OO_noCentSel_over_ppRef"):
+            active_sources = TIER_A_OO_0TO100_SOURCES
+            pending_txt = "Cent. shift = 0 identically  |  Pending: JES, JER, trk. sel."
+        else:
+            active_sources = TIER_A_OO_CENT_SOURCES
+            pending_txt = "Pending Run-3 POG / pass (excluded): JES, JER, trk. sel."
+
         keep_h = [h_tf, h_tot, h_sta]
-        for sk, slbl, scol, sls in AN_SYST_SOURCES:
+        for sk, slbl, scol, sls in active_sources:
             rel_s = bundle[f"{p_pref}syst_{sk}__{base}"] / nom
             hs = step_h(rel_s, f"hs_{sk}_{idx}", scol, sls)
             hs.Draw("HIST SAME")
@@ -247,8 +271,10 @@ def render_stage_5(base_npz) -> int:
 
         h_tot.Draw("HIST SAME")
         h_sta.Draw("HIST SAME")
-        t1 = cis.draw_label(0.19, 0.85, f"{sel_txt}, |#eta_{{jet}}| < 1.6", size=0.034)
-        t2 = cis.draw_label(0.19, 0.80, f"{jlbl}, {t_lbl}, n = 1", size=0.033)
+        t1 = cis.draw_label(0.19, 0.85, f"{sel_txt}, |#eta_{{jet}}| < 1.6", size=0.033)
+        t2 = cis.draw_label(0.19, 0.80, f"{jlbl}, {t_lbl}, n = 1", size=0.032)
+        t3 = cis.draw_label(0.19, 0.755, f"#color[922]{{{pending_txt}}}", size=0.0255)
+        keep_h.extend([t1, t2, t3])
         leg.Draw()
         cis.draw_cms_header(cu, sys_txt)
         cu.RedrawAxis()
@@ -256,18 +282,18 @@ def render_stage_5(base_npz) -> int:
         idx += 1; count += 1
 
     unc_groups = [
-        (base_npz, "q", "noCentSel",               "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 0-100%",            "OO_0to100",                 0.060),
-        (base_npz, "q", "C0-30",                   "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 0-30%",             "OO_Cent0to30",              0.060),
-        (base_npz, "q", "C30-50",                  "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 30-50%",            "OO_Cent30to50",             0.060),
-        (base_npz, "q", "C50-90",                  "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 50-90%",            "OO_Cent50to90",             0.060),
-        (base_npz, "q", "ppRef",                   "T1p0", "p_{T}^{ch} > 1.0 GeV", "pp (5.36 TeV)",      "pp Inclusive",               "pp",                        0.055),
-        (base_npz, "r", "OO_noCentSel_over_ppRef", "T0p5", "p_{T}^{ch} > 0.5 GeV", "OO & pp (5.36 TeV)", "OO 0-100% / pp",             "Ratio_OO0to100_over_pp",    0.070),
-        (base_npz, "r", "OO_noCentSel_over_ppRef", "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO & pp (5.36 TeV)", "OO 0-100% / pp",             "Ratio_OO0to100_over_pp",    0.070),
-        (base_npz, "r", "OO_noCentSel_over_ppRef", "T2p0", "p_{T}^{ch} > 2.0 GeV", "OO & pp (5.36 TeV)", "OO 0-100% / pp",             "Ratio_OO0to100_over_pp",    0.068),
-        (base_npz, "r", "OO_C0-30_over_ppRef",     "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO & pp (5.36 TeV)", "OO 0-30% / pp",              "Ratio_OOCent0to30_over_pp", 0.070),
-        (base_npz, "r", "RCP_C0-30_over_C50-90",   "T0p5", "p_{T}^{ch} > 0.5 GeV", "OO (5.36 TeV)",      "OO R_{CP} (0-30% / 50-90%)", "RCP_0to30_over_50to90",     0.060),
-        (base_npz, "r", "RCP_C0-30_over_C50-90",   "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO R_{CP} (0-30% / 50-90%)", "RCP_0to30_over_50to90",     0.060),
-        (base_npz, "r", "RCP_C0-30_over_C50-90",   "T2p0", "p_{T}^{ch} > 2.0 GeV", "OO (5.36 TeV)",      "OO R_{CP} (0-30% / 50-90%)", "RCP_0to30_over_50to90",     0.060),
+        (base_npz, "q", "noCentSel",               "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 0-100%",            "OO_0to100",                 0.038),
+        (base_npz, "q", "C0-30",                   "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 0-30%",             "OO_Cent0to30",              0.042),
+        (base_npz, "q", "C30-50",                  "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 30-50%",            "OO_Cent30to50",             0.038),
+        (base_npz, "q", "C50-90",                  "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO Cent: 50-90%",            "OO_Cent50to90",             0.036),
+        (base_npz, "q", "ppRef",                   "T1p0", "p_{T}^{ch} > 1.0 GeV", "pp (5.36 TeV)",      "pp Inclusive",               "pp",                        0.034),
+        (base_npz, "r", "OO_noCentSel_over_ppRef", "T0p5", "p_{T}^{ch} > 0.5 GeV", "OO & pp (5.36 TeV)", "OO 0-100% / pp",             "Ratio_OO0to100_over_pp",    0.045),
+        (base_npz, "r", "OO_noCentSel_over_ppRef", "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO & pp (5.36 TeV)", "OO 0-100% / pp",             "Ratio_OO0to100_over_pp",    0.042),
+        (base_npz, "r", "OO_noCentSel_over_ppRef", "T2p0", "p_{T}^{ch} > 2.0 GeV", "OO & pp (5.36 TeV)", "OO 0-100% / pp",             "Ratio_OO0to100_over_pp",    0.042),
+        (base_npz, "r", "OO_C0-30_over_ppRef",     "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO & pp (5.36 TeV)", "OO 0-30% / pp",              "Ratio_OOCent0to30_over_pp", 0.045),
+        (base_npz, "r", "RCP_C0-30_over_C50-90",   "T0p5", "p_{T}^{ch} > 0.5 GeV", "OO (5.36 TeV)",      "OO R_{CP} (0-30% / 50-90%)", "RCP_0to30_over_50to90",     0.045),
+        (base_npz, "r", "RCP_C0-30_over_C50-90",   "T1p0", "p_{T}^{ch} > 1.0 GeV", "OO (5.36 TeV)",      "OO R_{CP} (0-30% / 50-90%)", "RCP_0to30_over_50to90",     0.042),
+        (base_npz, "r", "RCP_C0-30_over_C50-90",   "T2p0", "p_{T}^{ch} > 2.0 GeV", "OO (5.36 TeV)",      "OO R_{CP} (0-30% / 50-90%)", "RCP_0to30_over_50to90",     0.042),
     ]
     for bnd, knd, knm, ttg, tlb, stx, slx, otg, yfl in unc_groups:
         for jk, jtag, jlbl in JET_BINS_5:

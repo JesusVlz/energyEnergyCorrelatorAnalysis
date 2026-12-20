@@ -49,7 +49,14 @@ void finalizeRun3Preliminary(TString input,TString output,TString evaluatedScale
  TNamed("NormalizationBinConvention","native angular bins selected by centers in [NormalizationLow,NormalizationHigh]; no negative clipping").Write();
  TNamed("PhysicsStatus","PRELIMINARY_CONTROL; independent pair/full-chain qualification must be supplied before claiming validated measurement").Write();
  TParameter<double>("NormalizationLow",normLow).Write();TParameter<double>("NormalizationHigh",normHigh).Write();
- TNamed("JERStatus","DEFERRED_BY_OWNER").Write();TNamed("TrackSelectionStatus","DEFERRED_BY_OWNER").Write();
+ const bool isOO=card.GetDataType().Contains("OO")||card.GetAlternativeDataType(false).Contains("OO");
+ TNamed("JESStatus","PLACEHOLDER_PENDING_RUN3_INPUT").Write();
+ TNamed("JERStatus","PLACEHOLDER_PENDING_RUN3_INPUT").Write();
+ TNamed("TrackPairEfficiencyStatus",isOO?"EVALUATED_DATA":"PLACEHOLDER_PENDING_RUN3_INPUT").Write();
+ TNamed("SingleTrackEfficiencyStatus","EVALUATED_DATA").Write();
+ TNamed("TrackSelectionStatus","PLACEHOLDER_PENDING_RUN3_INPUT").Write();
+ TNamed("CentralityShiftStatus",isOO?"EVALUATED_DATA":"NOT_APPLICABLE_PP").Write();
+ TNamed("BackgroundSubtractionStatus",isOO?"EVALUATED_DATA":"PLACEHOLDER_PENDING_RUN3_INPUT").Write();
  for(int c=card.GetFirstUnfoldedCentralityBin();c<=card.GetLastUnfoldedCentralityBin();++c)for(int t=card.GetFirstUnfoldedTrackPtBin();t<=card.GetLastUnfoldedTrackPtBin();++t){
   auto* flat=manager.GetHistogramJetPtUnfoldingCovariance(EECHistogramManager::kCovarianceMatrixUnfolded,c,t,family);if(!flat)throw std::runtime_error("Missing family-qualified unfolded covariance");
   for(int j=card.GetFirstUnfoldedJetPtBin();j<=card.GetLastUnfoldedJetPtBin();++j){

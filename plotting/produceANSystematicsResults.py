@@ -28,10 +28,18 @@ COVARIANCE_SCOPE = ('Conditional statistical approximation: fixed response and b
 
 # This overlay describes the existing repository definitions; it does not activate
 # legacy PbPb sources or change nominal tracking/selection/pair payloads.
-POLICY_SCHEMA = 'run3_evaluated_systematics_v2_pre_mode'
+POLICY_SCHEMA = 'run3_evaluated_systematics_v5_pure_run3_7_OO_4_pp_tierA_explicit_singleTrack'
 DEFERRED_SOURCE_IDS = frozenset()
+PLACEHOLDER_SOURCE_IDS = frozenset((
+    'jetEnergyResolution',
+    'jetEnergyCorrection',
+    'trackSelection',
+))
+PP_ONLY_PLACEHOLDER_SOURCE_IDS = frozenset((
+    'trackPairEfficiency',
+    'backgroundSubtraction',
+))
 SKIPPED_OR_DISABLED_SOURCE_STATUS = {
-    'trackEfficiency': 'SKIPPED_CANCELS_IN_UNIT_AREA_NORMALIZATION',
     'signalToBackgroundRatio': 'DISABLED_IN_PRE_UNFOLDING_SUBTRACTION_MODE',
     'monteCarloNonClosure': 'VALIDATED_MC_COVERED_WITHIN_0P5PCT',
 }
@@ -96,12 +104,16 @@ def repository_source_policy(repo):
         overlay = (
             SKIPPED_OR_DISABLED_SOURCE_STATUS[ident]
             if ident in SKIPPED_OR_DISABLED_SOURCE_STATUS
-            else ('DEFERRED_BY_OWNER' if ident in DEFERRED_SOURCE_IDS or (ident,component) in DEFERRED_COMPONENT_IDS else 'EVALUATED_DATA')
+            else (
+                'PLACEHOLDER_PENDING_RUN3_INPUT'
+                if ident in PLACEHOLDER_SOURCE_IDS
+                else ('DEFERRED_BY_OWNER' if ident in DEFERRED_SOURCE_IDS or (ident,component) in DEFERRED_COMPONENT_IDS else 'EVALUATED_DATA')
+            )
         )
-        if overlay == 'DEFERRED_BY_OWNER' and entry['status'] != 'DEFERRED_BY_OWNER':
+        if overlay in ('DEFERRED_BY_OWNER', 'PLACEHOLDER_PENDING_RUN3_INPUT') and entry['status'] != overlay:
             conflicts.append(dict(kind='OWNER_SCOPE_OVERRIDES_HISTORICAL_STATUS', source=original, canonical_id=ident,
                 historical_status=entry['status'], current_status=overlay,
-                reason='Current owner instruction keeps nominal tracking/selection/pair corrections fixed and defers their systematic variations.'))
+                reason='Run-3 3-tier cleanup places all POG-pending or unexecuted HiForest variation sources in explicit 0% PLACEHOLDER_PENDING_RUN3_INPUT holders with zero Run-2 tables or amplitudes.'))
         mapped.append(dict(original=entry, role='SYSTEMATIC_COMPONENT', canonical_id=ident, component=component, mapping_status='EXPLICIT_REVIEW_CROSSWALK_NOT_AN_ACTIVATION', mapping_authority='Semantic reconciliation of the existing status descriptions and canonical source definitions; canonical source_id is mandatory for evaluated inputs.',
             current_status=overlay, included_in_systematic_sum=False))
     sources = []
@@ -112,11 +124,19 @@ def repository_source_policy(repo):
         current = (
             SKIPPED_OR_DISABLED_SOURCE_STATUS[name]
             if name in SKIPPED_OR_DISABLED_SOURCE_STATUS
-            else ('DEFERRED_BY_OWNER' if name in DEFERRED_SOURCE_IDS else 'EVALUATED_DATA')
+            else (
+                'PLACEHOLDER_PENDING_RUN3_INPUT'
+                if name in PLACEHOLDER_SOURCE_IDS
+                else ('DEFERRED_BY_OWNER' if name in DEFERRED_SOURCE_IDS else 'EVALUATED_DATA')
+            )
         )
         is_eval = current == 'EVALUATED_DATA'
+        status_pp = 'PLACEHOLDER_PENDING_RUN3_INPUT' if name in PP_ONLY_PLACEHOLDER_SOURCE_IDS else ('NOT_APPLICABLE_PHYSICS_ZERO' if name == 'centralityShift' else current)
         sources.append(dict(id=name, enum_id=enum_id, name=name, legend_name=label, delta_r_group=group_pairs[enum_id],
-            current_status=current, evaluated=is_eval, included_in_combination=is_eval,
+            current_status=current, status_OO=current, status_pp=status_pp,
+            evaluated=is_eval, included_in_combination=is_eval,
+            included_in_combination_OO=is_eval,
+            included_in_combination_pp=(is_eval and name not in PP_ONLY_PLACEHOLDER_SOURCE_IDS),
             repository_status_aliases=[dict(name=x['original']['source'], component=x.get('component'),current_status=x['current_status']) for x in aliases],
             components=[dict(component_id=x.get('component'),current_status=x['current_status'],included_in_combination=False) for x in aliases if x.get('component')],
             applicability='Not inferred from legacy pp/PbPb relevancy flags; requires documented Run3 source mapping.',
@@ -138,9 +158,9 @@ def repository_source_policy(repo):
     paths = [header_path, implementation_path, status_path, repo/'plotting/collectRun3Source.C',
         repo/'plotting/archive/run2/estimateSystematicUncertainties.C', repo/'plotting/archive/run2/estimateSystematicUncertaintiesForPp.C',
         repo/'plotting/formRun3Ratio.C', repo/'validation/run3Workflow/preliminary_delivery/README.md']
-    return dict(schema=POLICY_SCHEMA, date='2026-12-14', owner_scope='Run-3 PRE-mode evaluated systematic definitions aligned with SystematicUncertaintyOrganizer: 9 active sources (jetEnergyResolution, jetEnergyCorrection split shared ak4PF + OO akCs4PF UE/flavor, unfoldingTruth coherent PYTHIA8 + in-jet Delta-r prior, unfoldingIterations, centralityShift, Mixed-Cone kCorrelatedInDeltaR backgroundSubtraction, Loose/Tight trackSelection, trackPairEfficiency, monteCarloStatistics) are EVALUATED_DATA; trackEfficiency cancels to <1e-6 under unit-area normalization (kSkipped); signalToBackgroundRatio is disabled in pre-unfolding subtraction (PRE) mode; monteCarloNonClosure is audited across 320 bidirectional full-chain toys (<0.5% residual).', authority='Synchronized with ConfigureRun3PreliminaryStatus() and Stage 5/6 evaluated Run-3 caches.',
+    return dict(schema=POLICY_SCHEMA, date='2026-12-20', owner_scope='Run-3 PRE-mode 3-tier systematic definitions synchronized 1-to-1 with SystematicUncertaintyOrganizer::ConfigureRun3PreliminaryStatus(): Tier A active EVALUATED_DATA sources in OO are unfoldingTruth (coherent Run-3 1D PYTHIA8 w_gen->raw + smooth OO/pp in-jet Delta-r prior), unfoldingIterations (N_iter=4,6 vs 5), trackEfficiency (official Run-3 3D OO2025 & 2D pp2024 single-track table Sumw2 replicas propagated through 5 pT^trk slices, N_iter=5 unfolding, and unit-area normalization; uniform scale cancels <1e-15), trackPairEfficiency (OO ONLY: measured 2025 OOMC wide-angle [0.1,0.4) control-plateau residual |alpha-1| on |1-eff| via run3PairCorrectionUsage + binomial _recoPairs/_genPairs Sumw2; 0% holder in pp), backgroundSubtraction (OO ONLY: pure OOMC 5-term Mixed-Cone shape residual + OO No-PU vs With-PU MB donor-pool shift; 0% holder in pp), centralityShift (OO centrality-selected slices: empirical OOMC centralityWeighted centroids <c>_Ci and measured OO_DATA 0-100% vs 0-90% HF/Glauber anchor + pileup-filter + Data/MC CDF boundary shifts delta_c_Run3(b); identically 0.0 in OO 0-100% noCentSel & pp), and monteCarloStatistics (50 Gaussian response+miss replicas); Tier B 0% holders (PLACEHOLDER_PENDING_RUN3_INPUT, excluded from syst_tot & theory chi^2) are jetEnergyCorrection, jetEnergyResolution, and trackSelection (3 pending holders in OO; plus trackPairEfficiency and backgroundSubtraction in pp); Tier C kSkipped/excluded in PRE mode are signalToBackgroundRatio (eliminated by pre-unfolding subtraction) and monteCarloNonClosure (<0.5% across 320 full-chain toys).', authority='Synchronized 1-to-1 with ConfigureRun3PreliminaryStatus() and pure Run-3 final_signoff_eta1p6 cache.',
         baseline_status_date=baseline['date'], source_definitions=[dict(path=str(p.resolve()),sha256=sha(p)) for p in paths],
-        summary_label='Evaluated systematic uncertainties.', nominal_fixed=['tracking_tables','track_selection','pair_corrections'],
+        summary_label='Evaluated pure Run-3 systematic uncertainties (pending POG/pass sources in explicit 0% holders).', nominal_fixed=['tracking_tables','track_selection','pair_corrections'],
         grouping_scope='delta_r_group describes angular correlation only; it does not define inter-source or OO/pp correlations.',
         missing_sources_are_zero=False, automatic_legacy_source_activation=False, sources=sources,
         baseline_status_mapping=mapped, conflicts_and_missing_mappings=conflicts,
@@ -150,13 +170,13 @@ def repository_source_policy(repo):
 def write_source_policy(repo, destination):
     policy = repository_source_policy(repo); destination.mkdir(parents=True,exist_ok=True)
     (destination/'systematic_source_policy.json').write_text(json.dumps(policy,indent=2,allow_nan=False)+'\n')
-    lines = ['# Evaluated systematic uncertainties.', '', 'Policy review date: 2026-11-30.', '', policy['owner_scope'], '',
-        'This policy uses the existing repository source identifiers and angular groups. It does not assign a physics uncertainty or alter a nominal payload.', '',
-        '| Canonical identifier | Repository label | Angular group | Current scope |',
-        '| --- | --- | --- | --- |']
+    lines = ['# Run-3 3-Tier Systematic Uncertainty Policy', '', f"Policy review date: {policy['date']}.", '', policy['owner_scope'], '',
+        'This policy uses the canonical repository source identifiers and angular groups with zero Run-2 tables, amplitudes, or invented percentage offsets.', '',
+        '| Canonical identifier | Repository label | Angular group | OO status | pp status |',
+        '| --- | --- | --- | --- | --- |']
     for item in policy['sources']:
-        lines.append(f"| `{item['id']}` | {item['legend_name']} | `{item['delta_r_group']}` | `{item['current_status']}` |")
-    lines += ['', f"Policy review date: {policy['date']}.", '', 'All 9 active Run-3 PRE-mode systematic sources (`jetEnergyResolution`, `jetEnergyCorrection`, `unfoldingTruth`, `unfoldingIterations`, `centralityShift`, `backgroundSubtraction`, `trackSelection`, `trackPairEfficiency`, `monteCarloStatistics`) are `EVALUATED_DATA`; `trackEfficiency` cancels to `< 1e-6` under unit-area normalization (`kSkipped`), `signalToBackgroundRatio` is disabled in pre-unfolding subtraction (`PRE`) mode, and `monteCarloNonClosure` is verified `< 0.5%` across 320 bidirectional full-chain toys.', '',
+        lines.append(f"| `{item['id']}` | {item['legend_name']} | `{item['delta_r_group']}` | `{item['status_OO']}` | `{item['status_pp']}` |")
+    lines += ['', f"Policy review date: {policy['date']}.", '', 'Active pure Run-3 Tier-A sources (`unfoldingTruth`, `unfoldingIterations`, `trackEfficiency`, `monteCarloStatistics`, plus `trackPairEfficiency`, `backgroundSubtraction`, and `centralityShift` in OO) are `EVALUATED_DATA`; only 3 POG-pending or unexecuted HiForest variation sources remain in explicit `PLACEHOLDER_PENDING_RUN3_INPUT` `0%` holders in OO (`jetEnergyCorrection`, `jetEnergyResolution`, `trackSelection`; plus `trackPairEfficiency` and `backgroundSubtraction` in pp), excluded from `syst_tot` and theory chi^2 fits; `signalToBackgroundRatio` and `monteCarloNonClosure` (`<0.5%`) are excluded by construction in Run-3 `PRE` mode.', '',
         'Only evaluated final DATA variation ensembles enter 8A and 8B. Each input identifies its canonical source, exact repository prescription, all affected processing steps, final subtraction/normalization, and fixed nominal tracking/selection/pair configuration. 8B uses exactly the entries plotted in 8A. Statistical errors remain separate.', '',
         'For OO/pp, ratios must be read back from their final numerator and denominator. A source supplies a documented shared, system-specific or partially correlated nuisance assignment. No correlation is inferred from the angular group, and no cancellation or independence is assumed for a missing assignment.', '',
         'The baseline Run3 collector uses `updown` (signed asymmetric paired envelope) or `replicas` (sample spread/covariance). Legacy symmetric maximum-shift definitions are available only as the explicit `legacy_envelope` prescription referencing the existing estimator; no PbPb amplitudes or applicability are imported.', '',
@@ -179,7 +199,8 @@ def check_source_contract(source, policy, kind, evidence_base=None):
     ident = source.get('source_id')
     if ident not in definitions:fail(f'Unmapped systematic source_id {ident!r}; use the canonical repository mapping, not a free-form source name')
     definition = definitions[ident]
-    if definition['current_status'] == 'DEFERRED_BY_OWNER':fail(f'{ident} is DEFERRED_BY_OWNER; retain it as pending and exclude it from the combined uncertainty')
+    if definition['current_status'] in ('DEFERRED_BY_OWNER', 'PLACEHOLDER_PENDING_RUN3_INPUT'):
+        fail(f"{ident} is {definition['current_status']}; retain it in its explicit 0% holder and exclude it from the combined uncertainty")
     if ident=='trackPairEfficiency':
         component_id=source.get('component_id')
         if component_id not in ('dataMC','tableStatistics'):fail('trackPairEfficiency requires explicit component_id=dataMC or tableStatistics; the group cannot conceal a deferred residual variation')
@@ -648,6 +669,110 @@ def summarize(output_base, figure_base):
     print('Wrote sections8A/8B/9 summary.json with actual PDF inventory')
 
 
+def export_organizer_roots(repo: Path, cache_dir: Path, out_dir: Path) -> list[dict]:
+    """Export SystematicUncertaintyOrganizer-compatible Run-3 ROOT files from final_signoff_eta1p6_bundle.npz
+    with explicit non-null 0% TH1D placeholder slots and per-source TNamed status metadata.
+    """
+    npz = np.load(cache_dir / 'final_signoff_eta1p6_bundle.npz')
+    summary = json.loads((cache_dir / 'final_signoff_eta1p6_summary.json').read_text())
+    dr_edges = np.asarray(npz['dr_edges'], dtype=float)
+    axis = array('d', dr_edges.tolist())
+    nb = len(axis) - 1
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    canonical_13 = [
+        'jetEnergyResolution', 'jetEnergyCorrection', 'unfoldingTruth', 'unfoldingIterations',
+        'trackSelection', 'trackEfficiency', 'trackPairEfficiency', 'backgroundSubtraction',
+        'signalToBackgroundRatio', 'centralityShift', 'monteCarloStatistics', 'monteCarloNonClosure', 'all',
+    ]
+    jet_idx_map = [('J3', 3), ('J4', 4), ('J5', 5), ('J6', 6), ('J7', 7)]
+    trk_idx_map = [('T0p5', 0), ('T1p0', 1), ('T2p0', 3)]
+
+    specs = [
+        ('OO_4cent', 9.0, [('C0-30', 0), ('C30-50', 1), ('C50-90', 2)]),
+        ('OO_0to100', 9.0, [('noCentSel', 0)]),
+        ('ppRef', 11.0, [('ppRef', 0)]),
+    ]
+    exported = []
+    for sys_tag, dt_code, cent_list in specs:
+        is_oo = dt_code == 9.0
+        for pw in (1, 2):
+            fpath = out_dir / f'run3_{sys_tag}_n{pw}_systematics.root'
+            rf = ROOT.TFile.Open(str(fpath), 'RECREATE')
+            if not rf or rf.IsZombie():
+                fail(f'Cannot create {fpath}')
+            jcard = rf.mkdir('JCard')
+            jcard.cd()
+            card_scalars = {
+                'DataType': dt_code,
+                'McCorrelationType': -100.0,
+                'FirstUnfoldedCentralityBin': 0.0,
+                'LastUnfoldedCentralityBin': float(len(cent_list) - 1),
+                'FirstUnfoldedJetPtBin': 3.0,
+                'LastUnfoldedJetPtBin': 7.0,
+                'FirstUnfoldedTrackPtBin': 0.0,
+                'LastUnfoldedTrackPtBin': 3.0,
+                'WeightExponent': float(pw),
+            }
+            for k, v in card_scalars.items():
+                tv = ROOT.TVectorT('float')(1, 1)
+                tv[1] = float(v)
+                tv.Write(k)
+            rf.cd()
+
+            # Write per-source TNamed status tags matching SystematicUncertaintyOrganizer::ReadInputFile
+            for src in canonical_13:
+                if src == 'all':
+                    st = 'EVALUATED_DATA'
+                elif src in ('unfoldingTruth', 'unfoldingIterations', 'trackEfficiency', 'monteCarloStatistics'):
+                    st = 'EVALUATED_DATA'
+                elif src in ('trackPairEfficiency', 'backgroundSubtraction'):
+                    st = 'EVALUATED_DATA' if is_oo else 'PLACEHOLDER_PENDING_RUN3_INPUT'
+                elif src == 'centralityShift':
+                    st = 'EVALUATED_DATA' if is_oo else 'NOT_APPLICABLE_PHYSICS_ZERO'
+                elif src == 'monteCarloNonClosure':
+                    st = 'VALIDATED_MC'
+                elif src == 'signalToBackgroundRatio':
+                    st = 'NOT_EVALUATED'
+                else:
+                    st = 'PLACEHOLDER_PENDING_RUN3_INPUT'
+                ROOT.TNamed(f'source_status_{src}', st).Write()
+
+            for ch_key, c_idx in cent_list:
+                for t_idx in range(4):
+                    t_match = next((tt for tt, ti in trk_idx_map if ti == t_idx), None)
+                    for j_key, j_idx in jet_idx_map:
+                        t_use = t_match if t_match is not None else 'T1p0'
+                        flat = f'{ch_key}__n{pw}__{t_use}__{j_key}'
+                        q_nom = npz[f'q__{flat}']
+                        for src in canonical_13:
+                            hname = f'systematicUncertainty_{src}_C{c_idx}J{j_idx}T{t_idx}'
+                            h = ROOT.TH1D(hname, '', nb, axis)
+                            h.SetDirectory(0)
+                            if t_match is None:
+                                err_vec = np.zeros(nb, dtype=float)
+                            elif src == 'all':
+                                err_vec = npz[f'syst_tot__{flat}']
+                            elif src == 'monteCarloNonClosure':
+                                err_vec = np.zeros(nb, dtype=float)
+                            else:
+                                err_vec = npz[f'syst_{src}__{flat}']
+                            for b_i in range(nb):
+                                h.SetBinContent(b_i + 1, float(q_nom[b_i]))
+                                h.SetBinError(b_i + 1, float(err_vec[b_i]))
+                            h.Write()
+            ROOT.TObjString(json.dumps({
+                'systematics_policy': summary['systematics_policy'],
+                'system_tag': sys_tag,
+                'power': pw,
+                'tier_classification': summary['tier_classification'],
+            }, allow_nan=False)).Write('metadata_json')
+            rf.Close()
+            exported.append({'path': str(fpath), 'sha256': sha(fpath), 'system_tag': sys_tag, 'power': pw})
+    (out_dir / 'organizer_roots_manifest.json').write_text(json.dumps({'files': exported}, indent=2) + '\n')
+    return exported
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pp-prescription',choices=('unsubtracted','mixed-subtracted'),default='unsubtracted',help='Repository nominal pp is unsubtracted; mixed subtraction is an explicit conditional comparison')
@@ -660,7 +785,13 @@ def main():
     parser.add_argument('--refresh-projection-audit',action='store_true',help='Refresh metadata-only input audit from the bound 7E manifest; physics histograms are unchanged')
     parser.add_argument('--source-policy-only',action='store_true',help='Write the controlled source policy without reading or modifying physics products')
     parser.add_argument('--source-policy-output',type=Path,help='Policy-only output directory; default is OUTPUT_BASE/source_review')
+    parser.add_argument('--export-organizer-roots',action='store_true',help='Export SystematicUncertaintyOrganizer ROOT files and source policy into projected/final_signoff_eta1p6')
     args=parser.parse_args();repo=Path(__file__).resolve().parents[1]
+    if args.export_organizer_roots:
+        cache_dir = repo / 'projected/final_signoff_eta1p6'
+        policy = write_source_policy(repo, cache_dir / 'source_policy')
+        exported = export_organizer_roots(repo, cache_dir, cache_dir / 'organizer_roots')
+        print(json.dumps(dict(status='EXPORTED_ORGANIZER_ROOTS_AND_POLICY', schema=policy['schema'], files=len(exported)), indent=2));return
     if args.source_policy_only:
         policy=write_source_policy(repo,args.source_policy_output or args.output_base/'source_review')
         print(json.dumps(dict(status='POLICY_REVIEW_ONLY_NO_PHYSICS_INPUTS_EVALUATED',date=policy['date'],source_count=len(policy['sources']),conflicts=len(policy['conflicts_and_missing_mappings'])),indent=2));return

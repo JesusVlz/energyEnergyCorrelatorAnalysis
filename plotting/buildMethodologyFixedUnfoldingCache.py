@@ -122,6 +122,8 @@ def check_mc_signal_response_provenance(f_mc, path_label: str, is_oo: bool, allo
         val = int(round(explicit_sub[0]))
         if val == 0:
             return "NATIVE_SUBEVENT0_MC"
+        if not is_oo and val == 2:
+            return "NATIVE_VACUUM_PP_MC"
         raise ValueError(
             f"MC response {path_label} has UnfoldingResponseSubeventCut={val} (!= 0); incompatible with PRE signal unfolding."
         )

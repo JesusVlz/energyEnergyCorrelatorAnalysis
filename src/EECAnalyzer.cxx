@@ -113,7 +113,7 @@ EECAnalyzer::EECAnalyzer() :
   fChi2QualityCut(0),
   fMinimumTrackHits(0),
   fSubeventCut(0),
-  fTrackEfficiencyVariation(0.024),
+  fTrackEfficiencyVariation(0.0),
   fTrackSelectionVariation(""),
   fJetPtWeightConfiguration(0),
   fReconstructedJetMinimumPtCut(0),
@@ -1190,9 +1190,10 @@ void EECAnalyzer::ReadConfigurationFromCard(){
         throw std::invalid_argument("Invalid UnfoldingResponseSubeventCut: expected 0 (sube==0), 1 (sube>0), or 2 (any).");
       }
     } else if(!fIsRealData){
-      // Default Run-3 MC unfolding responses to pure Pythia signal particles (sube == 0)
+      // Default embedded Run-3 OO MC unfolding responses to pure Pythia signal particles (sube == 0)
       // to match the pre-unfolding mixed-cone signal-extraction target (R - B_mix).
-      fUnfoldingResponseSubeventCut = kSubeventZero;
+      // Unembedded Run-3 ppRef MC stores sube == -999 in HiGenParticleAna/hi, so it requires kSubeventAny (2).
+      fUnfoldingResponseSubeventCut = fIsPp2024Data ? kSubeventAny : kSubeventZero;
     }
     fRun3QuarkJetWeight = 1.0;
     fRun3GluonJetWeight = 1.0;
@@ -6085,8 +6086,8 @@ void EECAnalyzer::InitializeJetCalibrationAndReaders(Bool_t readTrackTree){
   correctionFileRelative[ForestReader::kPPbMC_pToPlusEta] = "jetEnergyCorrections/Autumn16_HI_pPb_pgoing_Embedded_MC_L2Relative_AK4PF.txt";
   correctionFileRelative[ForestReader::kOO] = "jetEnergyCorrections/L2Relative_AK4PF_OO_V1.txt";
   correctionFileRelative[ForestReader::kOOMC] = "jetEnergyCorrections/L2Relative_AK4PF_OO_V1.txt";
-  correctionFileRelative[ForestReader::kPpRef5p36TeV] = "jetEnergyCorrections/Prompt24HIpp_V1_MC_L2Relative_AK4PF.txt";
-  correctionFileRelative[ForestReader::kPpRef5p36TeVMC] = "jetEnergyCorrections/Prompt24HIpp_V1_MC_L2Relative_AK4PF.txt";
+  correctionFileRelative[ForestReader::kPpRef5p36TeV] = "jetEnergyCorrections/pp2024/Prompt24HIpp_V2_MC_L2Relative_AK4PF.txt";
+  correctionFileRelative[ForestReader::kPpRef5p36TeVMC] = "jetEnergyCorrections/pp2024/Prompt24HIpp_V2_MC_L2Relative_AK4PF.txt";
 
   std::string correctionFileResidual[ForestReader::knDataTypes];
   correctionFileResidual[ForestReader::kPp] = "jetEnergyCorrections/Spring18_ppRef5TeV_V6_DATA_L2L3Residual_AK4PF.txt";
@@ -6100,8 +6101,8 @@ void EECAnalyzer::InitializeJetCalibrationAndReaders(Bool_t readTrackTree){
   correctionFileResidual[ForestReader::kPPbMC_pToPlusEta] = "CorrectionNotAppliedPF.txt";
   correctionFileResidual[ForestReader::kOO] = "jetEnergyCorrections/CorrectionNotAppliedPF.txt";
   correctionFileResidual[ForestReader::kOOMC] = "jetEnergyCorrections/CorrectionNotAppliedPF.txt";
-  correctionFileResidual[ForestReader::kPpRef5p36TeV] = "jetEnergyCorrections/Prompt24HIpp_V1_DATA_L2Residual_AK4PF.txt";
-  correctionFileResidual[ForestReader::kPpRef5p36TeVMC] = "jetEnergyCorrections/Prompt24HIpp_V1_DATA_L2Residual_AK4PF.txt";
+  correctionFileResidual[ForestReader::kPpRef5p36TeV] = "jetEnergyCorrections/pp2024/Prompt24HIpp_V1_DATA_L2Residual_AK4PF.txt";
+  correctionFileResidual[ForestReader::kPpRef5p36TeVMC] = "jetEnergyCorrections/pp2024/Prompt24HIpp_V1_DATA_L2Residual_AK4PF.txt";
 
   std::string uncertaintyFile[ForestReader::knDataTypes];
   uncertaintyFile[ForestReader::kPp] = "jetEnergyCorrections/Spring18_ppRef5TeV_V6_DATA_Uncertainty_AK4PF.txt";

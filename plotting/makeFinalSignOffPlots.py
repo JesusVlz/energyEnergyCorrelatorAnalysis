@@ -315,42 +315,41 @@ def make_fig3_jec_unfolding_bkg_peripheral(npz, summary: dict, edges_w: np.ndarr
     ax_a.set_ylim(0.95, 1.22)
     ax_a.set_xlabel(r"$p_{\mathrm{T}}^{\mathrm{jet}}$ [GeV]")
     ax_a.set_ylabel("L2Relative Factor / Post-JEC Closure")
-    ax_a.set_title("(a) OO L2Relative_AK4PF_OO_V1 & Closure\n(Split Run-3 Shared ak4PF + OO UE/Flavor JES)", fontweight="bold", fontsize=9.4)
+    ax_a.set_title("(a) OO L2Relative_AK4PF_OO_V1 & Closure\n(Nominal Run-3 JEC; JES Syst. Pending POG)", fontweight="bold", fontsize=9.4)
     ax_a.grid(True, alpha=0.2)
     ax_a.legend(loc="upper right", fontsize=6.9)
 
-    # (b) AN Sec. 9.1 Unfolding Systematics on OO 0-100% / ppRef (>1 GeV, 40-80 GeV & 30-40 GeV)
+    # (b) Pure Run-3 Tier-A Unfolding Systematics on OO 0-100% / pp (>1 GeV, 40-80 GeV & 30-40 GeV)
     ax_b = axes[0, 1]
     for jk, jlbl, ls_j in [("J3", "30–40", "--"), ("J45", "40–80", "-")]:
         r_nom = np.maximum(npz[f"r__OO_noCentSel_over_ppRef__n1__T1p0__{jk}"][WIN], 1e-30)
         for sk, slbl, col in [
-            ("jetEnergyCorrection", "JES (split sh+UE)", "#e41a1c"),
-            ("unfoldingTruth", "Prior (coherent+in-jet)", "#2ca02c"),
-            ("jetEnergyResolution", "JER SF", "#1f77b4"),
-            ("unfoldingIterations", "Iterations", "#7f7f7f"),
-            ("centralityShift", "Cent. shift (±2%)", "#ff7f0e"),
+            ("unfoldingTruth", "Prior (coherent 1D + in-jet)", "#2ca02c"),
             ("monteCarloStatistics", "MC stats (50 rep)", "#17becf"),
+            ("unfoldingIterations", "Iterations (N=4,6 vs 5)", "#ff7f0e"),
         ]:
             sv = 100.0 * npz[f"r_syst_{sk}__OO_noCentSel_over_ppRef__n1__T1p0__{jk}"][WIN] / r_nom
-            ax_b.plot(centers_w, sv, ls=ls_j, lw=1.4 if jk == "J45" else 1.1, color=col,
-                      label=f"{slbl} [{jlbl}]" if jk == "J45" else (f"JES [{jlbl}]" if sk == "jetEnergyCorrection" else None))
+            ax_b.plot(centers_w, sv, ls=ls_j, lw=1.45 if jk == "J45" else 1.15, color=col,
+                      label=f"{slbl} [{jlbl}]")
+    ax_b.plot([], [], " ", label="JES, JER: none available yet (pending POG)")
     format_dr_axis(ax_b, show_xlabel=True, add_unity=False)
-    ax_b.set_ylim(0.0, 5.2)
+    ax_b.set_ylim(0.0, 2.6)
     ax_b.set_ylabel("Ratio Systematic Uncertainty [%]")
-    ax_b.set_title("(b) AN Sec. 9.1 JES, JER & Coherent Prior Systematics\n(OO 0–100% / pp, >1 GeV; solid 40–80, dashed 30–40)", fontweight="bold", fontsize=9.2)
-    ax_b.legend(loc="upper right", ncol=2, fontsize=6.7)
+    ax_b.set_title("(b) Pure Run-3 Unfolding Systematics (Tier A)\n(OO 0–100% / pp, >1 GeV; JES & JER Pending POG)", fontweight="bold", fontsize=9.2)
+    ax_b.legend(loc="upper right", ncol=1, fontsize=6.8)
 
-    # (c) AN Sec. 9.5 Signed Delta-r-Correlated 5-Term Mixed-Cone Background Pedestal Shift (PRE Mode)
+    # (c) Pure Run-3 Signed Delta-r-Correlated 5-Term Mixed-Cone Background Shift (OO Only; pp Pending Holder)
     ax_c = axes[0, 2]
     ax_c.axhline(0.0, color="#444444", lw=0.9, ls="--")
-    for ch_k, clbl, col in [("C0-30", "OO 0–30%", "#d95f02"), ("noCentSel", "OO 0–100%", "#0b4f8a"), ("C50-90", "OO 50–90%", "#7570b3"), ("ppRef", "pp", "#2ca02c")]:
+    for ch_k, clbl, col in [("C0-30", "OO 0–30%", "#d95f02"), ("noCentSel", "OO 0–100%", "#0b4f8a"), ("C50-90", "OO 50–90%", "#7570b3")]:
         q_n = np.maximum(npz[f"q__{ch_k}__n1__T1p0__J45"][WIN], 1e-30)
         dq_bg = 100.0 * npz[f"dq_bkg__{ch_k}__n1__T1p0__J45"][WIN] / q_n
         ax_c.plot(centers_w, dq_bg, "o-", ms=3.0, lw=1.4, color=col, label=rf"{clbl}: $\delta q_{{\mathrm{{bkg}}}}/q$ [40–80]")
+    ax_c.plot([], [], " ", label=r"pp: pending varied $v_z$ ZB donor pass")
     format_dr_axis(ax_c, show_xlabel=True, add_unity=False)
-    ax_c.set_ylim(-2.6, 1.4)
+    ax_c.set_ylim(-1.6, 1.1)
     ax_c.set_ylabel(r"Signed $\Delta r$-Correlated Shift $\delta q_{\mathrm{bkg}}/q$ [%]")
-    ax_c.set_title("(c) AN Sec. 9.5 Mixed-Cone Background Shift (PRE Mode)\n(MC Closure + Donor Pool/Tol.; kCorrelatedInDeltaR, S/B Off)", fontweight="bold", fontsize=9.0)
+    ax_c.set_title("(c) Pure Run-3 Mixed-Cone Background Shift (PRE Mode)\n(OOMC Shape + NoPU/WithPU Donor Pool; Zero Invented %)", fontweight="bold", fontsize=8.9)
     ax_c.legend(loc="lower left", fontsize=6.9)
 
     # (d) Peripheral OO 50-90% / ppRef vs Unity (>1 GeV) with AN Correlated Band + Uncorrelated Boxes
@@ -418,113 +417,88 @@ def make_fig3_jec_unfolding_bkg_peripheral(npz, summary: dict, edges_w: np.ndarr
 
 def make_fig4_tracking_and_pair_variations(npz, summary: dict, centers_w: np.ndarray, artifact_dir: Path | None) -> None:
     fig, axes = plt.subplots(2, 3, figsize=(18.0, 9.3))
-    fig.subplots_adjust(wspace=0.22, hspace=0.25, top=0.90, bottom=0.08, left=0.06, right=0.985)
+    fig.subplots_adjust(wspace=0.22, hspace=0.25, top=0.89, bottom=0.08, left=0.06, right=0.985)
 
-    # (a) Official Run-3 Loose/Tight vs Nominal track-selection ratios (AN Sec. 9.3 ONLY)
-    ax_a = axes[0, 0]
-    x_slices = np.arange(5)
-    slice_lbls = ["0.5–1.0", "1.0–1.5", "1.5–2.0", "2.0–3.0", "3.0–50"]
-    st_tbl = summary["track_selection_slice_ratios"]
-    ax_a.plot(x_slices, 100.0 * (np.array(st_tbl["noCentSel"]["Loose"]) - 1.0), "o-", color="#1f77b4", lw=1.6, label="OO 0–100% Loose / Nominal")
-    ax_a.plot(x_slices, 100.0 * (np.array(st_tbl["noCentSel"]["Tight"]) - 1.0), "s--", color="#1f77b4", lw=1.6, label="OO 0–100% Tight / Nominal")
-    ax_a.plot(x_slices, 100.0 * (np.array(st_tbl["C0-30"]["Loose"]) - 1.0), "d:", color="#d95f02", lw=1.4, label="OO 0–30% Loose / Nominal")
-    ax_a.plot(x_slices, 100.0 * (np.array(st_tbl["C0-30"]["Tight"]) - 1.0), "P:", color="#d95f02", lw=1.4, label="OO 0–30% Tight / Nominal")
-    ax_a.plot(x_slices, 100.0 * (np.array(st_tbl["ppRef"]["Loose"]) - 1.0), "^-", color="#2ca02c", lw=1.6, label="ppRef Loose / Nominal")
-    ax_a.plot(x_slices, 100.0 * (np.array(st_tbl["ppRef"]["Tight"]) - 1.0), "v--", color="#2ca02c", lw=1.6, label="ppRef Tight / Nominal")
-    ax_a.axhline(0.0, color="#444444", lw=0.9, ls="--")
-    ax_a.set_xticks(x_slices)
-    ax_a.set_xticklabels(slice_lbls)
-    ax_a.set_xlabel(r"Exclusive Track-$p_{\mathrm{T}}$ Slice [GeV]")
-    ax_a.set_ylabel(r"Track-Selection Table Shift $c_{\mathrm{var}}/c_{\mathrm{nom}} - 1$ [%]")
-    ax_a.set_title("(a) AN Sec. 9.3 Loose & Tight Track Selections\n(Sec. 9.2 Uniform Track Eff. Cancels in Norm.)", fontweight="bold", fontsize=9.4)
-    ax_a.grid(True, alpha=0.2)
-    ax_a.legend(loc="best", fontsize=7.0)
-
-    # (b) Propagated AN Sec. 9.3 Track-Selection Uncertainty on Spectra & OO/ppRef
-    ax_b = axes[0, 1]
-    for tag, lbl, col, ls in [
-        ("q__noCentSel__n1__T0p5__J45", "OO 0–100% (40–80, >0.5)", "#1f77b4", "-"),
-        ("q__ppRef__n1__T0p5__J45", "ppRef (40–80, >0.5)", "#2ca02c", "--"),
-        ("r__OO_noCentSel_over_ppRef__n1__T0p5__J45", "OO 0–100%/ppRef (40–80, >0.5)", "#d62728", "-"),
-        ("r__OO_noCentSel_over_ppRef__n1__T1p0__J45", "OO 0–100%/ppRef (40–80, >1.0)", "#9467bd", "-."),
-        ("r__OO_noCentSel_over_ppRef__n1__T2p0__J45", "OO 0–100%/ppRef (40–80, >2.0)", "#ff7f0e", ":"),
-    ]:
-        is_r = tag.startswith("r__")
-        base = tag.split("__", 1)[1]
-        nom = np.maximum(npz[tag][WIN], 1e-30)
-        sy = npz[f"{'r_' if is_r else ''}syst_trackSelection__{base}"][WIN]
-        ax_b.plot(centers_w, 100.0 * sy / nom, lw=1.5, ls=ls, color=col, label=lbl)
-    format_dr_axis(ax_b, show_xlabel=True, add_unity=False)
-    ax_b.set_ylim(0.0, 2.0)
-    ax_b.set_ylabel("Track Selection Systematic [%]")
-    ax_b.set_title("(b) Propagated AN Sec. 9.3 Track Selection", fontweight="bold")
-    ax_b.legend(loc="upper right", fontsize=7.2)
-
-    # (c) AN Sec. 9.4 Track-Pair Efficiency (2x Single-Track Variation on |1 - eff|) vs Track Threshold
-    ax_c = axes[0, 2]
-    for t_tag, t_lbl, col in [("T0p5", ">0.5 GeV", "#1f77b4"), ("T1p0", ">1.0 GeV", "#2ca02c"), ("T2p0", ">2.0 GeV", "#d62728")]:
-        r_nom = np.maximum(npz[f"r__OO_noCentSel_over_ppRef__n1__{t_tag}__J45"][WIN], 1e-30)
-        sy_p = 100.0 * npz[f"r_syst_trackPairEfficiency__OO_noCentSel_over_ppRef__n1__{t_tag}__J45"][WIN] / r_nom
-        ax_c.plot(centers_w, sy_p, "o-", ms=3.5, lw=1.45, color=col, label=f"OO 0–100%/ppRef [40–80] ({t_lbl})")
-    format_dr_axis(ax_c, show_xlabel=True, add_unity=False)
-    yc4_max = max(float(np.max(100.0 * npz[f"r_syst_trackPairEfficiency__OO_noCentSel_over_ppRef__n1__{tt}__J45"][WIN] / np.maximum(npz[f"r__OO_noCentSel_over_ppRef__n1__{tt}__J45"][WIN], 1e-30))) for tt in ("T0p5", "T1p0", "T2p0"))
-    ax_c.set_ylim(0.0, max(3.0, 1.30 * yc4_max))
-    ax_c.set_ylabel(r"Track-Pair Efficiency Systematic [%]")
-    ax_c.set_title(r"(c) AN Sec. 9.4 Track-Pair Efficiency vs. $p_{\mathrm{T}}^{\mathrm{trk}}$", fontweight="bold")
-    ax_c.legend(loc="upper right", fontsize=7.4)
-
-    # Bottom row (d, e, f): TrackPairEfficiency vs TrackSelection across Jet-pT bins for OO, ppRef, and OO/ppRef
-    bot_specs = [
-        (axes[1, 0], "q", "noCentSel", "(d) OO 0–100% NoCentSel: Pair Eff. vs. Trk Sel."),
-        (axes[1, 1], "q", "ppRef", "(e) ppRef: Pair Eff. vs. Trk Sel."),
-        (axes[1, 2], "r", "OO_noCentSel_over_ppRef", "(f) Ratio OO 0–100% / ppRef: Pair Eff. vs. Trk Sel."),
+    # Top row (a, b, c): Pure Run-3 Sanitized Nominal Effective Close-Pair Efficiency Profiles
+    top_specs = [
+        (axes[0, 0], "C0-30",     "(a) OO 0–30% Nominal Close-Pair Efficiency"),
+        (axes[0, 1], "noCentSel", "(b) OO 0–100% Nominal Close-Pair Efficiency"),
+        (axes[0, 2], "ppRef",     "(c) pp Nominal Close-Pair Efficiency"),
     ]
-    for ax, pref, key_b, title in bot_specs:
+    for ax, ch_k, title in top_specs:
+        for t_tag, t_lbl, col, ls in [("T0p5", ">0.5 GeV", "#1f77b4", "-"), ("T1p0", ">1.0 GeV", "#2ca02c", "--"), ("T2p0", ">2.0 GeV", "#d62728", "-.")]:
+            eff_45 = npz[f"qa_pair_eff_mean__{ch_k}__n1__{t_tag}__J45"][WIN]
+            ax.plot(centers_w, eff_45, marker="o", ms=3.2, lw=1.45, ls=ls, color=col, label=f"40–80 GeV ({t_lbl})")
+        format_dr_axis(ax, show_xlabel=True, add_unity=True)
+        ax.set_ylim(0.75, 1.06)
+        ax.set_ylabel(r"Effective Pair Efficiency $\langle \varepsilon_{\mathrm{pair}}(\Delta r) \rangle$")
+        ax.set_title(title, fontweight="bold", fontsize=9.6)
+        ax.legend(loc="lower right", fontsize=7.3)
+
+    # Bottom row (d, e, f): Active OO Track-Pair Efficiency (|alpha - 1| + Binomial Sumw2) & pp Pair-Table Sumw2 QA
+    bot_specs = [
+        (axes[1, 0], "C0-30",     True,  "(d) OO 0–30%: Active Track-Pair Eff. Syst."),
+        (axes[1, 1], "noCentSel", True,  "(e) OO 0–100%: Active Track-Pair Eff. Syst."),
+        (axes[1, 2], "ppRef",     False, "(f) pp: Pair-Table MC Sumw2 QA (Pending POG)"),
+    ]
+    for ax, ch_k, is_oo_p, title in bot_specs:
         for jk, jlbl, col in [("J3", "30–40 GeV", "#1f77b4"), ("J45", "40–80 GeV", "#2ca02c"), ("J7", "100–200 GeV", "#d62728")]:
-            nom = np.maximum(npz[f"{pref}__{key_b}__n1__T1p0__{jk}"][WIN], 1e-30)
-            s_pr = 100.0 * npz[f"{'r_' if pref=='r' else ''}syst_trackPairEfficiency__{key_b}__n1__T1p0__{jk}"][WIN] / nom
-            s_sg = 100.0 * npz[f"{'r_' if pref=='r' else ''}syst_trackSelection__{key_b}__n1__T1p0__{jk}"][WIN] / nom
-            ax.plot(centers_w, s_pr, "-", lw=1.5, color=col, label=f"Pair eff. ({jlbl})")
-            ax.plot(centers_w, s_sg, "--", lw=1.25, color=col, alpha=0.85, label=f"Trk sel. ({jlbl})")
+            base_k = f"{ch_k}__n1__T1p0__{jk}"
+            if is_oo_p:
+                q_n = np.maximum(npz[f"q__{base_k}"][WIN], 1e-30)
+                st_tot = 100.0 * npz[f"syst_trackPairEfficiency__{base_k}"][WIN] / q_n
+                st_mod = 100.0 * npz[f"syst_pair_model__{base_k}"][WIN] / q_n
+                st_bin = 100.0 * npz[f"syst_pair_stat__{base_k}"][WIN] / q_n
+                ax.plot(centers_w, st_tot, "-", lw=1.6, color=col, label=f"Total pair eff. ({jlbl})")
+                ax.plot(centers_w, st_mod, "--", lw=1.15, color=col, alpha=0.82, label=rf"$|\alpha-1|$ model ({jlbl})")
+                ax.plot(centers_w, st_bin, ":", lw=1.1, color=col, alpha=0.80, label=f"Binom. Sumw2 ({jlbl})")
+            else:
+                sb = npz[f"qa_pair_stat_binom_pct__{base_k}"][WIN]
+                su = npz[f"qa_pair_stat_upper_pct__{base_k}"][WIN]
+                ax.plot(centers_w, sb, "-", lw=1.5, color=col, label=f"Binomial Sumw2 ({jlbl})")
+                ax.plot(centers_w, su, ":", lw=1.15, color=col, alpha=0.80, label=f"Uncorr. Sumw2 bound ({jlbl})")
+        if is_oo_p:
+            ax.plot([], [], " ", label="Single-track eff. active (<0.07% Sumw2); trk. sel. pending")
+            ymax_q = max(0.85, 1.35 * max(float(np.max(100.0 * npz[f"syst_trackPairEfficiency__{ch_k}__n1__T1p0__{jk}"][WIN] / np.maximum(npz[f"q__{ch_k}__n1__T1p0__{jk}"][WIN], 1e-30))) for jk in ("J3", "J45", "J7")))
+            ax.set_ylabel("Track-Pair Eff. Uncertainty [%]")
+            ax.set_title(title + " (>1 GeV)", fontweight="bold", fontsize=9.4)
+        else:
+            ax.plot([], [], " ", label="QA only — pp pair eff. & trk. sel. pending POG / pass")
+            ymax_q = max(0.8, 1.35 * max(float(np.max(npz[f"qa_pair_stat_upper_pct__{ch_k}__n1__T1p0__{jk}"][WIN])) for jk in ("J3", "J45", "J7")))
+            ax.set_ylabel("Pair-Table MC Precision QA [%]")
+            ax.set_title(title + " (>1 GeV)", fontweight="bold", fontsize=9.4)
         format_dr_axis(ax, show_xlabel=True, add_unity=False)
-        yb4_max = max(float(np.max(100.0 * npz[f"{'r_' if pref=='r' else ''}syst_trackPairEfficiency__{key_b}__n1__T1p0__{jk}"][WIN] / np.maximum(npz[f"{pref}__{key_b}__n1__T1p0__{jk}"][WIN], 1e-30))) for jk in ("J3", "J45", "J7"))
-        ax.set_ylim(0.0, max(2.8, 1.30 * yb4_max))
-        ax.set_ylabel("Fractional Uncertainty [%]" if pref == "q" else "Ratio Fractional Uncertainty [%]")
-        ax.set_title(title + " (>1 GeV)", fontweight="bold", fontsize=9.6)
-        ax.legend(loc="upper right", ncol=2, fontsize=6.8)
+        ax.set_ylim(0.0, ymax_q)
+        ax.legend(loc="upper right", fontsize=6.2, ncol=2 if is_oo_p else 1)
 
     fig.suptitle(
-        r"AN-2023/081 Sec. 9.2–9.4 — Track Selection (Loose/Tight Tables) & Track-Pair Efficiency ($2\times\delta_{\mathrm{trk}}|1-\varepsilon_{\mathrm{pair}}|$) Systematics ($|\eta_{\mathrm{jet}}| < 1.6$)",
-        fontsize=11.3, fontweight="bold", y=0.968,
+        r"Pure Run-3 Close-Pair Efficiency Profiles, Active OO $|\alpha-1| \oplus \mathrm{Sumw2}$ Pair Uncertainty & Validated Single-Track Efficiency ($|\eta_{\mathrm{jet}}| < 1.6$)",
+        fontsize=10.9, fontweight="bold", y=0.968,
     )
     save_png(fig, "Fig4_SingleTrack_and_TrackPair_DeltaR_Efficiency_Variations_eta1p6.png", artifact_dir)
 
 
 # ==============================================================================
-# Fig 5: Canonical AN-2023/081 Sec. 9.7 10-Source Systematic Breakdown (OO, ppRef, Ratio)
+# Fig 5: Pure Run-3 Tier-A Systematic Breakdown + MIT R_g-Style Pending Holders (OO, pp, Ratio)
 # ==============================================================================
 
 def make_fig5_error_budget_breakdown(npz, centers_w: np.ndarray, artifact_dir: Path | None) -> None:
     fig, axes = plt.subplots(3, 5, figsize=(19.4, 11.2), sharex=True)
     fig.subplots_adjust(wspace=0.16, hspace=0.17, top=0.86, bottom=0.065, left=0.055, right=0.99)
 
-    # Exact 10 canonical AN-2023/081 v13 / SystematicUncertaintyOrganizer sources
     comp_styles = [
-        ("jetEnergyResolution", "Jet energy resolution", "#1f77b4", "-"),
-        ("jetEnergyCorrection", "Jet energy scale (split L2Rel+Res)", "#e41a1c", "-"),
-        ("unfoldingTruth", "Unfolding prior shape (coherent)", "#2ca02c", "-"),
-        ("unfoldingIterations", "Unfolding iterations", "#7f7f7f", "--"),
-        ("centralityShift", "Centrality shift (±2%)", "#bcbd22", "--"),
-        ("backgroundSubtraction", "Background subtraction (Mixed-Cone)", "#9467bd", "-"),
-        ("trackSelection", "Track selection (L/T)", "#e377c2", "-."),
-        ("trackPairEfficiency", "Track pair efficiency", "#17becf", "-"),
-        ("monteCarloStatistics", "MC unfolding stats (50 rep)", "#8c564b", "-."),
+        ("unfoldingTruth", "Unfolding prior shape (coherent 1D + in-jet)", "#2ca02c", "-"),
+        ("backgroundSubtraction", "Background subtraction (OO Mixed-Cone)", "#9467bd", "-"),
+        ("trackPairEfficiency", r"Track-pair eff. (OO $|\alpha-1| \oplus$ Sumw2)", "#008b8b", "--"),
+        ("monteCarloStatistics", "MC unfolding stats (50 rep)", "#17becf", "-."),
+        ("unfoldingIterations", "Unfolding iterations (N=4,6 vs 5)", "#ff7f0e", "--"),
+        ("trackEfficiency", "Single-track efficiency (Run-3 table Sumw2)", "#c51b8a", ":"),
     ]
 
     row_configs = [
         (0, "q", "noCentSel", "T1p0", r"OO 0–100% (NoCentSel, $n=1,\; \geq 1$ GeV)"),
-        (1, "q", "ppRef", "T1p0", r"ppRef ($n=1,\; \geq 1$ GeV)"),
-        (2, "r", "OO_noCentSel_over_ppRef", "T1p0", r"OO 0–100% / ppRef ($n=1,\; \geq 1$ GeV)"),
+        (1, "q", "ppRef", "T1p0", r"pp ($n=1,\; \geq 1$ GeV)"),
+        (2, "r", "OO_noCentSel_over_ppRef", "T1p0", r"OO 0–100% / pp ($n=1,\; \geq 1$ GeV)"),
     ]
 
     for row_i, kind, key_name, t_tag, row_lbl in row_configs:
@@ -537,17 +511,22 @@ def make_fig5_error_budget_breakdown(npz, centers_w: np.ndarray, artifact_dir: P
             sy_tot = 100.0 * npz[f"{p_pref}syst_tot__{base}"][WIN] / nom
 
             ax.fill_between(centers_w, 0.0, sy_tot, color="#222222", alpha=0.11,
-                            label="Total Systematic (AN Sec. 9.7)" if (row_i == 0 and col == 0) else None)
+                            label="Total Systematic (Evaluated Run-3)" if (row_i == 0 and col == 0) else None)
             ax.plot(centers_w, sy_tot, color="#111111", lw=1.9)
             ax.plot(centers_w, st_blk, color="#000000", lw=1.35, ls="--",
                     label="Block-Resampled Stat (B=50)" if (row_i == 0 and col == 0) else None)
 
             for sk, slbl, scol, sls in comp_styles:
+                if key_name == "ppRef" and sk in ("backgroundSubtraction", "trackPairEfficiency"):
+                    continue
                 sv = 100.0 * npz[f"{p_pref}syst_{sk}__{base}"][WIN] / nom
-                ax.plot(centers_w, sv, color=scol, lw=1.25, ls=sls, label=slbl if (row_i == 0 and col == 0) else None)
+                ax.plot(centers_w, sv, color=scol, lw=1.35, ls=sls, label=slbl if (row_i == 0 and col == 0) else None)
+
+            if row_i == 0 and col == 0:
+                ax.plot([], [], " ", label="Cent. shift = 0 on 0-100% | Pending: JES, JER, trk. sel.")
 
             format_dr_axis(ax, show_xlabel=(row_i == 2), add_unity=False)
-            ymax = max(5.2, 1.25 * float(np.max(np.maximum(sy_tot, st_blk))))
+            ymax = max(2.8, 1.30 * float(np.max(np.maximum(sy_tot, st_blk))))
             ax.set_ylim(0.0, ymax)
             if row_i == 0:
                 ax.set_title(rf"$p_{{\mathrm{{T}}}}^{{\mathrm{{jet}}}} \in [{jlbl.replace(' GeV', '')}]$ GeV", fontweight="bold")
@@ -555,9 +534,9 @@ def make_fig5_error_budget_breakdown(npz, centers_w: np.ndarray, artifact_dir: P
                 ax.set_ylabel(f"{row_lbl}\nFractional Unc. [%]")
 
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.52, 0.952), ncol=6, fontsize=8.0, frameon=True)
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.52, 0.952), ncol=5, fontsize=7.8, frameon=True)
     fig.suptitle(
-        r"Canonical Run-3 PRE-Mode Fractional Systematic Uncertainty Breakdown ($|\eta_{\mathrm{jet}}| < 1.6$, OO Nom. JEC: L2Relative_AK4PF_OO_V1.txt + Split L2Rel+L2Res JES)",
+        r"Pure Run-3 PRE-Mode Fractional Systematic Uncertainty Breakdown ($|\eta_{\mathrm{jet}}| < 1.6$; Pending POG / Pass Sources in Explicit Holders)",
         fontsize=11.3, fontweight="bold", y=0.988,
     )
     save_png(fig, "Fig5_Complete_Final_Systematics_Breakdown_OO_pp_and_Ratios_eta1p6.png", artifact_dir)
@@ -906,21 +885,18 @@ def make_fig9_trackpt2gev_error_budget(npz, centers_w: np.ndarray, artifact_dir:
     fig.subplots_adjust(wspace=0.16, hspace=0.17, top=0.86, bottom=0.065, left=0.055, right=0.99)
 
     comp_styles = [
-        ("jetEnergyResolution", "Jet energy resolution", "#1f77b4", "-"),
-        ("jetEnergyCorrection", "Jet energy scale (split L2Rel+Res)", "#e41a1c", "-"),
-        ("unfoldingTruth", "Unfolding prior shape (coherent)", "#2ca02c", "-"),
-        ("unfoldingIterations", "Unfolding iterations", "#7f7f7f", "--"),
-        ("centralityShift", "Centrality shift (±2%)", "#bcbd22", "--"),
-        ("backgroundSubtraction", "Background subtraction (Mixed-Cone)", "#9467bd", "-"),
-        ("trackSelection", "Track selection (L/T)", "#e377c2", "-."),
-        ("trackPairEfficiency", "Track pair efficiency", "#17becf", "-"),
-        ("monteCarloStatistics", "MC unfolding stats (50 rep)", "#8c564b", "-."),
+        ("unfoldingTruth", "Unfolding prior shape (coherent 1D + in-jet)", "#2ca02c", "-"),
+        ("backgroundSubtraction", "Background subtraction (OO Mixed-Cone)", "#9467bd", "-"),
+        ("trackPairEfficiency", r"Track-pair eff. (OO $|\alpha-1| \oplus$ Sumw2)", "#008b8b", "--"),
+        ("monteCarloStatistics", "MC unfolding stats (50 rep)", "#17becf", "-."),
+        ("unfoldingIterations", "Unfolding iterations (N=4,6 vs 5)", "#ff7f0e", "--"),
+        ("trackEfficiency", "Single-track efficiency (Run-3 table Sumw2)", "#c51b8a", ":"),
     ]
 
     row_configs = [
         (0, "q", "noCentSel", "T2p0", r"OO 0–100% (NoCentSel, $n=1,\; \geq 2$ GeV)"),
-        (1, "q", "ppRef", "T2p0", r"ppRef ($n=1,\; \geq 2$ GeV)"),
-        (2, "r", "OO_noCentSel_over_ppRef", "T2p0", r"OO 0–100% / ppRef ($n=1,\; \geq 2$ GeV)"),
+        (1, "q", "ppRef", "T2p0", r"pp ($n=1,\; \geq 2$ GeV)"),
+        (2, "r", "OO_noCentSel_over_ppRef", "T2p0", r"OO 0–100% / pp ($n=1,\; \geq 2$ GeV)"),
     ]
 
     for row_i, kind, key_name, t_tag, row_lbl in row_configs:
@@ -933,17 +909,22 @@ def make_fig9_trackpt2gev_error_budget(npz, centers_w: np.ndarray, artifact_dir:
             sy_tot = 100.0 * npz[f"{p_pref}syst_tot__{base}"][WIN] / nom
 
             ax.fill_between(centers_w, 0.0, sy_tot, color="#222222", alpha=0.11,
-                            label="Total Systematic (AN Sec. 9.7)" if (row_i == 0 and col == 0) else None)
+                            label="Total Systematic (Evaluated Run-3)" if (row_i == 0 and col == 0) else None)
             ax.plot(centers_w, sy_tot, color="#111111", lw=1.9)
             ax.plot(centers_w, st_blk, color="#000000", lw=1.35, ls="--",
                     label="Block-Resampled Stat (B=50)" if (row_i == 0 and col == 0) else None)
 
             for sk, slbl, scol, sls in comp_styles:
+                if key_name == "ppRef" and sk in ("backgroundSubtraction", "trackPairEfficiency"):
+                    continue
                 sv = 100.0 * npz[f"{p_pref}syst_{sk}__{base}"][WIN] / nom
-                ax.plot(centers_w, sv, color=scol, lw=1.25, ls=sls, label=slbl if (row_i == 0 and col == 0) else None)
+                ax.plot(centers_w, sv, color=scol, lw=1.35, ls=sls, label=slbl if (row_i == 0 and col == 0) else None)
+
+            if row_i == 0 and col == 0:
+                ax.plot([], [], " ", label="Cent. shift = 0 on 0-100% | Pending: JES, JER, trk. sel.")
 
             format_dr_axis(ax, show_xlabel=(row_i == 2), add_unity=False)
-            ymax = max(5.2, 1.25 * float(np.max(np.maximum(sy_tot, st_blk))))
+            ymax = max(2.8, 1.30 * float(np.max(np.maximum(sy_tot, st_blk))))
             ax.set_ylim(0.0, ymax)
             if row_i == 0:
                 ax.set_title(rf"$p_{{\mathrm{{T}}}}^{{\mathrm{{jet}}}} \in [{jlbl.replace(' GeV', '')}]$ GeV", fontweight="bold")
@@ -951,9 +932,9 @@ def make_fig9_trackpt2gev_error_budget(npz, centers_w: np.ndarray, artifact_dir:
                 ax.set_ylabel(f"{row_lbl}\nFractional Unc. [%]")
 
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.52, 0.952), ncol=6, fontsize=8.0, frameon=True)
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.52, 0.952), ncol=5, fontsize=7.8, frameon=True)
     fig.suptitle(
-        r"Canonical Run-3 PRE-Mode Systematic Uncertainty Breakdown for $p_{\mathrm{T}}^{\mathrm{trk}} \geq 2.0$ GeV ($|\eta_{\mathrm{jet}}| < 1.6$, OO Nom. JEC: L2Relative_AK4PF_OO_V1.txt + Split L2Rel+L2Res JES)",
+        r"Pure Run-3 PRE-Mode Systematic Uncertainty Breakdown for $p_{\mathrm{T}}^{\mathrm{trk}} \geq 2.0$ GeV ($|\eta_{\mathrm{jet}}| < 1.6$; Pending POG / Pass Sources in Explicit Holders)",
         fontsize=11.3, fontweight="bold", y=0.988,
     )
     save_png(fig, "Fig9_TrackPt2GeV_Complete_Systematics_Breakdown_OO_pp_and_Ratios_eta1p6.png", artifact_dir)
@@ -1027,15 +1008,13 @@ def make_fig11_rcp_separate_error_budget(npz, centers_w: np.ndarray, artifact_di
     fig.subplots_adjust(wspace=0.16, hspace=0.17, top=0.86, bottom=0.065, left=0.06, right=0.99)
 
     comp_styles = [
-        ("jetEnergyResolution", "Jet energy resolution", "#1f77b4", "-"),
-        ("jetEnergyCorrection", "Jet energy scale (split L2Rel+Res)", "#e41a1c", "-"),
-        ("unfoldingTruth", "Unfolding prior shape (coherent)", "#2ca02c", "-"),
-        ("unfoldingIterations", "Unfolding iterations", "#7f7f7f", "--"),
-        ("centralityShift", "Centrality shift (±2%)", "#bcbd22", "--"),
-        ("backgroundSubtraction", "Background subtraction (Mixed-Cone)", "#9467bd", "-"),
-        ("trackSelection", "Track selection (L/T)", "#e377c2", "-."),
-        ("trackPairEfficiency", "Track pair efficiency", "#17becf", "-"),
-        ("monteCarloStatistics", "MC unfolding stats (50 rep)", "#8c564b", "-."),
+        ("unfoldingTruth", "Unfolding prior shape (coherent 1D + in-jet)", "#2ca02c", "-"),
+        ("backgroundSubtraction", "Background subtraction (OO Mixed-Cone)", "#9467bd", "-"),
+        ("trackPairEfficiency", r"Track-pair eff. ($|\alpha-1| \oplus$ Sumw2)", "#008b8b", "--"),
+        ("monteCarloStatistics", "MC unfolding stats (50 rep)", "#17becf", "-."),
+        ("unfoldingIterations", "Unfolding iterations (N=4,6 vs 5)", "#ff7f0e", "--"),
+        ("centralityShift", r"Centrality shift (coherent $\delta_c^{\mathrm{Run3}}$)", "#d62728", ":"),
+        ("trackEfficiency", "Single-track efficiency (Run-3 table Sumw2)", "#c51b8a", ":"),
     ]
 
     row_configs = [
@@ -1053,17 +1032,20 @@ def make_fig11_rcp_separate_error_budget(npz, centers_w: np.ndarray, artifact_di
             sy_tot = 100.0 * npz[f"r_syst_tot__{base}"][WIN] / nom
 
             ax.fill_between(centers_w, 0.0, sy_tot, color="#7a0177", alpha=0.11,
-                            label="Total Systematic (Same-OO Correlated)" if (row_i == 0 and col == 0) else None)
+                            label="Total Systematic (Evaluated Run-3)" if (row_i == 0 and col == 0) else None)
             ax.plot(centers_w, sy_tot, color="#111111", lw=1.9)
             ax.plot(centers_w, st_blk, color="#000000", lw=1.35, ls="--",
                     label="Block-Resampled Stat (B=50)" if (row_i == 0 and col == 0) else None)
 
             for sk, slbl, scol, sls in comp_styles:
                 sv = 100.0 * npz[f"r_syst_{sk}__{base}"][WIN] / nom
-                ax.plot(centers_w, sv, color=scol, lw=1.25, ls=sls, label=slbl if (row_i == 0 and col == 0) else None)
+                ax.plot(centers_w, sv, color=scol, lw=1.35, ls=sls, label=slbl if (row_i == 0 and col == 0) else None)
+
+            if row_i == 0 and col == 0:
+                ax.plot([], [], " ", label="Pending Run-3 POG / pass: JES, JER, trk. sel.")
 
             format_dr_axis(ax, show_xlabel=(row_i == 2), add_unity=False)
-            ymax = max(4.8, 1.25 * float(np.max(np.maximum(sy_tot, st_blk))))
+            ymax = max(2.8, 1.30 * float(np.max(np.maximum(sy_tot, st_blk))))
             ax.set_ylim(0.0, ymax)
             if row_i == 0:
                 ax.set_title(rf"$p_{{\mathrm{{T}}}}^{{\mathrm{{jet}}}} \in [{jlbl.replace(' GeV', '')}]$ GeV", fontweight="bold")
@@ -1071,9 +1053,9 @@ def make_fig11_rcp_separate_error_budget(npz, centers_w: np.ndarray, artifact_di
                 ax.set_ylabel(f"{row_lbl}\nFractional Unc. [%]")
 
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.52, 0.952), ncol=6, fontsize=8.0, frameon=True)
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.52, 0.952), ncol=5, fontsize=7.8, frameon=True)
     fig.suptitle(
-        r"Dedicated $R_{\mathrm{CP}}^{\mathrm{EEC}}$ (OO 0–30% / 50–90%) Systematic Uncertainty Breakdown — Same-Dataset Coherent Cancellation ($|\eta_{\mathrm{jet}}| < 1.6$, AN-2023/081 v13)",
+        r"Dedicated $R_{\mathrm{CP}}^{\mathrm{EEC}}$ (OO 0–30% / 50–90%) Pure Run-3 Systematic Breakdown — Same-Dataset Coherent Cancellation ($|\eta_{\mathrm{jet}}| < 1.6$; Pending Holders Excluded)",
         fontsize=11.3, fontweight="bold", y=0.988,
     )
     save_png(fig, "Fig11_RCP_Separate_Systematics_Breakdown_AllJetBins_eta1p6.png", artifact_dir)

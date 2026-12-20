@@ -30,6 +30,7 @@ public:
   double GetEECBackgroundScale(const std::pair<double,double> centralityBinBorders, const std::pair<double,double> jetPtBinBorders, const double trackPtLowBorder, const bool isPbPbData) const;
   
 private:
+  bool fIsRun3 = false;
   
   // Binning information for the scaling tables
   const double fCentralityBinBorderLow[kNCentralityBins] = {0, 10, 30, 50};

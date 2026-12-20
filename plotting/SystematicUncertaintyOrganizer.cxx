@@ -32,10 +32,10 @@ SystematicUncertaintyOrganizer::SystematicUncertaintyOrganizer()
   // Pedestal/method shift delta B_mix(Delta r) is smoothly correlated across wide Delta r
   // and anti-correlated with small Delta r after unit-area normalization.
   fSystematicsGroupFlag[kBackgroundSubtraction] = kCorrelatedInDeltaR;
-  fSystematicsGroupFlag[kSignalToBackgroundRatio] = kCorrelatedInDeltaR;
+  fSystematicsGroupFlag[kSignalToBackgroundRatio] = kSkipped;
   fSystematicsGroupFlag[kCentralityShift] = kCorrelatedInDeltaR;
   fSystematicsGroupFlag[kMonteCarloStatistics] = kUncorrelatedInDeltaR;
-  fSystematicsGroupFlag[kMonteCarloNonClosure] = kCorrelatedInDeltaR;
+  fSystematicsGroupFlag[kMonteCarloNonClosure] = kSkipped;
   fSystematicsGroupFlag[kAll] = kGroupForAll;
 
   // Setup the standardized color scheme for different uncertainty sources
@@ -122,6 +122,7 @@ SystematicUncertaintyOrganizer::SystematicUncertaintyOrganizer(const SystematicU
     fIsRelevant[1][iUncertainty] = in.fIsRelevant[1][iUncertainty];
     fSourceStatus[iUncertainty] = in.fSourceStatus[iUncertainty];
   }
+  fIsHeavyIonSystem = in.fIsHeavyIonSystem;
 }
 
 // Read the input file containing the uncertainty histograms
@@ -129,6 +130,15 @@ void SystematicUncertaintyOrganizer::ReadInputFile(TFile* inputFile){
   
   // The systematic uncertainty estimation is done for all unfolded bins. Read the indices for those from the card
   EECCard* card = new EECCard(inputFile);
+  const TString dataType = card->GetDataType();
+  const TString altDataType = card->GetAlternativeDataType(false);
+  const bool isPpSystem =
+    dataType.Contains("pp") || dataType.Contains("Pp") || dataType.Contains("Pythia8") ||
+    altDataType.Contains("pp") || altDataType.Contains("Pp") || altDataType.Contains("Pythia8");
+  fIsHeavyIonSystem = !isPpSystem;
+  if(dataType.Contains("OO") || dataType.Contains("ppRef") || altDataType.Contains("OO") || altDataType.Contains("ppRef")){
+    ConfigureRun3PreliminaryStatus();
+  }
   
   int firstStudiedCentralityBin = card->GetFirstUnfoldedCentralityBin();
   int lastStudiedCentralityBin = card->GetLastUnfoldedCentralityBin();
@@ -138,6 +148,7 @@ void SystematicUncertaintyOrganizer::ReadInputFile(TFile* inputFile){
   
   int firstStudiedTrackPtBinEEC = card->GetFirstUnfoldedTrackPtBin();
   int lastStudiedTrackPtBinEEC = card->GetLastUnfoldedTrackPtBin();
+  delete card;
 
   // Helper variables
   TString saveName;
@@ -196,6 +207,33 @@ void SystematicUncertaintyOrganizer::ReadInputFile(TFile* inputFile){
       } // Track pT loop
     } // Jet pT loop
   } // Centrality loop
+
+  // Sync per-source TNamed status metadata written by produceANSystematicsResults.py when present
+  const int sysIdx = fIsHeavyIonSystem ? 1 : 0;
+  for(int iUncertainty = 0; iUncertainty < knUncertaintySources; iUncertainty++){
+    TNamed* statusTag = dynamic_cast<TNamed*>(inputFile->Get(Form("source_status_%s", fSystematicUncertaintyName[iUncertainty].Data())));
+    if(!statusTag) continue;
+    const TString st = statusTag->GetTitle();
+    if(st == "EVALUATED_DATA"){
+      fSourceStatus[iUncertainty] = kStatusEvaluatedData;
+      fIsRelevant[sysIdx][iUncertainty] = true;
+    } else if(st == "PLACEHOLDER_PENDING_RUN3_INPUT"){
+      fSourceStatus[iUncertainty] = kStatusPlaceholderPendingRun3;
+      fIsRelevant[sysIdx][iUncertainty] = false;
+    } else if(st == "VALIDATED_MC"){
+      fSourceStatus[iUncertainty] = kStatusValidatedMC;
+      fIsRelevant[sysIdx][iUncertainty] = false;
+    } else if(st == "READY_IMPLEMENTED"){
+      fSourceStatus[iUncertainty] = kStatusReadyImplemented;
+      fIsRelevant[sysIdx][iUncertainty] = false;
+    } else if(st.Contains("DEFERRED_BY_OWNER")){
+      fSourceStatus[iUncertainty] = kStatusDeferredByOwner;
+      fIsRelevant[sysIdx][iUncertainty] = false;
+    } else if(st.Contains("NOT_EVALUATED") || st.Contains("NOT_APPLICABLE")){
+      fSourceStatus[iUncertainty] = kStatusNotEvaluated;
+      fIsRelevant[sysIdx][iUncertainty] = false;
+    }
+  }
   
 }
 
@@ -206,16 +244,23 @@ TH1D* SystematicUncertaintyOrganizer::GetSystematicUncertainty(const int iCentra
   return fhEnergyEnergyCorrelatorUncertainty[iCentrality][iJetPt][iTrackPt][iUncertainty];
 }
 
-// Combine a predefined group of systematic uncertainty sources
+// Combine a predefined group of systematic uncertainty sources (respecting active fIsRelevant flags)
 TH1D* SystematicUncertaintyOrganizer::CombineUncertaintySources(const int iCentrality, const int iJetPt, const int iTrackPt, const int iGroup, const char* newName) const{
+  if(iCentrality < 0 || iCentrality >= kMaxCentralityBins ||
+     iJetPt < 0 || iJetPt >= kMaxJetPtBinsEEC ||
+     iTrackPt < 0 || iTrackPt >= kMaxTrackPtBinsEEC ||
+     fhEnergyEnergyCorrelatorUncertainty[iCentrality][iJetPt][iTrackPt][kAll] == NULL){
+    return nullptr;
+  }
   TH1D* uncertaintyHistogram = (TH1D*) fhEnergyEnergyCorrelatorUncertainty[iCentrality][iJetPt][iTrackPt][kAll]->Clone(Form("%s%d%d%d", newName, iCentrality, iJetPt, iTrackPt));
 
-  // Calculate a sum of squared from all evaluated uncertainties
+  const int sysIdx = fIsHeavyIonSystem ? 1 : 0;
   double sumOfSquares = 0;
   for(int iBin = 1; iBin <= uncertaintyHistogram->GetNbinsX(); iBin++){
     sumOfSquares = 0;
     for(int iUncertainty = 0; iUncertainty < kAll; iUncertainty++){
-      if(fSystematicsGroupFlag[iUncertainty] == iGroup){
+      if(!fIsRelevant[sysIdx][iUncertainty]) continue;
+      if(iGroup == kGroupForAll || fSystematicsGroupFlag[iUncertainty] == iGroup){
         sumOfSquares = sumOfSquares + TMath::Power(fhEnergyEnergyCorrelatorUncertainty[iCentrality][iJetPt][iTrackPt][iUncertainty]->GetBinError(iBin), 2);
       }
     }  // Uncertainty type loop
@@ -233,6 +278,11 @@ TH1D* SystematicUncertaintyOrganizer::GetCorrelatedSystematicUncertainty(const i
 // Getter for the absolute systematic uncertainty from all sources not correlated in DeltaR
 TH1D* SystematicUncertaintyOrganizer::GetUncorrelatedSystematicUncertainty(const int iCentrality, const int iJetPt, const int iTrackPt) const{
   return CombineUncertaintySources(iCentrality, iJetPt, iTrackPt, kUncorrelatedInDeltaR, "uncorrelatedUncertainties");
+}
+
+// Getter for the combined total systematic uncertainty from all relevant active sources
+TH1D* SystematicUncertaintyOrganizer::GetTotalCombinedSystematicUncertainty(const int iCentrality, const int iJetPt, const int iTrackPt) const{
+  return CombineUncertaintySources(iCentrality, iJetPt, iTrackPt, kGroupForAll, "totalCombinedUncertainties");
 }
 
 // Getter for a name for the source of systematic uncertainty
@@ -281,10 +331,20 @@ bool SystematicUncertaintyOrganizer::GetSystematicUncertaintyRelevancy(const int
   return fIsRelevant[isPbPb][iUncertainty];
 }
 
+void SystematicUncertaintyOrganizer::SetIsHeavyIonSystem(const bool isHeavyIon){
+  fIsHeavyIonSystem = isHeavyIon;
+}
+
+bool SystematicUncertaintyOrganizer::GetIsHeavyIonSystem() const{
+  return fIsHeavyIonSystem;
+}
+
 // Toggle PRE (pre-unfolding subtraction, Run-3 default: kSignalToBackgroundRatio disabled) vs POST (legacy Run-2) mode
 void SystematicUncertaintyOrganizer::SetPreUnfoldingSubtractionMode(const bool preUnfolding){
   fIsRelevant[0][kSignalToBackgroundRatio] = false;
   fIsRelevant[1][kSignalToBackgroundRatio] = !preUnfolding;
+  fSystematicsGroupFlag[kSignalToBackgroundRatio] = preUnfolding ? kSkipped : kCorrelatedInDeltaR;
+  fSystematicsGroupFlag[kBackgroundSubtraction] = kCorrelatedInDeltaR;
 }
 
 void SystematicUncertaintyOrganizer::SetSourceStatus(const int iUncertainty, const enumUncertaintyStatus status){
@@ -301,6 +361,7 @@ SystematicUncertaintyOrganizer::enumUncertaintyStatus SystematicUncertaintyOrgan
 TString SystematicUncertaintyOrganizer::GetSourceStatusString(const int iUncertainty) const{
   switch(GetSourceStatus(iUncertainty)){
     case kStatusDeferredByOwner: return "DEFERRED_BY_OWNER / PENDING_CALIBRATION_INPUT";
+    case kStatusPlaceholderPendingRun3: return "PLACEHOLDER_PENDING_RUN3_INPUT";
     case kStatusReadyImplemented: return "READY_IMPLEMENTED";
     case kStatusValidatedMC: return "VALIDATED_MC";
     case kStatusEvaluatedData: return "EVALUATED_DATA";
@@ -310,30 +371,62 @@ TString SystematicUncertaintyOrganizer::GetSourceStatusString(const int iUncerta
 }
 
 void SystematicUncertaintyOrganizer::ConfigureRun3PreliminaryStatus(){
-  fSourceStatus[kJetEnergyResolution] = kStatusEvaluatedData;
-  fSourceStatus[kJetEnergyScale] = kStatusEvaluatedData;
+  // Tier A: Pure Run-3 evaluated today (OO has 7 active sources; ppRef has 4 active sources)
   fSourceStatus[kUnfoldingTruth] = kStatusEvaluatedData;
   fSourceStatus[kUnfoldingIterations] = kStatusEvaluatedData;
-  fSourceStatus[kTrackSelection] = kStatusEvaluatedData;
-  fSourceStatus[kSingleTrackEfficiency] = kStatusValidatedMC;
-  fSourceStatus[kTrackPairEfficiency] = kStatusEvaluatedData;
-  fSourceStatus[kBackgroundSubtraction] = kStatusEvaluatedData;
-  fSourceStatus[kSignalToBackgroundRatio] = kStatusNotEvaluated;
-  fSourceStatus[kCentralityShift] = kStatusEvaluatedData;
+  fSourceStatus[kSingleTrackEfficiency] = kStatusEvaluatedData;
   fSourceStatus[kMonteCarloStatistics] = kStatusEvaluatedData;
+  fSourceStatus[kBackgroundSubtraction] = fIsHeavyIonSystem ? kStatusEvaluatedData : kStatusPlaceholderPendingRun3;
+  fSourceStatus[kTrackPairEfficiency] = fIsHeavyIonSystem ? kStatusEvaluatedData : kStatusPlaceholderPendingRun3;
+  fSourceStatus[kCentralityShift] = fIsHeavyIonSystem ? kStatusEvaluatedData : kStatusNotEvaluated;
+
+  // Tier B: Explicit 0% holders pending official Run-3 POG inputs or HiForest Loose/Tight passes
+  // (3 pending holders in OO: JES, JER, trackSelection; 5 in ppRef: + trackPairEfficiency, backgroundSubtraction)
+  fSourceStatus[kJetEnergyResolution] = kStatusPlaceholderPendingRun3;
+  fSourceStatus[kJetEnergyScale] = kStatusPlaceholderPendingRun3;
+  fSourceStatus[kTrackSelection] = kStatusPlaceholderPendingRun3;
+
+  // Tier C: Excluded by construction / validated closed in Run-3 PRE mode
+  fSourceStatus[kSignalToBackgroundRatio] = kStatusNotEvaluated;
   fSourceStatus[kMonteCarloNonClosure] = kStatusValidatedMC;
   fSourceStatus[kAll] = kStatusEvaluatedData;
 
-  fIsRelevant[0][kJetEnergyResolution] = true;
-  fIsRelevant[1][kJetEnergyResolution] = true;
-  fIsRelevant[0][kJetEnergyScale] = true;
-  fIsRelevant[1][kJetEnergyScale] = true;
-  fIsRelevant[0][kTrackSelection] = true;
-  fIsRelevant[1][kTrackSelection] = true;
-  fIsRelevant[0][kSingleTrackEfficiency] = false;
-  fIsRelevant[1][kSingleTrackEfficiency] = false;
+  fUncertaintyColor[kSingleTrackEfficiency] = kMagenta+2;
+  fSystematicsGroupFlag[kBackgroundSubtraction] = kCorrelatedInDeltaR;
+  fSystematicsGroupFlag[kSingleTrackEfficiency] = kUncorrelatedInDeltaR;
+  fSystematicsGroupFlag[kTrackPairEfficiency] = kUncorrelatedInDeltaR;
+  fSystematicsGroupFlag[kCentralityShift] = fIsHeavyIonSystem ? kCorrelatedInDeltaR : kSkipped;
+  fSystematicsGroupFlag[kSignalToBackgroundRatio] = kSkipped;
+  fSystematicsGroupFlag[kMonteCarloNonClosure] = kSkipped;
+
+  // ppRef (index 0): Tier-A unfoldingTruth, unfoldingIterations, trackEfficiency, monteCarloStatistics active
+  fIsRelevant[0][kJetEnergyResolution] = false;
+  fIsRelevant[0][kJetEnergyScale] = false;
+  fIsRelevant[0][kUnfoldingTruth] = true;
+  fIsRelevant[0][kUnfoldingIterations] = true;
+  fIsRelevant[0][kTrackSelection] = false;
+  fIsRelevant[0][kSingleTrackEfficiency] = true;
+  fIsRelevant[0][kTrackPairEfficiency] = false;
+  fIsRelevant[0][kBackgroundSubtraction] = false;
   fIsRelevant[0][kSignalToBackgroundRatio] = false;
-  fIsRelevant[1][kSignalToBackgroundRatio] = false;
+  fIsRelevant[0][kCentralityShift] = false;
+  fIsRelevant[0][kMonteCarloStatistics] = true;
   fIsRelevant[0][kMonteCarloNonClosure] = false;
+  fIsRelevant[0][kAll] = true;
+
+  // OO (index 1): Tier-A unfoldingTruth, unfoldingIterations, trackEfficiency, trackPairEfficiency,
+  // backgroundSubtraction, centralityShift (0.0 in 0-100% noCentSel by construction), monteCarloStatistics active
+  fIsRelevant[1][kJetEnergyResolution] = false;
+  fIsRelevant[1][kJetEnergyScale] = false;
+  fIsRelevant[1][kUnfoldingTruth] = true;
+  fIsRelevant[1][kUnfoldingIterations] = true;
+  fIsRelevant[1][kTrackSelection] = false;
+  fIsRelevant[1][kSingleTrackEfficiency] = true;
+  fIsRelevant[1][kTrackPairEfficiency] = true;
+  fIsRelevant[1][kBackgroundSubtraction] = true;
+  fIsRelevant[1][kSignalToBackgroundRatio] = false;
+  fIsRelevant[1][kCentralityShift] = true;
+  fIsRelevant[1][kMonteCarloStatistics] = true;
   fIsRelevant[1][kMonteCarloNonClosure] = false;
+  fIsRelevant[1][kAll] = true;
 }
